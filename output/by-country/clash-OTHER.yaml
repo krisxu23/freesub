@@ -5,90 +5,132 @@ mode: rule
 log-level: info
 proxies:
 - name: 🌐 其他地区 (Other) 01 - xiaohe
-  server: 172.66.44.211
-  port: 443
+  server: 104.21.0.1
+  port: 8443
   udp: true
-  type: vless
-  uuid: 92bc7ca2-cc42-4894-aea9-a0c3907b2dd6
+  type: vmess
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
   tls: true
-  servername: audit-opt-roommate-trademarks.trycloudflare.com
-  skip-cert-verify: true
+  servername: v2ray1.dozapp.xyz
+  skip-cert-verify: false
   network: ws
   ws-opts:
-    path: /vl-92bc7ca2
+    path: /lMnsZUN4/
     headers:
-      Host: audit-opt-roommate-trademarks.trycloudflare.com
+      Host: v2ray1.dozapp.xyz
 - name: 🌐 其他地区 (Other) 02 - xiaohe
-  server: 188.114.98.0
+  server: 104.21.0.1
+  port: 8443
+  udp: true
+  type: vmess
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: v2ray1.dozapp.xyz
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 🌐 其他地区 (Other) 03 - xiaohe
+  server: 104.18.32.47
   port: 443
   udp: true
   type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  uuid: 55b3fd10-3658-40a2-8951-ec90932d1d30
   tls: true
-  servername: jp3.yohototo.top
+  servername: sinavm2.soft10.ir
   skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /tyxyws
+    path: /SiNAVM-SiNAVM-SiNAVM-SiNAVM
     headers:
-      Host: jp3.yohototo.top
-- name: 🌐 其他地区 (Other) 03 - xiaohe
-  server: 104.21.7.133
-  port: 80
+      Host: sinavm2.soft10.ir
+- name: 🌐 其他地区 (Other) 04 - xiaohe
+  server: 104.17.136.198
+  port: 443
   udp: true
   type: vmess
   uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
   alterId: 0
   cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 🌐 其他地区 (Other) 04 - xiaohe
-  server: 104.21.7.133
-  port: 80
+- name: 🌐 其他地区 (Other) 05 - xiaohe
+  server: 104.17.136.198
+  port: 443
   udp: true
   type: vmess
   uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
   alterId: 0
   cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 06 - xiaohe
+  server: 104.17.136.198
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /ws?ed=2048
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 🌐 其他地区 (Other) 05 - xiaohe
-  server: 172.67.217.240
+- name: 🌐 其他地区 (Other) 07 - xiaohe
+  server: 104.17.136.198
   port: 443
   udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
   tls: true
-  servername: jp3.yohototo.top
+  servername: vmess.lbw666.dpdns.org
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /tyxyws
+    path: /ws?ed=2048
     headers:
-      Host: jp3.yohototo.top
-- name: 🌐 其他地区 (Other) 06 - xiaohe
-  server: 172.67.217.240
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 08 - xiaohe
+  server: 104.17.136.198
   port: 443
   udp: true
-  type: vless
-  uuid: 9b18ccef-b9e0-41d1-8990-9d970569e142
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
   tls: true
-  servername: web-socket.tgdaosheng.ggff.net
+  servername: vmess.lbw666.dpdns.org
   skip-cert-verify: false
-  client-fingerprint: unsafe
   network: ws
   ws-opts:
-    path: /proxyip=bpb.yousef.isegaro.com
+    path: /ws
     headers:
-      Host: web-socket.tgdaosheng.ggff.net
+      Host: vmess.lbw666.dpdns.org
 proxy-groups:
 - name: PROXIES
   type: select
@@ -100,6 +142,8 @@ proxy-groups:
   - 🌐 其他地区 (Other) 04 - xiaohe
   - 🌐 其他地区 (Other) 05 - xiaohe
   - 🌐 其他地区 (Other) 06 - xiaohe
+  - 🌐 其他地区 (Other) 07 - xiaohe
+  - 🌐 其他地区 (Other) 08 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -111,5 +155,7 @@ proxy-groups:
   - 🌐 其他地区 (Other) 04 - xiaohe
   - 🌐 其他地区 (Other) 05 - xiaohe
   - 🌐 其他地区 (Other) 06 - xiaohe
+  - 🌐 其他地区 (Other) 07 - xiaohe
+  - 🌐 其他地区 (Other) 08 - xiaohe
 rules:
 - MATCH,PROXIES
