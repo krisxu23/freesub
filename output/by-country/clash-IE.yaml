@@ -4,30 +4,30 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇱🇺 卢森堡 (Luxembourg) 01 - xiaohe
-  server: 5.252.26.141
+- name: 🇮🇪 爱尔兰 (Ireland) 01 - xiaohe
+  server: 84.32.108.50
   port: 443
   udp: true
   type: vless
-  uuid: 12755d63-ea77-4c60-ad26-0d83ae7a2fed
+  uuid: 2098ca45-e61c-0015-ad7d-8badb6b154f4
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: HuZZ87NzDQOGG3y3uvvEI-CVssXarfLE1x52DR2gNDU
-    short-id: 47627d90f0ae48eb
-  servername: wargaming.net
+    public-key: 1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4
+    short-id: 1c5869a95671bcb0
+  servername: nl-ams1.connect.accessboy.com
   client-fingerprint: firefox
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
-  - 🇱🇺 卢森堡 (Luxembourg) 01 - xiaohe
+  - 🇮🇪 爱尔兰 (Ireland) 01 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
-  - 🇱🇺 卢森堡 (Luxembourg) 01 - xiaohe
+  - 🇮🇪 爱尔兰 (Ireland) 01 - xiaohe
 rules:
 - MATCH,PROXIES

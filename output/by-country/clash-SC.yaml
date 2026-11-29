@@ -5,18 +5,12 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01 - xiaohe
-  server: floral-grass-aa1e.dianawpewpek1.workers.dev
-  port: 8443
+  server: 45.207.207.25
+  port: 443
   udp: true
-  type: vless
-  uuid: 9047219a-470f-4a3f-b319-1178ae1a3c87
-  tls: true
-  servername: floral-grass-aa1e.dianawpewpek1.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?ed=2048
+  type: ss
+  cipher: aes-256-gcm
+  password: gj1+XKulKV0nmw6IThckOkkJh5DSM7+C
 - name: 🇸🇨 塞舌尔 (Seychelles) 02 - xiaohe
   server: 201.4.100.9
   port: 443
@@ -31,44 +25,6 @@ proxies:
   servername: betmenvpn.store
   client-fingerprint: firefox
 - name: 🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe
-  server: 46.29.255.123
-  port: 59539
-  udp: true
-  type: vless
-  uuid: 30572b57-f5ab-4eb8-82d4-a24d399b99f6
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: R6mPqCsjZMWauci4LHw7Qp1LGKmBd-sxMXplyOn9bSQ
-  servername: cloudflare-dns.com
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe
-  server: 136.234.179.41
-  port: 8443
-  udp: true
-  type: vless
-  uuid: b14a88c9-bc8b-4d2e-87a7-4602e821552f
-  tls: true
-  servername: v15.timama.globalinetforallalwaysandneverbanyoubelieveme.com
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: v15-timama-globalinetforallalwaysandneverbanyoubelieveme-com
-- name: 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
-  server: 136.234.179.41
-  port: 443
-  udp: true
-  type: vless
-  uuid: af74ebba-45ac-42de-93ad-795239baa870
-  tls: true
-  servername: v9.timama.globalinetforallalwaysandneverbanyoubelieveme.com
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /v9-timama-globalinetforallalwaysandneverbanyoubelieveme-com-ws
-- name: 🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe
   server: 45.86.158.111
   port: 443
   udp: true
@@ -81,6 +37,31 @@ proxies:
     short-id: aaf5efcafe9a1b1e
   servername: c3f5cb9e.fi23.h1clayd.shop
   client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe
+  server: 136.234.179.41
+  port: 443
+  udp: true
+  type: vless
+  uuid: af74ebba-45ac-42de-93ad-795239baa870
+  tls: true
+  servername: v9.timama.globalinetforallalwaysandneverbanyoubelieveme.com
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /v9-timama-globalinetforallalwaysandneverbanyoubelieveme-com-ws
+- name: 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
+  server: 46.29.255.123
+  port: 59539
+  udp: true
+  type: vless
+  uuid: 30572b57-f5ab-4eb8-82d4-a24d399b99f6
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: R6mPqCsjZMWauci4LHw7Qp1LGKmBd-sxMXplyOn9bSQ
+  servername: cloudflare-dns.com
+  client-fingerprint: chrome
 proxy-groups:
 - name: PROXIES
   type: select
@@ -91,7 +72,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe
   - 🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe
   - 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
-  - 🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -102,6 +82,5 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe
   - 🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe
   - 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
-  - 🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe
 rules:
 - MATCH,PROXIES
