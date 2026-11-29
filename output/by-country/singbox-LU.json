@@ -4,28 +4,23 @@
   },
   "outbounds": [
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "🇱🇺 卢森堡 (Luxembourg) 01 - xiaohe",
-      "server": "193.57.88.100",
-      "server_port": 16200,
-      "password": "4mq9w5ckqw3ewbdg",
+      "server": "5.252.26.141",
+      "server_port": 443,
+      "uuid": "12755d63-ea77-4c60-ad26-0d83ae7a2fed",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "staticxfastline.taymaztest.ir",
-        "insecure": false,
-        "alpn": [
-          "http/1.1"
-        ],
+        "server_name": "wargaming.net",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/biyasd",
-        "headers": {
-          "Host": "staticxfastline.taymaztest.ir"
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "HuZZ87NzDQOGG3y3uvvEI-CVssXarfLE1x52DR2gNDU",
+          "short_id": "47627d90f0ae48eb"
         }
       }
     },

@@ -4,23 +4,25 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇨🇾 塞浦路斯 (Cyprus) 01 - xiaohe
-  server: 45.86.60.174
-  port: 16443
+- name: 🇨🇳 CN 01 (移动家宽) - xiaohe
+  server: dog-hk.kunlun01dns.com
+  port: 21020
   udp: true
-  type: vless
-  uuid: 13e541f3-d09d-4633-89df-8513db0ced20
+  type: vmess
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: 0
+  cipher: auto
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
-  - 🇨🇾 塞浦路斯 (Cyprus) 01 - xiaohe
+  - 🇨🇳 CN 01 (移动家宽) - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
-  - 🇨🇾 塞浦路斯 (Cyprus) 01 - xiaohe
+  - 🇨🇳 CN 01 (移动家宽) - xiaohe
 rules:
 - MATCH,PROXIES
