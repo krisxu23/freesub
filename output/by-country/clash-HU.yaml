@@ -5,20 +5,16 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇭🇺 匈牙利 (Hungary) 01 - xiaohe
-  server: 172.67.131.125
-  port: 2083
+  server: 82.148.14.107
+  port: 52006
   udp: true
   type: vless
-  uuid: f418674e-f518-4318-8ff9-e10000000046
+  uuid: c95e5004-5e09-1068-8f97-1175e96edb3c
+  flow: xtls-rprx-vision
   tls: true
-  servername: smart-edge-424.arti98399-1905.workers.dev
+  servername: oao.sdohnite.org
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /sync
-    headers:
-      Host: smart-edge-424.arti98399-1905.workers.dev
+  client-fingerprint: firefox
 proxy-groups:
 - name: PROXIES
   type: select

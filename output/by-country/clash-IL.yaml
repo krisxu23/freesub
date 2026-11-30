@@ -18,6 +18,32 @@ proxies:
   servername: www.apple.com
   client-fingerprint: chrome
 - name: 🇮🇱 以色列 (Israel) 02 - xiaohe
+  server: 77.90.25.145
+  port: 8449
+  udp: true
+  type: vless
+  uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
+  tls: true
+  servername: arma2ra.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: Arma2ra
+- name: 🇮🇱 以色列 (Israel) 03 - xiaohe
+  server: 77.90.25.145
+  port: 8450
+  udp: true
+  type: vless
+  uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
+  tls: true
+  servername: arma2ra.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: Arma2ra
+- name: 🇮🇱 以色列 (Israel) 04 - xiaohe
   server: 129.159.156.109
   port: 50160
   udp: true
@@ -25,6 +51,14 @@ proxies:
   password: f25f19f29ce3fb53a35bf1b35b452a43
   sni: www.bing.com
   skip-cert-verify: true
+- name: 🇮🇱 以色列 (Israel) 05 - xiaohe
+  server: Ir.wbzo.ir
+  port: 2030
+  udp: true
+  type: vmess
+  uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
+  alterId: 0
+  cipher: auto
 proxy-groups:
 - name: PROXIES
   type: select
@@ -32,6 +66,9 @@ proxy-groups:
   - AUTO
   - 🇮🇱 以色列 (Israel) 01 - xiaohe
   - 🇮🇱 以色列 (Israel) 02 - xiaohe
+  - 🇮🇱 以色列 (Israel) 03 - xiaohe
+  - 🇮🇱 以色列 (Israel) 04 - xiaohe
+  - 🇮🇱 以色列 (Israel) 05 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -39,5 +76,8 @@ proxy-groups:
   proxies:
   - 🇮🇱 以色列 (Israel) 01 - xiaohe
   - 🇮🇱 以色列 (Israel) 02 - xiaohe
+  - 🇮🇱 以色列 (Israel) 03 - xiaohe
+  - 🇮🇱 以色列 (Israel) 04 - xiaohe
+  - 🇮🇱 以色列 (Israel) 05 - xiaohe
 rules:
 - MATCH,PROXIES
