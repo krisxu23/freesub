@@ -26,23 +26,23 @@ proxies:
   tls: true
   servername: arma2ra.ru
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: edge
   network: grpc
   grpc-opts:
     grpc-service-name: Arma2ra
 - name: 🇮🇱 以色列 (Israel) 03 - xiaohe
-  server: 77.90.25.145
-  port: 8450
+  server: 170.168.12.18
+  port: 8443
   udp: true
   type: vless
-  uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
+  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+  flow: xtls-rprx-vision
   tls: true
-  servername: arma2ra.ru
-  skip-cert-verify: false
+  reality-opts:
+    public-key: 6KaiI5it7aCo_e2Be495vchptwRKXsRy9FnNr8uRlAg
+    short-id: 583da7ff2ec7efa9
+  servername: betmenvpn.store
   client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: Arma2ra
 - name: 🇮🇱 以色列 (Israel) 04 - xiaohe
   server: 129.159.156.109
   port: 50160
