@@ -12,34 +12,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇸🇪 瑞典 (Sweden) 02 - xiaohe
-  server: 50.7.95.60
-  port: 443
-  udp: true
-  type: vless
-  uuid: f48308ad-772e-4948-a381-4f1b31cc81d9
-  tls: true
-  reality-opts:
-    public-key: PqunTCzbpHjmqH97ZpXHL0RBMyHaFzjJAO8i3uHr-XE
-    short-id: 1abc9c9635925839
-  servername: polder.rushford.top
-  client-fingerprint: qq
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-- name: 🇸🇪 瑞典 (Sweden) 03 - xiaohe
-  server: 179.253.154.154
-  port: 443
-  udp: true
-  type: vless
-  uuid: 75fd076a-5374-466d-a41e-2c24ca577351
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 0MrhgrveImRyxFaC9Q11Mm4-oN38uFlFFt4UnmGrxRo
-    short-id: 041a595c72d82db0
-  servername: reeltiles.com
-  client-fingerprint: qq
-- name: 🇸🇪 瑞典 (Sweden) 04 - xiaohe
   server: 138.199.55.230
   port: 1270
   udp: true
@@ -50,8 +22,8 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇸🇪 瑞典 (Sweden) 05 - xiaohe
-  server: leviko-se3307.shopingggg.ir
+- name: 🇸🇪 瑞典 (Sweden) 03 - xiaohe
+  server: 62.93.166.184
   port: 1270
   udp: true
   type: vmess
@@ -61,7 +33,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇸🇪 瑞典 (Sweden) 06 - xiaohe
+- name: 🇸🇪 瑞典 (Sweden) 04 - xiaohe
   server: leviko-se4581.shopingggg.ir
   port: 48115
   udp: true
@@ -70,23 +42,11 @@ proxies:
   tls: true
   servername: 138-124-86-230.sslip.io
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: 138-124-86-230-sslip-io
-- name: 🇸🇪 瑞典 (Sweden) 07 - xiaohe
-  server: ws.dhafhdtjdti.site
-  port: 2053
-  udp: true
-  type: vless
-  uuid: 9f749472-c636-4c5a-af51-7f8feefaac81
-  tls: true
-  servername: ws.dhafhdtjdti.site
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇸🇪 瑞典 (Sweden) 08 - xiaohe
+- name: 🇸🇪 瑞典 (Sweden) 05 - xiaohe
   server: 201.24.122.43
   port: 443
   udp: true
@@ -99,7 +59,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: 🇸🇪 瑞典 (Sweden) 09 - xiaohe
+- name: 🇸🇪 瑞典 (Sweden) 06 - xiaohe
   server: 5.178.109.174
   port: 14430
   udp: true
@@ -108,8 +68,19 @@ proxies:
   network: ws
   ws-opts:
     path: /vless
-    headers:
-      Host: 5.178.109.174
+- name: 🇸🇪 瑞典 (Sweden) 07 - xiaohe
+  server: 179.253.154.154
+  port: 443
+  udp: true
+  type: vless
+  uuid: 75fd076a-5374-466d-a41e-2c24ca577351
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0MrhgrveImRyxFaC9Q11Mm4-oN38uFlFFt4UnmGrxRo
+    short-id: 041a595c72d82db0
+  servername: reeltiles.com
+  client-fingerprint: ios
 proxy-groups:
 - name: PROXIES
   type: select
@@ -122,8 +93,6 @@ proxy-groups:
   - 🇸🇪 瑞典 (Sweden) 05 - xiaohe
   - 🇸🇪 瑞典 (Sweden) 06 - xiaohe
   - 🇸🇪 瑞典 (Sweden) 07 - xiaohe
-  - 🇸🇪 瑞典 (Sweden) 08 - xiaohe
-  - 🇸🇪 瑞典 (Sweden) 09 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -136,7 +105,5 @@ proxy-groups:
   - 🇸🇪 瑞典 (Sweden) 05 - xiaohe
   - 🇸🇪 瑞典 (Sweden) 06 - xiaohe
   - 🇸🇪 瑞典 (Sweden) 07 - xiaohe
-  - 🇸🇪 瑞典 (Sweden) 08 - xiaohe
-  - 🇸🇪 瑞典 (Sweden) 09 - xiaohe
 rules:
 - MATCH,PROXIES
