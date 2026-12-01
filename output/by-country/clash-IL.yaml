@@ -16,23 +16,20 @@ proxies:
     public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
     short-id: a3a578ab
   servername: www.apple.com
-  client-fingerprint: firefox
+  client-fingerprint: ''
 - name: 🇮🇱 以色列 (Israel) 02 - xiaohe
-  server: cf.877774.xyz
-  port: 443
+  server: 77.90.25.145
+  port: 8450
   udp: true
-  type: vmess
-  uuid: 60518fc8-889b-4ef0-8b09-63004f8b2964
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
   tls: true
-  servername: sap-il.086571.xyz
+  servername: arma2ra.ru
   skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /vmess-argo
-    headers:
-      Host: sap-il.086571.xyz
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: Arma2ra
 - name: 🇮🇱 以色列 (Israel) 03 - xiaohe
   server: 170.168.12.18
   port: 8443
@@ -46,14 +43,6 @@ proxies:
     short-id: 583da7ff2ec7efa9
   servername: betmenvpn.store
   client-fingerprint: firefox
-- name: 🇮🇱 以色列 (Israel) 04 - xiaohe
-  server: 129.159.156.109
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: f25f19f29ce3fb53a35bf1b35b452a43
-  sni: www.bing.com
-  skip-cert-verify: true
 proxy-groups:
 - name: PROXIES
   type: select
@@ -62,7 +51,6 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 01 - xiaohe
   - 🇮🇱 以色列 (Israel) 02 - xiaohe
   - 🇮🇱 以色列 (Israel) 03 - xiaohe
-  - 🇮🇱 以色列 (Israel) 04 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -71,6 +59,5 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 01 - xiaohe
   - 🇮🇱 以色列 (Israel) 02 - xiaohe
   - 🇮🇱 以色列 (Israel) 03 - xiaohe
-  - 🇮🇱 以色列 (Israel) 04 - xiaohe
 rules:
 - MATCH,PROXIES

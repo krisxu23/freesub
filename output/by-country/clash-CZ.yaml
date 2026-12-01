@@ -5,19 +5,6 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01 - xiaohe
-  server: 144.31.174.2
-  port: 2083
-  udp: true
-  type: vless
-  uuid: e0416caa-dc0b-4a92-adc2-7bf8ad2e6ee9
-  tls: true
-  servername: onecloudstream.com
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /vless-ws
-- name: 🇨🇿 捷克 (Czech) 02 - xiaohe
   server: 153.76.190.31
   port: 2083
   udp: true
@@ -29,36 +16,17 @@ proxies:
   network: ws
   ws-opts:
     path: /vless-ws
-- name: 🇨🇿 捷克 (Czech) 03 - xiaohe
-  server: 130.78.25.129
-  port: 34812
-  udp: true
-  type: vless
-  uuid: 366d045b-511c-416f-8083-f469fcd58d1a
-  tls: true
-  reality-opts:
-    public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
-    short-id: 8643513c64b7f35e
-  servername: cz2.jetstoreapp.ru
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 7acacc2cc9d3
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
   - 🇨🇿 捷克 (Czech) 01 - xiaohe
-  - 🇨🇿 捷克 (Czech) 02 - xiaohe
-  - 🇨🇿 捷克 (Czech) 03 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
   - 🇨🇿 捷克 (Czech) 01 - xiaohe
-  - 🇨🇿 捷克 (Czech) 02 - xiaohe
-  - 🇨🇿 捷克 (Czech) 03 - xiaohe
 rules:
 - MATCH,PROXIES

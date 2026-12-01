@@ -18,24 +18,6 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: chrome
 - name: 🇷🇴 罗马尼亚 (Romania) 02 - xiaohe
-  server: 82.152.132.211
-  port: 8044
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f
-- name: 🇷🇴 罗马尼亚 (Romania) 03 - xiaohe
-  server: 195.137.226.81
-  port: 2087
-  udp: true
-  type: trojan
-  password: QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ
-  sni: gtavi.xelviro.ir
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /wss
-- name: 🇷🇴 罗马尼亚 (Romania) 04 - xiaohe
   server: 185.156.44.99
   port: 443
   udp: true
@@ -50,8 +32,6 @@ proxy-groups:
   - AUTO
   - 🇷🇴 罗马尼亚 (Romania) 01 - xiaohe
   - 🇷🇴 罗马尼亚 (Romania) 02 - xiaohe
-  - 🇷🇴 罗马尼亚 (Romania) 03 - xiaohe
-  - 🇷🇴 罗马尼亚 (Romania) 04 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -59,7 +39,5 @@ proxy-groups:
   proxies:
   - 🇷🇴 罗马尼亚 (Romania) 01 - xiaohe
   - 🇷🇴 罗马尼亚 (Romania) 02 - xiaohe
-  - 🇷🇴 罗马尼亚 (Romania) 03 - xiaohe
-  - 🇷🇴 罗马尼亚 (Romania) 04 - xiaohe
 rules:
 - MATCH,PROXIES
