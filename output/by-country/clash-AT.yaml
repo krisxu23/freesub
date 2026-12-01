@@ -12,21 +12,49 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇹 奥地利 (Austria) 02 - xiaohe
-  server: 159.195.201.188
+  server: 152.53.1.57
+  port: 8388
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
+- name: 🇦🇹 奥地利 (Austria) 03 - xiaohe
+  server: 154.47.19.225
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇦🇹 奥地利 (Austria) 04 - xiaohe
+  server: aus.foldandflyhigh.com
   port: 443
   udp: true
   type: vless
-  uuid: 179b1898-1662-4085-907c-8717de536f2b
+  uuid: 963A4918-A630-29DA-A873-093CDF8AD784
   tls: true
-  servername: xray-vless-179b-farham4377.xhostd.app
+  servername: aus.foldandflyhigh.com
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /vless
+    path: /
     headers:
-      Host: xray-vless-179b-farham4377.xhostd.app
-- name: 🇦🇹 奥地利 (Austria) 03 - xiaohe
+      Host: aus.foldandflyhigh.com
+- name: 🇦🇹 奥地利 (Austria) 05 - xiaohe
+  server: 168.113.187.116
+  port: 443
+  udp: true
+  type: vless
+  uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
+  flow: xtls-rprx-vision
+  tls: true
+  servername: files.vpvi.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇦🇹 奥地利 (Austria) 06 - xiaohe
   server: 104.21.44.113
   port: 443
   udp: true
@@ -40,17 +68,6 @@ proxies:
     path: /
     headers:
       Host: ancient-haze-d203.vpnetwork3567.workers.dev
-- name: 🇦🇹 奥地利 (Austria) 04 - xiaohe
-  server: 154.47.19.225
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
 proxy-groups:
 - name: PROXIES
   type: select
@@ -60,6 +77,8 @@ proxy-groups:
   - 🇦🇹 奥地利 (Austria) 02 - xiaohe
   - 🇦🇹 奥地利 (Austria) 03 - xiaohe
   - 🇦🇹 奥地利 (Austria) 04 - xiaohe
+  - 🇦🇹 奥地利 (Austria) 05 - xiaohe
+  - 🇦🇹 奥地利 (Austria) 06 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -69,5 +88,7 @@ proxy-groups:
   - 🇦🇹 奥地利 (Austria) 02 - xiaohe
   - 🇦🇹 奥地利 (Austria) 03 - xiaohe
   - 🇦🇹 奥地利 (Austria) 04 - xiaohe
+  - 🇦🇹 奥地利 (Austria) 05 - xiaohe
+  - 🇦🇹 奥地利 (Austria) 06 - xiaohe
 rules:
 - MATCH,PROXIES

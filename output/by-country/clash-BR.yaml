@@ -5,19 +5,6 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇧🇷 巴西 (Brazil) 01 - xiaohe
-  server: 172.233.27.145
-  port: 64552
-  udp: true
-  type: vless
-  uuid: 504b7143-71e0-4cf0-909b-5ff271bd03d6
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
-    short-id: 1f2519bb96e5589c
-  servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇧🇷 巴西 (Brazil) 02 - xiaohe
   server: 103.88.232.55
   port: 1270
   udp: true
@@ -28,7 +15,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇧🇷 巴西 (Brazil) 03 - xiaohe
+- name: 🇧🇷 巴西 (Brazil) 02 - xiaohe
   server: 103.14.27.207
   port: 1270
   udp: true
@@ -39,6 +26,21 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇧🇷 巴西 (Brazil) 03 - xiaohe
+  server: b37.jetstoreapp.ru
+  port: 37812
+  udp: true
+  type: vless
+  uuid: 366d045b-511c-416f-8083-f469fcd58d1a
+  tls: true
+  reality-opts:
+    public-key: TYP2sKeM2Qmw79MSWgrsPuU2f4B0-p7pv9DX4N7tkV0
+    short-id: 5ccea3d9736f71d6
+  servername: br.jetstoreapp.ru
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 1591dda31035
 proxy-groups:
 - name: PROXIES
   type: select

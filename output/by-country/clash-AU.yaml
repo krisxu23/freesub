@@ -5,6 +5,14 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇦🇺 澳大利亚 (Australia) 01 - xiaohe
+  server: 15.135.59.216
+  port: 443
+  udp: true
+  type: hysteria2
+  password: elysia-hy2-d2d1618c91fa
+  sni: bing.com
+  skip-cert-verify: true
+- name: 🇦🇺 澳大利亚 (Australia) 02 - xiaohe
   server: 82.117.225.12
   port: 443
   udp: true
@@ -13,14 +21,7 @@ proxies:
   tls: true
   servername: kuruish.org
   skip-cert-verify: false
-- name: 🇦🇺 澳大利亚 (Australia) 02 - xiaohe
-  server: 15.135.59.216
-  port: 443
-  udp: true
-  type: hysteria2
-  password: elysia-hy2-d2d1618c91fa
-  sni: bing.com
-  skip-cert-verify: true
+  client-fingerprint: chrome
 - name: 🇦🇺 澳大利亚 (Australia) 03 - xiaohe
   server: 152.67.115.203
   port: 443
