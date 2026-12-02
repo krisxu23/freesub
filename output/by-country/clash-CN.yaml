@@ -9,33 +9,23 @@ proxies:
   port: 10086
   udp: true
   type: vmess
-  uuid: 256eef44-c312-41fd-b9b4-48c329744fee
+  uuid: a625d148-e988-4008-b957-e9051a6371d2
   alterId: 0
   cipher: auto
   network: ws
   ws-opts:
     path: /
-- name: 🇨🇳 CN 02 - xiaohe
-  server: dog-hk.kunlun01dns.com
-  port: 21019
-  udp: true
-  type: vmess
-  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
-  alterId: 0
-  cipher: auto
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
   - 🇨🇳 CN 01 - xiaohe
-  - 🇨🇳 CN 02 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
   - 🇨🇳 CN 01 - xiaohe
-  - 🇨🇳 CN 02 - xiaohe
 rules:
 - MATCH,PROXIES
