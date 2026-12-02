@@ -12,10 +12,17 @@
       "tls": {
         "enabled": true,
         "server_name": "dry-snowflake-b29f.vpnetwork3567.workers.dev",
-        "insecure": false
+        "insecure": false,
+        "alpn": [
+          "http/1.1"
+        ]
       },
       "transport": {
-        "type": "ws"
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "dry-snowflake-b29f.vpnetwork3567.workers.dev"
+        }
       }
     },
     {

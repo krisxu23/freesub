@@ -4,27 +4,8 @@
   },
   "outbounds": [
     {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 01 - xiaohe",
-      "server": "188.114.96.9",
-      "server_port": 443,
-      "uuid": "2e305ebe-f6e6-4689-b32f-cd04ab5ff541",
-      "tls": {
-        "enabled": true,
-        "server_name": "idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev",
-        "insecure": false
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/vl/9yvcoLdzdOXLUYfH7r5gwJhu1CHrj",
-        "headers": {
-          "Host": "idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev"
-        }
-      }
-    },
-    {
       "type": "shadowsocks",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 02 - xiaohe",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 01 - xiaohe",
       "server": "45.207.207.25",
       "server_port": 443,
       "method": "aes-256-gcm",
@@ -32,7 +13,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 02 - xiaohe",
       "server": "201.4.100.9",
       "server_port": 443,
       "uuid": "cc84e386-b814-4cc8-bef1-a0732da9a6b3",
@@ -53,6 +34,25 @@
     },
     {
       "type": "vless",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe",
+      "server": "45.145.56.134",
+      "server_port": 443,
+      "uuid": "881ae950-6a86-491e-aa90-7087d243637c",
+      "tls": {
+        "enabled": true,
+        "server_name": "de5.omgcloud.ru",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "grpc"
+      }
+    },
+    {
+      "type": "vless",
       "tag": "🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe",
       "server": "46.29.255.123",
       "server_port": 59539,
@@ -63,7 +63,7 @@
         "server_name": "cloudflare-dns.com",
         "utls": {
           "enabled": true,
-          "fingerprint": ""
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
@@ -75,22 +75,7 @@
     {
       "type": "vless",
       "tag": "🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe",
-      "server": "45.145.56.134",
-      "server_port": 443,
-      "uuid": "881ae950-6a86-491e-aa90-7087d243637c",
-      "tls": {
-        "enabled": true,
-        "server_name": "de5.omgcloud.ru",
-        "insecure": false
-      },
-      "transport": {
-        "type": "grpc"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe",
-      "server": "45.86.158.111",
+      "server": "201.10.91.236",
       "server_port": 443,
       "uuid": "018cc321-b683-400c-84df-9f94fc14e44f",
       "flow": "xtls-rprx-vision",
@@ -99,35 +84,12 @@
         "server_name": "c3f5cb9e.fi23.h1clayd.shop",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "edge"
         },
         "reality": {
           "enabled": true,
           "public_key": "IPe3TKJ84tWTMFnJH2ZtO93O_F548wzGKcs2Q00aCn4",
           "short_id": "aaf5efcafe9a1b1e"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 07 - xiaohe",
-      "server": "80.66.78.207",
-      "server_port": 443,
-      "uuid": "bedea47f-393b-4064-a80d-443ffb1b4e10",
-      "tls": {
-        "enabled": true,
-        "server_name": "weikeduo.dpdns.org",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/pyip=ProxyIP.SE.CMLiussss.net",
-        "headers": {
-          "Host": "weikeduo.dpdns.org"
         }
       }
     },
@@ -140,9 +102,7 @@
         "🇸🇨 塞舌尔 (Seychelles) 02 - xiaohe",
         "🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe",
         "🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe",
-        "🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe",
-        "🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe",
-        "🇸🇨 塞舌尔 (Seychelles) 07 - xiaohe"
+        "🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe"
       ]
     },
     {
@@ -153,9 +113,7 @@
         "🇸🇨 塞舌尔 (Seychelles) 02 - xiaohe",
         "🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe",
         "🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe",
-        "🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe",
-        "🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe",
-        "🇸🇨 塞舌尔 (Seychelles) 07 - xiaohe"
+        "🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe"
       ],
       "url": "https://www.gstatic.com/generate_204"
     },

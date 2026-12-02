@@ -5,27 +5,13 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01 - xiaohe
-  server: 188.114.96.9
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2e305ebe-f6e6-4689-b32f-cd04ab5ff541
-  tls: true
-  servername: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /vl/9yvcoLdzdOXLUYfH7r5gwJhu1CHrj
-    headers:
-      Host: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
-- name: 🇸🇨 塞舌尔 (Seychelles) 02 - xiaohe
   server: 45.207.207.25
   port: 443
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: gj1+XKulKV0nmw6IThckOkkJh5DSM7+C
-- name: 🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe
+- name: 🇸🇨 塞舌尔 (Seychelles) 02 - xiaohe
   server: 201.4.100.9
   port: 443
   udp: true
@@ -38,6 +24,19 @@ proxies:
     short-id: 29ec2393169cc890
   servername: betmenvpn.store
   client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe
+  server: 45.145.56.134
+  port: 443
+  udp: true
+  type: vless
+  uuid: 881ae950-6a86-491e-aa90-7087d243637c
+  tls: true
+  servername: de5.omgcloud.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
 - name: 🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe
   server: 46.29.255.123
   port: 59539
@@ -49,21 +48,9 @@ proxies:
   reality-opts:
     public-key: R6mPqCsjZMWauci4LHw7Qp1LGKmBd-sxMXplyOn9bSQ
   servername: cloudflare-dns.com
-  client-fingerprint: ''
+  client-fingerprint: firefox
 - name: 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
-  server: 45.145.56.134
-  port: 443
-  udp: true
-  type: vless
-  uuid: 881ae950-6a86-491e-aa90-7087d243637c
-  tls: true
-  servername: de5.omgcloud.ru
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
-- name: 🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe
-  server: 45.86.158.111
+  server: 201.10.91.236
   port: 443
   udp: true
   type: vless
@@ -74,22 +61,7 @@ proxies:
     public-key: IPe3TKJ84tWTMFnJH2ZtO93O_F548wzGKcs2Q00aCn4
     short-id: aaf5efcafe9a1b1e
   servername: c3f5cb9e.fi23.h1clayd.shop
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 07 - xiaohe
-  server: 80.66.78.207
-  port: 443
-  udp: true
-  type: vless
-  uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
-  tls: true
-  servername: weikeduo.dpdns.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /pyip=ProxyIP.SE.CMLiussss.net
-    headers:
-      Host: weikeduo.dpdns.org
+  client-fingerprint: edge
 proxy-groups:
 - name: PROXIES
   type: select
@@ -100,8 +72,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe
   - 🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe
   - 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
-  - 🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe
-  - 🇸🇨 塞舌尔 (Seychelles) 07 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -112,7 +82,5 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 03 - xiaohe
   - 🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe
   - 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
-  - 🇸🇨 塞舌尔 (Seychelles) 06 - xiaohe
-  - 🇸🇨 塞舌尔 (Seychelles) 07 - xiaohe
 rules:
 - MATCH,PROXIES
