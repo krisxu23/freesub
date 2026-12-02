@@ -4,25 +4,27 @@
   },
   "outbounds": [
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "🇲🇩 摩尔多瓦 (Moldova) 01 - xiaohe",
-      "server": "dry-snowflake-b29f.vpnetwork3567.workers.dev",
+      "server": "188.225.44.208",
       "server_port": 443,
-      "password": "963A4918-A630-29DA-A873-093CDF8AD784",
+      "uuid": "774c9b17-929d-464a-bff6-08fa22cc5742",
       "tls": {
         "enabled": true,
-        "server_name": "dry-snowflake-b29f.vpnetwork3567.workers.dev",
+        "server_name": "origin.dgmasterai.org",
         "insecure": false,
         "alpn": [
+          "h2",
           "http/1.1"
-        ]
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        }
       },
       "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "dry-snowflake-b29f.vpnetwork3567.workers.dev"
-        }
+        "type": "grpc",
+        "service_name": "rpc.v2.ObjectService"
       }
     },
     {

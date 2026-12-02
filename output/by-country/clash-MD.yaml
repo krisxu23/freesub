@@ -5,16 +5,18 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇲🇩 摩尔多瓦 (Moldova) 01 - xiaohe
-  server: dry-snowflake-b29f.vpnetwork3567.workers.dev
+  server: 188.225.44.208
   port: 443
   udp: true
-  type: trojan
-  password: 963A4918-A630-29DA-A873-093CDF8AD784
-  sni: dry-snowflake-b29f.vpnetwork3567.workers.dev
+  type: vless
+  uuid: 774c9b17-929d-464a-bff6-08fa22cc5742
+  tls: true
+  servername: origin.dgmasterai.org
   skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
+  client-fingerprint: ios
+  network: grpc
+  grpc-opts:
+    grpc-service-name: rpc.v2.ObjectService
 proxy-groups:
 - name: PROXIES
   type: select

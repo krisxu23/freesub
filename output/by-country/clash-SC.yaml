@@ -33,23 +33,11 @@ proxies:
   tls: true
   servername: de5.omgcloud.ru
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: ''
 - name: 🇸🇨 塞舌尔 (Seychelles) 04 - xiaohe
-  server: 46.29.255.123
-  port: 59539
-  udp: true
-  type: vless
-  uuid: 30572b57-f5ab-4eb8-82d4-a24d399b99f6
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: R6mPqCsjZMWauci4LHw7Qp1LGKmBd-sxMXplyOn9bSQ
-  servername: cloudflare-dns.com
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
   server: 201.10.91.236
   port: 443
   udp: true
@@ -61,7 +49,19 @@ proxies:
     public-key: IPe3TKJ84tWTMFnJH2ZtO93O_F548wzGKcs2Q00aCn4
     short-id: aaf5efcafe9a1b1e
   servername: c3f5cb9e.fi23.h1clayd.shop
-  client-fingerprint: edge
+  client-fingerprint: ios
+- name: 🇸🇨 塞舌尔 (Seychelles) 05 - xiaohe
+  server: 46.29.255.123
+  port: 59539
+  udp: true
+  type: vless
+  uuid: 30572b57-f5ab-4eb8-82d4-a24d399b99f6
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: R6mPqCsjZMWauci4LHw7Qp1LGKmBd-sxMXplyOn9bSQ
+  servername: cloudflare-dns.com
+  client-fingerprint: chrome
 proxy-groups:
 - name: PROXIES
   type: select

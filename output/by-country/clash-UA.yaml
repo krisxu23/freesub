@@ -4,13 +4,13 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇧🇪 比利时 (Belgium) 01 - xiaohe
-  server: muddy-frost-4e2d.vpnetwork3567.workers.dev
+- name: 🇺🇦 乌克兰 (Ukraine) 01 - xiaohe
+  server: bitter-math-4364.vpnetwork3567.workers.dev
   port: 443
   udp: true
   type: trojan
   password: 963A4918-A630-29DA-A873-093CDF8AD784
-  sni: muddy-frost-4e2d.vpnetwork3567.workers.dev
+  sni: bitter-math-4364.vpnetwork3567.workers.dev
   skip-cert-verify: false
   network: ws
   ws-opts:
@@ -20,12 +20,12 @@ proxy-groups:
   type: select
   proxies:
   - AUTO
-  - 🇧🇪 比利时 (Belgium) 01 - xiaohe
+  - 🇺🇦 乌克兰 (Ukraine) 01 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
-  - 🇧🇪 比利时 (Belgium) 01 - xiaohe
+  - 🇺🇦 乌克兰 (Ukraine) 01 - xiaohe
 rules:
 - MATCH,PROXIES
