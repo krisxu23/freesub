@@ -4,28 +4,28 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇺🇦 乌克兰 (Ukraine) 01 - xiaohe
-  server: bitter-math-4364.vpnetwork3567.workers.dev
+- name: 🇮🇩 印尼 (Indonesia) 01 - xiaohe
+  server: 104.17.3.81
   port: 443
   udp: true
   type: trojan
-  password: 963A4918-A630-29DA-A873-093CDF8AD784
-  sni: bitter-math-4364.vpnetwork3567.workers.dev
-  skip-cert-verify: false
+  password: 479a026c-03d0-4bd7-895b-146fc645cc58
+  sni: do3.srpcom.cloud
+  skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /
+    path: /trojanws
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
-  - 🇺🇦 乌克兰 (Ukraine) 01 - xiaohe
+  - 🇮🇩 印尼 (Indonesia) 01 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
-  - 🇺🇦 乌克兰 (Ukraine) 01 - xiaohe
+  - 🇮🇩 印尼 (Indonesia) 01 - xiaohe
 rules:
 - MATCH,PROXIES

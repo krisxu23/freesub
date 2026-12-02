@@ -10,76 +10,18 @@ proxies:
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
-  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
+  password: lZZzfo1mqH7PqnloAogdi2XBhlgiofMy
 - name: 🇹🇷 土耳其 (Turkey) 02 - xiaohe
-  server: 212.115.103.143
-  port: 443
+  server: 37.221.76.116
+  port: 2092
   udp: true
   type: vless
-  uuid: 81fca083-427c-4832-b8c8-b6186ce544ee
-  tls: true
-  servername: red.sorixset.ir
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: 🇹🇷 土耳其 (Turkey) 03 - xiaohe
-  server: 87.120.106.21
-  port: 443
-  udp: true
-  type: vless
-  uuid: 62fe3680-a4b2-4900-ae87-23bcf49d963f
+  uuid: ca21222b-caf1-4418-b404-345ea713daa4
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-  servername: www.gr-cdn.com
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04 - xiaohe
-  server: 87.120.106.21
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6d0a21ec-c1f0-4f41-aebe-8a6dafa2030f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-  servername: challenge.worldoftanks.eu
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 05 - xiaohe
-  server: 87.120.106.21
-  port: 443
-  udp: true
-  type: vless
-  uuid: 0d395568-76c1-4264-aa88-4b9d0bfacc25
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-  servername: game.worldoftanks.com
-  client-fingerprint: chrome
-- name: 🇹🇷 土耳其 (Turkey) 06 - xiaohe
-  server: 87.120.106.21
-  port: 443
-  udp: true
-  type: vless
-  uuid: 3b61f98f-49d3-44b4-a262-9702d2fee0f5
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-  servername: promo.worldoftanks.com
-  client-fingerprint: chrome
-- name: 🇹🇷 土耳其 (Turkey) 07 - xiaohe
-  server: 185.71.216.95
-  port: 2194
-  udp: true
-  type: vless
-  uuid: 128bd8ad-4f6c-4d70-af13-15a2cec331d2
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: jHtC6ayzhkd_GVNF5TIGPu9iVpqUltBAQj1dpGJHwxs
-    short-id: 55986a94e2228791
+    public-key: zeyIqmHylDrPbbtdG9BleBt0-fqKCHpZ0OZ9OY2_WUI
+    short-id: 716b7eba38125f3a
   servername: www.apple.com
   client-fingerprint: chrome
 proxy-groups:
@@ -89,11 +31,6 @@ proxy-groups:
   - AUTO
   - 🇹🇷 土耳其 (Turkey) 01 - xiaohe
   - 🇹🇷 土耳其 (Turkey) 02 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 03 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 04 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 05 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 06 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 07 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -101,10 +38,5 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01 - xiaohe
   - 🇹🇷 土耳其 (Turkey) 02 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 03 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 04 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 05 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 06 - xiaohe
-  - 🇹🇷 土耳其 (Turkey) 07 - xiaohe
 rules:
 - MATCH,PROXIES
