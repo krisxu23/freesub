@@ -5,27 +5,54 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇨🇳 CN 01 - xiaohe
-  server: 39.108.113.127
-  port: 10086
+  server: dog-hk.kunlun01dns.com
+  port: 21022
   udp: true
   type: vmess
-  uuid: a625d148-e988-4008-b957-e9051a6371d2
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
   alterId: 0
   cipher: auto
-  network: ws
-  ws-opts:
-    path: /
+- name: 🇨🇳 CN 02 - xiaohe
+  server: dog-hk.kunlun01dns.com
+  port: 21020
+  udp: true
+  type: vmess
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: 0
+  cipher: auto
+- name: 🇨🇳 CN 03 - xiaohe
+  server: dog-hk.kunlun01dns.com
+  port: 21019
+  udp: true
+  type: vmess
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: 0
+  cipher: auto
+- name: 🇨🇳 CN 04 - xiaohe
+  server: dog-hk.kunlun01dns.com
+  port: 21018
+  udp: true
+  type: vmess
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: 0
+  cipher: auto
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
   - 🇨🇳 CN 01 - xiaohe
+  - 🇨🇳 CN 02 - xiaohe
+  - 🇨🇳 CN 03 - xiaohe
+  - 🇨🇳 CN 04 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
   - 🇨🇳 CN 01 - xiaohe
+  - 🇨🇳 CN 02 - xiaohe
+  - 🇨🇳 CN 03 - xiaohe
+  - 🇨🇳 CN 04 - xiaohe
 rules:
 - MATCH,PROXIES
