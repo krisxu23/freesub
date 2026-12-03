@@ -13,22 +13,6 @@ proxies:
   alterId: 0
   cipher: auto
 - name: 🇰🇷 韩国 (South Korea) 02 - xiaohe
-  server: 146.56.112.110
-  port: 8888
-  udp: true
-  type: vmess
-  uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
-  alterId: 0
-  cipher: auto
-- name: 🇰🇷 韩国 (South Korea) 03 - xiaohe
-  server: 132.226.226.189
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 1671a252e2a97dc2bda4e515475931da
-  sni: 132.226.226.189
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 04 - xiaohe
   server: 152.70.237.123
   port: 2053
   udp: true
@@ -36,7 +20,16 @@ proxies:
   password: maintell
   sni: 152.70.237.123
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 05 - xiaohe
+- name: 🇰🇷 韩国 (South Korea) 03 - xiaohe
+  server: 152.69.226.63
+  port: 25555
+  udp: true
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇰🇷 韩国 (South Korea) 04 - xiaohe
   server: 150.230.252.217
   port: 50160
   udp: true
@@ -44,22 +37,23 @@ proxies:
   password: 9cfc9458e48c028ec03ff86ebc71c744
   sni: 150-230-252-217.liao.kdns.fr
   skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 05 - xiaohe
+  server: 132.226.226.189
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 1671a252e2a97dc2bda4e515475931da
+  sni: www.bing.com
+  skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 06 - xiaohe
   server: 152.67.200.82
   port: 50160
   udp: true
   type: hysteria2
   password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: google.com
+  sni: vk.com
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 07 - xiaohe
-  server: 115.161.136.145
-  port: 10099
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: '12242'
-- name: 🇰🇷 韩国 (South Korea) 08 - xiaohe
   server: 151.245.106.49
   port: 2053
   udp: true
@@ -71,77 +65,37 @@ proxies:
     short-id: c78cf8492031bfb0
   servername: www.cloudflare.com
   client-fingerprint: chrome
+- name: 🇰🇷 韩国 (South Korea) 08 - xiaohe
+  server: glance.asuscomm.com
+  port: 10099
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: '12242'
 - name: 🇰🇷 韩国 (South Korea) 09 - xiaohe
-  server: 152.69.226.63
-  port: 25555
+  server: ddrr1.tube-cat.com
+  port: 24977
   udp: true
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 152.69.226.63
+  type: trojan
+  password: d7563108-615c-4338-a7bd-77f359869a4a
+  sni: r.kr2.cat.bilibili.com
+  skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 10 - xiaohe
-  server: 140.245.78.119
-  port: 8443
+  server: uspto.gov
+  port: 443
   udp: true
   type: vless
-  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
   tls: true
-  servername: senflarelink-node-4ov84o.pages.dev
+  servername: edgetunnel.bursaonline.eu.org
   skip-cert-verify: false
-  client-fingerprint: safari
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /flow=
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgxVV1NdA1YHBRtdQwZbVkcDVwMSEgEWQVoQWRsPCQEUAE4=
     headers:
-      Host: senflarelink-node-4ov84o.pages.dev
+      Host: edgetunnel.bursaonline.eu.org
 - name: 🇰🇷 韩国 (South Korea) 11 - xiaohe
-  server: 162.159.135.234
-  port: 443
-  udp: true
-  type: vless
-  uuid: 0e0582c8-4a9a-48eb-b877-b463a6ec38f1
-  tls: true
-  servername: realistic-artist-settled-ladder.trycloudflare.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /vl-0e0582c8
-    headers:
-      Host: realistic-artist-settled-ladder.trycloudflare.com
-- name: 🇰🇷 韩国 (South Korea) 12 - xiaohe
-  server: openai.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgFWUFNUDlABChtdQwZbVkcDVwMSEgEWQVoQWRsPCQoVAE4=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
-- name: 🇰🇷 韩国 (South Korea) 13 - xiaohe
-  server: www.vmware.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgxRU1VQAFMAAhtdQwZbVkcDVwMSEgEWQVoQWRsPCQUYDk4=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
-- name: 🇰🇷 韩国 (South Korea) 14 - xiaohe
   server: 8.220.198.29
   port: 443
   udp: true
@@ -154,21 +108,6 @@ proxies:
     short-id: ad9e6079
   servername: www.cloudflare.com
   client-fingerprint: chrome
-- name: 🇰🇷 韩国 (South Korea) 15 - xiaohe
-  server: www.mfyx.cn
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgxVU1hVD10DABtdQwZbVkcDVwMSEgEWQVoQWRsPCQoeCE4=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
 proxy-groups:
 - name: PROXIES
   type: select
@@ -185,10 +124,6 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 09 - xiaohe
   - 🇰🇷 韩国 (South Korea) 10 - xiaohe
   - 🇰🇷 韩国 (South Korea) 11 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 12 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 13 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 14 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 15 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -205,9 +140,5 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 09 - xiaohe
   - 🇰🇷 韩国 (South Korea) 10 - xiaohe
   - 🇰🇷 韩国 (South Korea) 11 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 12 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 13 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 14 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 15 - xiaohe
 rules:
 - MATCH,PROXIES
