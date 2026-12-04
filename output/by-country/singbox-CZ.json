@@ -4,23 +4,28 @@
   },
   "outbounds": [
     {
-      "type": "vless",
+      "type": "trojan",
       "tag": "🇨🇿 捷克 (Czech) 01 - xiaohe",
-      "server": "109.238.94.140",
-      "server_port": 8443,
-      "uuid": "4fa0ca1b-0742-419d-8fd2-3f698e06b206",
-      "flow": "xtls-rprx-vision",
+      "server": "floral-grass-aa1e.dianawpewpek1.workers.dev",
+      "server_port": 443,
+      "password": "uFepQ5r4JSusbY",
       "tls": {
         "enabled": true,
-        "server_name": "w-mebel.pro",
+        "server_name": "floral-grass-aa1e.dianawpewpek1.workers.dev",
+        "insecure": false,
+        "alpn": [
+          "http/1.1"
+        ],
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "YhT24GkuI1r7Fwo8pxIYH3CmTtbRlYs5X7fWtYp3vTY",
-          "short_id": "05f4f85fdc6c1379"
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2048",
+        "headers": {
+          "Host": "floral-grass-aa1e.dianawpewpek1.workers.dev"
         }
       }
     },
@@ -41,10 +46,7 @@
       },
       "transport": {
         "type": "ws",
-        "path": "/vless-ws",
-        "headers": {
-          "Host": "speedtestmark.com"
-        }
+        "path": "/vless-ws"
       }
     },
     {

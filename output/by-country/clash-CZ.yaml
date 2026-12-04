@@ -5,18 +5,16 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01 - xiaohe
-  server: 109.238.94.140
-  port: 8443
+  server: floral-grass-aa1e.dianawpewpek1.workers.dev
+  port: 443
   udp: true
-  type: vless
-  uuid: 4fa0ca1b-0742-419d-8fd2-3f698e06b206
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: YhT24GkuI1r7Fwo8pxIYH3CmTtbRlYs5X7fWtYp3vTY
-    short-id: 05f4f85fdc6c1379
-  servername: w-mebel.pro
-  client-fingerprint: firefox
+  type: trojan
+  password: uFepQ5r4JSusbY
+  sni: floral-grass-aa1e.dianawpewpek1.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /?ed=2048
 - name: 🇨🇿 捷克 (Czech) 02 - xiaohe
   server: 153.76.190.31
   port: 2083
@@ -30,8 +28,6 @@ proxies:
   network: ws
   ws-opts:
     path: /vless-ws
-    headers:
-      Host: speedtestmark.com
 proxy-groups:
 - name: PROXIES
   type: select
