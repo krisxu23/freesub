@@ -4,31 +4,32 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: 🇨🇷 CR 01 - xiaohe
-  server: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇩🇪 德国 (Germany) 01 (家宽) - xiaohe
+  server: 172.64.88.98
   port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
+  uuid: afa524de-2b93-4be9-b846-6bc88d8a2ce1
   tls: true
-  servername: rezblheru5ds.8cznx9eeukls.workers.dev
+  servername: 1v5vp5jsq611a5dsm.pages.dev
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0fp=unsafe
+    path: /vl/fbo164EXEqNcjQ9WdWcK?ed=2560
     headers:
-      Host: rezblheru5ds.8cznx9eeukls.workers.dev
+      Host: 1v5vp5jsq611a5dsm.pages.dev
 proxy-groups:
 - name: PROXIES
   type: select
   proxies:
   - AUTO
-  - 🇨🇷 CR 01 - xiaohe
+  - 🇩🇪 德国 (Germany) 01 (家宽) - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   proxies:
-  - 🇨🇷 CR 01 - xiaohe
+  - 🇩🇪 德国 (Germany) 01 (家宽) - xiaohe
 rules:
 - MATCH,PROXIES

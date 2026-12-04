@@ -5,13 +5,18 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇲🇾 马来西亚 (Malaysia) 01 - xiaohe
-  server: sclass-b1.catcat321.com
-  port: 20143
+  server: my1.oh-node.com
+  port: 443
   udp: true
-  type: trojan
-  password: d7563108-615c-4338-a7bd-77f359869a4a
-  sni: hk.catxstar.com
-  skip-cert-verify: false
+  type: vless
+  uuid: 1eb1ab2f-15d1-4a99-b824-fc329ac45640
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: PJjtKzpZHwxP7GD1fq_UkdWgHaW4IenVRcZuZEgMmmQ
+    short-id: c9873452e00ba0bd
+  servername: www.setel.com
+  client-fingerprint: chrome
 proxy-groups:
 - name: PROXIES
   type: select
