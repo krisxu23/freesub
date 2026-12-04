@@ -5,19 +5,6 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01 - xiaohe
-  server: 153.76.190.31
-  port: 2083
-  udp: true
-  type: vless
-  uuid: d6eb8a46-e6a4-4891-b22e-dfaa609c6afd
-  tls: true
-  servername: speedtestmark.com
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /vless-ws
-- name: 🇨🇿 捷克 (Czech) 02 - xiaohe
   server: 109.238.94.140
   port: 8443
   udp: true
@@ -30,6 +17,18 @@ proxies:
     short-id: 05f4f85fdc6c1379
   servername: w-mebel.pro
   client-fingerprint: firefox
+- name: 🇨🇿 捷克 (Czech) 02 - xiaohe
+  server: 153.76.190.31
+  port: 2083
+  udp: true
+  type: vless
+  uuid: d6eb8a46-e6a4-4891-b22e-dfaa609c6afd
+  tls: true
+  servername: speedtestmark.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vless-ws
 proxy-groups:
 - name: PROXIES
   type: select
