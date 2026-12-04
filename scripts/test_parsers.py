@@ -7,9 +7,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import main_v2 as mv
 
 BASEDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SB = os.path.join(BASEDIR, "runtime", "sing-box.exe")  # 与 main_v2 运行时同一内核
+_sb_name = "sing-box.exe" if os.name == "nt" else "sing-box"
+SB = os.path.join(BASEDIR, "runtime", _sb_name)  # 与 main_v2 运行时同一内核
 if not os.path.exists(SB):
-    SB = os.path.join(BASEDIR, ".sb-probe", "sing-box.exe")
+    SB = os.path.join(BASEDIR, ".sb-probe", _sb_name)
 
 # ══════════ 测试样本 (覆盖用户全部协议) ══════════
 SAMPLES = {
@@ -104,26 +105,28 @@ def run_test():
     print(f"阶段2: sing-box check 配置合法性 ({len(outbounds)} 个 outbound)")
     print("=" * 70)
     import subprocess, tempfile
-    for name, ob in outbounds.items():
-        cfg = mv.build_test_config(ob, 53000 + (hash(name) % 500))
-        # 清理测试用多余字段 (domain_strategy 等不存在)
-        try:
-            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
-                json.dump(cfg, f)
-                path = f.name
-            r = subprocess.run([SB, "check", "-c", path], capture_output=True, text=True, timeout=15)
-            if r.returncode == 0:
-                print(f"  ✅ {name}: check PASS")
-            else:
-                err = (r.stderr or r.stdout or "").strip().splitlines()
-                err_short = err[-1][:100] if err else "?"
-                FAIL.append(f"[CHECK-FAIL] {name}: {err_short}")
-                print(f"  ❌ {name}: check FAIL → {err_short}")
-        finally:
+    if not os.path.exists(SB):
+        print(f"  ⚠️ 未找到 {SB}，跳过 sing-box check (可在有内核环境下运行)")
+    else:
+        for name, ob in outbounds.items():
+            cfg = mv.build_test_config(ob, 53000 + (hash(name) % 500))
             try:
-                os.remove(path)
-            except Exception:
-                pass
+                with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+                    json.dump(cfg, f)
+                    path = f.name
+                r = subprocess.run([SB, "check", "-c", path], capture_output=True, text=True, timeout=15)
+                if r.returncode == 0:
+                    print(f"  ✅ {name}: check PASS")
+                else:
+                    err = (r.stderr or r.stdout or "").strip().splitlines()
+                    err_short = err[-1][:100] if err else "?"
+                    FAIL.append(f"[CHECK-FAIL] {name}: {err_short}")
+                    print(f"  ❌ {name}: check FAIL → {err_short}")
+            finally:
+                try:
+                    os.remove(path)
+                except Exception:
+                    pass
 
     print()
     print("=" * 70)
@@ -171,6 +174,35 @@ def run_test():
             FAIL.append("[EXPORT] v2ray 链接丢失 mport")
         else:
             print("  ✅ 端口跳跃 → v2ray 链接保留 mport")
+
+    print()
+    print("=" * 70)
+    print("阶段5: 去重指纹、HTTPS 活性清单与批量配置回归")
+    print("=" * 70)
+    if any(not u.startswith("https://") for u in mv.LIVENESS_URLS):
+        FAIL.append("[SECURITY] LIVENESS_URLS 包含非 HTTPS 地址，可能绕过 MITM 校验")
+    else:
+        print("  ✅ LIVENESS_URLS 全部为 HTTPS")
+
+    u1 = "vless://b831381d-6324-4d53-ad4f-8cda48b30811@1.2.3.4:443?encryption=none&security=tls&sni=a.com&type=ws&path=%2Fws1#n1"
+    u2 = "vless://b831381d-6324-4d53-ad4f-8cda48b30811@1.2.3.4:443?encryption=none&security=tls&sni=a.com&type=ws&path=%2Fws2#n2"
+    u3 = "vless://b831381d-6324-4d53-ad4f-8cda48b30811@1.2.3.4:443?encryption=none&security=tls&sni=a.com&type=ws&path=%2Fws1#n3"
+    p1, p2, p3 = mv.parse_node_uri(u1), mv.parse_node_uri(u2), mv.parse_node_uri(u3)
+    fp1 = mv.cred_fingerprint(p1[0], p1[3])
+    fp2 = mv.cred_fingerprint(p2[0], p2[3])
+    fp3 = mv.cred_fingerprint(p3[0], p3[3])
+    if fp1 == fp2:
+        FAIL.append("[DEDUP] 不同 ws path 生成了相同指纹")
+    elif fp1 != fp3:
+        FAIL.append("[DEDUP] 仅节点备注不同却生成了不同指纹")
+    else:
+        print(f"  ✅ 完整去重指纹区分传输参数 ({fp1} != {fp2}, == {fp3})")
+
+    batch_cfg = mv.build_batch_test_config([(outbounds["vless_ws_tls"], 53101), (outbounds["trojan"], 53102)])
+    if len(batch_cfg["inbounds"]) != 2 or len(batch_cfg["route"]["rules"]) != 2:
+        FAIL.append("[BATCH] build_batch_test_config 入站或路由规则数量错误")
+    else:
+        print("  ✅ 批量探测配置结构正确 (2 inbounds / 2 rules)")
 
     print()
     print("=" * 70)

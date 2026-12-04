@@ -30,9 +30,12 @@ import uuid
 import base64
 import shutil
 import socket
+import struct
+import hashlib
 import zipfile
 import tarfile
 import platform
+import threading
 import subprocess
 import ipaddress
 import urllib.parse
@@ -108,10 +111,10 @@ IP_ECHO_URLS = [                    # 经代理获取出口 IP (多路冗余)
     "https://ipinfo.io/json",                          # JSON: country/org
     "http://ip-api.com/json/?fields=status,query,countryCode,isp,org,as",  # HTTP free
 ]
-LIVENESS_URLS = [                    # 活性探测 URL (全部要求代理链路完整)
+LIVENESS_URLS = [                    # 活性探测 URL (全部强制 HTTPS，防止明文 HTTP 绕过 TLS/MITM 校验)
     "https://www.gstatic.com/generate_204",       # 实测 204 OK
     "https://www.google.com/generate_204",
-    "http://connectivitycheck.gstatic.com/generate_204",
+    "https://cp.cloudflare.com/generate_204",
 ]
 SPEED_TEST_URLS = [               # 测速端点多路 (实测部分节点商屏蔽 speed.cloudflare.com)
     "https://speed.cloudflare.com/__down?bytes=" + str(SPEED_TEST_BYTES),
@@ -119,8 +122,10 @@ SPEED_TEST_URLS = [               # 测速端点多路 (实测部分节点商屏
 ]
 TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"      # warp=on 检测套壳节点
 MAX_WORKERS_TEST    = 48            # 同时 sing-box 实测节点数 (Azure 2C7G 实测 24→48 稳定; sing-box 单实例 < 30MB)
+BATCH_PROBES_SIZE   = 16            # 单个 sing-box 进程承载的并发探测节点数
 MAX_WORKERS_FETCH   = 8
 MAX_WORKERS_CLASSIFY = 32
+IP_INTEL_CACHE_TTL  = 86400         # IP 情报本地缓存有效期 (秒)
 
 # ip-api.com 免费批量: 15 req/min, 每 req ≤100 IP (仅 HTTP)
 IP_API_BATCH_URL = "http://ip-api.com/batch?fields=status,countryCode,isp,org,as,asname,reverse,mobile,proxy,hosting,query"
@@ -406,12 +411,35 @@ def b64_decode(data: str) -> str:
 #        宁可本地多杀, 不可 CI 误杀 — 生产判定以 Actions 为准)
 # ══════════════════════════════════════════════════════════════════
 
+_THREAD_LOCAL = threading.local()
+
+def get_direct_session() -> requests.Session:
+    """线程隔离的直连 Session (抓订阅源/下载数据库/IP情报/Scamalytics)"""
+    sess = getattr(_THREAD_LOCAL, "direct_session", None)
+    if sess is None:
+        sess = requests.Session()
+        sess.trust_env = True
+        sess.headers.update({"User-Agent": USER_AGENT, "Accept": "*/*"})
+        _THREAD_LOCAL.direct_session = sess
+    return sess
+
+def get_probe_session() -> requests.Session:
+    """线程隔离的节点探测 Session (强制隔离环境代理, 防污染测试结果)"""
+    sess = getattr(_THREAD_LOCAL, "probe_session", None)
+    if sess is None:
+        sess = requests.Session()
+        sess.trust_env = False
+        sess.headers.update({"User-Agent": USER_AGENT})
+        _THREAD_LOCAL.probe_session = sess
+    return sess
+
+# 兼容单线程调用保留的别名
 DIRECT_SESSION = requests.Session()
-DIRECT_SESSION.trust_env = True    # 跟随系统/环境代理 (本地大陆网络抓 GitHub 需要; Actions 无代理直连不受影响)
+DIRECT_SESSION.trust_env = True
 DIRECT_SESSION.headers.update({"User-Agent": USER_AGENT, "Accept": "*/*"})
 
 PROBE_SESSION = requests.Session()
-PROBE_SESSION.trust_env = False    # 强制隔离: 节点探测链路绝不经本机代理, 防污染测试结果
+PROBE_SESSION.trust_env = False
 PROBE_SESSION.headers.update({"User-Agent": USER_AGENT})
 
 
@@ -419,7 +447,7 @@ def http_get(url: str, timeout: int = 15, headers: dict = None) -> requests.Resp
     h = {"User-Agent": USER_AGENT, "Accept": "*/*"}
     if headers:
         h.update(headers)
-    return DIRECT_SESSION.get(url, timeout=timeout, headers=h)
+    return get_direct_session().get(url, timeout=timeout, headers=h)
 
 
 def ensure_directories():
@@ -1029,29 +1057,39 @@ def fetch_raw_nodes() -> list:
 
 # DoH 域名解析 (Cloudflare): 防 DNS 污染 (本地大陆网络); Actions 上顺带跳过其国内 DNS 限制
 _DNS_CACHE = {}
+_DNS_LOCK = threading.Lock()
+
 
 def resolve_host(host: str) -> str:
-    """DoH 解析 (带本地缓存); 失败退回系统 DNS"""
+    """线程安全的 DoH 解析 (支持 A/AAAA 与缓存); 失败退回系统 DNS"""
     if not host or is_ip_literal(host):
         return host or ""
-    if host in _DNS_CACHE:
-        return _DNS_CACHE[host]
-    # 1) DoH (Cloudflare 1.1.1.1, 走 DIRECT_SESSION 可过墙)
+    with _DNS_LOCK:
+        if host in _DNS_CACHE:
+            return _DNS_CACHE[host]
+    # 1) DoH (Cloudflare 1.1.1.1, 走线程隔离 DIRECT_SESSION 可过墙)
+    sess = get_direct_session()
+    for qtype, rtype in (("A", 1), ("AAAA", 28)):
+        try:
+            r = sess.get(
+                f"https://cloudflare-dns.com/dns-query?name={urllib.parse.quote(host)}&type={qtype}",
+                headers={"Accept": "application/dns-json"}, timeout=5)
+            if r.status_code == 200:
+                answers = r.json().get("Answer") or []
+                for a in answers:
+                    if a.get("type") == rtype and a.get("data"):
+                        ip = a["data"].strip()
+                        with _DNS_LOCK:
+                            _DNS_CACHE[host] = ip
+                        return ip
+        except Exception:
+            pass
+    # 2) 系统 DNS 兜底 (同时支持 IPv4 / IPv6)
     try:
-        r = DIRECT_SESSION.get(
-            f"https://cloudflare-dns.com/dns-query?name={urllib.parse.quote(host)}&type=A",
-            headers={"Accept": "application/dns-json"}, timeout=5)
-        if r.status_code == 200:
-            answers = r.json().get("Answer") or []
-            for a in answers:
-                if a.get("type") == 1 and a.get("data"):
-                    _DNS_CACHE[host] = a["data"]
-                    return a["data"]
-    except Exception:
-        pass
-    # 2) 系统 DNS 兜底
-    try:
-        return socket.getaddrinfo(host, None, socket.AF_INET, socket.SOCK_STREAM)[0][4][0]
+        ip = socket.getaddrinfo(host, None, socket.AF_UNSPEC, socket.SOCK_STREAM)[0][4][0]
+        with _DNS_LOCK:
+            _DNS_CACHE[host] = ip
+        return ip
     except Exception:
         return ""
 
@@ -1102,49 +1140,47 @@ def _alloc_socks_port() -> int:
         return s.getsockname()[1]
 
 
+def _resolve_front_proxy():
+    """读取 FRONT_PROXY 环境变量，返回 (front_outbound, front_str) 或 (None, '')"""
+    front = os.environ.get("FRONT_PROXY", "").strip()
+    if not front:
+        return None, ""
+    m = re.match(r"^(socks5h?|http)://([^:]+):(\d+)$", front)
+    if not m:
+        return None, ""
+    scheme, fhost, fport = m.groups()
+    ftype = "socks" if scheme.startswith("socks5") else "http"
+    front_out = {
+        "type": ftype, "tag": "front-proxy",
+        "server": fhost, "server_port": int(fport),
+    }
+    if ftype == "socks":
+        front_out["version"] = "5"
+    return front_out, front
+
+
 def build_test_config(outbound: dict, socks_port: int, chain_relay: dict = None) -> dict:
     node = dict(outbound)
     node["tag"] = "node"
 
     outbounds = [node, {"type": "direct", "tag": "direct"}, {"type": "block", "tag": "block"}]
 
-    # ══ 链式前置 (家宽链式复测用) ═════════════════════════════════════
-    # chain_relay: 已验证存活的 sing-box outbound dict — node 经它转发 (detour 双跳)
-    # 模拟用户 v2rayN "链式/前置代理" 场景: 前置 → 家宽节点 → 目标
     if chain_relay:
         relay = dict(chain_relay)
         relay["tag"] = "chain-relay"
-        # relay 自身剥 detour (避免与 node 的 detour 循环)
         relay.pop("detour", None)
         outbounds.append(relay)
         node["detour"] = "chain-relay"
 
-    # ══ 前置代理 (链式) ═════════════════════════════════════════════
-    # 模拟 GitHub Actions 海外视角:
-    #   - 本地大陆开发机: 经前置代理(默认 v2rayN 127.0.0.1:10808)出海 → 等效 CI 视角
-    #     (大陆直连目标节点会被 GFW 拦截, 造成本地假死 ≠ 节点死亡)
-    #   - GitHub Actions: FRONT_PROXY 为空 → 直连 (Azure US 本就是海外视角)
-    # 用法: 环境变量 FRONT_PROXY=socks5://127.0.0.1:10808
-    front = os.environ.get("FRONT_PROXY", "").strip()
-    if front and not chain_relay:
-        # 解析 socks5://host:port → socks outbound
-        m = re.match(r"^(socks5h?|http)://([^:]+):(\d+)$", front)
-        if m:
-            scheme, fhost, fport = m.groups()
-            ftype = "socks" if scheme.startswith("socks5") else "http"
-            front_out = {
-                "type": ftype, "tag": "front-proxy",
-                "server": fhost, "server_port": int(fport),
-            }
-            if ftype == "socks":
-                front_out["version"] = "5"
+    if not chain_relay:
+        front_out, front_str = _resolve_front_proxy()
+        if front_out:
             outbounds.append(front_out)
-            # 节点出站流量经前置代理 (detour 链式)
             node["detour"] = "front-proxy"
-            print_once("_FRONT_ENABLED", f"[*] 前置代理已启用: {front} (模拟 CI 海外视角)")
+            print_once("_FRONT_ENABLED", f"[*] 前置代理已启用: {front_str} (模拟 CI 海外视角)")
 
     config = {
-        "log": {"level": "warn"},   # 实测: silent 不是合法级别 (trace/debug/info/warn/error/fatal/panic)
+        "log": {"level": "warn"},
         "inbounds": [{
             "type": "socks",
             "tag": "socks-in",
@@ -1158,199 +1194,326 @@ def build_test_config(outbound: dict, socks_port: int, chain_relay: dict = None)
     return config
 
 
+def build_batch_test_config(outbounds_with_ports: list, chain_relay: dict = None) -> dict:
+    """构建单 sing-box 多入站多出站批量探测配置: [(outbound, socks_port), ...]"""
+    outbounds = [{"type": "direct", "tag": "direct"}, {"type": "block", "tag": "block"}]
+    inbounds = []
+    rules = []
+
+    detour_tag = None
+    if chain_relay:
+        relay = dict(chain_relay)
+        relay["tag"] = "chain-relay"
+        relay.pop("detour", None)
+        outbounds.append(relay)
+        detour_tag = "chain-relay"
+    else:
+        front_out, front_str = _resolve_front_proxy()
+        if front_out:
+            outbounds.append(front_out)
+            detour_tag = "front-proxy"
+            print_once("_FRONT_ENABLED", f"[*] 前置代理已启用: {front_str} (模拟 CI 海外视角)")
+
+    for idx, (ob, socks_port) in enumerate(outbounds_with_ports):
+        in_tag = f"socks-in-{idx}"
+        out_tag = f"node-{idx}"
+        node = dict(ob)
+        node["tag"] = out_tag
+        if detour_tag:
+            node["detour"] = detour_tag
+        outbounds.append(node)
+        inbounds.append({
+            "type": "socks",
+            "tag": in_tag,
+            "listen": "127.0.0.1",
+            "listen_port": socks_port,
+            "sniff": False,
+        })
+        rules.append({"inbound": [in_tag], "outbound": out_tag})
+
+    return {
+        "log": {"level": "warn"},
+        "inbounds": inbounds,
+        "outbounds": outbounds,
+        "route": {"rules": rules, "final": "block"},
+    }
+
+
 _PRINTED_ONCE = set()
+_PRINT_LOCK = threading.Lock()
 
 
 def print_once(key: str, msg: str):
-    if key not in _PRINTED_ONCE:
-        _PRINTED_ONCE.add(key)
-        print(msg)
+    with _PRINT_LOCK:
+        if key not in _PRINTED_ONCE:
+            _PRINTED_ONCE.add(key)
+            print(msg)
 
 
-def test_single_node(item, keep_alive_check=True):
-    """返回 dict 或 None; 含: 活性/延迟/出口IP/国家/ASN/ISP/速度/MITM"""
+def check_udp_dns(socks_port: int, timeout: float = 2.5) -> tuple:
+    """经 SOCKS5 UDP Associate 向 1.1.1.1:53 发送 DNS 查询，验证 UDP 转发与远程 DNS 解析能力。
+    返回 (udp_ok, dns_ok)
+    """
+    ctrl = None
+    udp_sock = None
+    try:
+        ctrl = socket.create_connection(("127.0.0.1", socks_port), timeout=timeout)
+        ctrl.settimeout(timeout)
+        # SOCKS5 握手: 无认证
+        ctrl.sendall(b"\x05\x01\x00")
+        if ctrl.recv(2) != b"\x05\x00":
+            return False, False
+        # UDP ASSOCIATE (0.0.0.0:0)
+        ctrl.sendall(b"\x05\x03\x00\x01\x00\x00\x00\x00\x00\x00")
+        resp = ctrl.recv(22)
+        if len(resp) < 10 or resp[0] != 5 or resp[1] != 0:
+            return False, False
+        atyp = resp[3]
+        if atyp == 1:  # IPv4
+            relay_ip = socket.inet_ntoa(resp[4:8])
+            relay_port = struct.unpack("!H", resp[8:10])[0]
+        elif atyp == 4 and len(resp) >= 22:  # IPv6
+            relay_ip = socket.inet_ntop(socket.AF_INET6, resp[4:20])
+            relay_port = struct.unpack("!H", resp[20:22])[0]
+        else:
+            return False, False
+        if relay_ip in ("0.0.0.0", "::"):
+            relay_ip = "127.0.0.1"
+
+        # 构造最小 DNS A 查询: www.gstatic.com
+        txid = 0x4242
+        qname = b"\x03www\x07gstatic\x03com\x00"
+        dns_req = struct.pack("!HHHHHH", txid, 0x0100, 1, 0, 0, 0) + qname + struct.pack("!HH", 1, 1)
+        # SOCKS5 UDP 封装头: RSV(2) FRAG(1) ATYP(1=IPv4) DST.ADDR(4) DST.PORT(2)
+        udp_pkt = b"\x00\x00\x00\x01" + socket.inet_aton("1.1.1.1") + struct.pack("!H", 53) + dns_req
+
+        af = socket.AF_INET6 if ":" in relay_ip else socket.AF_INET
+        udp_sock = socket.socket(af, socket.SOCK_DGRAM)
+        udp_sock.settimeout(timeout)
+        udp_sock.sendto(udp_pkt, (relay_ip, relay_port))
+        data, _ = udp_sock.recvfrom(2048)
+        if len(data) < 12:
+            return False, False
+        # 解包 SOCKS5 UDP 头
+        r_atyp = data[3]
+        hdr_len = 10 if r_atyp == 1 else (22 if r_atyp == 4 else 0)
+        if hdr_len == 0 or len(data) < hdr_len + 12:
+            return False, False
+        dns_resp = data[hdr_len:]
+        r_txid, flags, _, ancount, _, _ = struct.unpack("!HHHHHH", dns_resp[:12])
+        if r_txid != txid:
+            return False, False
+        rcode = flags & 0x0F
+        return True, (rcode == 0 and ancount >= 1)
+    except Exception:
+        return False, False
+    finally:
+        for s in (udp_sock, ctrl):
+            if s:
+                try:
+                    s.close()
+                except Exception:
+                    pass
+
+
+def _probe_via_socks(item, socks_port: int) -> dict:
+    """对已就绪的本地 SOCKS5 端口执行完整健康度探测 (活性/延迟/出口IP/MITM/WARP/UDP/断流)"""
+    raw, outbound, server, port, proto = item
+    sess = get_probe_session()
+    proxies = {"http": f"socks5h://127.0.0.1:{socks_port}",
+               "https": f"socks5h://127.0.0.1:{socks_port}"}
+
+    # --- 1) 活性探测: 全部 HTTPS + 每次独立计时 (避免把前次超时计入延迟) ---
+    alive_hits, latency_ms = 0, 99999
+    first_probe_url = None
+    for i, url in enumerate(LIVENESS_URLS):
+        timeout = PROBE_TIMEOUT if i == 0 else PROBE_RETRY_TIMEOUT
+        t_req = time.time()
+        try:
+            r = sess.get(url, proxies=proxies, timeout=timeout, allow_redirects=False, verify=True)
+            if r.status_code in (204, 200):
+                alive_hits += 1
+                latency_ms = int((time.time() - t_req) * 1000)
+                first_probe_url = url
+                break
+        except Exception:
+            continue
+    if alive_hits == 0:
+        return None
+
+    # --- 2) 真实出口 IP (多路冗余) ---
+    exit_ip, exit_country, exit_asn, exit_asn_org, exit_isp = None, None, None, None, None
+    for url in IP_ECHO_URLS:
+        try:
+            r = sess.get(url, proxies=proxies, timeout=IP_ECHO_TIMEOUT)
+            if r.status_code != 200:
+                continue
+            j = r.json()
+            ip = (j.get("ip") or j.get("query") or j.get("your_ip") or "").strip()
+            if not ip:
+                continue
+            exit_ip = ip
+            if url.startswith("https://api.ip.sb"):
+                exit_country = j.get("country_code")
+                exit_asn = j.get("asn")
+                exit_asn_org = (j.get("asn_organization") or j.get("organization") or "")
+                exit_isp = (j.get("isp") or j.get("organization") or "")
+            elif url.startswith("https://ipinfo.io"):
+                exit_country = exit_country or (j.get("country") or "").upper()
+                org = j.get("org") or ""
+                if org and not exit_asn:
+                    mm = re.match(r"^AS(\d+)\s+(.*)", org)
+                    if mm:
+                        exit_asn, exit_asn_org = int(mm.group(1)), mm.group(2)
+                exit_isp = exit_isp or org
+            elif "ip-api.com" in url:
+                exit_country = exit_country or (j.get("countryCode") or "").upper()
+                exit_asn = exit_asn or j.get("as")
+                exit_asn_org = exit_asn_org or j.get("asname") or j.get("org") or ""
+                exit_isp = exit_isp or j.get("isp") or j.get("org") or ""
+            break
+        except Exception:
+            continue
+
+    # --- 3) MITM 劫持检测: 必须有明确 HTTPS verify=True 通过且非拦截响应 ---
+    mitm_risk = False
+    try:
+        r = sess.get("https://www.gstatic.com/generate_204", proxies=proxies,
+                     timeout=PROBE_RETRY_TIMEOUT, allow_redirects=False, verify=True)
+        if r.status_code in (204, 200) and len(r.content) == 0:
+            mitm_risk = False
+        else:
+            mitm_risk = True
+    except requests.exceptions.SSLError:
+        mitm_risk = True
+    except Exception:
+        # 仅当首击也是 gstatic HTTPS 且已通过 verify=True 时才不因复检超时误杀
+        if first_probe_url != "https://www.gstatic.com/generate_204":
+            mitm_risk = True
+
+    # 3b) cloudflare trace: warp=on = 套壳 WARP 节点 (非真实出口, 降权标记)
+    is_warp = False
+    try:
+        r = sess.get(TRACE_URL, proxies=proxies, timeout=PROBE_RETRY_TIMEOUT, verify=True)
+        if r.status_code == 200 and re.search(r"^warp=on", r.text, re.M):
+            is_warp = True
+    except Exception:
+        pass
+
+    # 3c) UDP 转发与远程 DNS 连通性
+    udp_ok, dns_ok = check_udp_dns(socks_port, timeout=2.5)
+
+    # --- 4) 断流检测: TTFB 后开始计传输时间, 且不丢弃中途卡死已收字节 ---
+    speed_bps = 0
+    ttfb_ms = 0
+    for speed_url in SPEED_TEST_URLS:
+        downloaded = 0
+        t_req_start = time.time()
+        t_transfer = None
+        last_chunk_time = None
+        try:
+            with sess.get(speed_url, proxies=proxies,
+                          timeout=(5, SPEED_TEST_BUDGET), stream=True) as r:
+                if r.status_code != 200:
+                    continue
+                t_transfer = time.time()
+                ttfb_ms = int((t_transfer - t_req_start) * 1000)
+                last_chunk_time = t_transfer
+                for chunk in r.iter_content(chunk_size=65536):
+                    now = time.time()
+                    if chunk:
+                        downloaded += len(chunk)
+                        last_chunk_time = now
+                    if now - t_transfer > SPEED_TEST_BUDGET:
+                        break
+                    if now - last_chunk_time > 3.0:
+                        break
+            if downloaded > 0 and t_transfer is not None:
+                elapsed = max(time.time() - t_transfer, 0.001)
+                speed_bps = int(downloaded / elapsed)
+                break
+        except Exception:
+            if downloaded > 0 and t_transfer is not None:
+                # 已进入传输后中途断流/超时: 如实按已耗时计算吞吐，不重试掩盖
+                elapsed = max(time.time() - t_transfer, 0.001)
+                speed_bps = int(downloaded / elapsed)
+                break
+            continue
+
+    is_stalled = speed_bps < SPEED_MIN_BYTES_PER_S
+
+    return {
+        "raw": raw,
+        "server": server,
+        "port": port,
+        "proto": proto,
+        "alive": True,
+        "latency_ms": int(latency_ms),
+        "ttfb_ms": ttfb_ms,
+        "exit_ip": exit_ip,
+        "exit_country_online": exit_country,
+        "exit_asn_online": exit_asn,
+        "exit_asn_org_online": (exit_asn_org or "")[:120],
+        "exit_isp_online": (exit_isp or "")[:120],
+        "mitm_risk": mitm_risk,
+        "is_warp": is_warp,
+        "udp_ok": udp_ok,
+        "dns_ok": dns_ok,
+        "speed_bps": speed_bps,
+        "is_stalled": is_stalled,
+    }
+
+
+def _wait_ports_ready(proc, ports: list, timeout: float = 6.0) -> bool:
+    deadline = time.time() + timeout
+    pending = list(ports)
+    while time.time() < deadline and pending:
+        if proc.poll() is not None:
+            return False
+        next_pending = []
+        for p in pending:
+            try:
+                with socket.create_connection(("127.0.0.1", p), timeout=0.35):
+                    pass
+            except Exception:
+                next_pending.append(p)
+        pending = next_pending
+        if pending:
+            time.sleep(0.12)
+    return len(pending) == 0
+
+
+def test_single_node(item, keep_alive_check=True, chain_relay: dict = None):
+    """单节点独立 sing-box 测活 (用于单测、异常回退与链式复测)"""
     raw, outbound, server, port, proto = item
     socks_port = _alloc_socks_port()
     task_id = uuid.uuid4().hex[:10]
     cfg_path = os.path.join(RUNTIME_DIR, f"sb_{task_id}.json")
 
-    # ★ 链式前置 (chain relay): 注入已验证存活节点作前置 (chain_retest 用, 模拟 v2rayN 链式)
-    chain_out = None
-    chain_json = os.environ.get("CHAIN_RELAY_OUT", "").strip()
-    if chain_json:
-        try:
-            chain_out = json.loads(chain_json)
-        except Exception:
-            chain_out = None
-    config = build_test_config(outbound, socks_port, chain_relay=chain_out)
+    config = build_test_config(outbound, socks_port, chain_relay=chain_relay)
     with open(cfg_path, "w", encoding="utf-8") as f:
         json.dump(config, f)
 
     exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
-
-    # --- 0) sing-box check 预校验: 快速淘汰 schema 错误 (实测可发现 2022 密钥长度/端口区间等错误) ---
     try:
         chk = subprocess.run([exe, "check", "-c", cfg_path],
                              capture_output=True, text=True, timeout=15,
                              creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0))
         if chk.returncode != 0:
-            return None  # 配置级错误 → 该节点无法被 sing-box 使用, 必淘汰
+            return None
     except Exception:
-        pass  # check 本身失败不阻止后续 run 尝试
+        pass
 
     proc = None
-    result = None
     try:
         proc = subprocess.Popen(
             [exe, "run", "-c", cfg_path],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
         )
-        # 等 SOCKS 端口就绪 (主动探测而非盲 sleep — 修复旧版误杀)
-        deadline = time.time() + 6
-        ready = False
-        while time.time() < deadline:
-            if proc.poll() is not None:
-                break  # 进程崩溃 (配置错误/端口冲突)
-            try:
-                with socket.create_connection(("127.0.0.1", socks_port), timeout=0.4):
-                    ready = True
-                    break
-            except Exception:
-                time.sleep(0.15)
-        if not ready:
+        if not _wait_ports_ready(proc, [socks_port], timeout=6.0):
             return None
-
-        proxies = {"http": f"socks5h://127.0.0.1:{socks_port}",
-                   "https": f"socks5h://127.0.0.1:{socks_port}"}
-
-        # --- 1) 活性探测: 分层超时重试 (首击宽 12s 容慢节点保准确率; 重试窄 4s 快速放弃死节点) ---
-        alive_hits, latency_ms = 0, 99999
-        t0 = time.time()
-        for i, url in enumerate(LIVENESS_URLS):
-            timeout = PROBE_TIMEOUT if i == 0 else PROBE_RETRY_TIMEOUT
-            try:
-                r = PROBE_SESSION.get(url, proxies=proxies, timeout=timeout, allow_redirects=False)
-                if r.status_code in (204, 200):
-                    alive_hits += 1
-                    latency_ms = min(latency_ms, (time.time() - t0) * 1000)
-                    break  # 任一成功即可
-            except Exception:
-                continue
-        if alive_hits == 0:
-            return None
-
-        # --- 2) 真实出口 IP (多路冗余) ---
-        exit_ip, exit_country, exit_asn, exit_asn_org, exit_isp = None, None, None, None, None
-        for url in IP_ECHO_URLS:
-            try:
-                r = PROBE_SESSION.get(url, proxies=proxies, timeout=IP_ECHO_TIMEOUT)
-                if r.status_code != 200:
-                    continue
-                j = r.json()
-                ip = (j.get("ip") or j.get("query") or j.get("your_ip") or "").strip()
-                if not ip:
-                    continue
-                exit_ip = ip
-                if url.startswith("https://api.ip.sb"):
-                    exit_country = j.get("country_code")
-                    exit_asn = j.get("asn")
-                    exit_asn_org = (j.get("asn_organization") or j.get("organization") or "")
-                    exit_isp = (j.get("isp") or j.get("organization") or "")
-                elif url.startswith("https://ipinfo.io"):
-                    exit_country = exit_country or (j.get("country") or "").upper()
-                    org = j.get("org") or ""
-                    if org and not exit_asn:
-                        mm = re.match(r"^AS(\d+)\s+(.*)", org)
-                        if mm:
-                            exit_asn, exit_asn_org = int(mm.group(1)), mm.group(2)
-                    exit_isp = exit_isp or org
-                elif "ip-api.com" in url:
-                    exit_country = exit_country or (j.get("countryCode") or "").upper()
-                    exit_asn = exit_asn or j.get("as")
-                    exit_asn_org = exit_asn_org or j.get("asname") or j.get("org") or ""
-                    exit_isp = exit_isp or j.get("isp") or j.get("org") or ""
-                break
-            except Exception:
-                continue
-
-        # --- 3) MITM 劫持检测 (轻量: 复用活性首击的 gstatic 请求已验证证书链) ---
-        # 3a) 独立复检一次带 verify=True 的请求: SSLError = TLS 拦截
-        mitm_risk = False
-        try:
-            r = PROBE_SESSION.get("https://www.gstatic.com/generate_204", proxies=proxies,
-                                  timeout=PROBE_RETRY_TIMEOUT, verify=True)
-            if r.status_code in (204, 200):
-                mitm_risk = False
-            else:
-                mitm_risk = r.status_code in (301, 302, 403, 407, 502, 503) or len(r.content) > 0
-        except requests.exceptions.SSLError:
-            # 证书链验证失败 = TLS 拦截 (MITM) 或劣质自签劫持
-            mitm_risk = True
-        except Exception:
-            pass  # 网络层失败不算 MITM (活性探测已通过)
-
-        # 3b) cloudflare trace: warp=on = 套壳 WARP 节点 (非真实出口, 降权标记) — 4s 窄超时
-        is_warp = False
-        try:
-            r = PROBE_SESSION.get(TRACE_URL, proxies=proxies, timeout=PROBE_RETRY_TIMEOUT, verify=True)
-            if r.status_code == 200:
-                if re.search(r"^warp=on", r.text, re.M):
-                    is_warp = True
-        except Exception:
-            pass
-
-        # --- 4) 断流检测: 限时下载测速 (chunked 读 + 空闲计时; 多端点兜底防测速站被屏蔽) ---
-        # 断流签名: 连接建立且首包正常, 但中途停止送数据 → 空闲超时强断
-        speed_bps = 0
-        for speed_url in SPEED_TEST_URLS:
-            downloaded = 0
-            t_speed = time.time()
-            last_chunk_time = time.time()
-            try:
-                with PROBE_SESSION.get(speed_url, proxies=proxies,
-                                       timeout=(5, SPEED_TEST_BUDGET), stream=True) as r:
-                    if r.status_code == 200:
-                        for chunk in r.iter_content(chunk_size=65536):
-                            now = time.time()
-                            if chunk:
-                                downloaded += len(chunk)
-                                last_chunk_time = now
-                            # 总预算超限 → 正常截断 (拿已有数据算吞吐)
-                            if now - t_speed > SPEED_TEST_BUDGET:
-                                break
-                            # 空闲 > 3s 无任何数据 → 断流签名, 立即中止
-                            if now - last_chunk_time > 3.0:
-                                break
-                elapsed = max(time.time() - t_speed, 0.001)
-                if downloaded > 0:
-                    speed_bps = int(downloaded / elapsed)
-                    break  # 首个成功端点的结果即有效
-            except Exception:
-                continue
-        # 全部端点都失败 (下载0字节) → 视为断流 (活性已过但无法承载数据流)
-
-        # 断流判定: 连 70KB/s 都达不到 → 断流/极慢, 真实不可用
-        is_stalled = speed_bps < SPEED_MIN_BYTES_PER_S
-
-        result = {
-            "raw": raw,
-            "server": server,
-            "port": port,
-            "proto": proto,
-            "alive": True,
-            "latency_ms": int(latency_ms),
-            "exit_ip": exit_ip,
-            "exit_country_online": exit_country,
-            "exit_asn_online": exit_asn,
-            "exit_asn_org_online": (exit_asn_org or "")[:120],
-            "exit_isp_online": (exit_isp or "")[:120],
-            "mitm_risk": mitm_risk,
-            "is_warp": is_warp,
-            "speed_bps": speed_bps,
-            "is_stalled": is_stalled,
-        }
-        return result
+        return _probe_via_socks(item, socks_port)
     except Exception:
         return None
     finally:
@@ -1367,29 +1530,116 @@ def test_single_node(item, keep_alive_check=True):
             pass
 
 
-def run_liveness_test(candidates: list) -> list:
-    print(f"[*] sing-box 全协议真实测活: {len(candidates)} 节点 (并发 {MAX_WORKERS_TEST}) ...")
+def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
+    """批量常驻单 sing-box 进程并发探测一组节点; 若整批 schema check 失败则自动回退单节点"""
+    if not items:
+        return []
+    if len(items) == 1:
+        r = test_single_node(items[0], chain_relay=chain_relay)
+        return [r] if r else []
+
+    ports = [_alloc_socks_port() for _ in items]
+    task_id = uuid.uuid4().hex[:10]
+    cfg_path = os.path.join(RUNTIME_DIR, f"sb_batch_{task_id}.json")
+    outbounds_with_ports = [(it[1], p) for it, p in zip(items, ports)]
+    config = build_batch_test_config(outbounds_with_ports, chain_relay=chain_relay)
+    with open(cfg_path, "w", encoding="utf-8") as f:
+        json.dump(config, f)
+
+    exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
+    batch_check_ok = True
+    try:
+        chk = subprocess.run([exe, "check", "-c", cfg_path],
+                             capture_output=True, text=True, timeout=20,
+                             creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0))
+        if chk.returncode != 0:
+            batch_check_ok = False
+    except Exception:
+        batch_check_ok = False
+
+    if not batch_check_ok:
+        try:
+            if os.path.exists(cfg_path):
+                os.remove(cfg_path)
+        except OSError:
+            pass
+        # 批内存在 schema 错误节点 → 仅对该小批回退单节点并发检测，不连累好节点
+        results = []
+        with ThreadPoolExecutor(max_workers=min(8, len(items))) as sub_ex:
+            for r in sub_ex.map(lambda it: test_single_node(it, chain_relay=chain_relay), items):
+                if r:
+                    results.append(r)
+        return results
+
+    proc = None
     results = []
-    done_count = [0]
+    try:
+        proc = subprocess.Popen(
+            [exe, "run", "-c", cfg_path],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
+        )
+        if not _wait_ports_ready(proc, ports, timeout=8.0):
+            # 进程未就绪 → 回退单节点
+            raise RuntimeError("batch sing-box ports not ready")
+        with ThreadPoolExecutor(max_workers=len(items)) as sub_ex:
+            for r in sub_ex.map(lambda pair: _probe_via_socks(pair[0], pair[1]), zip(items, ports)):
+                if r:
+                    results.append(r)
+        return results
+    except Exception:
+        if proc and proc.poll() is None:
+            proc.kill()
+            try:
+                proc.wait(timeout=3)
+            except Exception:
+                pass
+        proc = None
+        results = []
+        with ThreadPoolExecutor(max_workers=min(8, len(items))) as sub_ex:
+            for r in sub_ex.map(lambda it: test_single_node(it, chain_relay=chain_relay), items):
+                if r:
+                    results.append(r)
+        return results
+    finally:
+        if proc and proc.poll() is None:
+            proc.kill()
+            try:
+                proc.wait(timeout=3)
+            except Exception:
+                pass
+        try:
+            if os.path.exists(cfg_path):
+                os.remove(cfg_path)
+        except OSError:
+            pass
 
-    def _work(item):
-        return test_single_node(item)
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS_TEST) as ex:
-        futs = {ex.submit(_work, it): it for it in candidates}
+def run_liveness_test(candidates: list) -> list:
+    batches = [candidates[i:i + BATCH_PROBES_SIZE] for i in range(0, len(candidates), BATCH_PROBES_SIZE)]
+    batch_workers = max(1, MAX_WORKERS_TEST // BATCH_PROBES_SIZE)
+    print(f"[*] sing-box 批量常驻真实测活: {len(candidates)} 节点 ({len(batches)} 批, 每批≤{BATCH_PROBES_SIZE}, 并发批={batch_workers}) ...")
+    results = []
+    done_count = 0
+    done_lock = threading.Lock()
+
+    with ThreadPoolExecutor(max_workers=batch_workers) as ex:
+        futs = {ex.submit(test_batch_nodes, b): len(b) for b in batches}
         for fut in as_completed(futs):
-            done_count[0] += 1
-            r = fut.result()
-            if r:
-                results.append(r)
-            if done_count[0] % 40 == 0:
-                print(f"[*] 测活进度: {done_count[0]}/{len(candidates)}, 通过 {len(results)}")
+            b_len = futs[fut]
+            batch_res = fut.result() or []
+            with done_lock:
+                done_count += b_len
+                results.extend(batch_res)
+                if done_count % 80 < b_len or done_count == len(candidates):
+                    print(f"[*] 测活进度: {done_count}/{len(candidates)}, 通过 {len(results)}")
 
     alive = [r for r in results if r["alive"] and not r["is_stalled"]]
     mitm = sum(1 for r in results if r["mitm_risk"])
     stalled = sum(1 for r in results if r["is_stalled"])
-    print(f"[+] 测活完成: 真活 {len(alive)} | 断流淘汰 {stalled} | MITM 风险 {mitm}")
-    return results  # 保留全部信息, 分类阶段再决定去留
+    udp_ok = sum(1 for r in alive if r.get("udp_ok"))
+    print(f"[+] 测活完成: 真活 {len(alive)} (UDP通 {udp_ok}) | 断流淘汰 {stalled} | MITM 风险 {mitm}")
+    return results
 
 
 # ═══════════════════════════════════════════N═══════════════════════
@@ -1399,17 +1649,11 @@ def run_liveness_test(candidates: list) -> list:
 def chain_retest(test_results: list) -> list:
     """家宽链式复测: 模拟用户 v2rayN 链式 (前置 → 家宽节点 → 目标)
 
-    实测背景: 用户反馈家宽节点在 v2rayN 链式代理下仅 ~50% 可用。
-    根因: 单跳测活通过 ≠ 双跳可用 (部分节点不允许"已被代理的流量"再入,
-    或 UDP/QUIC 节点无法过 socks 链)。解决: CI 里用最快存活节点当前置,
-    对家宽候选做双跳复测 — 双跳通过的才进家宽专区。
-
-    流程: 先跑一遍轻量分类拿到家宽候选 → 取最快存活节点做 relay →
-    家宽候选逐个双跳复测 → 双跳也活的保留, 双跳死的降级普通区。
-    返回: 更新 net_type 后的 test_results (原对象原地修改)。
+    改进:
+      - 选取最多 3 个不同 ASN/协议的最低延迟节点作备选 relay (优先支持 UDP 的节点)
+      - 并发双跳复测，任一 relay 通过即保留家宽资格，避免单点 relay 误杀
+      - 通过函数参数传递 chain_relay，不再污染全局 os.environ
     """
-    # 1) 轻量分类拿家宽候选 (复用 classify_and_export 的候选判定, 但不导出)
-    #    家宽候选 = ip-api/mmdb 六信号判 residential/mobile 的节点
     ip_api_info = {}
     all_exit_ips = list({r["exit_ip"] for r in test_results if r.get("exit_ip")})
     if all_exit_ips:
@@ -1435,56 +1679,72 @@ def chain_retest(test_results: list) -> list:
         return test_results
     print(f"[*] 链式复测: {len(res_candidates)} 个家宽候选")
 
-    # 2) 选 relay: 全体存活节点里延迟最低、非家宽候选自己 (避免自己套自己)
+    # 选最多 3 个不同 ASN/协议的低延迟节点作 relay (优先 UDP 通且非 WARP)
     alive_sorted = sorted(
-        [r for r in test_results if r.get("alive") and not r.get("is_stalled")],
-        key=lambda x: x.get("latency_ms", 99999))
-    relay_result = None
+        [r for r in test_results if r.get("alive") and not r.get("is_stalled") and not r.get("mitm_risk")],
+        key=lambda x: (0 if x.get("udp_ok") else 1, 0 if not x.get("is_warp") else 1, x.get("latency_ms", 99999)))
+
+    relays = []
+    seen_relay_asn = set()
     for r in alive_sorted:
-        if (r["server"].lower(), r["port"], r["proto"]) not in res_candidates:
-            relay_result = r
+        if (r["server"].lower(), r["port"], r["proto"]) in res_candidates:
+            continue
+        relay_asn = r.get("exit_asn_online") or r["proto"]
+        if relay_asn in seen_relay_asn and len(alive_sorted) > 5:
+            continue
+        relay_out = r.get("outbound")
+        if not relay_out:
+            p = parse_node_uri(r["raw"])
+            if p:
+                relay_out = p[0]
+        if not relay_out:
+            continue
+        relay_out = dict(relay_out)
+        relay_out.pop("detour", None)
+        relays.append((r, relay_out))
+        seen_relay_asn.add(relay_asn)
+        if len(relays) >= 3:
             break
-    if not relay_result:
+
+    if not relays:
         print("[!] 链式复测: 无可用 relay 节点, 跳过")
         return test_results
-    relay_out = relay_result.get("outbound")
-    if not relay_out:
-        # 重新解析 relay 的 raw 拿 outbound
-        p = parse_node_uri(relay_result["raw"])
-        if p:
-            relay_out = p[0]
-    if not relay_out:
-        print("[!] 链式复测: relay outbound 构建失败, 跳过")
-        return test_results
-    # relay 必须剥离 detour (前置链复用时防循环)
-    relay_out = dict(relay_out)
-    relay_out.pop("detour", None)
-    print(f"[*] 链式 relay: {relay_result['proto']} {relay_result['server']}:{relay_result['port']} "
-          f"(延迟 {relay_result['latency_ms']}ms)")
 
-    # 3) 家宽候选逐个双跳复测 (注入 CHAIN_RELAY_OUT, test_single_node 自动加 detour)
-    os.environ["CHAIN_RELAY_OUT"] = json.dumps(relay_out)
-    chain_alive, chain_dead = [], []
-    try:
-        for key, r in res_candidates.items():
-            item = (r["raw"], r.get("outbound") or (parse_node_uri(r["raw"]) or [None])[0],
-                    r["server"], r["port"], r["proto"])
-            if not item[1]:
-                chain_dead.append(r)
+    print("[*] 链式备选 relay: " + ", ".join(
+        f"{rr['proto']} {rr['server']}:{rr['port']}({rr['latency_ms']}ms)" for rr, _ in relays))
+
+    # 逐个 relay 并发复测未通过的家宽候选，任一 relay 通过即算过关
+    pending_keys = list(res_candidates.keys())
+    passed_keys = set()
+    for _, relay_out in relays:
+        if not pending_keys:
+            break
+        items_to_test = []
+        key_for_raw = {}
+        for k in pending_keys:
+            r = res_candidates[k]
+            ob = r.get("outbound") or (parse_node_uri(r["raw"]) or [None])[0]
+            if not ob:
                 continue
-            recheck = test_single_node(item)
-            if recheck and recheck.get("alive") and not recheck.get("is_stalled"):
-                chain_alive.append(r)
-            else:
-                chain_dead.append(r)
-    finally:
-        os.environ.pop("CHAIN_RELAY_OUT", None)
+            items_to_test.append((r["raw"], ob, r["server"], r["port"], r["proto"]))
+            key_for_raw[r["raw"]] = k
+        if not items_to_test:
+            break
 
-    # 4) 双跳失败的 → 降级普通区 (不从订阅删除, 用户直连场景仍可能可用)
-    for r in chain_dead:
-        r["_chain_failed"] = True
+        batches = [items_to_test[i:i + BATCH_PROBES_SIZE] for i in range(0, len(items_to_test), BATCH_PROBES_SIZE)]
+        with ThreadPoolExecutor(max_workers=min(3, len(batches))) as ex:
+            for batch_res in ex.map(lambda b: test_batch_nodes(b, chain_relay=relay_out), batches):
+                for recheck in batch_res:
+                    if recheck and recheck.get("alive") and not recheck.get("is_stalled"):
+                        k = key_for_raw.get(recheck.get("raw"))
+                        if k:
+                            passed_keys.add(k)
+        pending_keys = [k for k in pending_keys if k not in passed_keys]
 
-    print(f"[+] 链式复测完成: 双跳可用 {len(chain_alive)} | 双跳失败降级 {len(chain_dead)}")
+    for k in pending_keys:
+        res_candidates[k]["_chain_failed"] = True
+
+    print(f"[+] 链式复测完成: 双跳可用 {len(passed_keys)} | 双跳失败降级 {len(pending_keys)}")
     return test_results
 
 
@@ -1492,23 +1752,80 @@ def chain_retest(test_results: list) -> list:
 # 阶段 C: 出口 IP 批量情报 (ip-api.com 免费 batch) + 离线兜底
 # ═══════════════════════════════════════════N═══════════════════════
 
+_IP_CACHE_LOCK = threading.Lock()
+_IP_CACHE_MEM = None
+
+
+def _ip_cache_path() -> str:
+    return os.path.join(RUNTIME_DIR, "ip_intel_cache.json")
+
+
+def _load_ip_cache() -> dict:
+    global _IP_CACHE_MEM
+    with _IP_CACHE_LOCK:
+        if _IP_CACHE_MEM is not None:
+            return _IP_CACHE_MEM
+        path = _ip_cache_path()
+        data = {}
+        if os.path.exists(path):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    raw = json.load(f)
+                now = time.time()
+                if isinstance(raw, dict):
+                    data = {k: v for k, v in raw.items()
+                            if isinstance(v, dict) and (now - v.get("ts", 0) < IP_INTEL_CACHE_TTL)}
+            except Exception:
+                data = {}
+        _IP_CACHE_MEM = data
+        return _IP_CACHE_MEM
+
+
+def _save_ip_cache():
+    with _IP_CACHE_LOCK:
+        if _IP_CACHE_MEM is None:
+            return
+        try:
+            os.makedirs(RUNTIME_DIR, exist_ok=True)
+            tmp = _ip_cache_path() + ".part"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(_IP_CACHE_MEM, f)
+            os.replace(tmp, _ip_cache_path())
+        except Exception:
+            pass
+
+
 def ip_api_batch_lookup(ip_list: list) -> dict:
-    """ip-api.com batch (免费 HTTP, ≤100/req, 15 req/min → 1500 IP/min)"""
+    """ip-api.com batch (带 24h 本地缓存，防止同次运行重复请求与超限)"""
+    cache = _load_ip_cache()
+    now = time.time()
     info = {}
-    session = requests.Session()
-    session.trust_env = True  # 直连即可; ip-api.com 免费层全球可达 (CI 无代理/本地走系统代理均可)
-    total_batches = (len(ip_list) + IP_API_BATCH_SIZE - 1) // IP_API_BATCH_SIZE
-    for bi, i in enumerate(range(0, len(ip_list), IP_API_BATCH_SIZE), 1):
-        chunk = ip_list[i:i + IP_API_BATCH_SIZE]
+    missing = []
+    with _IP_CACHE_LOCK:
+        for ip in ip_list:
+            ent = cache.get(f"ipapi:{ip}")
+            if ent and (now - ent.get("ts", 0) < IP_INTEL_CACHE_TTL):
+                info[ip] = ent["val"]
+            else:
+                missing.append(ip)
+    if not missing:
+        return info
+
+    sess = get_direct_session()
+    total_batches = (len(missing) + IP_API_BATCH_SIZE - 1) // IP_API_BATCH_SIZE
+    for bi, i in enumerate(range(0, len(missing), IP_API_BATCH_SIZE), 1):
+        chunk = missing[i:i + IP_API_BATCH_SIZE]
         payload = [{"query": ip} for ip in chunk]
         for attempt in range(3):
             try:
-                r = session.post(IP_API_BATCH_URL, json=payload, timeout=20)
+                r = sess.post(IP_API_BATCH_URL, json=payload, timeout=20)
                 if r.status_code == 200:
-                    for rec in r.json():
-                        q = rec.get("query")
-                        if q:
-                            info[q] = rec
+                    with _IP_CACHE_LOCK:
+                        for rec in r.json():
+                            q = rec.get("query")
+                            if q:
+                                info[q] = rec
+                                cache[f"ipapi:{q}"] = {"ts": time.time(), "val": rec}
                     break
                 elif r.status_code == 429:
                     time.sleep(4 + attempt * 3)
@@ -1517,8 +1834,10 @@ def ip_api_batch_lookup(ip_list: list) -> dict:
             except Exception:
                 time.sleep(2)
         if total_batches >= 3 and (bi % 5 == 0 or bi == total_batches):
-            print(f"[*] ip-api 进度: 批 {bi}/{total_batches} ({len(info)} IP 已查)")
-        time.sleep(IP_API_BATCH_RPS_INTERVAL)
+            print(f"[*] ip-api 进度: 批 {bi}/{total_batches} ({len(info)}/{len(ip_list)} IP)")
+        if bi < total_batches:
+            time.sleep(IP_API_BATCH_RPS_INTERVAL)
+    _save_ip_cache()
     return info
 
 
@@ -1542,15 +1861,19 @@ def offline_ip_lookup(ip: str, country_reader, asn_reader) -> tuple:
 
 
 def get_rdns(ip: str) -> str:
-    old = socket.getdefaulttimeout()
+    """基于 DoH PTR 的反向域名解析 (不修改全局 socket.setdefaulttimeout)"""
     try:
-        socket.setdefaulttimeout(2.0)
-        host, _, _ = socket.gethostbyaddr(ip)
-        return host.lower()
+        ptr = ipaddress.ip_address(ip).reverse_pointer
+        r = get_direct_session().get(
+            f"https://cloudflare-dns.com/dns-query?name={ptr}&type=PTR",
+            headers={"Accept": "application/dns-json"}, timeout=3)
+        if r.status_code == 200:
+            for ans in r.json().get("Answer") or []:
+                if ans.get("type") == 12 and ans.get("data"):
+                    return ans["data"].rstrip(".").lower()
     except Exception:
-        return ""
-    finally:
-        socket.setdefaulttimeout(old)
+        pass
+    return ""
 
 
 def classify_network_type(ip: str, country: str, asn, org: str, ip_api_rec: dict = None) -> tuple:
@@ -1944,30 +2267,45 @@ def outbound_to_singbox(node: dict, name: str) -> dict:
 # ═══════════════════════════════════════════N═══════════════════════
 
 def scamalytics_fraud_score(ip: str) -> int:
-    """Scamalytics 免费风控评分 (HTML 抓取, subs-check 同款方案)
+    """Scamalytics 免费风控评分 (带 24h 本地缓存)
     返回 0-100: 越高越危险; 失败返回 -1 (不参与判定)"""
+    cache = _load_ip_cache()
+    with _IP_CACHE_LOCK:
+        ent = cache.get(f"scam:{ip}")
+        if ent and (time.time() - ent.get("ts", 0) < IP_INTEL_CACHE_TTL):
+            return int(ent["val"])
     try:
-        r = DIRECT_SESSION.get(f"https://scamalytics.com/ip/{ip}", timeout=10)
+        r = get_direct_session().get(f"https://scamalytics.com/ip/{ip}", timeout=10)
         if r.status_code != 200:
             return -1
         m = re.search(r"Fraud Score:\s*(\d+)", r.text)
-        return int(m.group(1)) if m else -1
+        if not m:
+            return -1
+        score = int(m.group(1))
+        with _IP_CACHE_LOCK:
+            cache[f"scam:{ip}"] = {"ts": time.time(), "val": score}
+        return score
     except Exception:
         return -1
 
 
 def ipapi_is_verify(ip: str) -> dict:
-    """ipapi.is 免费交叉源 (1000 req/天, 无 key)
-    实测对 AS62610 Zenlayer (收购 speakeasy DSL 段伪装家宽) 能给出
-    company=Bunny Communications; 对真家宽 (SK Broadband) 给运营商名。
-    仅用其 company/asn 字段做家宽候选的二次否决。失败返回 {}"""
+    """ipapi.is 免费交叉源 (1000 req/天, 带 24h 本地缓存)"""
+    cache = _load_ip_cache()
+    with _IP_CACHE_LOCK:
+        ent = cache.get(f"ipapi_is:{ip}")
+        if ent and (time.time() - ent.get("ts", 0) < IP_INTEL_CACHE_TTL):
+            return ent["val"]
     try:
-        r = DIRECT_SESSION.get(f"https://api.ipapi.is/?q={ip}", timeout=10)
+        r = get_direct_session().get(f"https://api.ipapi.is/?q={ip}", timeout=10)
         if r.status_code != 200:
             return {}
         j = r.json()
-        return {"company": j.get("company") or "", "asn": j.get("asn") or "",
-                "country": j.get("country") or ""}
+        val = {"company": j.get("company") or "", "asn": j.get("asn") or "",
+               "country": j.get("country") or ""}
+        with _IP_CACHE_LOCK:
+            cache[f"ipapi_is:{ip}"] = {"ts": time.time(), "val": val}
+        return val
     except Exception:
         return {}
 
@@ -2021,9 +2359,9 @@ def classify_and_export(test_results: list):
             asn = asn or off_asn
             org = org or off_org
 
-        # ★ 出口 IP 查不到国家 (云内网/中转隧道) → 回退用入口服务器 IP 定位国家
-        #    (中转节点出口常是内网地址, mmdb 也查不到; 入口国 ≠ 出口国但至少给用户可用地区)
-        if (not country or country in ("OTHER", "ZZ")) and r.get("server"):
+        # ★ 仅当有 exit_ip 但查不到国家 (如出口为内网/特殊段) 时，才谨慎回退入口 IP；
+        #    无任何 exit_ip 的节点直接归为 OTHER，避免把出站异常节点混入具体国家
+        if exit_ip and (not country or country in ("OTHER", "ZZ")) and r.get("server"):
             srv_ip = r["server"] if is_ip_literal(r["server"]) else resolve_host(r["server"])
             if srv_ip and country_reader:
                 off_c, srv_asn, srv_org = offline_ip_lookup(srv_ip, country_reader, asn_reader)
@@ -2168,6 +2506,7 @@ def classify_and_export(test_results: list):
     residential = [n for n in residential if not (0 <= n.get("fraud_score", -1) >= 90)]
     if len(unique_nodes) < before_total:
         print(f"[*] 极高危节点 (fraud≥90) 剔除: {before_total - len(unique_nodes)} 个")
+    _save_ip_cache()
 
     non_residential = [n for n in unique_nodes if n not in residential]
     print(f"[*] 家宽/移动网络节点: {len(residential)} | 普通(机房/CDN): {len(non_residential)}")
@@ -2376,7 +2715,7 @@ def update_readme(total_count, res_count):
     readme = f"""# 🚀 免费节点自动测活订阅池 (含真实家宽/住宅IP甄选)
 
 > 👤 **定制规范命名**: 所有订阅节点均重命名为 `国旗 地区 序号 (家宽) - xiaohe`
-> ⚡ **真实可用保障**: 所有节点由 `sing-box v{SINGBOX_VERSION}` 内核建立实际代理隧道, 完成真实 HTTPS 双向传输握手 + 出口 IP 穿透验证 + Cloudflare 限速下载断流检测 + TLS 证书校验 (MITM 劫持识别), 拒绝虚假通畅、断流节点与高危劫持节点。
+> ⚡ **真实可用保障**: 所有节点由 `sing-box {SINGBOX_VERSION}` 内核建立实际代理隧道, 完成真实 HTTPS 双向传输握手 + 出口 IP 穿透验证 + Cloudflare 限速下载断流检测 + TLS 证书校验 (MITM 劫持识别) + UDP/DNS 连通性探测, 拒绝虚假通畅、断流节点与高危劫持节点。
 > 🛡️ **全协议支持**: VLESS (Reality/Vision) · VMESS · Trojan · Shadowsocks · Hysteria2 · TUIC · AnyTLS
 
 ---
@@ -2473,7 +2812,7 @@ export default {{
 
 ## 🛠️ 项目使用说明
 1. **自动更新机制**：GitHub Actions 每 6 小时全自动运行并刷新上述全部订阅与数据。
-2. **测活标准**：节点必须通过 ① 端口预检 ② sing-box 实际隧道 3 个 generate_204 探测 ③ 真实出口 IP 穿透获取 ④ Cloudflare 5MB 限时下载 (吞吐 ≥ 70KB/s) ⑤ TLS 证书校验非 MITM, 方可入库。
+2. **测活标准**：节点必须通过 ① 端口预检 ② sing-box 实际隧道 3 个 HTTPS generate_204 探测 ③ 真实出口 IP 穿透获取 ④ Cloudflare 2.5MB 限时下载 (吞吐 ≥ 70KB/s) ⑤ TLS 证书校验非 MITM，并附带 UDP/DNS 转发探测。
 3. **多客户端兼容**：Clash / v2rayN / sing-box 全格式订阅。
 """
     with open(os.path.join(BASEDIR, "README.md"), "w", encoding="utf-8") as f:
@@ -2484,6 +2823,25 @@ export default {{
 # ═══════════════════════════════════════════N═══════════════════════
 # 主流程
 # ═══════════════════════════════════════════N═══════════════════════
+
+def cred_fingerprint(outbound: dict, proto: str) -> str:
+    """生成节点完整指纹: 凭据 + 传输层 + TLS/Reality + 流控，避免不同参数误合并"""
+    try:
+        fp_obj = {
+            "proto": proto,
+            "uuid": outbound.get("uuid", "") or outbound.get("user_id", ""),
+            "password": outbound.get("password", ""),
+            "method": outbound.get("method", ""),
+            "server_ports": outbound.get("server_ports", ""),
+            "flow": outbound.get("flow", ""),
+            "transport": outbound.get("transport", {}),
+            "tls": outbound.get("tls", {}),
+        }
+        raw_json = json.dumps(fp_obj, sort_keys=True, ensure_ascii=False)
+        return hashlib.sha1(raw_json.encode("utf-8")).hexdigest()[:16]
+    except Exception:
+        return uuid.uuid4().hex[:16]
+
 
 def main():
     t_start = time.time()
@@ -2508,33 +2866,8 @@ def main():
             continue
         candidates.append((uri, outbound, server, port, proto))
 
-    # 2.5 ★ 测前强去重 (凭据指纹去重: 同 凭据+目标+协议 只测一次, 结果回填全部重复节点)
-    #     key = (server, port, proto, 凭据指纹): 凭据不同 → 服务端校验结果可能不同, 不可合并
-    #     凭据指纹: uuid/password 各协议的核心身份字段 (vless uuid / vmess id+alterId /
-    #               trojan password / ss 2022密钥 / hy2 auth / tuic uuid+passwd / anytls password)
-    #     完全相同 = 同一节点被多源重复收录 (免费池常态, 30+ 份不同名字) → 只测一次
-    def cred_fingerprint(outbound: dict, proto: str) -> str:
-        try:
-            if proto == "vless":
-                return f"{outbound.get('uuid','')}"
-            if proto == "vmess":
-                return f"{outbound.get('uuid','') or outbound.get('user_id','')}"
-            if proto == "trojan":
-                return f"{outbound.get('password','')}"
-            if proto == "shadowsocks":
-                return f"{outbound.get('method','')}|{outbound.get('password','')}"
-            if proto == "hysteria2":
-                return f"{outbound.get('password','') or ''}|{outbound.get('server_ports','')}"
-            if proto == "tuic":
-                return f"{outbound.get('uuid','')}|{outbound.get('password','')}"
-            if proto == "anytls":
-                return f"{outbound.get('password','')}"
-            return json.dumps({k: v for k, v in outbound.items()
-                              if k in ("uuid", "password", "user_id", "method")}, sort_keys=True)
-        except Exception:
-            return ""  # 指纹失败 → 不合并 (宁慢不错)
-
-    seen_keys, deduped, dup_count = {}, [], 0
+    # 2.5 ★ 测前强去重 (完整指纹: 凭据 + 传输层 + TLS/Reality + 流控，避免不同参数误合并)
+    seen_keys, deduped, key_by_raw, dup_count = {}, [], {}, 0
     for item in candidates:
         uri, outbound, server, port, proto = item
         key = (server.lower() if server else "", port, proto, cred_fingerprint(outbound, proto))
@@ -2543,10 +2876,11 @@ def main():
             dup_count += 1
         else:
             seen_keys[key] = [uri]
+            key_by_raw[uri] = key
             deduped.append(item)
     if dup_count:
-        print(f"[*] 测前去重(凭据指纹): {len(candidates)} → {len(deduped)} (剔除重复 {dup_count} — 结果将回填)")
-    DEDUP_MAP = seen_keys  # 供测活后回填 (全局)
+        print(f"[*] 测前去重(完整指纹): {len(candidates)} → {len(deduped)} (剔除重复 {dup_count} — 结果将回填)")
+    DEDUP_MAP = seen_keys  # 供测活后回填
     candidates = deduped
 
     proto_stat = {}
@@ -2564,21 +2898,19 @@ def main():
     # 4. 真实测活 (只测去重后的代表节点)
     test_results = run_liveness_test(candidates)
 
-    # 4.5 ★ 重复节点结果回填: 同 凭据+目标 的重复 URI 继承测活结果 (凭据相同 → 服务端表现一致)
+    # 4.5 ★ 重复节点结果回填: 严格按完整 4 元组 key (含凭据+传输+TLS 指纹) 精确回填
     if DEDUP_MAP:
         result_by_key = {}
         for r in test_results:
-            key = ((r["server"] or "").lower(), r["port"], r["proto"])
-            result_by_key[key] = r
+            full_key = key_by_raw.get(r.get("raw"))
+            if full_key:
+                result_by_key[full_key] = r
         expanded = list(test_results)
         backfilled = 0
-        # 反向索引: server:port:proto → 原始 fingerprint (从 DEDUP_MAP 的 key 直接继承)
         for key, uris in DEDUP_MAP.items():
             if len(uris) <= 1:
                 continue
-            # 用 key 的前三段 (server, port, proto) 找测活结果
-            lookup = (key[0], key[1], key[2])
-            r = result_by_key.get(lookup)
+            r = result_by_key.get(key)
             if not r or not r.get("alive"):
                 continue
             for extra_uri in uris[1:]:
@@ -2587,7 +2919,7 @@ def main():
                 expanded.append(clone)
                 backfilled += 1
         if backfilled:
-            print(f"[+] 重复节点回填: +{backfilled} (继承代表测活结果)")
+            print(f"[+] 重复节点回填: +{backfilled} (精确指纹继承)")
         test_results = expanded
 
     # 5. ★ 家宽链式复测: 用最快存活节点做前置双跳复测家宽候选
@@ -2606,21 +2938,45 @@ def main():
     update_readme(total, res)
 
 
-    # 统计报告
+    # 统计报告与 e2e_test_report.json
     elapsed = time.time() - t_start
-    print("\n===== 运行报告 =====")
-    print(f"总耗时: {elapsed:.0f}s | 抓取 {len(raw_nodes)} → 解析成功 {len(candidates)} → 真活 {len(test_results)} → 去重后 {len(unique_nodes)} → 家宽 {len(residential)}")
     by_type = {}
     for n in unique_nodes:
         by_type[n["net_type"]] = by_type.get(n["net_type"], 0) + 1
-    print(f"节点类型分布: {by_type}")
     by_proto = {}
     for n in unique_nodes:
         by_proto[n["proto"]] = by_proto.get(n["proto"], 0) + 1
-    print(f"协议分布(出库): {by_proto}")
     by_country = {}
     for n in unique_nodes:
         by_country[n["country"]] = by_country.get(n["country"], 0) + 1
+
+    report = {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "elapsed_sec": round(elapsed, 2),
+        "raw_fetched": len(raw_nodes),
+        "deduped_candidates": len(candidates),
+        "parse_fail": parse_fail,
+        "liveness_passed": len(test_results),
+        "unique_exported": len(unique_nodes),
+        "residential_exported": len(residential),
+        "mitm_dropped": sum(1 for r in test_results if r.get("mitm_risk")),
+        "stalled_dropped": sum(1 for r in test_results if r.get("is_stalled")),
+        "udp_ok_count": sum(1 for r in test_results if r.get("udp_ok")),
+        "dns_ok_count": sum(1 for r in test_results if r.get("dns_ok")),
+        "by_type": by_type,
+        "by_proto": by_proto,
+        "by_country": by_country,
+    }
+    try:
+        with open(os.path.join(OUTPUT_DIR, "e2e_test_report.json"), "w", encoding="utf-8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"[!] 写入 e2e_test_report.json 失败: {e}")
+
+    print("\n===== 运行报告 =====")
+    print(f"总耗时: {elapsed:.0f}s | 抓取 {len(raw_nodes)} → 解析成功 {len(candidates)} → 真活 {len(test_results)} → 去重后 {len(unique_nodes)} → 家宽 {len(residential)}")
+    print(f"节点类型分布: {by_type}")
+    print(f"协议分布(出库): {by_proto}")
     top_c = sorted(by_country.items(), key=lambda x: -x[1])[:10]
     print(f"国家 Top10: {top_c}")
 
