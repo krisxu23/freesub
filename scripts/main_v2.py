@@ -99,8 +99,8 @@ SINGBOX_BIN = os.path.join(RUNTIME_DIR, "sing-box")
 # --- 测活阈值 (毫秒/秒) ---
 # ★ 分层超时: 首击宽 (12s 容慢节点), 重试窄 (4s 快速放弃死节点)
 #   依据 CI 实测: 25 分钟里 ~60% 时间烧在死节点 3×12s 满额重试上
-PROBE_TIMEOUT          = 12      # 活性首击超时 (秒) — 容纳慢启动节点
-PROBE_RETRY_TIMEOUT    = 4       # 活性重试超时 (秒) — 死节点快速放弃
+PROBE_TIMEOUT          = 8       # 活性首击超时 (秒) — 容纳慢启动节点
+PROBE_RETRY_TIMEOUT    = 3       # 活性重试超时 (秒) — 死节点快速放弃
 PORT_KNOCK_TIMEOUT     = 2.5     # 端口预检超时
 IP_ECHO_TIMEOUT        = 6.0     # 出口 IP 检测超时
 SPEED_TEST_BYTES       = 2_500_000   # 2.5MB 下载测速 (2.5MB 足以算准吞吐且 < 70KB/s 判定线不变)
@@ -113,7 +113,6 @@ IP_ECHO_URLS = [                    # 经代理获取出口 IP (多路冗余)
 ]
 LIVENESS_URLS = [                    # 活性探测 URL (全部强制 HTTPS，防止明文 HTTP 绕过 TLS/MITM 校验)
     "https://www.gstatic.com/generate_204",       # 实测 204 OK
-    "https://www.google.com/generate_204",
     "https://cp.cloudflare.com/generate_204",
 ]
 SPEED_TEST_URLS = [               # 测速端点多路 (实测部分节点商屏蔽 speed.cloudflare.com)
@@ -121,8 +120,8 @@ SPEED_TEST_URLS = [               # 测速端点多路 (实测部分节点商屏
     "https://cachefly.cachefly.net/10mb.test",
 ]
 TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"      # warp=on 检测套壳节点
-MAX_WORKERS_TEST    = 48            # 同时 sing-box 实测节点数 (Azure 2C7G 实测 24→48 稳定; sing-box 单实例 < 30MB)
-BATCH_PROBES_SIZE   = 16            # 单个 sing-box 进程承载的并发探测节点数
+MAX_WORKERS_TEST    = 96            # 同时 sing-box 实测节点数 (12 并发批 × 8 节点/批)
+BATCH_PROBES_SIZE   = 8             # 单个 sing-box 进程承载的并发探测节点数 (减小批内木桶效应)
 MAX_WORKERS_FETCH   = 8
 MAX_WORKERS_CLASSIFY = 32
 IP_INTEL_CACHE_TTL  = 86400         # IP 情报本地缓存有效期 (秒)
@@ -1112,8 +1111,8 @@ def knock_port(server: str, port: int, protocol_type: str) -> bool:
 
 
 def prefilter_candidates(candidates: list) -> list:
-    """端口预检: 通过者优先, 未通过者降级保留 (防止本地网络/GFW 视角误杀;
-    真正生死由阶段B sing-box 全流程测活裁决 — Actions 海外视角)"""
+    """端口预检: CI 海外环境下直接淘汰 TCP 预检失败的死节点 (hy2/tuic 已放行);
+    本地开发机仍保留低优先级待测以防 GFW 视角误杀"""
     print(f"[*] 端口预检 (TCP {PORT_KNOCK_TIMEOUT}s): {len(candidates)} 候选 ...")
     passed, deferred = [], []
 
@@ -1121,12 +1120,15 @@ def prefilter_candidates(candidates: list) -> list:
         raw, outbound, server, port, proto = item
         return knock_port(server, port, proto)
 
-    with ThreadPoolExecutor(max_workers=64) as ex:
-        # ex.map 保序返回; 通过者优先, 未通过降级保留 (不淘汰, 防本地视角误杀)
+    with ThreadPoolExecutor(max_workers=96) as ex:
         for item, ok in zip(candidates, ex.map(_knock, candidates)):
             (passed if ok else deferred).append(item)
-    print(f"[+] 预检通过: {len(passed)} | 预检未过(保留低优先级待全测): {len(deferred)}")
-    # 预检未过的仍进入全流程 (只是排在后面) — 交给 sing-box 真实裁决
+
+    in_ci = os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
+    if in_ci:
+        print(f"[+] 预检通过: {len(passed)} | CI 海外直连直接淘汰死端口: {len(deferred)}")
+        return passed
+    print(f"[+] 预检通过: {len(passed)} | 预检未过(本地调试保留低优先级待全测): {len(deferred)}")
     return passed + deferred
 
 
@@ -2472,10 +2474,12 @@ def classify_and_export(test_results: list):
     if downgraded:
         print(f"[*] 高 fraud 分 (≥75) 家宽候选降级: {downgraded} 个")
 
-    # ── 去重 (同出口IP+端口 只留最快) ──
+    # ── 去重 (同 出口IP+入口地址+端口+协议 只留最快，保留不同入口/CDN边缘/协议的多路可用节点) ──
     best_by_key = {}
     for n in safe_nodes:
-        key = f"{n['exit_ip']}:{n['port']}" if n["exit_ip"] else f"{n['server']}:{n['port']}|{n['raw'][:64]}"
+        srv = (n.get("server") or "").lower()
+        key = (f"{n['exit_ip']}|{srv}:{n['port']}|{n['proto']}"
+               if n["exit_ip"] else f"{srv}:{n['port']}|{n['proto']}|{n['raw'][:64]}")
         cur = best_by_key.get(key)
         if not cur or n["latency_ms"] < cur["latency_ms"]:
             best_by_key[key] = n
