@@ -5,17 +5,33 @@ mode: rule
 log-level: info
 proxies:
 - name: 🇨🇳 CN 01
+  server: dog-hk.kunlun01dns.com
+  port: 21041
+  udp: true
+  type: vmess
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: 0
+  cipher: auto
+- name: 🇨🇳 CN 02
+  server: dog-hk.kunlun01dns.com
+  port: 21020
+  udp: true
+  type: vmess
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: 0
+  cipher: auto
+- name: 🇨🇳 CN 03
   server: 39.108.113.127
   port: 10086
   udp: true
   type: vmess
-  uuid: 256eef44-c312-41fd-b9b4-48c329744fee
+  uuid: a625d148-e988-4008-b957-e9051a6371d2
   alterId: 0
   cipher: auto
   network: ws
   ws-opts:
     path: /
-- name: 🇨🇳 CN 02
+- name: 🇨🇳 CN 04
   server: 120.48.133.162
   port: 10086
   udp: true
@@ -33,6 +49,8 @@ proxy-groups:
   - AUTO
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
+  - 🇨🇳 CN 03
+  - 🇨🇳 CN 04
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -40,5 +58,7 @@ proxy-groups:
   proxies:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
+  - 🇨🇳 CN 03
+  - 🇨🇳 CN 04
 rules:
 - MATCH,PROXIES

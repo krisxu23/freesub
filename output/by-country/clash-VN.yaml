@@ -21,23 +21,8 @@ proxies:
     public-key: gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls
     short-id: 99676967e6867063
   servername: www.cloudflare.com
-  client-fingerprint: chrome
+  client-fingerprint: random
 - name: 🇻🇳 越南 (Vietnam) 03
-  server: 188.114.97.1
-  port: 443
-  udp: true
-  type: vless
-  uuid: 7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311
-  tls: true
-  servername: orc.a56.me
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /cdnws
-    headers:
-      Host: orc.a56.me
-- name: 🇻🇳 越南 (Vietnam) 04
   server: 103.163.24.22
   port: 56026
   udp: true
@@ -48,7 +33,7 @@ proxies:
     public-key: gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls
     short-id: 99676967e6867063
   servername: www.cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: chrome
 proxy-groups:
 - name: PROXIES
   type: select
@@ -57,7 +42,6 @@ proxy-groups:
   - 🇻🇳 越南 (Vietnam) 01
   - 🇻🇳 越南 (Vietnam) 02
   - 🇻🇳 越南 (Vietnam) 03
-  - 🇻🇳 越南 (Vietnam) 04
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -66,6 +50,5 @@ proxy-groups:
   - 🇻🇳 越南 (Vietnam) 01
   - 🇻🇳 越南 (Vietnam) 02
   - 🇻🇳 越南 (Vietnam) 03
-  - 🇻🇳 越南 (Vietnam) 04
 rules:
 - MATCH,PROXIES

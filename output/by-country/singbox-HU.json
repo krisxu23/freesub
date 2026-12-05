@@ -12,11 +12,15 @@
       "tls": {
         "enabled": true,
         "server_name": "smart-edge-424.arti98399-1905.workers.dev",
-        "insecure": false
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
       },
       "transport": {
         "type": "ws",
-        "path": "/syncfp=chrome",
+        "path": "/sync",
         "headers": {
           "Host": "smart-edge-424.arti98399-1905.workers.dev"
         }
