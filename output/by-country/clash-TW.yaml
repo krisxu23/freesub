@@ -88,7 +88,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%253a%252f%252ft.me%252fwangcai2%25f0%259f%2587%25a8%25f0%259f%2587%25b3
+  sni: https%253a
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 02
   server: 160.187.100.109
@@ -96,16 +96,59 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 'off'
+  sni: vpn-tw-002.fastervpn.world
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 03
+  server: 103.246.219.152
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6a4fde6c-9cb9-4f5f-a6c2-ce41c61b4a35
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: QvpHpeq4FcHS76UCgy4-jldhWGJZOCbAn_Z7aWRCyTg
+    short-id: 5524f861c3b5d537
+  servername: www.apple.com
+  client-fingerprint: firefox
+- name: 🇹🇼 中国台湾 (Taiwan) 04
+  server: sky1.tw.fastline0927.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: YlijfGmWucFyK7CWFSvhzNw9
+  sni: sky1.tw.fastline0927.com
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 05
   server: vpn-tw-002.fastervpn.world
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: speedtest.tinkoff.ru
+  sni: whatsapp.com
   skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 06
+  server: sky1.tw.fastline0927.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6a4fde6c-9cb9-4f5f-a6c2-ce41c61b4a35
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: QvpHpeq4FcHS76UCgy4-jldhWGJZOCbAn_Z7aWRCyTg
+    short-id: 5524f861c3b5d537
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇹🇼 中国台湾 (Taiwan) 07
+  server: 156.245.236.104
+  port: 59317
+  udp: true
+  type: vless
+  uuid: adac6223-170c-4f1c-8f52-88e5b4020673
+  network: ws
+  ws-opts:
+    path: /adac6223
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -157,6 +200,10 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
+  - 🇹🇼 中国台湾 (Taiwan) 04
+  - 🇹🇼 中国台湾 (Taiwan) 05
+  - 🇹🇼 中国台湾 (Taiwan) 06
+  - 🇹🇼 中国台湾 (Taiwan) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,6 +303,10 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
+  - 🇹🇼 中国台湾 (Taiwan) 04
+  - 🇹🇼 中国台湾 (Taiwan) 05
+  - 🇹🇼 中国台湾 (Taiwan) 06
+  - 🇹🇼 中国台湾 (Taiwan) 07
   - 台湾-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -273,6 +324,10 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
+  - 🇹🇼 中国台湾 (Taiwan) 04
+  - 🇹🇼 中国台湾 (Taiwan) 05
+  - 🇹🇼 中国台湾 (Taiwan) 06
+  - 🇹🇼 中国台湾 (Taiwan) 07
 rule-providers:
   private:
     type: http

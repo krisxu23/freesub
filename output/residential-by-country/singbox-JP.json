@@ -196,7 +196,8 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
-        "🌐 其他节点",
+        "🇯🇵 日本",
+        "🏠 家宽节点",
         "♻️ 自动选择",
         "👆 手动选择"
       ]
@@ -205,7 +206,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇺🇦 乌克兰 (Ukraine) 01"
+        "🇯🇵 日本 (Japan) 01 (移动家宽)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇺🇦 乌克兰 (Ukraine) 01"
+        "🇯🇵 日本 (Japan) 01 (移动家宽)"
       ]
     },
     {
@@ -225,7 +226,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🌐 其他节点"
+        "🇯🇵 日本",
+        "🏠 家宽节点"
       ],
       "default": "🚀 默认代理"
     },
@@ -236,7 +238,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🌐 其他节点"
+        "🇯🇵 日本",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -246,7 +249,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🌐 其他节点"
+        "🇯🇵 日本",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -256,7 +260,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🌐 其他节点",
+        "🇯🇵 日本",
+        "🏠 家宽节点",
         "🎯 全球直连"
       ]
     },
@@ -266,7 +271,8 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
-        "🌐 其他节点"
+        "🇯🇵 日本",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -275,17 +281,35 @@
     },
     {
       "type": "selector",
-      "tag": "🌐 其他节点",
+      "tag": "🇯🇵 日本",
       "outbounds": [
-        "🇺🇦 乌克兰 (Ukraine) 01",
-        "🌐 其他节点-自动选择"
+        "🇯🇵 日本 (Japan) 01 (移动家宽)",
+        "🇯🇵 日本-自动选择"
       ]
     },
     {
       "type": "urltest",
-      "tag": "🌐 其他节点-自动选择",
+      "tag": "🇯🇵 日本-自动选择",
       "outbounds": [
-        "🇺🇦 乌克兰 (Ukraine) 01"
+        "🇯🇵 日本 (Japan) 01 (移动家宽)"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🏠 家宽节点",
+      "outbounds": [
+        "🇯🇵 日本 (Japan) 01 (移动家宽)",
+        "🏠 家宽节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🏠 家宽节点-自动选择",
+      "outbounds": [
+        "🇯🇵 日本 (Japan) 01 (移动家宽)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,22 +317,23 @@
     },
     {
       "type": "vless",
-      "tag": "🇺🇦 乌克兰 (Ukraine) 01",
-      "server": "2.27.243.120",
+      "tag": "🇯🇵 日本 (Japan) 01 (移动家宽)",
+      "server": "jpsb03.xn--9kqp42aims.top",
       "server_port": 443,
-      "uuid": "05b8bddf-ff28-4504-b12a-33df21f52319",
+      "uuid": "5156b999-b946-4d6f-a17f-91df2d1101dc",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "germanyhetz.onlineblog.ir",
-        "insecure": false,
+        "server_name": "osxapps.itunes.apple.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "ios"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "nxRLsmUNVvP8Vzmt19f_w1PeJ-9_iG_pHecDWxW8DxU",
+          "short_id": "60eebf51"
         }
-      },
-      "transport": {
-        "type": "httpupgrade",
-        "path": "/"
       }
     }
   ],
