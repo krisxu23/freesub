@@ -206,9 +206,7 @@
       "tag": "♻️ 自动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02",
-        "🇨🇿 捷克 (Czech) 03",
-        "🇨🇿 捷克 (Czech) 04"
+        "🇨🇿 捷克 (Czech) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -219,9 +217,7 @@
       "tag": "👆 手动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02",
-        "🇨🇿 捷克 (Czech) 03",
-        "🇨🇿 捷克 (Czech) 04"
+        "🇨🇿 捷克 (Czech) 02"
       ]
     },
     {
@@ -285,8 +281,6 @@
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
         "🇨🇿 捷克 (Czech) 02",
-        "🇨🇿 捷克 (Czech) 03",
-        "🇨🇿 捷克 (Czech) 04",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -295,9 +289,7 @@
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02",
-        "🇨🇿 捷克 (Czech) 03",
-        "🇨🇿 捷克 (Czech) 04"
+        "🇨🇿 捷克 (Czech) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -306,70 +298,6 @@
     {
       "type": "vless",
       "tag": "🇨🇿 捷克 (Czech) 01",
-      "server": "138.124.37.18",
-      "server_port": 443,
-      "uuid": "e5827b6d-aa77-4ab8-a670-24193cfd1ec5",
-      "tls": {
-        "enabled": true,
-        "server_name": "de-modx.nodexphere.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "mvftK1HPHzpwowTw8ElAwf-GEECYx38GCTq4ihhEmAY",
-          "short_id": ""
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇿 捷克 (Czech) 02",
-      "server": "153.76.190.31",
-      "server_port": 2083,
-      "uuid": "d6eb8a46-e6a4-4891-b22e-dfaa609c6afd",
-      "tls": {
-        "enabled": true,
-        "server_name": "speedtestmark.com",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "ios"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/vless-ws",
-        "headers": {
-          "Host": "speedtestmark.com"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇿 捷克 (Czech) 03",
-      "server": "109.238.94.140",
-      "server_port": 8443,
-      "uuid": "4fa0ca1b-0742-419d-8fd2-3f698e06b206",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "w-mebel.pro",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "YhT24GkuI1r7Fwo8pxIYH3CmTtbRlYs5X7fWtYp3vTY",
-          "short_id": "05f4f85fdc6c1379"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇿 捷克 (Czech) 04",
       "server": "cz-next.mediastvor.cc",
       "server_port": 443,
       "uuid": "99dd5942-758b-4cec-8880-65a4edfb2a11",
@@ -388,6 +316,27 @@
       "transport": {
         "type": "grpc",
         "service_name": "r7Kp4mN9tQ2v"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇿 捷克 (Czech) 02",
+      "server": "109.238.94.140",
+      "server_port": 8443,
+      "uuid": "4fa0ca1b-0742-419d-8fd2-3f698e06b206",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "w-mebel.pro",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "YhT24GkuI1r7Fwo8pxIYH3CmTtbRlYs5X7fWtYp3vTY",
+          "short_id": "05f4f85fdc6c1379"
+        }
       }
     }
   ],

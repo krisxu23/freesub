@@ -83,14 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇼 中国台湾 (Taiwan) 01
-  server: 103.115.109.49
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%3a%2f%2ft.me%2fwangcai2%f0%9f%87%a8%f0%9f%87%b3
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 02
   server: 103.246.219.152
   port: 443
   udp: true
@@ -98,6 +90,14 @@ proxies:
   password: YlijfGmWucFyK7CWFSvhzNw9
   sni: sky1.tw.fastline0927.com
   skip-cert-verify: false
+- name: 🇹🇼 中国台湾 (Taiwan) 02
+  server: 103.115.109.49
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https%253a%252f%252ft.me%252fwangcai2
+  skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 03
   server: 160.187.100.109
   port: 443
@@ -120,14 +120,13 @@ proxies:
   servername: www.apple.com
   client-fingerprint: firefox
 - name: 🇹🇼 中国台湾 (Taiwan) 05
-  server: 156.245.236.104
-  port: 59317
+  server: vpn-tw-002.fastervpn.world
+  port: 443
   udp: true
-  type: vless
-  uuid: adac6223-170c-4f1c-8f52-88e5b4020673
-  network: ws
-  ws-opts:
-    path: /adac6223
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: www.bing.com
+  skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 06
   server: sky1.tw.fastline0927.com
   port: 443
@@ -137,14 +136,6 @@ proxies:
   sni: sky1.tw.fastline0927.com
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 07
-  server: vpn-tw-002.fastervpn.world
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: google.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 08
   server: sky1.tw.fastline0927.com
   port: 443
   udp: true
@@ -157,14 +148,15 @@ proxies:
     short-id: 5524f861c3b5d537
   servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇹🇼 中国台湾 (Taiwan) 09
-  server: qlql-b.catcat321.com
-  port: 20082
+- name: 🇹🇼 中国台湾 (Taiwan) 08
+  server: 156.245.236.104
+  port: 59317
   udp: true
-  type: trojan
-  password: 086d7ac4-72c9-46e6-bd40-c925715ceb88
-  sni: hk.catxstar.com
-  skip-cert-verify: true
+  type: vless
+  uuid: adac6223-170c-4f1c-8f52-88e5b4020673
+  network: ws
+  ws-opts:
+    path: /adac6223
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -221,7 +213,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 06
   - 🇹🇼 中国台湾 (Taiwan) 07
   - 🇹🇼 中国台湾 (Taiwan) 08
-  - 🇹🇼 中国台湾 (Taiwan) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -326,7 +317,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 06
   - 🇹🇼 中国台湾 (Taiwan) 07
   - 🇹🇼 中国台湾 (Taiwan) 08
-  - 🇹🇼 中国台湾 (Taiwan) 09
   - 台湾-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -349,7 +339,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 06
   - 🇹🇼 中国台湾 (Taiwan) 07
   - 🇹🇼 中国台湾 (Taiwan) 08
-  - 🇹🇼 中国台湾 (Taiwan) 09
 rule-providers:
   private:
     type: http
