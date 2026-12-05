@@ -93,7 +93,32 @@ proxies:
     public-key: rI00yc9GPRRtLLpiG1ni1Cx1_AM-UruH0Mp6zKm8ZTY
     short-id: 2ded94f2e874a146
   servername: 648bddt.fi6.hopnode.icu
-  client-fingerprint: chrome
+  client-fingerprint: firefox
+- name: 🇨🇾 塞浦路斯 (Cyprus) 02
+  server: df1fa7t.fi6.hopnode.icu
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4
+    short-id: 371542a1abe2b9f7
+  servername: df1fa7t.fi6.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇨🇾 塞浦路斯 (Cyprus) 03
+  server: 330310t.fi6.hopnode.icu
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  tls: true
+  reality-opts:
+    public-key: yb8uj_f55e-2aAYi2AIq6n7aWIZlQftDt5V1UE4z1h0
+    short-id: 212ebc3cf1306194
+  servername: 330310t.fi6.hopnode.icu
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -143,6 +168,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇾 塞浦路斯 (Cyprus) 01
+  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇨🇾 塞浦路斯 (Cyprus) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,6 +267,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇨🇾 塞浦路斯 (Cyprus) 01
+  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇨🇾 塞浦路斯 (Cyprus) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -255,6 +284,8 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇾 塞浦路斯 (Cyprus) 01
+  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇨🇾 塞浦路斯 (Cyprus) 03
 rule-providers:
   private:
     type: http

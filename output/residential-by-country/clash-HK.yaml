@@ -83,6 +83,22 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Claude)
+  server: 5192c2e2-tpsyo0-tr7ru7-141tv.nw4.hyhuawei.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: bd77bfe8-e0f3-11ec-bd7c-f23c913c8d2b
+  sni: 5192c2e2-tpsyo0-tr7ru7-141tv.nw4.hyhuawei.com
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT+Claude)
+  server: 5641sdds.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 0324fbc29561
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
   server: 794d4001-tpneo0-tqc4dn-2rrb.hk3.hyhuawei.com
   port: 443
   udp: true
@@ -90,15 +106,7 @@ proxies:
   password: ba64cdc5-c79a-326d-8e63-6903be8183a1
   sni: 794d4001-tpneo0-tqc4dn-2rrb.hk3.hyhuawei.com
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  server: 38c1e720-tpneo0-tujecz-1qkeg.nw4.hyhuawei.com
-  port: 443
-  udp: true
-  type: hysteria2
-  password: a305ac08-d136-11ee-b6db-f23c91cfbbc9
-  sni: 38c1e720-tpneo0-tujecz-1qkeg.nw4.hyhuawei.com
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT)
+- name: 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT+Claude)
   server: ibsdsf.df6h451rh.xin
   port: 443
   udp: true
@@ -158,8 +166,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT+Claude)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -260,8 +269,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg
   proxies:
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT+Claude)
   - 香港-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -277,8 +287,9 @@ proxy-groups:
   name: 香港-自动选择
   proxies:
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT+Claude)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,8 +299,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT+Claude)
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -305,8 +317,9 @@ proxy-groups:
   name: 家宽节点-自动选择
   proxies:
   - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT+Claude)
 rule-providers:
   private:
     type: http

@@ -206,8 +206,7 @@
       "tag": "♻️ 自动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02",
-        "🇨🇿 捷克 (Czech) 03"
+        "🇨🇿 捷克 (Czech) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -218,8 +217,7 @@
       "tag": "👆 手动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02",
-        "🇨🇿 捷克 (Czech) 03"
+        "🇨🇿 捷克 (Czech) 02"
       ]
     },
     {
@@ -283,7 +281,6 @@
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
         "🇨🇿 捷克 (Czech) 02",
-        "🇨🇿 捷克 (Czech) 03",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -292,8 +289,7 @@
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02",
-        "🇨🇿 捷克 (Czech) 03"
+        "🇨🇿 捷克 (Czech) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -309,10 +305,10 @@
         "enabled": true,
         "server_name": "speedtestmark.com",
         "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "ios"
-        }
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
       },
       "transport": {
         "type": "ws",
@@ -338,18 +334,6 @@
           "public_key": "YhT24GkuI1r7Fwo8pxIYH3CmTtbRlYs5X7fWtYp3vTY",
           "short_id": "05f4f85fdc6c1379"
         }
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇨🇿 捷克 (Czech) 03",
-      "server": "89.105.219.106",
-      "server_port": 8443,
-      "password": "2f0fccb6-4a86-4d9f-9e03-a2dfee6ed7f5",
-      "tls": {
-        "enabled": true,
-        "server_name": "speedtestmark.com",
-        "insecure": false
       }
     }
   ],
