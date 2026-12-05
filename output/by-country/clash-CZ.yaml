@@ -92,8 +92,23 @@ proxies:
   reality-opts:
     public-key: mvftK1HPHzpwowTw8ElAwf-GEECYx38GCTq4ihhEmAY
   servername: de-modx.nodexphere.net
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇨🇿 捷克 (Czech) 02
+  server: 153.76.190.31
+  port: 2083
+  udp: true
+  type: vless
+  uuid: d6eb8a46-e6a4-4891-b22e-dfaa609c6afd
+  tls: true
+  servername: speedtestmark.com
+  skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /vless-ws
+    headers:
+      Host: speedtestmark.com
+- name: 🇨🇿 捷克 (Czech) 03
   server: 109.238.94.140
   port: 8443
   udp: true
@@ -106,7 +121,7 @@ proxies:
     short-id: 05f4f85fdc6c1379
   servername: w-mebel.pro
   client-fingerprint: firefox
-- name: 🇨🇿 捷克 (Czech) 03
+- name: 🇨🇿 捷克 (Czech) 04
   server: cz-next.mediastvor.cc
   port: 443
   udp: true
@@ -170,6 +185,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
+  - 🇨🇿 捷克 (Czech) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -269,6 +285,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
+  - 🇨🇿 捷克 (Czech) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -286,6 +303,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
+  - 🇨🇿 捷克 (Czech) 04
 rule-providers:
   private:
     type: http

@@ -104,7 +104,7 @@ proxies:
   tls: true
   servername: 45.145.56.78
   skip-cert-verify: false
-  client-fingerprint: edge
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: ''
@@ -117,23 +117,11 @@ proxies:
   tls: true
   servername: de5.omgcloud.ru
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: ''
 - name: 🇸🇨 塞舌尔 (Seychelles) 04
-  server: e89a95t.es4.nodegate.club
-  port: 443
-  udp: true
-  type: vless
-  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
-  tls: true
-  reality-opts:
-    public-key: iUKBATPLoOIEKrcfu55qEAIbp7mBKffOFtuE04H_rxM
-    short-id: 8723d5f85a95359d
-  servername: e89a95t.es4.nodegate.club
-  client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 05
   server: ea22e7t.es4.nodegate.club
   port: 443
   udp: true
@@ -144,8 +132,8 @@ proxies:
     public-key: tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8
     short-id: efe2b02155fac1e4
   servername: ea22e7t.es4.nodegate.club
-  client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 06
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 05
   server: 1cdc5at.es4.nodegate.club
   port: 443
   udp: true
@@ -157,6 +145,18 @@ proxies:
     public-key: R3qz4EGhV19ZuadMRyVOLYYDS2HAVOKYIBfwdVps8EA
     short-id: d0507e0658fdb450
   servername: 1cdc5at.es4.nodegate.club
+  client-fingerprint: chrome
+- name: 🇸🇨 塞舌尔 (Seychelles) 06
+  server: e89a95t.es4.nodegate.club
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  tls: true
+  reality-opts:
+    public-key: iUKBATPLoOIEKrcfu55qEAIbp7mBKffOFtuE04H_rxM
+    short-id: 8723d5f85a95359d
+  servername: e89a95t.es4.nodegate.club
   client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct

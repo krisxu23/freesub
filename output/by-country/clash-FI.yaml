@@ -94,17 +94,8 @@ proxies:
     public-key: s4PV1QA4WKqHma7AKJDTzzv5fJLg3b2BtmPVdk_0Qyg
     short-id: b6e0c5d0f2d5f45d
   servername: bobaibiba.site
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 02
-  server: 45.144.234.157
-  port: 14430
-  udp: true
-  type: vless
-  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
-  network: ws
-  ws-opts:
-    path: /vless
-- name: 🇫🇮 芬兰 (Finland) 03
   server: fi3.nucu4ka.space
   port: 4443
   udp: true
@@ -116,21 +107,19 @@ proxies:
     public-key: s4PV1QA4WKqHma7AKJDTzzv5fJLg3b2BtmPVdk_0Qyg
     short-id: b6e0c5d0f2d5f45d
   servername: bobaibiba.site
-  client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 04
-  server: 77.83.247.149
-  port: 443
+  client-fingerprint: random
+- name: 🇫🇮 芬兰 (Finland) 03
+  server: 45.144.234.157
+  port: 14430
   udp: true
   type: vless
-  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
-    short-id: 1b430b2d
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 05
+  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: 45.144.234.157
+- name: 🇫🇮 芬兰 (Finland) 04
   server: 177.202.65.183
   port: 443
   udp: true
@@ -138,7 +127,7 @@ proxies:
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: fi.alderfield.apruxdomain.xyz
   skip-cert-verify: false
-- name: 🇫🇮 芬兰 (Finland) 06
+- name: 🇫🇮 芬兰 (Finland) 05
   server: 2.27.122.255
   port: 443
   udp: true
@@ -150,8 +139,8 @@ proxies:
     public-key: Uig-31Ux76EreEvx8Ntb0BwS1TkUGbu0LcsQsiAH6wg
     short-id: d52d3ecf49447c2a
   servername: sun9-37.userapi.com
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 07
+  client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 06
   server: 45.15.186.177
   port: 23545
   udp: true
@@ -164,7 +153,7 @@ proxies:
     short-id: 4c9499e6fc251e0c
   servername: fi-1.udpstream.shop
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 08
+- name: 🇫🇮 芬兰 (Finland) 07
   server: 72.35.246.39
   port: 2053
   udp: true
@@ -177,7 +166,7 @@ proxies:
     short-id: 5e39e518bfac6392
   servername: vk.ru
   client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 09
+- name: 🇫🇮 芬兰 (Finland) 08
   server: nele.neobo-tooth.ru
   port: 2053
   udp: true
@@ -190,6 +179,19 @@ proxies:
     short-id: 5e39e518bfac6392
   servername: vk.ru
   client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 09
+  server: 77.83.247.149
+  port: 443
+  udp: true
+  type: vless
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 10
   server: fi-reserv.alderfield.apruxdomain.xyz
   port: 443
@@ -198,19 +200,6 @@ proxies:
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: fi-reserv.alderfield.apruxdomain.xyz
   skip-cert-verify: false
-- name: 🇫🇮 芬兰 (Finland) 11
-  server: 185.255.115.31
-  port: 443
-  udp: true
-  type: vless
-  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4
-    short-id: 371542a1abe2b9f7
-  servername: df1fa7t.fi6.hopnode.icu
-  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -269,7 +258,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
   - 🇫🇮 芬兰 (Finland) 10
-  - 🇫🇮 芬兰 (Finland) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -376,7 +364,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
   - 🇫🇮 芬兰 (Finland) 10
-  - 🇫🇮 芬兰 (Finland) 11
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -401,7 +388,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
   - 🇫🇮 芬兰 (Finland) 10
-  - 🇫🇮 芬兰 (Finland) 11
 rule-providers:
   private:
     type: http

@@ -83,18 +83,43 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇾 塞浦路斯 (Cyprus) 01
-  server: 330310t.fi6.hopnode.icu
+  server: 648bddt.fi6.hopnode.icu
   port: 443
   udp: true
   type: vless
   uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
   tls: true
   reality-opts:
-    public-key: yb8uj_f55e-2aAYi2AIq6n7aWIZlQftDt5V1UE4z1h0
-    short-id: 212ebc3cf1306194
-  servername: 330310t.fi6.hopnode.icu
+    public-key: rI00yc9GPRRtLLpiG1ni1Cx1_AM-UruH0Mp6zKm8ZTY
+    short-id: 2ded94f2e874a146
+  servername: 648bddt.fi6.hopnode.icu
   client-fingerprint: firefox
 - name: 🇨🇾 塞浦路斯 (Cyprus) 02
+  server: 165.231.99.131
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  tls: true
+  reality-opts:
+    public-key: rI00yc9GPRRtLLpiG1ni1Cx1_AM-UruH0Mp6zKm8ZTY
+    short-id: 2ded94f2e874a146
+  servername: 648bddt.fi6.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇨🇾 塞浦路斯 (Cyprus) 03
+  server: 185.255.115.31
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4
+    short-id: 371542a1abe2b9f7
+  servername: df1fa7t.fi6.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇨🇾 塞浦路斯 (Cyprus) 04
   server: df1fa7t.fi6.hopnode.icu
   port: 443
   udp: true
@@ -107,29 +132,17 @@ proxies:
     short-id: 371542a1abe2b9f7
   servername: df1fa7t.fi6.hopnode.icu
   client-fingerprint: chrome
-- name: 🇨🇾 塞浦路斯 (Cyprus) 03
-  server: 648bddt.fi6.hopnode.icu
+- name: 🇨🇾 塞浦路斯 (Cyprus) 05
+  server: 330310t.fi6.hopnode.icu
   port: 443
   udp: true
   type: vless
   uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
   tls: true
   reality-opts:
-    public-key: rI00yc9GPRRtLLpiG1ni1Cx1_AM-UruH0Mp6zKm8ZTY
-    short-id: 2ded94f2e874a146
-  servername: 648bddt.fi6.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇨🇾 塞浦路斯 (Cyprus) 04
-  server: 165.231.99.131
-  port: 443
-  udp: true
-  type: vless
-  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
-  tls: true
-  reality-opts:
-    public-key: rI00yc9GPRRtLLpiG1ni1Cx1_AM-UruH0Mp6zKm8ZTY
-    short-id: 2ded94f2e874a146
-  servername: 648bddt.fi6.hopnode.icu
+    public-key: yb8uj_f55e-2aAYi2AIq6n7aWIZlQftDt5V1UE4z1h0
+    short-id: 212ebc3cf1306194
+  servername: 330310t.fi6.hopnode.icu
   client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -183,6 +196,7 @@ proxy-groups:
   - 🇨🇾 塞浦路斯 (Cyprus) 02
   - 🇨🇾 塞浦路斯 (Cyprus) 03
   - 🇨🇾 塞浦路斯 (Cyprus) 04
+  - 🇨🇾 塞浦路斯 (Cyprus) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -283,6 +297,7 @@ proxy-groups:
   - 🇨🇾 塞浦路斯 (Cyprus) 02
   - 🇨🇾 塞浦路斯 (Cyprus) 03
   - 🇨🇾 塞浦路斯 (Cyprus) 04
+  - 🇨🇾 塞浦路斯 (Cyprus) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -301,6 +316,7 @@ proxy-groups:
   - 🇨🇾 塞浦路斯 (Cyprus) 02
   - 🇨🇾 塞浦路斯 (Cyprus) 03
   - 🇨🇾 塞浦路斯 (Cyprus) 04
+  - 🇨🇾 塞浦路斯 (Cyprus) 05
 rule-providers:
   private:
     type: http
