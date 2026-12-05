@@ -1,10 +1,11 @@
 name: Update Subscriptions
 
 on:
-  schedule:
-    # 每天在 UTC 时间 0:00, 6:00, 12:00, 18:00 自动触发更新
-    - cron: '0 */6 * * *'
-  workflow_dispatch: # 支持手动点击运行
+  workflow_dispatch: # 由 cron-job.org 每小时准点拉起或手动触发
+
+concurrency:
+  group: update-subscriptions
+  cancel-in-progress: false
 
 jobs:
   build:

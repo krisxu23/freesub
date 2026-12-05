@@ -204,6 +204,12 @@ def run_test():
     else:
         print("  ✅ 批量探测配置结构正确 (2 inbounds / 2 rules)")
 
+    sample_name = mv.make_node_name({"country": "US", "net_type": "datacenter", "confidence": 90, "fraud_score": 0}, 1)
+    if "xiaohe" in sample_name or not sample_name.endswith("01"):
+        FAIL.append(f"[NAMING] make_node_name 格式异常: {sample_name}")
+    else:
+        print(f"  ✅ 节点命名无后缀: {sample_name}")
+
     print()
     print("=" * 70)
     if FAIL:

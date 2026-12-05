@@ -125,7 +125,7 @@ BATCH_PROBES_SIZE   = 8             # 单个 sing-box 进程承载的并发探�
 MAX_WORKERS_FETCH   = 8
 MAX_WORKERS_CLASSIFY = 32
 IP_INTEL_CACHE_TTL  = 86400         # IP 情报本地缓存有效期 (秒)
-TOTAL_TIME_BUDGET_SEC = int(os.environ.get("FREESUB_TIME_BUDGET_SEC", str(5 * 3600)))  # 全局 5h 软预算
+TOTAL_TIME_BUDGET_SEC = int(os.environ.get("FREESUB_TIME_BUDGET_SEC", str(45 * 60)))  # 全局 45 分钟软预算 (适配 1h 高频调度)
 
 # ip-api.com 免费批量: 15 req/min, 每 req ≤100 IP (仅 HTTP)
 IP_API_BATCH_URL = "http://ip-api.com/batch?fields=status,countryCode,isp,org,as,asname,reverse,mobile,proxy,hosting,query"
@@ -1658,7 +1658,7 @@ def run_liveness_test(candidates: list, deadline_ts: float = None) -> list:
             if not budget_hit:
                 budget_hit = _submit_more()
                 if budget_hit:
-                    print(f"[*] 已达 5 小时时间预算上限，停止派发新批次 (已完成 {done_count}/{len(candidates)})，等待在跑批次收尾...")
+                    print(f"[*] 已达 {TOTAL_TIME_BUDGET_SEC // 60} 分钟时间预算上限，停止派发新批次 (已完成 {done_count}/{len(candidates)})，等待在跑批次收尾...")
 
     alive = [r for r in results if r["alive"] and not r["is_stalled"]]
     mitm = sum(1 for r in results if r["mitm_risk"])
@@ -2570,7 +2570,7 @@ def make_node_name(item, idx, force_residential=False):
     # Scamalytics 风控分: 高风险节点名内标注 (R分数), 低危不标 (保持简洁)
     fraud = item.get("fraud_score", -1)
     risk_tag = f" R{fraud}" if 0 <= fraud < 75 and fraud >= 40 else (" ⚠R" if fraud >= 75 else "")
-    return f"{flag} {cname} {idx:02d}{tag}{risk_tag} - xiaohe"
+    return f"{flag} {cname} {idx:02d}{tag}{risk_tag}"
 
 
 def export_all(unique_nodes, residential, non_residential):
@@ -2725,24 +2725,70 @@ def update_readme(total_count, res_count):
                     if cnt > 0:
                         store[fn[:-4]] = cnt
 
-    def table_rows(counts, sub):
-        rows = []
-        for cc in sorted(counts, key=lambda x: counts[x], reverse=True):
-            flag = get_country_flag(cc)
-            name = COUNTRY_NAMES.get(cc, cc)
-            cnt = counts[cc]
-            v2 = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/{cc}.txt) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/{cc}.txt)"
-            cl = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/clash-{cc}.yaml) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/clash-{cc}.yaml)"
-            sb = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/singbox-{cc}.json) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/singbox-{cc}.json)"
-            rows.append(f"| {flag} {name} | {cnt} | {v2} | {cl} | {sb} |")
-        return "\n".join(rows) if rows else "| 暂无可用节点 | 0 | - | - | - |"
+    POPULAR_COUNTRIES = ["HK", "TW", "JP", "SG", "KR", "US", "GB", "DE"]
+    POPULAR_RANK = {cc: i for i, cc in enumerate(POPULAR_COUNTRIES)}
 
-    res_table = table_rows(res_counts, "residential-by-country")
-    normal_table = table_rows(normal_counts, "by-country")
+    ASIA_PACIFIC = {
+        "HK", "TW", "JP", "SG", "KR", "MY", "TH", "VN", "PH", "ID",
+        "IN", "AU", "NZ", "KZ", "UZ", "PK", "BD", "LK", "NP", "MM",
+        "KH", "LA", "CN", "MN",
+    }
+    EUROPE = {
+        "DE", "GB", "FR", "NL", "CH", "IT", "ES", "PT", "SE", "NO",
+        "FI", "DK", "AT", "BE", "IE", "PL", "CZ", "RO", "HU", "GR",
+        "EE", "LV", "LT", "BG", "RS", "HR", "SK", "SI", "IS", "LU",
+        "MT", "CY", "UA", "MD", "BY", "RU", "GE", "AM", "AZ",
+    }
+    AMERICAS = {"US", "CA", "MX", "BR", "AR", "CL", "CO", "PE"}
+    MEA = {"AE", "SA", "QA", "IL", "TR", "ZA", "EG", "KE", "NG", "SC"}
+
+    def row_for(cc, sub):
+        flag = get_country_flag(cc)
+        name = COUNTRY_NAMES.get(cc, cc)
+        cnt = res_counts[cc] if sub == "residential-by-country" else normal_counts[cc]
+        v2 = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/{cc}.txt) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/{cc}.txt)"
+        cl = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/clash-{cc}.yaml) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/clash-{cc}.yaml)"
+        sb = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/singbox-{cc}.json) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/singbox-{cc}.json)"
+        return f"| {flag} {name} | {cnt} | {v2} | {cl} | {sb} |"
+
+    def render_table(codes, sub):
+        if not codes:
+            return "| 暂无可用节点 | 0 | - | - | - |"
+        header = "| 地区/国家 | 节点数 | V2RayN 专属订阅 | Clash 专属订阅 | sing-box 专属订阅 |\n| :--- | :---: | :---: | :---: | :---: |"
+        return header + "\n" + "\n".join(row_for(cc, sub) for cc in codes)
+
+    res_codes = sorted(
+        res_counts.keys(),
+        key=lambda cc: (POPULAR_RANK.get(cc, 999), -res_counts[cc]),
+    )
+    res_table = "\n".join(row_for(cc, "residential-by-country") for cc in res_codes) if res_codes else "| 暂无可用节点 | 0 | - | - | - |"
+
+    popular_codes = [cc for cc in POPULAR_COUNTRIES if cc in normal_counts]
+    ap_codes = sorted([cc for cc in normal_counts if cc in ASIA_PACIFIC], key=lambda x: -normal_counts[x])
+    eu_codes = sorted([cc for cc in normal_counts if cc in EUROPE], key=lambda x: -normal_counts[x])
+    am_codes = sorted([cc for cc in normal_counts if cc in AMERICAS], key=lambda x: -normal_counts[x])
+    mea_codes = sorted([cc for cc in normal_counts if cc in MEA], key=lambda x: -normal_counts[x])
+    known_all = ASIA_PACIFIC | EUROPE | AMERICAS | MEA
+    other_codes = sorted([cc for cc in normal_counts if cc not in known_all], key=lambda x: (0 if x != "OTHER" else 1, -normal_counts[x]))
+
+    sections = []
+    if popular_codes:
+        sections.append("### ⭐ 常用热门地区\n\n" + render_table(popular_codes, "by-country"))
+    if ap_codes:
+        sections.append("### 🌏 亚洲与大洋洲 (Asia-Pacific)\n\n" + render_table(ap_codes, "by-country"))
+    if eu_codes:
+        sections.append("### 🇪🇺 欧洲地区 (Europe)\n\n" + render_table(eu_codes, "by-country"))
+    if am_codes:
+        sections.append("### 🌎 美洲地区 (Americas)\n\n" + render_table(am_codes, "by-country"))
+    if mea_codes:
+        sections.append("### 🌍 中东与非洲 (Middle East & Africa)\n\n" + render_table(mea_codes, "by-country"))
+    if other_codes:
+        sections.append("### 🌐 其他地区 (Other)\n\n" + render_table(other_codes, "by-country"))
+    normal_sections = "\n\n".join(sections) if sections else render_table([], "by-country")
 
     readme = f"""# 🚀 免费节点自动测活订阅池 (含真实家宽/住宅IP甄选)
 
-> 👤 **定制规范命名**: 所有订阅节点均重命名为 `国旗 地区 序号 (家宽) - xiaohe`
+> 👤 **定制规范命名**: 所有订阅节点均重命名为 `国旗 地区 序号 (家宽)`
 > ⚡ **真实可用保障**: 所有节点由 `sing-box {SINGBOX_VERSION}` 内核建立实际代理隧道, 完成真实 HTTPS 双向传输握手 + 出口 IP 穿透验证 + Cloudflare 限速下载断流检测 + TLS 证书校验 (MITM 劫持识别) + UDP/DNS 连通性探测, 拒绝虚假通畅、断流节点与高危劫持节点。
 > 🛡️ **全协议支持**: VLESS (Reality/Vision) · VMESS · Trojan · Shadowsocks · Hysteria2 · TUIC · AnyTLS
 
@@ -2770,9 +2816,7 @@ def update_readme(total_count, res_count):
 
 ## 🗺️ 按照国家分类节点订阅 (非家宽/数据中心节点)
 
-| 地区/国家 | 节点数 | V2RayN 专属订阅 | Clash 专属订阅 | sing-box 专属订阅 |
-| :--- | :---: | :---: | :---: | :---: |
-{normal_table}
+{normal_sections}
 
 ---
 
@@ -2920,13 +2964,40 @@ def main():
         print("[!] 无可测节点 (订阅源全部失效?) — 保留上次 output, 不覆盖订阅文件")
         return
 
-    # 2.6 ★ 按多源重复热度降序排列，确保时间预算内优先测活高频收录节点
-    candidates.sort(key=lambda it: len(DEDUP_MAP.get(key_by_raw.get(it[0]), ())), reverse=True)
+    # 2.6 ★ 上一轮活池优先 + 多源热度优先 + 其余节点按 UTC 小时轮转切片
+    prev_alive_keys = set()
+    prev_v2 = os.path.join(OUTPUT_DIR, "v2ray.txt")
+    if os.path.exists(prev_v2):
+        try:
+            with open(prev_v2, "r", encoding="utf-8") as f:
+                for u in extract_nodes_from_text(f.read()):
+                    p = parse_node_uri(u)
+                    if p:
+                        ob, srv, pt, pr = p
+                        prev_alive_keys.add(((srv or "").lower(), pt, pr, cred_fingerprint(ob, pr)))
+        except Exception:
+            pass
+
+    tier_live, tier_hot, tier_rest = [], [], []
+    for it in candidates:
+        k = key_by_raw.get(it[0])
+        if k in prev_alive_keys:
+            tier_live.append(it)
+        elif len(DEDUP_MAP.get(k, ())) >= 2:
+            tier_hot.append(it)
+        else:
+            tier_rest.append(it)
+    tier_hot.sort(key=lambda it: len(DEDUP_MAP.get(key_by_raw.get(it[0]), ())), reverse=True)
+    if len(tier_rest) > 1:
+        shift = (datetime.now(timezone.utc).hour * 5000) % len(tier_rest)
+        tier_rest = tier_rest[shift:] + tier_rest[:shift]
+    candidates = tier_live + tier_hot + tier_rest
+    print(f"[*] 探测队列编排: 上轮活池 {len(tier_live)} → 多源热门 {len(tier_hot)} → 轮转增量 {len(tier_rest)}")
 
     # 3. 端口预检
     candidates = prefilter_candidates(candidates)
 
-    # 4. 真实测活 (只测去重后的代表节点，受 5 小时全局软预算保护)
+    # 4. 真实测活 (只测去重后的代表节点，受软时间预算保护)
     deadline_ts = t_start + TOTAL_TIME_BUDGET_SEC
     test_results = run_liveness_test(candidates, deadline_ts=deadline_ts)
 
