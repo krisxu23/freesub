@@ -83,18 +83,16 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01
-  server: cz-next.mediastvor.cc
+  server: 138.124.37.18
   port: 443
   udp: true
   type: vless
-  uuid: 99dd5942-758b-4cec-8880-65a4edfb2a11
+  uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
   tls: true
-  servername: cz-next.mediastvor.cc
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: r7Kp4mN9tQ2v
+  reality-opts:
+    public-key: mvftK1HPHzpwowTw8ElAwf-GEECYx38GCTq4ihhEmAY
+  servername: de-modx.nodexphere.net
+  client-fingerprint: chrome
 - name: 🇨🇿 捷克 (Czech) 02
   server: 109.238.94.140
   port: 8443
@@ -108,6 +106,14 @@ proxies:
     short-id: 05f4f85fdc6c1379
   servername: w-mebel.pro
   client-fingerprint: firefox
+- name: 🇨🇿 捷克 (Czech) 03
+  server: 89.105.219.106
+  port: 8443
+  udp: true
+  type: hysteria2
+  password: 2f0fccb6-4a86-4d9f-9e03-a2dfee6ed7f5
+  sni: speedtestmark.com
+  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -158,6 +164,7 @@ proxy-groups:
   proxies: &id002
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,6 +263,7 @@ proxy-groups:
   proxies:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -272,6 +280,7 @@ proxy-groups:
   proxies:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
 rule-providers:
   private:
     type: http

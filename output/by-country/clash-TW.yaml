@@ -83,6 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇼 中国台湾 (Taiwan) 01
+  server: 103.115.109.49
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https%3a%2f%2ft.me%2fwangcai2%f0%9f%87%a8%f0%9f%87%b3
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 02
   server: 103.246.219.152
   port: 443
   udp: true
@@ -90,21 +98,13 @@ proxies:
   password: YlijfGmWucFyK7CWFSvhzNw9
   sni: sky1.tw.fastline0927.com
   skip-cert-verify: false
-- name: 🇹🇼 中国台湾 (Taiwan) 02
-  server: 103.115.109.49
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%253a%252f%252ft.me%252fwangcai2
-  skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 03
   server: 160.187.100.109
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 'off'
+  sni: 127.0.0.1
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 04
   server: 103.246.219.152
@@ -125,17 +125,9 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: www.bing.com
+  sni: 'off'
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 06
-  server: sky1.tw.fastline0927.com
-  port: 443
-  udp: true
-  type: hysteria2
-  password: YlijfGmWucFyK7CWFSvhzNw9
-  sni: sky1.tw.fastline0927.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 07
   server: sky1.tw.fastline0927.com
   port: 443
   udp: true
@@ -148,6 +140,14 @@ proxies:
     short-id: 5524f861c3b5d537
   servername: www.apple.com
   client-fingerprint: chrome
+- name: 🇹🇼 中国台湾 (Taiwan) 07
+  server: sky1.tw.fastline0927.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: YlijfGmWucFyK7CWFSvhzNw9
+  sni: sky1.tw.fastline0927.com
+  skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 08
   server: 156.245.236.104
   port: 59317
