@@ -91,53 +91,59 @@ proxies:
   password: 9ej82EKe2gq7gLAM
 - name: 🇧🇬 保加利亚 (Bulgaria) 02
   server: 213.183.63.60
+  port: 9054
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: VcFuyXvND2yQWSFY
+- name: 🇧🇬 保加利亚 (Bulgaria) 03
+  server: 213.183.63.60
   port: 9028
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: 9eeJ2fwnZA5Fxgz8
-- name: 🇧🇬 保加利亚 (Bulgaria) 03
-  server: 213.183.63.60
-  port: 9049
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: PRBf4BS2HvJqtWxY
 - name: 🇧🇬 保加利亚 (Bulgaria) 04
-  server: 213.183.63.60
-  port: 9030
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: GeregetR8cvQHzYr
-- name: 🇧🇬 保加利亚 (Bulgaria) 05
   server: 213.183.63.60
   port: 9061
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: 4R3hUfZ2FHhDmNcP
-- name: 🇧🇬 保加利亚 (Bulgaria) 06
+- name: 🇧🇬 保加利亚 (Bulgaria) 05
   server: 213.183.63.60
-  port: 9054
+  port: 9064
   udp: true
   type: ss
   cipher: aes-256-cfb
-  password: VcFuyXvND2yQWSFY
-- name: 🇧🇬 保加利亚 (Bulgaria) 07
+  password: cp8pRSUAyLhTfVWH
+- name: 🇧🇬 保加利亚 (Bulgaria) 06
   server: 213.183.63.60
   port: 9066
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: 2KUaE2a8NWTvuCZ3
-- name: 🇧🇬 保加利亚 (Bulgaria) 08
+- name: 🇧🇬 保加利亚 (Bulgaria) 07
   server: 213.183.63.60
-  port: 9098
+  port: 9049
   udp: true
   type: ss
   cipher: aes-256-cfb
-  password: aLpQtfEZe445QyHk
+  password: PRBf4BS2HvJqtWxY
+- name: 🇧🇬 保加利亚 (Bulgaria) 08
+  server: 195.123.226.21
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6589c320-db68-43cd-a273-b46299bab355
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+    short-id: 77bb0d07bddbc832
+  servername: gateway.icloud.com
+  client-fingerprint: random
 - name: 🇧🇬 保加利亚 (Bulgaria) 09
   server: 170.168.43.28
   port: 443
@@ -152,17 +158,17 @@ proxies:
   servername: betmenvpn.store
   client-fingerprint: chrome
 - name: 🇧🇬 保加利亚 (Bulgaria) 10
-  server: 195.123.226.21
-  port: 443
+  server: 194.147.88.91
+  port: 20116
   udp: true
   type: vless
-  uuid: 6589c320-db68-43cd-a273-b46299bab355
+  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
-    short-id: 77bb0d07bddbc832
-  servername: gateway.icloud.com
+    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
+    short-id: c8ac2d3510a3907b
+  servername: betmenvpn.store
   client-fingerprint: chrome
 - name: 🇧🇬 保加利亚 (Bulgaria) 11
   server: assets2.plumstatic.com
@@ -176,19 +182,6 @@ proxies:
   network: ws
   ws-opts:
     path: /ws
-- name: 🇧🇬 保加利亚 (Bulgaria) 12
-  server: 194.147.88.91
-  port: 20116
-  udp: true
-  type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-    short-id: c8ac2d3510a3907b
-  servername: betmenvpn.store
-  client-fingerprint: ios
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -248,7 +241,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 09
   - 🇧🇬 保加利亚 (Bulgaria) 10
   - 🇧🇬 保加利亚 (Bulgaria) 11
-  - 🇧🇬 保加利亚 (Bulgaria) 12
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -356,7 +348,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 09
   - 🇧🇬 保加利亚 (Bulgaria) 10
   - 🇧🇬 保加利亚 (Bulgaria) 11
-  - 🇧🇬 保加利亚 (Bulgaria) 12
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -382,7 +373,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 09
   - 🇧🇬 保加利亚 (Bulgaria) 10
   - 🇧🇬 保加利亚 (Bulgaria) 11
-  - 🇧🇬 保加利亚 (Bulgaria) 12
 rule-providers:
   private:
     type: http

@@ -94,37 +94,24 @@ proxies:
     public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
-  client-fingerprint: chrome
+  client-fingerprint: random
 - name: 🇷🇴 罗马尼亚 (Romania) 02
-  server: 46.28.67.55
+  server: 185.156.44.99
   port: 443
   udp: true
-  type: vless
-  uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
-    short-id: d06d78e974491b6e
-  servername: www.cloudflare.com
-  client-fingerprint: random
+  type: hysteria2
+  password: gf1:gfhysteria2024
+  sni: css.rbxcdn.com
+  skip-cert-verify: true
 - name: 🇷🇴 罗马尼亚 (Romania) 03
   server: 185.156.44.99
   port: 443
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: vk.com
+  sni: google.com
   skip-cert-verify: true
 - name: 🇷🇴 罗马尼亚 (Romania) 04
-  server: 185.156.44.99
-  port: 443
-  udp: true
-  type: hysteria2
-  password: gf1:gfhysteria2024
-  sni: speedtest.tinkoff.ru
-  skip-cert-verify: true
-- name: 🇷🇴 罗马尼亚 (Romania) 05
   server: 82.152.132.211
   port: 8044
   udp: true
@@ -183,7 +170,6 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
   - 🇷🇴 罗马尼亚 (Romania) 04
-  - 🇷🇴 罗马尼亚 (Romania) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -284,7 +270,6 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
   - 🇷🇴 罗马尼亚 (Romania) 04
-  - 🇷🇴 罗马尼亚 (Romania) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -303,7 +288,6 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
   - 🇷🇴 罗马尼亚 (Romania) 04
-  - 🇷🇴 罗马尼亚 (Romania) 05
 rule-providers:
   private:
     type: http
