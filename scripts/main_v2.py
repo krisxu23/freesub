@@ -2779,37 +2779,510 @@ def export_all(unique_nodes, residential, non_residential):
     return len(all_links), len(res_links)
 
 
-def export_clash_yaml(clash_proxies, filepath):
+_REGION_DEFS = [
+    ("香港", "🇭🇰", "HongKong.svg", re.compile(r"🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong", re.I)),
+    ("日本", "🇯🇵", "Japan.svg", re.compile(r"🇯🇵|日本|东京|大阪|(?<![A-Za-z])JPN?(?![A-Za-z])|japan", re.I)),
+    ("美国", "🇺🇸", "America.svg", re.compile(r"🇺🇸|美国|纽约|洛杉矶|(?<![A-Za-z])USA?(?![A-Za-z])|united\s*states|america", re.I)),
+    ("新加坡", "🇸🇬", "Singapore.svg", re.compile(r"🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore", re.I)),
+    ("台湾", "🇹🇼", "Taiwan.svg", re.compile(r"🇹🇼|台湾|台北|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan", re.I)),
+]
+_HOME_REGION_RE = re.compile(r"家宽|住宅|原生\s*IP|家庭宽带|\bISP\b|\bRES\b|residential", re.I)
+
+
+def _group_names_by_region(names: list) -> tuple:
+    """按 MyClash 规则把节点名归类到香港/日本/美国/新加坡/台湾/家宽节点/其他节点"""
+    buckets = {r[0]: [] for r in _REGION_DEFS}
+    home_names = []
+    other_names = []
+    for n in names:
+        matched_region = False
+        for rname, _, _, rx in _REGION_DEFS:
+            if rx.search(n):
+                buckets[rname].append(n)
+                matched_region = True
+        if _HOME_REGION_RE.search(n):
+            home_names.append(n)
+        if not matched_region:
+            other_names.append(n)
+    return buckets, home_names, other_names
+
+
+def build_clash_config(clash_proxies: list) -> dict:
+    """按 AIsouler/MyClash 精简版 Script.js 规范生成完整 Mihomo (Clash.Meta) 配置"""
     names = [p["name"] for p in clash_proxies]
-    config = {
-        "port": 7890,
-        "socks-port": 7891,
+    all_names = names if names else ["DIRECT"]
+    buckets, home_names, other_names = _group_names_by_region(names)
+
+    icon_base = "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/"
+    rule_base = "https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/"
+
+    direct_proxies = [
+        {"name": "🇨🇳 直连 | 双栈", "type": "direct"},
+        {"name": "🇨🇳 直连 | IPv4优先", "type": "direct", "ip-version": "ipv4-prefer"},
+        {"name": "🇨🇳 直连 | IPv6优先", "type": "direct", "ip-version": "ipv6-prefer"},
+    ]
+    direct_names = [p["name"] for p in direct_proxies]
+
+    group_base = {
+        "timeout": 5000,
+        "url": "https://www.apple.com/library/test/success.html",
+        "max-failed-times": 3,
+        "empty-fallback": "REJECT",
+    }
+    url_test_base = {
+        **group_base,
+        "type": "url-test",
+        "interval": 600,
+        "lazy": True,
+        "tolerance": 50,
+        "exclude-type": "DIRECT",
+        "icon": f"{icon_base}Auto.svg",
+        "hidden": True,
+    }
+
+    region_groups = []
+    region_select_names = []
+
+    def _add_region(rname, icon_file, r_nodes):
+        if not r_nodes:
+            return
+        auto_name = f"{rname}-自动选择"
+        region_select_names.append(rname)
+        region_groups.append({
+            **group_base, "type": "select", "name": rname,
+            "icon": f"{icon_base}{icon_file}", "proxies": r_nodes + [auto_name],
+        })
+        region_groups.append({
+            **url_test_base, "name": auto_name, "proxies": r_nodes,
+        })
+
+    for rname, _, icon_file, _ in _REGION_DEFS:
+        _add_region(rname, icon_file, buckets[rname])
+    _add_region("家宽节点", "Home.svg", home_names)
+    _add_region("其他节点", "WorldMap.svg", other_names)
+
+    base_group_names = ["手动选择", "自动选择"]
+    svc_candidates = ["默认代理"] + base_group_names + region_select_names
+    ai_default = "美国" if "美国" in region_select_names else "默认代理"
+
+    functional_groups = [
+        {**group_base, "type": "select", "name": "默认代理", "icon": f"{icon_base}Proxy.svg",
+         "proxies": region_select_names + base_group_names},
+        {**group_base, "type": "select", "name": "手动选择", "icon": f"{icon_base}Static.svg",
+         "proxies": all_names},
+        {**url_test_base, "name": "自动选择", "proxies": all_names, "hidden": True},
+        {**group_base, "type": "select", "name": "Google", "icon": f"{icon_base}Google.svg",
+         "proxies": svc_candidates},
+        {**group_base, "type": "select", "name": "AI", "icon": f"{icon_base}OpenAI.svg",
+         "proxies": svc_candidates, "default-selected": ai_default},
+        {**group_base, "type": "select", "name": "Telegram", "icon": f"{icon_base}Telegram.svg",
+         "proxies": svc_candidates},
+        {**group_base, "type": "select", "name": "Steam", "icon": f"{icon_base}Steam.svg",
+         "proxies": svc_candidates + ["直连"]},
+        {**group_base, "type": "select", "name": "AdBlock", "icon": f"{icon_base}AdBlock.svg",
+         "proxies": ["REJECT", "REJECT-DROP", "PASS"]},
+        {**group_base, "type": "select", "name": "漏网之鱼", "icon": f"{icon_base}Stack.svg",
+         "proxies": ["默认代理", "直连"] + region_select_names},
+    ]
+    direct_group = {
+        **group_base, "type": "select", "name": "直连",
+        "icon": f"{icon_base}China.svg", "proxies": direct_names,
+    }
+    global_group = {
+        **group_base, "type": "select", "name": "GLOBAL", "icon": f"{icon_base}Global.svg",
+        "proxies": [g["name"] for g in functional_groups] + [direct_group["name"]] + [g["name"] for g in region_groups],
+    }
+
+    def _rp_domain(subpath):
+        return {"type": "http", "format": "mrs", "interval": 86400, "behavior": "domain",
+                "url": f"{rule_base}{subpath}", "path": f"./ruleset/{os.path.basename(subpath)}",
+                "path-in-bundle": f"geo/{subpath}"}
+
+    def _rp_ip(subpath):
+        return {"type": "http", "format": "mrs", "interval": 86400, "behavior": "ipcidr",
+                "url": f"{rule_base}{subpath}", "path": f"./ruleset/{os.path.basename(subpath)}",
+                "path-in-bundle": f"geo/{subpath}"}
+
+    rule_providers = {
+        "private": _rp_domain("geosite/private.mrs"),
+        "private_ip": _rp_ip("geoip/private.mrs"),
+        "games_cn": _rp_domain("geosite/category-games@cn.mrs"),
+        "games_download_cn": _rp_domain("geosite/category-game-platforms-download@cn.mrs"),
+        "synology": _rp_domain("geosite/synology.mrs"),
+        "nvidia_cn": _rp_domain("geosite/nvidia@cn.mrs"),
+        "apple_cn": _rp_domain("geosite/apple@cn.mrs"),
+        "microsoft_cn": _rp_domain("geosite/microsoft@cn.mrs"),
+        "geolocation-cn": _rp_domain("geosite/geolocation-cn.mrs"),
+        "cn_ip": _rp_ip("geoip/cn.mrs"),
+        "geolocation-!cn": _rp_domain("geosite/geolocation-!cn.mrs"),
+        "fakeip_filter": _rp_domain("geosite/fakeip-filter.mrs"),
+        "cn": _rp_domain("geosite/cn.mrs"),
+        "douyin": _rp_domain("geosite/douyin.mrs"),
+        "google": _rp_domain("geosite/google.mrs"),
+        "google_ip": _rp_ip("geoip/google.mrs"),
+        "ai": _rp_domain("geosite/category-ai-!cn.mrs"),
+        "telegram": _rp_domain("geosite/telegram.mrs"),
+        "telegram_ip": _rp_ip("geoip/telegram.mrs"),
+        "steam": _rp_domain("geosite/steam.mrs"),
+        "steam_ip": _rp_ip("geoip/steam.mrs"),
+        "category-ads": _rp_domain("geosite/category-ads.mrs"),
+    }
+
+    china_dns = ["223.5.5.5#DIRECT", "119.29.29.29#DIRECT"]
+    foreign_dns = ["1.1.1.1#默认代理", "https://dns.google/dns-query#默认代理"]
+    default_dns = ["114.114.114.114#DIRECT", "tls://223.5.5.5#DIRECT", "https://1.12.12.12/dns-query#DIRECT"]
+    proxy_server_dns = ["114.114.114.114#DIRECT", "tls://223.5.5.5#DIRECT", "https://doh.pub/dns-query#DIRECT"]
+
+    return {
+        "mixed-port": 7890,
         "allow-lan": True,
+        "ipv6": True,
         "mode": "rule",
         "log-level": "info",
-        "proxies": clash_proxies,
-        "proxy-groups": [
-            {"name": "PROXIES", "type": "select", "proxies": ["AUTO"] + names},
-            {"name": "AUTO", "type": "url-test", "url": "https://www.gstatic.com/generate_204",
-             "interval": 300, "proxies": names},
+        "bind-address": "*",
+        "unified-delay": True,
+        "tcp-concurrent": True,
+        "keep-alive-interval": 60,
+        "find-process-mode": "strict",
+        "external-controller": "127.0.0.1:9090",
+        "external-ui": "ui",
+        "external-ui-url": "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip",
+        "profile": {"store-selected": True, "store-fake-ip": True},
+        "ntp": {"enable": True, "write-to-system": False, "server": "ntp.aliyun.com", "port": 123, "interval": 360},
+        "tun": {
+            "enable": True, "stack": "mixed", "auto-route": True, "strict-route": True,
+            "auto-redirect": True, "auto-detect-interface": True,
+            "dns-hijack": ["any:53", "tcp://any:53"],
+        },
+        "dns": {
+            "enable": True, "ipv6": True, "use-hosts": True, "cache-algorithm": "arc",
+            "use-system-hosts": True, "enhanced-mode": "fake-ip",
+            "fake-ip-range": "198.18.0.1/15", "fake-ip-range6": "2001:2::1/48",
+            "fake-ip-filter": ["rule-set:private", "rule-set:fakeip_filter", "rule-set:cn"],
+            "default-nameserver": default_dns,
+            "proxy-server-nameserver": proxy_server_dns,
+            "nameserver": foreign_dns,
+            "nameserver-policy": {
+                "*": "system",
+                "rule-set:private": "system",
+                "rule-set:douyin": ["180.184.1.1#DIRECT", "180.184.2.2#DIRECT"],
+                "rule-set:cn": china_dns,
+            },
+            "direct-nameserver": china_dns,
+            "direct-nameserver-follow-policy": True,
+        },
+        "hosts": {
+            "doh.pub": ["1.12.12.12", "120.53.53.53"],
+            "dns.google": ["8.8.8.8", "8.8.4.4"],
+            "services.googleapis.cn": "services.googleapis.com",
+            "+.mcdn.bilivideo.com": ["0.0.0.0"],
+            "+.mcdn.bilivideo.cn": ["0.0.0.0"],
+            "+.edge.mountaintoys.cn": ["0.0.0.0"],
+            "+.h2.smtcdns.net": ["0.0.0.0"],
+        },
+        "proxies": clash_proxies + direct_proxies,
+        "proxy-groups": [global_group] + functional_groups + [direct_group] + region_groups,
+        "rule-providers": rule_providers,
+        "rules": [
+            "RULE-SET,category-ads,AdBlock",
+            "RULE-SET,private,DIRECT",
+            "RULE-SET,private_ip,DIRECT,no-resolve",
+            "RULE-SET,geolocation-cn,直连",
+            "RULE-SET,games_cn,直连",
+            "RULE-SET,games_download_cn,直连",
+            "RULE-SET,synology,直连",
+            "RULE-SET,nvidia_cn,直连",
+            "RULE-SET,apple_cn,直连",
+            "RULE-SET,microsoft_cn,直连",
+            "DOMAIN,fsend.cn,直连",
+            "DOMAIN,international-gfe.download.nvidia.com,直连",
+            "DOMAIN-SUFFIX,ctaiot.com,直连",
+            "RULE-SET,ai,AI",
+            "DOMAIN,cdn.usefathom.com,AI",
+            "DOMAIN-SUFFIX,intercom.io,AI",
+            "DOMAIN-SUFFIX,intercomcdn.com,AI",
+            "RULE-SET,google,Google",
+            "RULE-SET,telegram,Telegram",
+            "RULE-SET,steam,Steam",
+            "RULE-SET,geolocation-!cn,默认代理",
+            "RULE-SET,cn_ip,直连",
+            "RULE-SET,private_ip,DIRECT",
+            "RULE-SET,google_ip,Google",
+            "RULE-SET,telegram_ip,Telegram",
+            "RULE-SET,steam_ip,Steam",
+            "MATCH,漏网之鱼",
         ],
-        "rules": ["MATCH,PROXIES"],
     }
+
+
+def export_clash_yaml(clash_proxies, filepath):
+    config = build_clash_config(clash_proxies)
     with open(filepath, "w", encoding="utf-8") as f:
         yaml.dump(config, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
 
-def export_singbox_json(sb_nodes, filepath):
+def build_singbox_config(sb_nodes: list) -> dict:
+    """结合 AIsouler/MyClash 策略组与 yeqiu233/config_template 生成 sing-box 1.14 综合配置"""
     names = [n["tag"] for n in sb_nodes]
-    outbounds = sb_nodes + [
-        {"type": "selector", "tag": "select", "outbounds": ["auto"] + names},
-        {"type": "urltest", "tag": "auto", "outbounds": names,
-         "url": "https://www.gstatic.com/generate_204"},
-        {"type": "direct", "tag": "direct"},
-        {"type": "block", "tag": "block"},
+    all_names = names if names else ["🎯 全球直连"]
+    buckets, home_names, other_names = _group_names_by_region(names)
+
+    region_outbounds = []
+    region_select_tags = []
+
+    def _add_sb_region(rname, flag, r_nodes):
+        if not r_nodes:
+            return
+        sel_tag = f"{flag} {rname}"
+        auto_tag = f"{flag} {rname}-自动选择"
+        region_select_tags.append(sel_tag)
+        region_outbounds.append({
+            "type": "selector",
+            "tag": sel_tag,
+            "outbounds": r_nodes + [auto_tag],
+        })
+        region_outbounds.append({
+            "type": "urltest",
+            "tag": auto_tag,
+            "outbounds": r_nodes,
+            "url": "https://www.gstatic.com/generate_204",
+            "interval": "10m",
+            "tolerance": 50,
+        })
+
+    for rname, flag, _, _ in _REGION_DEFS:
+        _add_sb_region(rname, flag, buckets[rname])
+    _add_sb_region("家宽节点", "🏠", home_names)
+    _add_sb_region("其他节点", "🌐", other_names)
+
+    svc_candidates = ["🚀 默认代理", "👆 手动选择", "♻️ 自动选择"] + region_select_tags
+    ai_default = "🇺🇸 美国" if "🇺🇸 美国" in region_select_tags else "🚀 默认代理"
+
+    core_outbounds = [
+        {
+            "type": "selector",
+            "tag": "🚀 默认代理",
+            "outbounds": region_select_tags + ["♻️ 自动选择", "👆 手动选择"],
+        },
+        {
+            "type": "urltest",
+            "tag": "♻️ 自动选择",
+            "outbounds": all_names,
+            "url": "https://www.gstatic.com/generate_204",
+            "interval": "10m",
+            "tolerance": 50,
+        },
+        {
+            "type": "selector",
+            "tag": "👆 手动选择",
+            "outbounds": all_names,
+        },
+        {
+            "type": "selector",
+            "tag": "🤖 AI",
+            "outbounds": svc_candidates,
+            "default": ai_default,
+        },
+        {
+            "type": "selector",
+            "tag": "🍀 Google",
+            "outbounds": svc_candidates,
+        },
+        {
+            "type": "selector",
+            "tag": "📲 Telegram",
+            "outbounds": svc_candidates,
+        },
+        {
+            "type": "selector",
+            "tag": "🎮 Steam",
+            "outbounds": svc_candidates + ["🎯 全球直连"],
+        },
+        {
+            "type": "selector",
+            "tag": "🐟 漏网之鱼",
+            "outbounds": ["🚀 默认代理", "🎯 全球直连"] + region_select_tags,
+        },
+        {
+            "type": "direct",
+            "tag": "🎯 全球直连",
+        },
     ]
-    config = {"log": {"level": "warn"},
-              "outbounds": outbounds}
+
+    srs_base = "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/"
+
+    def _srs(tag, subpath):
+        return {
+            "tag": tag,
+            "type": "remote",
+            "format": "binary",
+            "url": f"{srs_base}{subpath}",
+            "http_client": "http_direct",
+            "update_interval": "1d",
+        }
+
+    proxy_geosites = [
+        "geosite-chat", "geosite-google", "geosite-telegram",
+        "geosite-steam", "geosite-geolocation-!cn",
+    ]
+
+    return {
+        "log": {"disabled": False, "level": "info", "timestamp": True},
+        "dns": {
+            "servers": [
+                {
+                    "type": "https",
+                    "tag": "dns_direct",
+                    "server": "223.5.5.5",
+                    "tls": {"server_name": "dns.alidns.com"},
+                },
+                {
+                    "type": "https",
+                    "tag": "dns_proxy",
+                    "server": "8.8.8.8",
+                    "tls": {"server_name": "dns.google"},
+                    "detour": "🚀 默认代理",
+                },
+                {"type": "local", "tag": "dns_local"},
+                {
+                    "type": "fakeip",
+                    "tag": "fakeip",
+                    "inet4_range": "198.18.0.0/15",
+                    "inet6_range": "2001:2::/48",
+                },
+            ],
+            "rules": [
+                {"action": "route-options", "remove_client_subnet": True},
+                {"rule_set": ["geosite-private"], "disable_optimistic_cache": True, "action": "route", "server": "dns_local"},
+                {"domain_suffix": ["lan", "home.arpa", "local"], "disable_optimistic_cache": True, "action": "route", "server": "dns_local"},
+                {"clash_mode": "direct", "action": "route", "server": "dns_direct"},
+                {"clash_mode": "global", "rule_set": ["fakeipfilter-!cn"], "action": "route", "server": "dns_proxy"},
+                {"clash_mode": "global", "query_type": ["A", "AAAA"], "rewrite_ttl": 60, "action": "route", "server": "fakeip"},
+                {"clash_mode": "global", "query_type": ["HTTPS", "SVCB"], "action": "predefined", "rcode": "NOERROR"},
+                {"rule_set": ["cn-app-direct"], "action": "route", "server": "dns_direct"},
+                {"rule_set": ["fakeipfilter-!cn"], "action": "route", "server": "dns_proxy"},
+                {"rule_set": proxy_geosites, "query_type": ["A", "AAAA"], "rewrite_ttl": 60, "action": "route", "server": "fakeip"},
+                {"rule_set": proxy_geosites, "query_type": ["HTTPS", "SVCB"], "action": "predefined", "rcode": "NOERROR"},
+                {"rule_set": proxy_geosites, "action": "route", "server": "dns_proxy"},
+                {"rule_set": ["geosite-cn"], "action": "route", "server": "dns_direct"},
+            ],
+            "final": "dns_proxy",
+            "strategy": "prefer_ipv4",
+            "cache_capacity": 8192,
+            "timeout": "5s",
+            "reverse_mapping": True,
+        },
+        "http_clients": [
+            {"tag": "http_direct", "version": 2, "domain_resolver": "dns_direct"},
+            {"tag": "http_proxy", "version": 2, "detour": "🚀 默认代理"},
+        ],
+        "inbounds": [
+            {
+                "tag": "tun-in",
+                "type": "tun",
+                "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
+                "mtu": 1500,
+                "auto_route": True,
+                "strict_route": True,
+                "stack": "mixed",
+            },
+            {
+                "tag": "mixed-in",
+                "type": "mixed",
+                "listen": "127.0.0.1",
+                "listen_port": 7890,
+            },
+        ],
+        "outbounds": core_outbounds + region_outbounds + sb_nodes,
+        "route": {
+            "auto_detect_interface": True,
+            "default_domain_resolver": {"server": "dns_direct", "strategy": "ipv4_only"},
+            "default_http_client": "http_direct",
+            "rules": [
+                {"action": "sniff"},
+                {"protocol": "dns", "action": "hijack-dns"},
+                {"rule_set": ["geosite-private"], "action": "route", "outbound": "🎯 全球直连"},
+                {
+                    "ip_cidr": [
+                        "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
+                        "127.0.0.0/8", "169.254.0.0/16", "fc00::/7", "fe80::/10", "::1/128",
+                    ],
+                    "action": "route",
+                    "outbound": "🎯 全球直连",
+                },
+                {"clash_mode": "direct", "action": "route", "outbound": "🎯 全球直连"},
+                {"clash_mode": "global", "action": "route", "outbound": "🚀 默认代理"},
+                {"rule_set": ["geosite-ads"], "action": "reject"},
+                {"rule_set": ["cn-app-direct"], "action": "route", "outbound": "🎯 全球直连"},
+                {"rule_set": ["geosite-chat"], "action": "route", "outbound": "🤖 AI"},
+                {"rule_set": ["geosite-google", "geoip-google"], "action": "route", "outbound": "🍀 Google"},
+                {"rule_set": ["geosite-telegram", "geoip-telegram"], "action": "route", "outbound": "📲 Telegram"},
+                {"rule_set": ["geosite-steam"], "action": "route", "outbound": "🎮 Steam"},
+                {"rule_set": ["geosite-geolocation-!cn"], "action": "route", "outbound": "🚀 默认代理"},
+                {"rule_set": ["geosite-cn", "geoip-cn"], "action": "route", "outbound": "🎯 全球直连"},
+                {"inbound": ["tun-in", "mixed-in"], "action": "resolve", "strategy": "prefer_ipv4"},
+                {"rule_set": ["geoip-cn"], "action": "route", "outbound": "🎯 全球直连"},
+            ],
+            "rule_set": [
+                _srs("geosite-ads", "geosite/category-ads-all.srs"),
+                _srs("geosite-private", "geosite/private.srs"),
+                _srs("geosite-chat", "geosite/category-ai-!cn.srs"),
+                _srs("geosite-google", "geosite/google.srs"),
+                _srs("geoip-google", "geoip/google.srs"),
+                _srs("geosite-telegram", "geosite/telegram.srs"),
+                _srs("geoip-telegram", "geoip/telegram.srs"),
+                _srs("geosite-steam", "geosite/steam.srs"),
+                _srs("geosite-geolocation-!cn", "geosite/geolocation-!cn.srs"),
+                _srs("geosite-cn", "geosite/cn.srs"),
+                _srs("geoip-cn", "geoip/cn.srs"),
+                {
+                    "type": "inline",
+                    "tag": "cn-app-direct",
+                    "rules": [{
+                        "domain_suffix": [
+                            "qq.com", "weixin.qq.com", "wechat.com", "tencent.com",
+                            "alipay.com", "taobao.com", "tmall.com", "jd.com",
+                            "bilibili.com", "bilivideo.com", "douyin.com", "bytedance.com",
+                            "baidu.com", "zhihu.com", "wps.cn", "feishu.cn", "dingtalk.com",
+                        ],
+                    }],
+                },
+                {
+                    "type": "inline",
+                    "tag": "fakeipfilter-!cn",
+                    "rules": [{
+                        "domain": [
+                            "stun.l.google.com", "stun.cloudflare.com",
+                            "time.google.com", "time.cloudflare.com", "time.windows.com",
+                            "connectivitycheck.gstatic.com", "connectivitycheck.android.com",
+                            "www.msftconnecttest.com", "dns.msftncsi.com",
+                        ],
+                        "domain_suffix": ["pool.ntp.org", "msftconnecttest.com", "msftncsi.com"],
+                    }],
+                },
+            ],
+            "final": "🐟 漏网之鱼",
+        },
+        "experimental": {
+            "clash_api": {
+                "external_controller": "127.0.0.1:9095",
+                "external_ui": "zashboard",
+                "external_ui_download_url": "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
+                "external_ui_download_detour": "🚀 默认代理",
+                "default_mode": "rule",
+            },
+            "cache_file": {
+                "enabled": True,
+                "path": "cache.db",
+                "store_fakeip": True,
+                "store_dns": True,
+            },
+        },
+    }
+
+
+def export_singbox_json(sb_nodes, filepath):
+    config = build_singbox_config(sb_nodes)
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(config, f, indent=2, ensure_ascii=False)
 

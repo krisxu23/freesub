@@ -225,6 +225,57 @@ def run_test():
         else:
             print(f"  ✅ 家宽商宽降级 + 短词边界 + AI 命名正常: {ai_name}")
 
+    # Clash (MyClash) 导出回归: 动态地区分组 + 无美国时 AI 默认回退 + 规则集/DNS
+    clash_cfg = mv.build_clash_config([
+        {"name": "🇭🇰 中国香港 01", "type": "ss", "server": "1.1.1.1", "port": 443},
+        {"name": "🇯🇵 日本 01 (家宽·GPT)", "type": "vless", "server": "2.2.2.2", "port": 443},
+    ])
+    clash_groups = {g["name"]: g for g in clash_cfg.get("proxy-groups", [])}
+    ai_clash = clash_groups.get("AI", {}).get("proxies", [])
+    if (
+        "香港" not in clash_groups
+        or "日本" not in clash_groups
+        or "家宽节点" not in clash_groups
+        or "美国" in clash_groups
+        or "新加坡" in clash_groups
+        or "台湾" in clash_groups
+        or not ai_clash
+        or ai_clash[0] != "默认代理"
+        or "rule-providers" not in clash_cfg
+        or "dns" not in clash_cfg
+    ):
+        FAIL.append(f"[EXPORT-CLASH] Clash 配置生成异常: groups={list(clash_groups.keys())}, ai={ai_clash}")
+    else:
+        print(f"  ✅ Clash (MyClash) 动态分组与回退正常: {list(clash_groups.keys())}")
+
+    # sing-box 1.14 导出回归: 动态地区分组 + AI 默认优先美国 + 无悬空 tag 引用
+    sb_cfg = mv.build_singbox_config([
+        {"tag": "🇭🇰 中国香港 01", "type": "shadowsocks", "server": "1.1.1.1", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
+        {"tag": "🇺🇸 美国 01 (家宽)", "type": "direct"},
+    ])
+    sb_outbounds = {o["tag"]: o for o in sb_cfg.get("outbounds", [])}
+    sb_ai_group = sb_outbounds.get("🤖 AI", {})
+    sb_ai = sb_ai_group.get("outbounds", [])
+    dangling = []
+    for o in sb_cfg.get("outbounds", []):
+        if o.get("type") in ("selector", "urltest"):
+            for ref in o.get("outbounds", []):
+                if ref not in sb_outbounds:
+                    dangling.append((o.get("tag"), ref))
+    if (
+        "🇭🇰 香港" not in sb_outbounds
+        or "🇺🇸 美国" not in sb_outbounds
+        or "🏠 家宽节点" not in sb_outbounds
+        or not sb_ai
+        or sb_ai_group.get("default") != "🇺🇸 美国"
+        or dangling
+        or "http_clients" not in sb_cfg
+        or "dns" not in sb_cfg
+    ):
+        FAIL.append(f"[EXPORT-SB] sing-box 1.14 配置异常: dangling={dangling}, ai={sb_ai}")
+    else:
+        print(f"  ✅ sing-box 1.14 动态分组与引用完整性正常 (outbounds={len(sb_outbounds)})")
+
     print()
     print("=" * 70)
     if FAIL:
