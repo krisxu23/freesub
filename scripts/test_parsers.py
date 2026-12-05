@@ -210,6 +210,21 @@ def run_test():
     else:
         print(f"  ✅ 节点命名无后缀: {sample_name}")
 
+    # 家宽优化回归: 商宽降级 + 短词边界 + AI 标签 + 冲突 ASN 清理
+    biz_type, _ = mv.classify_network_type("211.72.35.1", None, 3462, "Chunghwa Telecom Static Business", None)
+    if biz_type != "datacenter":
+        FAIL.append(f"[RESIDENTIAL] 民用 ASN 下的商宽特征未降级: {biz_type}")
+    elif mv._match_name_pattern("custom-network", ["cust"]):
+        FAIL.append("[RESIDENTIAL] 短词边界失效: custom 误命中 cust")
+    elif 45899 in mv.DATACENTER_ASNS or 45899 in mv.RESIDENTIAL_ASNS:
+        FAIL.append("[RESIDENTIAL] 45899 冲突 ASN 未清理")
+    else:
+        ai_name = mv.make_node_name({"country": "JP", "net_type": "residential", "confidence": 85, "fraud_score": 0, "ai_tags": ["GPT", "Claude"]}, 1)
+        if "(家宽·GPT+Claude)" not in ai_name:
+            FAIL.append(f"[RESIDENTIAL] AI 解锁命名异常: {ai_name}")
+        else:
+            print(f"  ✅ 家宽商宽降级 + 短词边界 + AI 命名正常: {ai_name}")
+
     print()
     print("=" * 70)
     if FAIL:

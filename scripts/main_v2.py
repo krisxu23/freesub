@@ -192,7 +192,6 @@ DATACENTER_ASNS = {
     62240, 49304, 34665, 209242, 219337, 44477,
     200651, 202685, 210644, 205628, 51852, 204544, 397373, 140224,  # 小型 IDC
     54866,  # Parsebian/HydraTransit 类
-    45899,  # VNPT 云? 标记为 IDC
     # ★ 实测漏网: 收购家宽段/伪装 DSL rDNS 的云边网络 (ip-api proxy=true 案例补充)
     62610,  # Zenlayer (AS62610, rDNS 带 dsl.speakeasy.net 但 proxy=true)
     60205,  # 62610 关联段
@@ -258,9 +257,9 @@ RESIDENTIAL_ASNS = {
     3269, 30722, 12874, 12392, 12474, 3352, 12479, 12430,
     # Telecom Italia/Fastweb/Vodafone IT/Telefónica ES
     # 印度 / 越南 / 泰国 / 菲律宾 / 印尼
-    55836, 9829, 9498, 17813, 45899, 7552, 9675, 7568, 45773, 45543,
-    7590, 17457, 7552, 131293, 9336, 23969, 17816, 24099, 38251,
-    # 印尼 Telkomsel/Indosat/Smartfren; 越南 Viettel/FPT; 泰国 AIS/True
+    55836, 9829, 9498, 17813, 7552, 9675, 7568, 45773, 45543,
+    7590, 17457, 131293, 9336, 23969, 24099, 38251,
+    # 印尼 Telkomsel/Indosat/Smartfren; 越南 Viettel/FPT; 泰国 AIS/True (45899 VNPT 混用较多, 交由在线情报判定)
 }
 
 # rDNS / ISP 名称关键词 (大小写不敏感; 离线兜底)
@@ -1902,11 +1901,31 @@ def get_rdns(ip: str) -> str:
     return ""
 
 
+# 商宽/固定IP/机房特征词 (即使在民用 ASN 下出现也应降级, 防止商宽VPS混入家宽)
+BUSINESS_STATIC_PATTERNS = [
+    "static", "business", "corp", "enterprise", "office", "leased",
+    "dedicated", "vps", "server", "colo", "colocation", "hosting", "cloud",
+]
+
+
+def _match_name_pattern(text: str, patterns: list, word_boundary_short: bool = True) -> bool:
+    """对民用短词 (<=4 字符纯字母数字) 使用边界正则，避免如 cust->custom / ais->maison 误命中"""
+    if not text:
+        return False
+    for kw in patterns:
+        if word_boundary_short and len(kw) <= 4 and kw.isalnum():
+            if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", text):
+                return True
+        elif kw in text:
+            return True
+    return False
+
+
 def classify_network_type(ip: str, country: str, asn, org: str, ip_api_rec: dict = None) -> tuple:
     """
     返回 (net_type, confidence):
       net_type ∈ {datacenter, residential, mobile, cdn, unknown}
-    优先级: ip-api.com hosting/mobile 字段 > CDN 网段 > ASN 白/黑名单 > 名称关键词
+    优先级: CDN 网段 > ip-api hosting/proxy/mobile > ASN 黑白名单(配合商宽/rDNS复核) > 名称关键词
     """
     ip_str = str(ip)
     try:
@@ -1948,39 +1967,38 @@ def classify_network_type(ip: str, country: str, asn, org: str, ip_api_rec: dict
 
     if hosting_flag:
         return "datacenter", 90
-    # ★ proxy/VPN/Tor 出口标志 (ip-api) — 硬否决家宽/民用
-    # 实测 AS62610 Zenlayer (收购 speakeasy DSL legacy 段): hosting=false 但 proxy=true
-    # 此类"机房收购家宽段"是假家宽主要形态, rDNS 带 dsl/pppoe 也不能信
     if proxy_flag:
         return "datacenter", 88
     if mobile_flag:
         return "mobile", 85
 
-    # 3) ASN 白/黑名单
-    if asn_int:
-        if asn_int in DATACENTER_ASNS:
-            return "datacenter", 80
-        if asn_int in RESIDENTIAL_ASNS:
-            return "residential", 82
+    # 3) ASN 黑名单
+    if asn_int and asn_int in DATACENTER_ASNS:
+        return "datacenter", 80
+
+    # 3b) 民用 ASN 白名单: 不直接返回, 需复核 ISP 名称与 rDNS 是否含商宽/固定IP/机房特征
+    if asn_int and asn_int in RESIDENTIAL_ASNS:
+        if _match_name_pattern(org_lower, IDC_NAME_PATTERNS, False) or _match_name_pattern(org_lower, BUSINESS_STATIC_PATTERNS, False):
+            return "datacenter", 75
+        rdns = get_rdns(ip_str)
+        if rdns and (_match_name_pattern(rdns, IDC_NAME_PATTERNS, False) or _match_name_pattern(rdns, BUSINESS_STATIC_PATTERNS, False)):
+            return "datacenter", 75
+        return "residential", 82
 
     # 4) ISP 名称关键词
     if org_lower:
-        for kw in IDC_NAME_PATTERNS:
-            if kw in org_lower:
-                return "datacenter", 70
-        for kw in RESIDENTIAL_NAME_PATTERNS:
-            if kw in org_lower:
-                return "residential", 70
+        if _match_name_pattern(org_lower, IDC_NAME_PATTERNS, False):
+            return "datacenter", 70
+        if _match_name_pattern(org_lower, RESIDENTIAL_NAME_PATTERNS, True):
+            return "residential", 70
 
     # 5) rDNS 兜底
     rdns = get_rdns(ip_str)
     if rdns:
-        for kw in IDC_NAME_PATTERNS:
-            if kw in rdns:
-                return "datacenter", 60
-        for kw in RESIDENTIAL_NAME_PATTERNS:
-            if kw in rdns:
-                return "residential", 60
+        if _match_name_pattern(rdns, IDC_NAME_PATTERNS, False) or _match_name_pattern(rdns, BUSINESS_STATIC_PATTERNS, False):
+            return "datacenter", 60
+        if _match_name_pattern(rdns, RESIDENTIAL_NAME_PATTERNS, True):
+            return "residential", 60
 
     return "unknown", 30
 
@@ -2316,7 +2334,7 @@ def scamalytics_fraud_score(ip: str) -> int:
 
 
 def ipapi_is_verify(ip: str) -> dict:
-    """ipapi.is 免费交叉源 (1000 req/天, 带 24h 本地缓存)"""
+    """ipapi.is 免费交叉源 (1000 req/天, 带 24h 本地缓存，提取完整结构化风控字段)"""
     cache = _load_ip_cache()
     with _IP_CACHE_LOCK:
         ent = cache.get(f"ipapi_is:{ip}")
@@ -2327,8 +2345,33 @@ def ipapi_is_verify(ip: str) -> dict:
         if r.status_code != 200:
             return {}
         j = r.json()
-        val = {"company": j.get("company") or "", "asn": j.get("asn") or "",
-               "country": j.get("country") or ""}
+        comp = j.get("company")
+        asn_obj = j.get("asn")
+        comp_name = comp.get("name", "") if isinstance(comp, dict) else str(comp or "")
+        comp_type = (comp.get("type", "") if isinstance(comp, dict) else "").lower()
+        asn_org = asn_obj.get("org", "") if isinstance(asn_obj, dict) else str(asn_obj or "")
+        asn_type = (asn_obj.get("type", "") if isinstance(asn_obj, dict) else "").lower()
+        abuser_raw = comp.get("abuser_score", "") if isinstance(comp, dict) else ""
+        abuser_score = 0.0
+        if isinstance(abuser_raw, (int, float)):
+            abuser_score = float(abuser_raw)
+        elif isinstance(abuser_raw, str):
+            m = re.match(r"([0-9.]+)", abuser_raw)
+            if m:
+                abuser_score = float(m.group(1))
+        val = {
+            "company": comp_name,
+            "company_type": comp_type,
+            "asn": asn_org,
+            "asn_type": asn_type,
+            "country": j.get("country") or "",
+            "is_datacenter": bool(j.get("is_datacenter")),
+            "is_vpn": bool(j.get("is_vpn")),
+            "is_proxy": bool(j.get("is_proxy")),
+            "is_tor": bool(j.get("is_tor")),
+            "is_abuser": bool(j.get("is_abuser")),
+            "abuser_score": abuser_score,
+        }
         with _IP_CACHE_LOCK:
             cache[f"ipapi_is:{ip}"] = {"ts": time.time(), "val": val}
         return val
@@ -2466,37 +2509,48 @@ def classify_and_export(test_results: list):
         with ThreadPoolExecutor(max_workers=4) as ex:
             for ip, info in ex.map(_verify, verify_candidates):
                 ipapi_verify[ip] = info
-        # 否决: company/asn 含机房词
+        # 否决: ipapi.is 结构化布尔标志 (is_datacenter/is_proxy/is_vpn/is_tor) + company_type + 机房关键词
         vetoed = 0
         for n in safe_nodes:
             if n["net_type"] not in ("residential", "mobile"):
                 continue
             info = ipapi_verify.get(n["exit_ip"]) or {}
-            comp_asn = (info.get("company", "") + " " + info.get("asn", "")).lower()
-            if any(kw in comp_asn for kw in (
+            if not info:
+                continue
+            comp_asn = (str(info.get("company", "")) + " " + str(info.get("asn", ""))).lower()
+            is_bad_flag = (
+                info.get("is_datacenter") or info.get("is_proxy")
+                or info.get("is_vpn") or info.get("is_tor")
+                or info.get("company_type") in ("hosting", "business")
+                or info.get("asn_type") in ("hosting", "business")
+            )
+            is_bad_kw = any(kw in comp_asn for kw in (
                 "zenlayer", "bunny", "cloudflare", "akamai", "fastly",
                 "amazon", "google llc", "microsoft", "digitalocean", "vultr",
                 "hetzner", "ovh", "contabo", "leaseweb", "datacamp",
                 "serverius", "clouvider", "m247", "gcore", "g-core",
                 "choopa", "linode", "alibaba", "tencent", "huawei cloud",
-            )):
+            ))
+            if is_bad_flag or is_bad_kw:
                 n["net_type"] = "datacenter"
                 n["confidence"] = 85
                 vetoed += 1
         if vetoed:
-            print(f"[*] ipapi.is 否决假家宽: {vetoed} 个 (云商收购家宽段伪装)")
+            print(f"[*] ipapi.is 否决假家宽: {vetoed} 个 (结构化风控/云商段伪装)")
 
-    # 风险分 >= 75 的家宽候选降级为普通 (fraud 池/被滥用 IP 绝不入家宽区)
+    # 风险分 >= 75 的家宽候选降级为普通 (Scamalytics 失败时由 ipapi.is abuser 兜底)
     downgraded = 0
     for n in safe_nodes:
         sc = scam_scores.get(n["exit_ip"], -1)
         n["fraud_score"] = sc
-        if n["net_type"] in ("residential", "mobile") and sc >= 75:
-            n["net_type"] = "datacenter"  # 高 fraud 分: 大概率代理池滥用 IP
+        info = ipapi_verify.get(n["exit_ip"]) or {}
+        abuser_hit = bool(info.get("is_abuser")) or float(info.get("abuser_score") or 0) >= 0.05
+        if n["net_type"] in ("residential", "mobile") and (sc >= 75 or (sc < 0 and abuser_hit)):
+            n["net_type"] = "datacenter"
             n["confidence"] = 60
             downgraded += 1
     if downgraded:
-        print(f"[*] 高 fraud 分 (≥75) 家宽候选降级: {downgraded} 个")
+        print(f"[*] 高风险 (fraud≥75 或 ipapi.is abuser) 家宽候选降级: {downgraded} 个")
 
     # ── 去重 (同 出口IP+入口地址+端口+协议 只留最快，保留不同入口/CDN边缘/协议的多路可用节点) ──
     best_by_key = {}
@@ -2556,7 +2610,75 @@ def classify_and_export(test_results: list):
         else:
             n["outbound"] = None
 
+    # 对精选家宽节点执行轻量 AI 解锁探测 (ChatGPT / Claude)
+    probe_residential_ai_unlock(residential)
+
     return unique_nodes, residential, non_residential
+
+
+def probe_residential_ai_unlock(residential_nodes: list):
+    """对精选家宽节点探测 ChatGPT / Claude 可达性，在 ai_tags 中标注解锁状态"""
+    targets = [n for n in residential_nodes if n.get("outbound")][:16]
+    if not targets:
+        return
+    exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
+    if not os.path.exists(exe):
+        return
+    print(f"[*] 精选家宽 AI 解锁探测 (ChatGPT / Claude): {len(targets)} 个节点 ...")
+    ports = [_alloc_socks_port() for _ in targets]
+    cfg_path = os.path.join(RUNTIME_DIR, f"sb_ai_{uuid.uuid4().hex[:8]}.json")
+    cfg = build_batch_test_config([(n["outbound"], p) for n, p in zip(targets, ports)])
+    with open(cfg_path, "w", encoding="utf-8") as f:
+        json.dump(cfg, f)
+
+    proc = None
+    try:
+        proc = subprocess.Popen(
+            [exe, "run", "-c", cfg_path],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
+        )
+        if not _wait_ports_ready(proc, ports, timeout=6.0):
+            return
+
+        def _check_one(pair):
+            node, sport = pair
+            sess = get_probe_session()
+            proxies = {"http": f"socks5h://127.0.0.1:{sport}", "https": f"socks5h://127.0.0.1:{sport}"}
+            tags = []
+            try:
+                r = sess.get("https://api.openai.com/v1/models", proxies=proxies, timeout=5, allow_redirects=False)
+                if r.status_code in (200, 401):
+                    tags.append("GPT")
+            except Exception:
+                pass
+            try:
+                r = sess.get("https://claude.ai/", proxies=proxies, timeout=5, allow_redirects=False)
+                cf_mitigated = (r.headers.get("cf-mitigated") or "").lower()
+                if r.status_code in (200, 301, 302, 307, 308) and "challenge" not in cf_mitigated:
+                    tags.append("Claude")
+            except Exception:
+                pass
+            node["ai_tags"] = tags
+
+        with ThreadPoolExecutor(max_workers=min(8, len(targets))) as ex:
+            list(ex.map(_check_one, zip(targets, ports)))
+        unlocked = sum(1 for n in targets if n.get("ai_tags"))
+        print(f"[+] AI 解锁探测完成: {unlocked}/{len(targets)} 个家宽支持 GPT/Claude")
+    except Exception:
+        pass
+    finally:
+        if proc and proc.poll() is None:
+            proc.kill()
+            try:
+                proc.wait(timeout=3)
+            except Exception:
+                pass
+        try:
+            if os.path.exists(cfg_path):
+                os.remove(cfg_path)
+        except OSError:
+            pass
 
 
 def make_node_name(item, idx, force_residential=False):
@@ -2566,7 +2688,9 @@ def make_node_name(item, idx, force_residential=False):
     is_res = item["net_type"] in ("residential", "mobile") and (item["confidence"] >= 60 or force_residential)
     tag = ""
     if is_res:
-        tag = " (家宽)" if item["net_type"] == "residential" else " (移动家宽)"
+        base_tag = "家宽" if item["net_type"] == "residential" else "移动家宽"
+        ai_tags = item.get("ai_tags") or []
+        tag = f" ({base_tag}·{'+'.join(ai_tags)})" if ai_tags else f" ({base_tag})"
     # Scamalytics 风控分: 高风险节点名内标注 (R分数), 低危不标 (保持简洁)
     fraud = item.get("fraud_score", -1)
     risk_tag = f" R{fraud}" if 0 <= fraud < 75 and fraud >= 40 else (" ⚠R" if fraud >= 75 else "")
