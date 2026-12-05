@@ -82,19 +82,14 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇯🇵 日本 (Japan) 01 (移动家宽)
-  server: jpsb03.xn--9kqp42aims.top
-  port: 443
+- name: 🇳🇬 尼日利亚 (Nigeria) 01
+  server: sclass-c2.catcat321.com
+  port: 20051
   udp: true
-  type: vless
-  uuid: 5156b999-b946-4d6f-a17f-91df2d1101dc
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: nxRLsmUNVvP8Vzmt19f_w1PeJ-9_iG_pHecDWxW8DxU
-    short-id: 60eebf51
-  servername: osxapps.itunes.apple.com
-  client-fingerprint: ios
+  type: trojan
+  password: 40a8a71b-91d3-4b63-9907-5e12ad2259c1
+  sni: hk.catxstar.com
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -122,10 +117,8 @@ proxy-groups:
   - AdBlock
   - 漏网之鱼
   - 直连
-  - 日本
-  - 日本-自动选择
-  - 家宽节点
-  - 家宽节点-自动选择
+  - 其他节点
+  - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -134,8 +127,7 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
-  - 日本
-  - 家宽节点
+  - 其他节点
   - 手动选择
   - 自动选择
 - timeout: 5000
@@ -146,7 +138,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
+  - 🇳🇬 尼日利亚 (Nigeria) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -171,8 +163,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
-  - 日本
-  - 家宽节点
+  - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -201,8 +192,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
-  - 日本
-  - 家宽节点
+  - 其他节点
   - 直连
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -225,8 +215,7 @@ proxy-groups:
   proxies:
   - 默认代理
   - 直连
-  - 日本
-  - 家宽节点
+  - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,11 +232,11 @@ proxy-groups:
   max-failed-times: 3
   empty-fallback: REJECT
   type: select
-  name: 日本
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Japan.svg
+  name: 其他节点
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
-  - 日本-自动选择
+  - 🇳🇬 尼日利亚 (Nigeria) 01
+  - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -259,33 +248,9 @@ proxy-groups:
   exclude-type: DIRECT
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
   hidden: true
-  name: 日本-自动选择
+  name: 其他节点-自动选择
   proxies:
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
-- timeout: 5000
-  url: https://www.apple.com/library/test/success.html
-  max-failed-times: 3
-  empty-fallback: REJECT
-  type: select
-  name: 家宽节点
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
-  proxies:
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
-  - 家宽节点-自动选择
-- timeout: 5000
-  url: https://www.apple.com/library/test/success.html
-  max-failed-times: 3
-  empty-fallback: REJECT
-  type: url-test
-  interval: 600
-  lazy: true
-  tolerance: 50
-  exclude-type: DIRECT
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
-  hidden: true
-  name: 家宽节点-自动选择
-  proxies:
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
+  - 🇳🇬 尼日利亚 (Nigeria) 01
 rule-providers:
   private:
     type: http

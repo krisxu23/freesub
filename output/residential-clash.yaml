@@ -82,60 +82,39 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇯🇵 日本 (Japan) 01 (移动家宽)
-  server: jpsb03.xn--9kqp42aims.top
-  port: 443
+- name: 🇹🇼 中国台湾 (Taiwan) 01 (家宽)
+  server: dog-tw.kunlun01dns.com
+  port: 21034
   udp: true
-  type: vless
-  uuid: 5156b999-b946-4d6f-a17f-91df2d1101dc
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: nxRLsmUNVvP8Vzmt19f_w1PeJ-9_iG_pHecDWxW8DxU
-    short-id: 60eebf51
-  servername: osxapps.itunes.apple.com
-  client-fingerprint: ios
+  type: vmess
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: 0
+  cipher: auto
 - name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  server: aa4217ca-tpneo0-tphxte-1h5u7.nw4.hyhuawei.com
+  server: 794d4001-tpneo0-tqc4dn-2rrb.hk3.hyhuawei.com
   port: 443
   udp: true
   type: hysteria2
-  password: e3fdbd22-8c17-11ee-ace4-f23c913c8d2b
-  sni: aa4217ca-tpneo0-tphxte-1h5u7.nw4.hyhuawei.com
+  password: ba64cdc5-c79a-326d-8e63-6903be8183a1
+  sni: 794d4001-tpneo0-tqc4dn-2rrb.hk3.hyhuawei.com
   skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
-  server: rtifgjdr.df6h451rh.xin
+- name: 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  server: 38c1e720-tpneo0-tujecz-1qkeg.nw4.hyhuawei.com
+  port: 443
+  udp: true
+  type: hysteria2
+  password: a305ac08-d136-11ee-b6db-f23c91cfbbc9
+  sni: 38c1e720-tpneo0-tujecz-1qkeg.nw4.hyhuawei.com
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT)
+  server: ibsdsf.df6h451rh.xin
   port: 443
   udp: true
   type: anytls
   password: 2902c46c8493
   sni: docs.microsoft.com
   skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
-  server: er8u54dh.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 2902c46c8493
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 05 (家宽)
-  server: e3a0c73a-tlsio0-tpftcp-13x18.hk3.hyhuawei.com
-  port: 443
-  udp: true
-  type: hysteria2
-  password: e4499a62-0cfe-11eb-ad8c-f23c9164ca5d
-  sni: e3a0c73a-tlsio0-tpftcp-13x18.hk3.hyhuawei.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT)
-  server: a54ge.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 0324fbc29561
-  sni: docs.microsoft.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT)
+- name: 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT)
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
   udp: true
@@ -143,21 +122,30 @@ proxies:
   password: 0324fbc29561
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 08 (家宽·GPT)
-  server: www.dbs.com.sg
+- name: 🇹🇼 中国台湾 (Taiwan) 06 (家宽)
+  server: dog-tw.kunlun01dns.com
+  port: 21037
+  udp: true
+  type: vmess
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: 0
+  cipher: auto
+- name: 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT)
+  server: er8u54dh.df6h451rh.xin
   port: 443
   udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgpWVllSAVwLChtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
+  type: anytls
+  password: 2902c46c8493
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 08 (家宽·GPT)
+  server: rtifgjdr.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 2902c46c8493
+  sni: rtifgjdr.df6h451rh.xin
+  skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 09 (家宽·GPT)
   server: openai.com
   port: 443
@@ -173,6 +161,29 @@ proxies:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgxSUVBXBlMDAxtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==
     headers:
       Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 10 (家宽·GPT)
+  server: www.dbs.com.sg
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgpWVllSAVwLChtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
+- name: 🇹🇼 中国台湾 (Taiwan) 11 (家宽·GPT+Claude)
+  server: a54ge.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 0324fbc29561
+  sni: docs.microsoft.com
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -202,8 +213,6 @@ proxy-groups:
   - 直连
   - 香港
   - 香港-自动选择
-  - 日本
-  - 日本-自动选择
   - 台湾
   - 台湾-自动选择
   - 家宽节点
@@ -219,7 +228,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
   - 香港
-  - 日本
   - 台湾
   - 家宽节点
   - 其他节点
@@ -233,15 +241,17 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽)
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
-  - 🇭🇰 中国香港 (Hong Kong) 05 (家宽)
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽)
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT)
-  - 🇰🇷 韩国 (South Korea) 08 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 08 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 09 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 10 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 11 (家宽·GPT+Claude)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -267,7 +277,6 @@ proxy-groups:
   - 手动选择
   - 自动选择
   - 香港
-  - 日本
   - 台湾
   - 家宽节点
   - 其他节点
@@ -300,7 +309,6 @@ proxy-groups:
   - 手动选择
   - 自动选择
   - 香港
-  - 日本
   - 台湾
   - 家宽节点
   - 其他节点
@@ -327,7 +335,6 @@ proxy-groups:
   - 默认代理
   - 直连
   - 香港
-  - 日本
   - 台湾
   - 家宽节点
   - 其他节点
@@ -351,7 +358,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg
   proxies:
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 05 (家宽)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT)
   - 香港-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -367,31 +375,8 @@ proxy-groups:
   name: 香港-自动选择
   proxies:
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇭🇰 中国香港 (Hong Kong) 05 (家宽)
-- timeout: 5000
-  url: https://www.apple.com/library/test/success.html
-  max-failed-times: 3
-  empty-fallback: REJECT
-  type: select
-  name: 日本
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Japan.svg
-  proxies:
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
-  - 日本-自动选择
-- timeout: 5000
-  url: https://www.apple.com/library/test/success.html
-  max-failed-times: 3
-  empty-fallback: REJECT
-  type: url-test
-  interval: 600
-  lazy: true
-  tolerance: 50
-  exclude-type: DIRECT
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
-  hidden: true
-  name: 日本-自动选择
-  proxies:
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -400,10 +385,12 @@ proxy-groups:
   name: 台湾
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Taiwan.svg
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽)
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽)
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 08 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 11 (家宽·GPT+Claude)
   - 台湾-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -418,10 +405,12 @@ proxy-groups:
   hidden: true
   name: 台湾-自动选择
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽)
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽)
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 08 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 11 (家宽·GPT+Claude)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -430,15 +419,17 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽)
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
-  - 🇭🇰 中国香港 (Hong Kong) 05 (家宽)
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽)
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT)
-  - 🇰🇷 韩国 (South Korea) 08 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 08 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 09 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 10 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 11 (家宽·GPT+Claude)
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -453,15 +444,17 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇯🇵 日本 (Japan) 01 (移动家宽)
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽)
   - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude)
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
-  - 🇭🇰 中国香港 (Hong Kong) 05 (家宽)
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT)
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽)
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT)
-  - 🇰🇷 韩国 (South Korea) 08 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 08 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 09 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 10 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 11 (家宽·GPT+Claude)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -470,8 +463,8 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇰🇷 韩国 (South Korea) 08 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 09 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 10 (家宽·GPT)
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -486,8 +479,8 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇰🇷 韩国 (South Korea) 08 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 09 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 10 (家宽·GPT)
 rule-providers:
   private:
     type: http

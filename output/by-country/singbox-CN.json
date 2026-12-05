@@ -205,7 +205,10 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
+        "🇨🇳 CN 03",
+        "🇨🇳 CN 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +218,10 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
+        "🇨🇳 CN 03",
+        "🇨🇳 CN 04"
       ]
     },
     {
@@ -278,6 +284,9 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
+        "🇨🇳 CN 03",
+        "🇨🇳 CN 04",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +294,10 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
+        "🇨🇳 CN 03",
+        "🇨🇳 CN 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -294,9 +306,33 @@
     {
       "type": "vmess",
       "tag": "🇨🇳 CN 01",
-      "server": "120.48.133.162",
+      "server": "dog-hk.kunlun01dns.com",
+      "server_port": 21022,
+      "uuid": "9464ca40-dd75-3742-a628-d931a9f413b2",
+      "security": "auto"
+    },
+    {
+      "type": "vmess",
+      "tag": "🇨🇳 CN 02",
+      "server": "dog-hk.kunlun01dns.com",
+      "server_port": 21019,
+      "uuid": "9464ca40-dd75-3742-a628-d931a9f413b2",
+      "security": "auto"
+    },
+    {
+      "type": "vmess",
+      "tag": "🇨🇳 CN 03",
+      "server": "dog-hk.kunlun01dns.com",
+      "server_port": 21021,
+      "uuid": "9464ca40-dd75-3742-a628-d931a9f413b2",
+      "security": "auto"
+    },
+    {
+      "type": "vmess",
+      "tag": "🇨🇳 CN 04",
+      "server": "39.108.113.127",
       "server_port": 10086,
-      "uuid": "a063d297-c577-433d-964f-74dec8287326",
+      "uuid": "256eef44-c312-41fd-b9b4-48c329744fee",
       "security": "auto",
       "transport": {
         "type": "ws"
