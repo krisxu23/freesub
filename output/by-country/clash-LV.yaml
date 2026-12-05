@@ -84,11 +84,11 @@ hosts:
 proxies:
 - name: 🇱🇻 拉脱维亚 (Latvia) 01
   server: 185.135.86.175
-  port: 9086
+  port: 9007
   udp: true
   type: ss
   cipher: aes-256-cfb
-  password: 37Z4TFCYhfxcpc9Q
+  password: kSPmvwdFzGMMW5pY
 - name: 🇱🇻 拉脱维亚 (Latvia) 02
   server: 185.135.86.175
   port: 9094
@@ -98,32 +98,32 @@ proxies:
   password: rpgbNnU9rDDU4aWZ
 - name: 🇱🇻 拉脱维亚 (Latvia) 03
   server: 185.135.86.175
-  port: 9034
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: Yg4MbdXFQ9HFFVY6
-- name: 🇱🇻 拉脱维亚 (Latvia) 04
-  server: 185.135.86.175
-  port: 9007
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: kSPmvwdFzGMMW5pY
-- name: 🇱🇻 拉脱维亚 (Latvia) 05
-  server: 185.135.86.175
   port: 9082
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: 45xgMgm386pjWjTx
-- name: 🇱🇻 拉脱维亚 (Latvia) 06
+- name: 🇱🇻 拉脱维亚 (Latvia) 04
   server: 185.135.86.175
-  port: 9017
+  port: 9068
   udp: true
   type: ss
   cipher: aes-256-cfb
-  password: HAVAdE3nXhqA5nHp
+  password: mwgRg9hRq3b4Qnwb
+- name: 🇱🇻 拉脱维亚 (Latvia) 05
+  server: 185.135.86.175
+  port: 9033
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: UTJA57ypk2XKQpnm
+- name: 🇱🇻 拉脱维亚 (Latvia) 06
+  server: 185.135.86.175
+  port: 9034
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: Yg4MbdXFQ9HFFVY6
 - name: 🇱🇻 拉脱维亚 (Latvia) 07
   server: 185.135.86.175
   port: 9036
@@ -133,19 +133,24 @@ proxies:
   password: hbtvgUz5uNYyB3Rf
 - name: 🇱🇻 拉脱维亚 (Latvia) 08
   server: 185.135.86.175
-  port: 9033
+  port: 9017
   udp: true
   type: ss
   cipher: aes-256-cfb
-  password: UTJA57ypk2XKQpnm
+  password: HAVAdE3nXhqA5nHp
 - name: 🇱🇻 拉脱维亚 (Latvia) 09
-  server: 104.165.205.42
-  port: 8443
+  server: 195.123.213.28
+  port: 443
   udp: true
-  type: hysteria2
-  password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
-  sni: speedtestmark.com
-  skip-cert-verify: false
+  type: vless
+  uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
+    short-id: 5c256336e3b673fa
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
 - name: 🇱🇻 拉脱维亚 (Latvia) 10
   server: 195.123.213.28
   port: 443
@@ -158,7 +163,15 @@ proxies:
     public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
     short-id: 5c256336e3b673fa
   servername: www.cloudflare.com
-  client-fingerprint: safari
+  client-fingerprint: edge
+- name: 🇱🇻 拉脱维亚 (Latvia) 11
+  server: 104.165.205.42
+  port: 8443
+  udp: true
+  type: hysteria2
+  password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
+  sni: speedtestmark.com
+  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -217,6 +230,7 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 08
   - 🇱🇻 拉脱维亚 (Latvia) 09
   - 🇱🇻 拉脱维亚 (Latvia) 10
+  - 🇱🇻 拉脱维亚 (Latvia) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -323,6 +337,7 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 08
   - 🇱🇻 拉脱维亚 (Latvia) 09
   - 🇱🇻 拉脱维亚 (Latvia) 10
+  - 🇱🇻 拉脱维亚 (Latvia) 11
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -347,6 +362,7 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 08
   - 🇱🇻 拉脱维亚 (Latvia) 09
   - 🇱🇻 拉脱维亚 (Latvia) 10
+  - 🇱🇻 拉脱维亚 (Latvia) 11
 rule-providers:
   private:
     type: http

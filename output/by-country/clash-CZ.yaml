@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01
+  server: 138.124.37.18
+  port: 443
+  udp: true
+  type: vless
+  uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
+  tls: true
+  reality-opts:
+    public-key: mvftK1HPHzpwowTw8ElAwf-GEECYx38GCTq4ihhEmAY
+  servername: de-modx.nodexphere.net
+  client-fingerprint: chrome
+- name: 🇨🇿 捷克 (Czech) 02
   server: 109.238.94.140
   port: 8443
   udp: true
@@ -95,17 +106,6 @@ proxies:
     short-id: 05f4f85fdc6c1379
   servername: w-mebel.pro
   client-fingerprint: firefox
-- name: 🇨🇿 捷克 (Czech) 02
-  server: 138.124.37.18
-  port: 443
-  udp: true
-  type: vless
-  uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
-  tls: true
-  reality-opts:
-    public-key: mvftK1HPHzpwowTw8ElAwf-GEECYx38GCTq4ihhEmAY
-  servername: de-modx.nodexphere.net
-  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先

@@ -90,17 +90,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇸🇪 瑞典 (Sweden) 02
-  server: 5.178.109.174
-  port: 14430
-  udp: true
-  type: vless
-  uuid: 80de563a-cac8-40ea-8cb0-4cb082dd92f9
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 5.178.109.174
-- name: 🇸🇪 瑞典 (Sweden) 03
   server: 31.57.211.76
   port: 8443
   udp: true
@@ -113,8 +102,19 @@ proxies:
     short-id: 441f606393768ae4
   servername: thumbs.larchstatic.com
   client-fingerprint: chrome
+- name: 🇸🇪 瑞典 (Sweden) 03
+  server: 138.199.55.230
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇸🇪 瑞典 (Sweden) 04
-  server: 62.93.166.168
+  server: 62.93.166.155
   port: 52014
   udp: true
   type: vless
@@ -125,7 +125,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: ios
+  client-fingerprint: random
 - name: 🇸🇪 瑞典 (Sweden) 05
   server: 138.199.55.246
   port: 52014
@@ -138,35 +138,9 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: edge
+  client-fingerprint: random
 - name: 🇸🇪 瑞典 (Sweden) 06
-  server: 94.185.83.38
-  port: 443
-  udp: true
-  type: vless
-  uuid: e7fcb8cf-318b-0002-bf77-890dda2ca769
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY
-    short-id: 1c3e8241a8743df9
-  servername: key-master-saver.com
-  client-fingerprint: firefox
-- name: 🇸🇪 瑞典 (Sweden) 07
-  server: 138.124.86.230
-  port: 48115
-  udp: true
-  type: vless
-  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-  tls: true
-  servername: 138-124-86-230.sslip.io
-  skip-cert-verify: false
-  client-fingerprint: edge
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 138-124-86-230-sslip-io
-- name: 🇸🇪 瑞典 (Sweden) 08
-  server: 62.93.166.155
+  server: 62.93.166.168
   port: 52014
   udp: true
   type: vless
@@ -177,30 +151,20 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: safari
-- name: 🇸🇪 瑞典 (Sweden) 09
-  server: 62.93.166.184
-  port: 1270
+  client-fingerprint: chrome
+- name: 🇸🇪 瑞典 (Sweden) 07
+  server: 138.124.86.230
+  port: 48115
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
   tls: true
-  servername: xmfhlpy.com
+  servername: 138-124-86-230.sslip.io
   skip-cert-verify: false
-- name: 🇸🇪 瑞典 (Sweden) 10
-  server: 138.199.55.230
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇸🇪 瑞典 (Sweden) 11
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+- name: 🇸🇪 瑞典 (Sweden) 08
   server: 144.31.179.230
   port: 2053
   udp: true
@@ -213,6 +177,39 @@ proxies:
     short-id: cc981b746a300649
   servername: www.samsung.com
   client-fingerprint: chrome
+- name: 🇸🇪 瑞典 (Sweden) 09
+  server: 62.93.166.184
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇪 瑞典 (Sweden) 10
+  server: 5.178.109.174
+  port: 14430
+  udp: true
+  type: vless
+  uuid: 80de563a-cac8-40ea-8cb0-4cb082dd92f9
+  network: ws
+  ws-opts:
+    path: /vless
+- name: 🇸🇪 瑞典 (Sweden) 11
+  server: 94.185.83.38
+  port: 443
+  udp: true
+  type: vless
+  uuid: e7fcb8cf-318b-0002-bf77-890dda2ca769
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY
+    short-id: 1c3e8241a8743df9
+  servername: key-master-saver.com
+  client-fingerprint: chrome
 - name: 🇸🇪 瑞典 (Sweden) 12
   server: 196.196.148.227
   port: 443
@@ -224,22 +221,8 @@ proxies:
     public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
     short-id: 5d790b096b251cd7
   servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: ''
+  client-fingerprint: chrome
 - name: 🇸🇪 瑞典 (Sweden) 13
-  server: 217.60.3.126
-  port: 8443
-  udp: true
-  type: vless
-  uuid: b69cf773-da16-486e-afce-a45b94f998b3
-  tls: true
-  servername: senflarelink-node-il65vh.pages.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /flow=
-    headers:
-      Host: senflarelink-node-il65vh.pages.dev
-- name: 🇸🇪 瑞典 (Sweden) 14
   server: 6d0d3ct.se5.h1clayd.shop
   port: 443
   udp: true
@@ -251,16 +234,33 @@ proxies:
     short-id: 5d790b096b251cd7
   servername: 6d0d3ct.se5.h1clayd.shop
   client-fingerprint: firefox
-- name: 🇸🇪 瑞典 (Sweden) 15
-  server: se-reserv.alderfield.apruxdomain.xyz
+- name: 🇸🇪 瑞典 (Sweden) 14
+  server: 3.163.157.14
   port: 443
   udp: true
-  type: hysteria2
-  password: 96c05d38-f509-4968-8970-4a11918983ec
-  sni: se-reserv.alderfield.apruxdomain.xyz
+  type: trojan
+  password: 01MuG8j_x3TMOZmpJvKij6Vxsd3b2Jz0
+  sni: divzqy20ehetp.cloudfront.net
   skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /trojan
+- name: 🇸🇪 瑞典 (Sweden) 15
+  server: 8.6.112.0
+  port: 2087
+  udp: true
+  type: vless
+  uuid: efda5555-4c2c-563e-956d-1478ca33eb77
+  tls: true
+  servername: se1.vlnet.site
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: se1.vlnet.site
 - name: 🇸🇪 瑞典 (Sweden) 16
-  server: pl.galacticworld.online
+  server: 150.241.87.52
   port: 443
   udp: true
   type: vless
@@ -272,15 +272,23 @@ proxies:
   servername: pl.galacticworld.online
   client-fingerprint: chrome
 - name: 🇸🇪 瑞典 (Sweden) 17
-  server: 2.26.101.147
+  server: se-reserv.alderfield.apruxdomain.xyz
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: se-reserv.alderfield.apruxdomain.xyz
+  skip-cert-verify: false
+- name: 🇸🇪 瑞典 (Sweden) 18
+  server: se.alderfield.apruxdomain.xyz
   port: 443
   udp: true
   type: hysteria2
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: se.alderfield.apruxdomain.xyz
   skip-cert-verify: false
-- name: 🇸🇪 瑞典 (Sweden) 18
-  server: se.alderfield.apruxdomain.xyz
+- name: 🇸🇪 瑞典 (Sweden) 19
+  server: 2.26.101.147
   port: 443
   udp: true
   type: hysteria2
@@ -353,6 +361,7 @@ proxy-groups:
   - 🇸🇪 瑞典 (Sweden) 16
   - 🇸🇪 瑞典 (Sweden) 17
   - 🇸🇪 瑞典 (Sweden) 18
+  - 🇸🇪 瑞典 (Sweden) 19
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -467,6 +476,7 @@ proxy-groups:
   - 🇸🇪 瑞典 (Sweden) 16
   - 🇸🇪 瑞典 (Sweden) 17
   - 🇸🇪 瑞典 (Sweden) 18
+  - 🇸🇪 瑞典 (Sweden) 19
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -499,6 +509,7 @@ proxy-groups:
   - 🇸🇪 瑞典 (Sweden) 16
   - 🇸🇪 瑞典 (Sweden) 17
   - 🇸🇪 瑞典 (Sweden) 18
+  - 🇸🇪 瑞典 (Sweden) 19
 rule-providers:
   private:
     type: http

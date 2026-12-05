@@ -222,7 +222,8 @@
         "🇸🇪 瑞典 (Sweden) 15",
         "🇸🇪 瑞典 (Sweden) 16",
         "🇸🇪 瑞典 (Sweden) 17",
-        "🇸🇪 瑞典 (Sweden) 18"
+        "🇸🇪 瑞典 (Sweden) 18",
+        "🇸🇪 瑞典 (Sweden) 19"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -249,7 +250,8 @@
         "🇸🇪 瑞典 (Sweden) 15",
         "🇸🇪 瑞典 (Sweden) 16",
         "🇸🇪 瑞典 (Sweden) 17",
-        "🇸🇪 瑞典 (Sweden) 18"
+        "🇸🇪 瑞典 (Sweden) 18",
+        "🇸🇪 瑞典 (Sweden) 19"
       ]
     },
     {
@@ -329,6 +331,7 @@
         "🇸🇪 瑞典 (Sweden) 16",
         "🇸🇪 瑞典 (Sweden) 17",
         "🇸🇪 瑞典 (Sweden) 18",
+        "🇸🇪 瑞典 (Sweden) 19",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -353,7 +356,8 @@
         "🇸🇪 瑞典 (Sweden) 15",
         "🇸🇪 瑞典 (Sweden) 16",
         "🇸🇪 瑞典 (Sweden) 17",
-        "🇸🇪 瑞典 (Sweden) 18"
+        "🇸🇪 瑞典 (Sweden) 18",
+        "🇸🇪 瑞典 (Sweden) 19"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -370,20 +374,6 @@
     {
       "type": "vless",
       "tag": "🇸🇪 瑞典 (Sweden) 02",
-      "server": "5.178.109.174",
-      "server_port": 14430,
-      "uuid": "80de563a-cac8-40ea-8cb0-4cb082dd92f9",
-      "transport": {
-        "type": "ws",
-        "path": "/vless",
-        "headers": {
-          "Host": "5.178.109.174"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇪 瑞典 (Sweden) 03",
       "server": "31.57.211.76",
       "server_port": 8443,
       "uuid": "d6f86ea2-e932-4ee8-aa54-e5203d42c173",
@@ -403,9 +393,22 @@
       }
     },
     {
+      "type": "vmess",
+      "tag": "🇸🇪 瑞典 (Sweden) 03",
+      "server": "138.199.55.230",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
       "type": "vless",
       "tag": "🇸🇪 瑞典 (Sweden) 04",
-      "server": "62.93.166.168",
+      "server": "62.93.166.155",
       "server_port": 52014,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
@@ -414,7 +417,7 @@
         "server_name": "cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "ios"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
@@ -435,7 +438,7 @@
         "server_name": "cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "edge"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
@@ -447,21 +450,21 @@
     {
       "type": "vless",
       "tag": "🇸🇪 瑞典 (Sweden) 06",
-      "server": "94.185.83.38",
-      "server_port": 443,
-      "uuid": "e7fcb8cf-318b-0002-bf77-890dda2ca769",
+      "server": "62.93.166.168",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "key-master-saver.com",
+        "server_name": "cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
-          "public_key": "6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY",
-          "short_id": "1c3e8241a8743df9"
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
         }
       }
     },
@@ -475,10 +478,10 @@
         "enabled": true,
         "server_name": "138-124-86-230.sslip.io",
         "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        }
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
       },
       "transport": {
         "type": "grpc",
@@ -488,53 +491,6 @@
     {
       "type": "vless",
       "tag": "🇸🇪 瑞典 (Sweden) 08",
-      "server": "62.93.166.155",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "safari"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🇸🇪 瑞典 (Sweden) 09",
-      "server": "62.93.166.184",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🇸🇪 瑞典 (Sweden) 10",
-      "server": "138.199.55.230",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": false
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇪 瑞典 (Sweden) 11",
       "server": "144.31.179.230",
       "server_port": 2053,
       "uuid": "bd4b1b5e-bc2e-417c-8b42-5a4735beadab",
@@ -554,6 +510,51 @@
       }
     },
     {
+      "type": "vmess",
+      "tag": "🇸🇪 瑞典 (Sweden) 09",
+      "server": "62.93.166.184",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇪 瑞典 (Sweden) 10",
+      "server": "5.178.109.174",
+      "server_port": 14430,
+      "uuid": "80de563a-cac8-40ea-8cb0-4cb082dd92f9",
+      "transport": {
+        "type": "ws",
+        "path": "/vless"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇪 瑞典 (Sweden) 11",
+      "server": "94.185.83.38",
+      "server_port": 443,
+      "uuid": "e7fcb8cf-318b-0002-bf77-890dda2ca769",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "key-master-saver.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY",
+          "short_id": "1c3e8241a8743df9"
+        }
+      }
+    },
+    {
       "type": "vless",
       "tag": "🇸🇪 瑞典 (Sweden) 12",
       "server": "196.196.148.227",
@@ -564,7 +565,7 @@
         "server_name": "6d0d3ct.se5.h1clayd.shop",
         "utls": {
           "enabled": true,
-          "fingerprint": ""
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
@@ -576,25 +577,6 @@
     {
       "type": "vless",
       "tag": "🇸🇪 瑞典 (Sweden) 13",
-      "server": "217.60.3.126",
-      "server_port": 8443,
-      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
-      "tls": {
-        "enabled": true,
-        "server_name": "senflarelink-node-il65vh.pages.dev",
-        "insecure": false
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/flow=",
-        "headers": {
-          "Host": "senflarelink-node-il65vh.pages.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇪 瑞典 (Sweden) 14",
       "server": "6d0d3ct.se5.h1clayd.shop",
       "server_port": 443,
       "uuid": "2d0e52a0-2600-46a2-9b98-14ac868ce341",
@@ -613,24 +595,47 @@
       }
     },
     {
-      "type": "hysteria2",
-      "tag": "🇸🇪 瑞典 (Sweden) 15",
-      "server": "se-reserv.alderfield.apruxdomain.xyz",
+      "type": "trojan",
+      "tag": "🇸🇪 瑞典 (Sweden) 14",
+      "server": "3.163.157.14",
       "server_port": 443,
-      "password": "96c05d38-f509-4968-8970-4a11918983ec",
+      "password": "01MuG8j_x3TMOZmpJvKij6Vxsd3b2Jz0",
       "tls": {
         "enabled": true,
-        "server_name": "se-reserv.alderfield.apruxdomain.xyz",
-        "insecure": false,
-        "alpn": [
-          "h3"
-        ]
+        "server_name": "divzqy20ehetp.cloudfront.net",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/trojan",
+        "headers": {
+          "Host": "divzqy20ehetp.cloudfront.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇪 瑞典 (Sweden) 15",
+      "server": "8.6.112.0",
+      "server_port": 2087,
+      "uuid": "efda5555-4c2c-563e-956d-1478ca33eb77",
+      "tls": {
+        "enabled": true,
+        "server_name": "se1.vlnet.site",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vless",
+        "headers": {
+          "Host": "se1.vlnet.site"
+        }
       }
     },
     {
       "type": "vless",
       "tag": "🇸🇪 瑞典 (Sweden) 16",
-      "server": "pl.galacticworld.online",
+      "server": "150.241.87.52",
       "server_port": 443,
       "uuid": "ecc0e60a-f2cc-4266-8353-b228df89730a",
       "flow": "xtls-rprx-vision",
@@ -651,16 +656,13 @@
     {
       "type": "hysteria2",
       "tag": "🇸🇪 瑞典 (Sweden) 17",
-      "server": "2.26.101.147",
+      "server": "se-reserv.alderfield.apruxdomain.xyz",
       "server_port": 443,
       "password": "96c05d38-f509-4968-8970-4a11918983ec",
       "tls": {
         "enabled": true,
-        "server_name": "se.alderfield.apruxdomain.xyz",
-        "insecure": false,
-        "alpn": [
-          "h2"
-        ]
+        "server_name": "se-reserv.alderfield.apruxdomain.xyz",
+        "insecure": false
       }
     },
     {
@@ -673,6 +675,21 @@
         "enabled": true,
         "server_name": "se.alderfield.apruxdomain.xyz",
         "insecure": false
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇸🇪 瑞典 (Sweden) 19",
+      "server": "2.26.101.147",
+      "server_port": 443,
+      "password": "96c05d38-f509-4968-8970-4a11918983ec",
+      "tls": {
+        "enabled": true,
+        "server_name": "se.alderfield.apruxdomain.xyz",
+        "insecure": false,
+        "alpn": [
+          "h2"
+        ]
       }
     }
   ],
