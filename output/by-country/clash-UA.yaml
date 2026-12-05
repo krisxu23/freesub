@@ -82,35 +82,21 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇧🇿 BZ 01
-  server: 172.67.168.139
+- name: 🇺🇦 乌克兰 (Ukraine) 01
+  server: 2.27.243.120
   port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
   tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
-    headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-- name: 🇧🇿 BZ 02
-  server: 104.21.26.207
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
-  tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  servername: germanyhetz.onlineblog.ir
   skip-cert-verify: false
   client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
     headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+      Host: ''
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -159,8 +145,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇧🇿 BZ 01
-  - 🇧🇿 BZ 02
+  - 🇺🇦 乌克兰 (Ukraine) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,8 +242,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇧🇿 BZ 01
-  - 🇧🇿 BZ 02
+  - 🇺🇦 乌克兰 (Ukraine) 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -273,8 +257,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇧🇿 BZ 01
-  - 🇧🇿 BZ 02
+  - 🇺🇦 乌克兰 (Ukraine) 01
 rule-providers:
   private:
     type: http

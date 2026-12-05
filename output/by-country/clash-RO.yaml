@@ -94,8 +94,29 @@ proxies:
     public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇷🇴 罗马尼亚 (Romania) 02
+  server: 176.108.245.73
+  port: 443
+  udp: true
+  type: vless
+  uuid: 1b7ee703-fa08-4305-8469-ae3e30e61e44
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: _qSbW4JL4Ffqvj25vX-6a2ul9Qlj6PBdlF0ghsf_0RQ
+    short-id: a9dc98a7dc87a7dc
+  servername: pawuk.belka.tv
+  client-fingerprint: ios
+- name: 🇷🇴 罗马尼亚 (Romania) 03
+  server: 185.156.44.99
+  port: 443
+  udp: true
+  type: hysteria2
+  password: gf1:gfhysteria2024
+  sni: css.rbxcdn.com
+  skip-cert-verify: true
+- name: 🇷🇴 罗马尼亚 (Romania) 04
   server: 185.156.44.99
   port: 443
   udp: true
@@ -103,14 +124,13 @@ proxies:
   password: gf1:gfhysteria2024
   sni: 185.156.44.99
   skip-cert-verify: true
-- name: 🇷🇴 罗马尼亚 (Romania) 03
-  server: 185.156.44.99
-  port: 443
+- name: 🇷🇴 罗马尼亚 (Romania) 05
+  server: 82.152.132.211
+  port: 8044
   udp: true
-  type: hysteria2
-  password: gf1:gfhysteria2024
-  sni: vk.com
-  skip-cert-verify: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -162,6 +182,8 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
+  - 🇷🇴 罗马尼亚 (Romania) 04
+  - 🇷🇴 罗马尼亚 (Romania) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -261,6 +283,8 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
+  - 🇷🇴 罗马尼亚 (Romania) 04
+  - 🇷🇴 罗马尼亚 (Romania) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -278,6 +302,8 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
+  - 🇷🇴 罗马尼亚 (Romania) 04
+  - 🇷🇴 罗马尼亚 (Romania) 05
 rule-providers:
   private:
     type: http

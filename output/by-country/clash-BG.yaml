@@ -84,67 +84,68 @@ hosts:
 proxies:
 - name: 🇧🇬 保加利亚 (Bulgaria) 01
   server: 213.183.63.60
-  port: 9064
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: cp8pRSUAyLhTfVWH
-- name: 🇧🇬 保加利亚 (Bulgaria) 02
-  server: 213.183.63.60
   port: 9049
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: PRBf4BS2HvJqtWxY
-- name: 🇧🇬 保加利亚 (Bulgaria) 03
-  server: 213.183.63.60
-  port: 9061
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: 4R3hUfZ2FHhDmNcP
-- name: 🇧🇬 保加利亚 (Bulgaria) 04
-  server: 213.183.63.60
-  port: 9066
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: 2KUaE2a8NWTvuCZ3
-- name: 🇧🇬 保加利亚 (Bulgaria) 05
+- name: 🇧🇬 保加利亚 (Bulgaria) 02
   server: 213.183.63.60
   port: 9028
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: 9eeJ2fwnZA5Fxgz8
-- name: 🇧🇬 保加利亚 (Bulgaria) 06
+- name: 🇧🇬 保加利亚 (Bulgaria) 03
   server: 213.183.63.60
   port: 9030
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: GeregetR8cvQHzYr
-- name: 🇧🇬 保加利亚 (Bulgaria) 07
+- name: 🇧🇬 保加利亚 (Bulgaria) 04
+  server: 213.183.63.60
+  port: 9061
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: 4R3hUfZ2FHhDmNcP
+- name: 🇧🇬 保加利亚 (Bulgaria) 05
+  server: 213.183.63.60
+  port: 9066
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: 2KUaE2a8NWTvuCZ3
+- name: 🇧🇬 保加利亚 (Bulgaria) 06
   server: 213.183.63.60
   port: 9085
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: 9ej82EKe2gq7gLAM
-- name: 🇧🇬 保加利亚 (Bulgaria) 08
-  server: 195.123.226.21
-  port: 443
+- name: 🇧🇬 保加利亚 (Bulgaria) 07
+  server: 213.183.63.60
+  port: 9098
   udp: true
-  type: vless
-  uuid: 6589c320-db68-43cd-a273-b46299bab355
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
-    short-id: 77bb0d07bddbc832
-  servername: gateway.icloud.com
-  client-fingerprint: random
+  type: ss
+  cipher: aes-256-cfb
+  password: aLpQtfEZe445QyHk
+- name: 🇧🇬 保加利亚 (Bulgaria) 08
+  server: 213.183.63.60
+  port: 9064
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: cp8pRSUAyLhTfVWH
 - name: 🇧🇬 保加利亚 (Bulgaria) 09
+  server: 213.183.63.60
+  port: 9054
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: VcFuyXvND2yQWSFY
+- name: 🇧🇬 保加利亚 (Bulgaria) 10
   server: 195.123.226.21
   port: 443
   udp: true
@@ -157,6 +158,32 @@ proxies:
     short-id: 77bb0d07bddbc832
   servername: gateway.icloud.com
   client-fingerprint: chrome
+- name: 🇧🇬 保加利亚 (Bulgaria) 11
+  server: 37.18.15.127
+  port: 444
+  udp: true
+  type: vless
+  uuid: 7dd69047-047e-422e-a2ba-ed773c34fd1a
+  tls: true
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 🇧🇬 保加利亚 (Bulgaria) 12
+  server: assets2.plumstatic.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: c9c0a897-3a9a-461d-9185-50654ed88180
+  tls: true
+  servername: assets2.plumstatic.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -214,6 +241,9 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 07
   - 🇧🇬 保加利亚 (Bulgaria) 08
   - 🇧🇬 保加利亚 (Bulgaria) 09
+  - 🇧🇬 保加利亚 (Bulgaria) 10
+  - 🇧🇬 保加利亚 (Bulgaria) 11
+  - 🇧🇬 保加利亚 (Bulgaria) 12
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -319,6 +349,9 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 07
   - 🇧🇬 保加利亚 (Bulgaria) 08
   - 🇧🇬 保加利亚 (Bulgaria) 09
+  - 🇧🇬 保加利亚 (Bulgaria) 10
+  - 🇧🇬 保加利亚 (Bulgaria) 11
+  - 🇧🇬 保加利亚 (Bulgaria) 12
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -342,6 +375,9 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 07
   - 🇧🇬 保加利亚 (Bulgaria) 08
   - 🇧🇬 保加利亚 (Bulgaria) 09
+  - 🇧🇬 保加利亚 (Bulgaria) 10
+  - 🇧🇬 保加利亚 (Bulgaria) 11
+  - 🇧🇬 保加利亚 (Bulgaria) 12
 rule-providers:
   private:
     type: http

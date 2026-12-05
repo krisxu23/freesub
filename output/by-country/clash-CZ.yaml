@@ -83,6 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01
+  server: 89.105.219.106
+  port: 8443
+  udp: true
+  type: hysteria2
+  password: 2f0fccb6-4a86-4d9f-9e03-a2dfee6ed7f5
+  sni: speedtestmark.com
+  skip-cert-verify: false
+- name: 🇨🇿 捷克 (Czech) 02
   server: 153.76.190.31
   port: 2083
   udp: true
@@ -91,10 +99,11 @@ proxies:
   tls: true
   servername: speedtestmark.com
   skip-cert-verify: false
+  client-fingerprint: ios
   network: ws
   ws-opts:
     path: /vless-ws
-- name: 🇨🇿 捷克 (Czech) 02
+- name: 🇨🇿 捷克 (Czech) 03
   server: 109.238.94.140
   port: 8443
   udp: true
@@ -157,6 +166,7 @@ proxy-groups:
   proxies: &id002
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -255,6 +265,7 @@ proxy-groups:
   proxies:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -271,6 +282,7 @@ proxy-groups:
   proxies:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
 rule-providers:
   private:
     type: http

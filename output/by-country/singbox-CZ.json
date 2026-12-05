@@ -206,7 +206,8 @@
       "tag": "♻️ 自动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02"
+        "🇨🇿 捷克 (Czech) 02",
+        "🇨🇿 捷克 (Czech) 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -217,7 +218,8 @@
       "tag": "👆 手动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02"
+        "🇨🇿 捷克 (Czech) 02",
+        "🇨🇿 捷克 (Czech) 03"
       ]
     },
     {
@@ -281,6 +283,7 @@
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
         "🇨🇿 捷克 (Czech) 02",
+        "🇨🇿 捷克 (Czech) 03",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -289,15 +292,28 @@
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02"
+        "🇨🇿 捷克 (Czech) 02",
+        "🇨🇿 捷克 (Czech) 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vless",
+      "type": "hysteria2",
       "tag": "🇨🇿 捷克 (Czech) 01",
+      "server": "89.105.219.106",
+      "server_port": 8443,
+      "password": "2f0fccb6-4a86-4d9f-9e03-a2dfee6ed7f5",
+      "tls": {
+        "enabled": true,
+        "server_name": "speedtestmark.com",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇿 捷克 (Czech) 02",
       "server": "153.76.190.31",
       "server_port": 2083,
       "uuid": "d6eb8a46-e6a4-4891-b22e-dfaa609c6afd",
@@ -305,10 +321,10 @@
         "enabled": true,
         "server_name": "speedtestmark.com",
         "insecure": false,
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        }
       },
       "transport": {
         "type": "ws",
@@ -317,7 +333,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇨🇿 捷克 (Czech) 02",
+      "tag": "🇨🇿 捷克 (Czech) 03",
       "server": "109.238.94.140",
       "server_port": 8443,
       "uuid": "4fa0ca1b-0742-419d-8fd2-3f698e06b206",
