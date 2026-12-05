@@ -41,7 +41,7 @@ import ipaddress
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed, wait, FIRST_COMPLETED
 
 try:
     import requests
@@ -125,6 +125,7 @@ BATCH_PROBES_SIZE   = 8             # 单个 sing-box 进程承载的并发探�
 MAX_WORKERS_FETCH   = 8
 MAX_WORKERS_CLASSIFY = 32
 IP_INTEL_CACHE_TTL  = 86400         # IP 情报本地缓存有效期 (秒)
+TOTAL_TIME_BUDGET_SEC = int(os.environ.get("FREESUB_TIME_BUDGET_SEC", str(5 * 3600)))  # 全局 5h 软预算
 
 # ip-api.com 免费批量: 15 req/min, 每 req ≤100 IP (仅 HTTP)
 IP_API_BATCH_URL = "http://ip-api.com/batch?fields=status,countryCode,isp,org,as,asname,reverse,mobile,proxy,hosting,query"
@@ -1617,24 +1618,47 @@ def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
             pass
 
 
-def run_liveness_test(candidates: list) -> list:
+def run_liveness_test(candidates: list, deadline_ts: float = None) -> list:
     batches = [candidates[i:i + BATCH_PROBES_SIZE] for i in range(0, len(candidates), BATCH_PROBES_SIZE)]
     batch_workers = max(1, MAX_WORKERS_TEST // BATCH_PROBES_SIZE)
     print(f"[*] sing-box 批量常驻真实测活: {len(candidates)} 节点 ({len(batches)} 批, 每批≤{BATCH_PROBES_SIZE}, 并发批={batch_workers}) ...")
     results = []
     done_count = 0
-    done_lock = threading.Lock()
+    next_print = 80
+    budget_hit = False
 
     with ThreadPoolExecutor(max_workers=batch_workers) as ex:
-        futs = {ex.submit(test_batch_nodes, b): len(b) for b in batches}
-        for fut in as_completed(futs):
-            b_len = futs[fut]
-            batch_res = fut.result() or []
-            with done_lock:
+        batch_iter = iter(batches)
+        pending = {}
+        max_inflight = batch_workers * 2
+
+        def _submit_more():
+            while len(pending) < max_inflight:
+                if deadline_ts and time.time() >= deadline_ts:
+                    return True
+                try:
+                    b = next(batch_iter)
+                except StopIteration:
+                    return False
+                pending[ex.submit(test_batch_nodes, b)] = len(b)
+            return False
+
+        budget_hit = _submit_more()
+        while pending:
+            done_futs, _ = wait(pending.keys(), return_when=FIRST_COMPLETED)
+            for fut in done_futs:
+                b_len = pending.pop(fut)
+                batch_res = fut.result() or []
                 done_count += b_len
                 results.extend(batch_res)
-                if done_count % 80 < b_len or done_count == len(candidates):
-                    print(f"[*] 测活进度: {done_count}/{len(candidates)}, 通过 {len(results)}")
+            if done_count >= next_print or (not pending and done_count == len(candidates)):
+                print(f"[*] 测活进度: {done_count}/{len(candidates)}, 通过 {len(results)}")
+                while next_print <= done_count:
+                    next_print += 80
+            if not budget_hit:
+                budget_hit = _submit_more()
+                if budget_hit:
+                    print(f"[*] 已达 5 小时时间预算上限，停止派发新批次 (已完成 {done_count}/{len(candidates)})，等待在跑批次收尾...")
 
     alive = [r for r in results if r["alive"] and not r["is_stalled"]]
     mitm = sum(1 for r in results if r["mitm_risk"])
@@ -2896,11 +2920,15 @@ def main():
         print("[!] 无可测节点 (订阅源全部失效?) — 保留上次 output, 不覆盖订阅文件")
         return
 
+    # 2.6 ★ 按多源重复热度降序排列，确保时间预算内优先测活高频收录节点
+    candidates.sort(key=lambda it: len(DEDUP_MAP.get(key_by_raw.get(it[0]), ())), reverse=True)
+
     # 3. 端口预检
     candidates = prefilter_candidates(candidates)
 
-    # 4. 真实测活 (只测去重后的代表节点)
-    test_results = run_liveness_test(candidates)
+    # 4. 真实测活 (只测去重后的代表节点，受 5 小时全局软预算保护)
+    deadline_ts = t_start + TOTAL_TIME_BUDGET_SEC
+    test_results = run_liveness_test(candidates, deadline_ts=deadline_ts)
 
     # 4.5 ★ 重复节点结果回填: 严格按完整 4 元组 key (含凭据+传输+TLS 指纹) 精确回填
     if DEDUP_MAP:
