@@ -1,23 +1,419 @@
 {
   "log": {
-    "level": "warn"
+    "disabled": false,
+    "level": "info",
+    "timestamp": true
   },
+  "dns": {
+    "servers": [
+      {
+        "type": "https",
+        "tag": "dns_direct",
+        "server": "223.5.5.5",
+        "tls": {
+          "server_name": "dns.alidns.com"
+        }
+      },
+      {
+        "type": "https",
+        "tag": "dns_proxy",
+        "server": "8.8.8.8",
+        "tls": {
+          "server_name": "dns.google"
+        },
+        "detour": "🚀 默认代理"
+      },
+      {
+        "type": "local",
+        "tag": "dns_local"
+      },
+      {
+        "type": "fakeip",
+        "tag": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "2001:2::/48"
+      }
+    ],
+    "rules": [
+      {
+        "action": "route-options",
+        "remove_client_subnet": true
+      },
+      {
+        "rule_set": [
+          "geosite-private"
+        ],
+        "disable_optimistic_cache": true,
+        "action": "route",
+        "server": "dns_local"
+      },
+      {
+        "domain_suffix": [
+          "lan",
+          "home.arpa",
+          "local"
+        ],
+        "disable_optimistic_cache": true,
+        "action": "route",
+        "server": "dns_local"
+      },
+      {
+        "clash_mode": "direct",
+        "action": "route",
+        "server": "dns_direct"
+      },
+      {
+        "clash_mode": "global",
+        "rule_set": [
+          "fakeipfilter-!cn"
+        ],
+        "action": "route",
+        "server": "dns_proxy"
+      },
+      {
+        "clash_mode": "global",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rewrite_ttl": 60,
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "clash_mode": "global",
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "rule_set": [
+          "cn-app-direct"
+        ],
+        "action": "route",
+        "server": "dns_direct"
+      },
+      {
+        "rule_set": [
+          "fakeipfilter-!cn"
+        ],
+        "action": "route",
+        "server": "dns_proxy"
+      },
+      {
+        "rule_set": [
+          "geosite-chat",
+          "geosite-google",
+          "geosite-telegram",
+          "geosite-steam",
+          "geosite-geolocation-!cn"
+        ],
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "rewrite_ttl": 60,
+        "action": "route",
+        "server": "fakeip"
+      },
+      {
+        "rule_set": [
+          "geosite-chat",
+          "geosite-google",
+          "geosite-telegram",
+          "geosite-steam",
+          "geosite-geolocation-!cn"
+        ],
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "rule_set": [
+          "geosite-chat",
+          "geosite-google",
+          "geosite-telegram",
+          "geosite-steam",
+          "geosite-geolocation-!cn"
+        ],
+        "action": "route",
+        "server": "dns_proxy"
+      },
+      {
+        "rule_set": [
+          "geosite-cn"
+        ],
+        "action": "route",
+        "server": "dns_direct"
+      }
+    ],
+    "final": "dns_proxy",
+    "strategy": "prefer_ipv4",
+    "cache_capacity": 8192,
+    "timeout": "5s",
+    "reverse_mapping": true
+  },
+  "http_clients": [
+    {
+      "tag": "http_direct",
+      "version": 2,
+      "domain_resolver": "dns_direct"
+    },
+    {
+      "tag": "http_proxy",
+      "version": 2,
+      "detour": "🚀 默认代理"
+    }
+  ],
+  "inbounds": [
+    {
+      "tag": "tun-in",
+      "type": "tun",
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "mtu": 1500,
+      "auto_route": true,
+      "strict_route": true,
+      "stack": "mixed"
+    },
+    {
+      "tag": "mixed-in",
+      "type": "mixed",
+      "listen": "127.0.0.1",
+      "listen_port": 7890
+    }
+  ],
   "outbounds": [
     {
-      "type": "shadowsocks",
+      "type": "selector",
+      "tag": "🚀 默认代理",
+      "outbounds": [
+        "🌐 其他节点",
+        "♻️ 自动选择",
+        "👆 手动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "♻️ 自动选择",
+      "outbounds": [
+        "🇨🇦 加拿大 (Canada) 01",
+        "🇨🇦 加拿大 (Canada) 02",
+        "🇨🇦 加拿大 (Canada) 03",
+        "🇨🇦 加拿大 (Canada) 04",
+        "🇨🇦 加拿大 (Canada) 05",
+        "🇨🇦 加拿大 (Canada) 06",
+        "🇨🇦 加拿大 (Canada) 07",
+        "🇨🇦 加拿大 (Canada) 08",
+        "🇨🇦 加拿大 (Canada) 09",
+        "🇨🇦 加拿大 (Canada) 10",
+        "🇨🇦 加拿大 (Canada) 11",
+        "🇨🇦 加拿大 (Canada) 12",
+        "🇨🇦 加拿大 (Canada) 13",
+        "🇨🇦 加拿大 (Canada) 14",
+        "🇨🇦 加拿大 (Canada) 15",
+        "🇨🇦 加拿大 (Canada) 16",
+        "🇨🇦 加拿大 (Canada) 17",
+        "🇨🇦 加拿大 (Canada) 18",
+        "🇨🇦 加拿大 (Canada) 19",
+        "🇨🇦 加拿大 (Canada) 20",
+        "🇨🇦 加拿大 (Canada) 21",
+        "🇨🇦 加拿大 (Canada) 22",
+        "🇨🇦 加拿大 (Canada) 23",
+        "🇨🇦 加拿大 (Canada) 24",
+        "🇨🇦 加拿大 (Canada) 25",
+        "🇨🇦 加拿大 (Canada) 26",
+        "🇨🇦 加拿大 (Canada) 27",
+        "🇨🇦 加拿大 (Canada) 28"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "👆 手动选择",
+      "outbounds": [
+        "🇨🇦 加拿大 (Canada) 01",
+        "🇨🇦 加拿大 (Canada) 02",
+        "🇨🇦 加拿大 (Canada) 03",
+        "🇨🇦 加拿大 (Canada) 04",
+        "🇨🇦 加拿大 (Canada) 05",
+        "🇨🇦 加拿大 (Canada) 06",
+        "🇨🇦 加拿大 (Canada) 07",
+        "🇨🇦 加拿大 (Canada) 08",
+        "🇨🇦 加拿大 (Canada) 09",
+        "🇨🇦 加拿大 (Canada) 10",
+        "🇨🇦 加拿大 (Canada) 11",
+        "🇨🇦 加拿大 (Canada) 12",
+        "🇨🇦 加拿大 (Canada) 13",
+        "🇨🇦 加拿大 (Canada) 14",
+        "🇨🇦 加拿大 (Canada) 15",
+        "🇨🇦 加拿大 (Canada) 16",
+        "🇨🇦 加拿大 (Canada) 17",
+        "🇨🇦 加拿大 (Canada) 18",
+        "🇨🇦 加拿大 (Canada) 19",
+        "🇨🇦 加拿大 (Canada) 20",
+        "🇨🇦 加拿大 (Canada) 21",
+        "🇨🇦 加拿大 (Canada) 22",
+        "🇨🇦 加拿大 (Canada) 23",
+        "🇨🇦 加拿大 (Canada) 24",
+        "🇨🇦 加拿大 (Canada) 25",
+        "🇨🇦 加拿大 (Canada) 26",
+        "🇨🇦 加拿大 (Canada) 27",
+        "🇨🇦 加拿大 (Canada) 28"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "🤖 AI",
+      "outbounds": [
+        "🚀 默认代理",
+        "👆 手动选择",
+        "♻️ 自动选择",
+        "🌐 其他节点"
+      ],
+      "default": "🚀 默认代理"
+    },
+    {
+      "type": "selector",
+      "tag": "🍀 Google",
+      "outbounds": [
+        "🚀 默认代理",
+        "👆 手动选择",
+        "♻️ 自动选择",
+        "🌐 其他节点"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "📲 Telegram",
+      "outbounds": [
+        "🚀 默认代理",
+        "👆 手动选择",
+        "♻️ 自动选择",
+        "🌐 其他节点"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "🎮 Steam",
+      "outbounds": [
+        "🚀 默认代理",
+        "👆 手动选择",
+        "♻️ 自动选择",
+        "🌐 其他节点",
+        "🎯 全球直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "🐟 漏网之鱼",
+      "outbounds": [
+        "🚀 默认代理",
+        "🎯 全球直连",
+        "🌐 其他节点"
+      ]
+    },
+    {
+      "type": "direct",
+      "tag": "🎯 全球直连"
+    },
+    {
+      "type": "selector",
+      "tag": "🌐 其他节点",
+      "outbounds": [
+        "🇨🇦 加拿大 (Canada) 01",
+        "🇨🇦 加拿大 (Canada) 02",
+        "🇨🇦 加拿大 (Canada) 03",
+        "🇨🇦 加拿大 (Canada) 04",
+        "🇨🇦 加拿大 (Canada) 05",
+        "🇨🇦 加拿大 (Canada) 06",
+        "🇨🇦 加拿大 (Canada) 07",
+        "🇨🇦 加拿大 (Canada) 08",
+        "🇨🇦 加拿大 (Canada) 09",
+        "🇨🇦 加拿大 (Canada) 10",
+        "🇨🇦 加拿大 (Canada) 11",
+        "🇨🇦 加拿大 (Canada) 12",
+        "🇨🇦 加拿大 (Canada) 13",
+        "🇨🇦 加拿大 (Canada) 14",
+        "🇨🇦 加拿大 (Canada) 15",
+        "🇨🇦 加拿大 (Canada) 16",
+        "🇨🇦 加拿大 (Canada) 17",
+        "🇨🇦 加拿大 (Canada) 18",
+        "🇨🇦 加拿大 (Canada) 19",
+        "🇨🇦 加拿大 (Canada) 20",
+        "🇨🇦 加拿大 (Canada) 21",
+        "🇨🇦 加拿大 (Canada) 22",
+        "🇨🇦 加拿大 (Canada) 23",
+        "🇨🇦 加拿大 (Canada) 24",
+        "🇨🇦 加拿大 (Canada) 25",
+        "🇨🇦 加拿大 (Canada) 26",
+        "🇨🇦 加拿大 (Canada) 27",
+        "🇨🇦 加拿大 (Canada) 28",
+        "🌐 其他节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🌐 其他节点-自动选择",
+      "outbounds": [
+        "🇨🇦 加拿大 (Canada) 01",
+        "🇨🇦 加拿大 (Canada) 02",
+        "🇨🇦 加拿大 (Canada) 03",
+        "🇨🇦 加拿大 (Canada) 04",
+        "🇨🇦 加拿大 (Canada) 05",
+        "🇨🇦 加拿大 (Canada) 06",
+        "🇨🇦 加拿大 (Canada) 07",
+        "🇨🇦 加拿大 (Canada) 08",
+        "🇨🇦 加拿大 (Canada) 09",
+        "🇨🇦 加拿大 (Canada) 10",
+        "🇨🇦 加拿大 (Canada) 11",
+        "🇨🇦 加拿大 (Canada) 12",
+        "🇨🇦 加拿大 (Canada) 13",
+        "🇨🇦 加拿大 (Canada) 14",
+        "🇨🇦 加拿大 (Canada) 15",
+        "🇨🇦 加拿大 (Canada) 16",
+        "🇨🇦 加拿大 (Canada) 17",
+        "🇨🇦 加拿大 (Canada) 18",
+        "🇨🇦 加拿大 (Canada) 19",
+        "🇨🇦 加拿大 (Canada) 20",
+        "🇨🇦 加拿大 (Canada) 21",
+        "🇨🇦 加拿大 (Canada) 22",
+        "🇨🇦 加拿大 (Canada) 23",
+        "🇨🇦 加拿大 (Canada) 24",
+        "🇨🇦 加拿大 (Canada) 25",
+        "🇨🇦 加拿大 (Canada) 26",
+        "🇨🇦 加拿大 (Canada) 27",
+        "🇨🇦 加拿大 (Canada) 28"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "vmess",
       "tag": "🇨🇦 加拿大 (Canada) 01",
-      "server": "15.235.121.109",
-      "server_port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "bel7vxco6e742k9y"
+      "server": "23.162.200.198",
+      "server_port": 18000,
+      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+      "security": "auto"
     },
     {
       "type": "shadowsocks",
       "tag": "🇨🇦 加拿大 (Canada) 02",
-      "server": "192.99.151.230",
-      "server_port": 8388,
-      "method": "aes-256-gcm",
-      "password": "itzvpn@321"
+      "server": "15.235.121.109",
+      "server_port": 8080,
+      "method": "chacha20-ietf-poly1305",
+      "password": "bel7vxco6e742k9y"
     },
     {
       "type": "shadowsocks",
@@ -38,7 +434,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇨🇦 加拿大 (Canada) 05",
-      "server": "184.107.106.78",
+      "server": "184.107.106.77",
       "server_port": 8388,
       "method": "aes-256-gcm",
       "password": "itzvpn@321"
@@ -46,14 +442,30 @@
     {
       "type": "shadowsocks",
       "tag": "🇨🇦 加拿大 (Canada) 06",
-      "server": "184.107.106.77",
+      "server": "184.107.106.78",
+      "server_port": 8388,
+      "method": "aes-256-gcm",
+      "password": "itzvpn@321"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇨🇦 加拿大 (Canada) 07",
+      "server": "51.222.136.236",
+      "server_port": 8882,
+      "method": "aes-256-gcm",
+      "password": "kDWvXYZoTBcGkC4"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇨🇦 加拿大 (Canada) 08",
+      "server": "192.99.151.230",
       "server_port": 8388,
       "method": "aes-256-gcm",
       "password": "itzvpn@321"
     },
     {
       "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 07",
+      "tag": "🇨🇦 加拿大 (Canada) 09",
       "server": "66.163.113.9",
       "server_port": 443,
       "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
@@ -65,7 +477,7 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇨🇦 加拿大 (Canada) 08",
+      "tag": "🇨🇦 加拿大 (Canada) 10",
       "server": "134.195.198.163",
       "server_port": 443,
       "method": "chacha20-ietf-poly1305",
@@ -73,7 +485,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 09",
+      "tag": "🇨🇦 加拿大 (Canada) 11",
       "server": "209.200.246.148",
       "server_port": 443,
       "uuid": "ca52e2b6-fb9f-4dac-b6dc-49da9923f251",
@@ -83,7 +495,7 @@
         "server_name": "www.cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
@@ -94,64 +506,185 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇨🇦 加拿大 (Canada) 10",
+      "tag": "🇨🇦 加拿大 (Canada) 12",
       "server": "137.184.174.93",
       "server_port": 8080,
       "method": "rc4-md5",
       "password": "14fFPrbezE3HDZzsMOr6"
     },
     {
-      "type": "vmess",
-      "tag": "🇨🇦 加拿大 (Canada) 11",
-      "server": "134.195.196.211",
-      "server_port": 18000,
-      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
-      "security": "auto"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇨🇦 加拿大 (Canada) 12",
-      "server": "51.222.136.236",
-      "server_port": 8882,
-      "method": "aes-256-gcm",
-      "password": "kDWvXYZoTBcGkC4"
-    },
-    {
       "type": "shadowsocks",
       "tag": "🇨🇦 加拿大 (Canada) 13",
-      "server": "138.197.141.58",
-      "server_port": 8080,
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6"
+      "server": "51.222.155.32",
+      "server_port": 5003,
+      "method": "aes-256-gcm",
+      "password": "g5MeD6Ft3CWlJId"
     },
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "🇨🇦 加拿大 (Canada) 14",
-      "server": "51.79.64.198",
-      "server_port": 8119,
-      "method": "aes-256-gcm",
-      "password": "cdBIDV42DCwnfIN"
+      "server": "103.106.229.177",
+      "server_port": 21004,
+      "uuid": "67952583-8572-42e1-943d-0602794f885b",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": ""
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
+          "short_id": "4e0418d648f86141"
+        }
+      }
     },
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "🇨🇦 加拿大 (Canada) 15",
-      "server": "51.222.12.127",
-      "server_port": 445,
-      "method": "aes-256-gcm",
-      "password": "zDNVedRFPQexG9v"
+      "server": "103.106.229.177",
+      "server_port": 21002,
+      "uuid": "67952583-8572-42e1-943d-0602794f885b",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
+          "short_id": "d9a6b52e98121db2"
+        }
+      }
     },
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "🇨🇦 加拿大 (Canada) 16",
-      "server": "51.79.49.116",
-      "server_port": 8882,
-      "method": "aes-256-gcm",
-      "password": "kDWvXYZoTBcGkC4"
+      "server": "103.106.229.177",
+      "server_port": 21001,
+      "uuid": "67952583-8572-42e1-943d-0602794f885b",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
+          "short_id": "a51c3ccb2320024a"
+        }
+      }
     },
     {
       "type": "vless",
       "tag": "🇨🇦 加拿大 (Canada) 17",
       "server": "103.106.229.177",
+      "server_port": 21003,
+      "uuid": "67952583-8572-42e1-943d-0602794f885b",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
+          "short_id": "f3602a3a1cf928b7"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇦 加拿大 (Canada) 18",
+      "server": "510.150333.xyz",
+      "server_port": 21002,
+      "uuid": "67952583-8572-42e1-943d-0602794f885b",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
+          "short_id": "d9a6b52e98121db2"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇦 加拿大 (Canada) 19",
+      "server": "179.255.176.26",
+      "server_port": 20129,
+      "uuid": "cc84e386-b814-4cc8-bef1-a0732da9a6b3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "betmenvpn.store",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "UMxsvJW2VnITcnoBmK9AiMWK0iDZptSGTKY6l6cYfB8",
+          "short_id": "0c68c075fb4afb06"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇦 加拿大 (Canada) 20",
+      "server": "510.150333.xyz",
+      "server_port": 21004,
+      "uuid": "67952583-8572-42e1-943d-0602794f885b",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
+          "short_id": "4e0418d648f86141"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇦 加拿大 (Canada) 21",
+      "server": "510.150333.xyz",
+      "server_port": 21001,
+      "uuid": "67952583-8572-42e1-943d-0602794f885b",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
+          "short_id": "a51c3ccb2320024a"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇦 加拿大 (Canada) 22",
+      "server": "510.150333.xyz",
       "server_port": 21003,
       "uuid": "67952583-8572-42e1-943d-0602794f885b",
       "tls": {
@@ -170,127 +703,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 18",
-      "server": "103.106.229.177",
-      "server_port": 21004,
-      "uuid": "67952583-8572-42e1-943d-0602794f885b",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
-          "short_id": "4e0418d648f86141"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 19",
-      "server": "103.106.229.177",
-      "server_port": 21001,
-      "uuid": "67952583-8572-42e1-943d-0602794f885b",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
-          "short_id": "a51c3ccb2320024a"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 20",
-      "server": "103.106.229.177",
-      "server_port": 21002,
-      "uuid": "67952583-8572-42e1-943d-0602794f885b",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
-          "short_id": "d9a6b52e98121db2"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 21",
-      "server": "510.150333.xyz",
-      "server_port": 21001,
-      "uuid": "67952583-8572-42e1-943d-0602794f885b",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
-          "short_id": "a51c3ccb2320024a"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 22",
-      "server": "510.150333.xyz",
-      "server_port": 21004,
-      "uuid": "67952583-8572-42e1-943d-0602794f885b",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
-          "short_id": "4e0418d648f86141"
-        }
-      }
-    },
-    {
-      "type": "vless",
       "tag": "🇨🇦 加拿大 (Canada) 23",
-      "server": "510.150333.xyz",
-      "server_port": 21002,
-      "uuid": "67952583-8572-42e1-943d-0602794f885b",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
-          "short_id": "d9a6b52e98121db2"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 24",
       "server": "uspto.gov",
       "server_port": 443,
       "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
@@ -312,136 +725,335 @@
       }
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇨🇦 加拿大 (Canada) 25",
-      "server": "51.222.155.32",
-      "server_port": 5003,
-      "method": "aes-256-gcm",
-      "password": "g5MeD6Ft3CWlJId"
-    },
-    {
-      "type": "vless",
-      "tag": "🇨🇦 加拿大 (Canada) 26",
-      "server": "510.150333.xyz",
-      "server_port": 21003,
-      "uuid": "67952583-8572-42e1-943d-0602794f885b",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA",
-          "short_id": "f3602a3a1cf928b7"
-        }
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇨🇦 加拿大 (Canada) 27",
-      "server": "51.222.200.165",
-      "server_port": 5000,
-      "method": "aes-256-gcm",
-      "password": "Y6R9pAtvxxzmGC"
-    },
-    {
       "type": "vmess",
-      "tag": "🇨🇦 加拿大 (Canada) 28",
-      "server": "23.162.200.198",
+      "tag": "🇨🇦 加拿大 (Canada) 24",
+      "server": "134.195.196.211",
       "server_port": 18000,
       "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
       "security": "auto"
     },
     {
       "type": "shadowsocks",
-      "tag": "🇨🇦 加拿大 (Canada) 29",
-      "server": "51.222.155.113",
-      "server_port": 5601,
+      "tag": "🇨🇦 加拿大 (Canada) 25",
+      "server": "51.222.200.165",
+      "server_port": 5000,
       "method": "aes-256-gcm",
       "password": "Y6R9pAtvxxzmGC"
     },
     {
-      "type": "selector",
-      "tag": "select",
-      "outbounds": [
-        "auto",
-        "🇨🇦 加拿大 (Canada) 01",
-        "🇨🇦 加拿大 (Canada) 02",
-        "🇨🇦 加拿大 (Canada) 03",
-        "🇨🇦 加拿大 (Canada) 04",
-        "🇨🇦 加拿大 (Canada) 05",
-        "🇨🇦 加拿大 (Canada) 06",
-        "🇨🇦 加拿大 (Canada) 07",
-        "🇨🇦 加拿大 (Canada) 08",
-        "🇨🇦 加拿大 (Canada) 09",
-        "🇨🇦 加拿大 (Canada) 10",
-        "🇨🇦 加拿大 (Canada) 11",
-        "🇨🇦 加拿大 (Canada) 12",
-        "🇨🇦 加拿大 (Canada) 13",
-        "🇨🇦 加拿大 (Canada) 14",
-        "🇨🇦 加拿大 (Canada) 15",
-        "🇨🇦 加拿大 (Canada) 16",
-        "🇨🇦 加拿大 (Canada) 17",
-        "🇨🇦 加拿大 (Canada) 18",
-        "🇨🇦 加拿大 (Canada) 19",
-        "🇨🇦 加拿大 (Canada) 20",
-        "🇨🇦 加拿大 (Canada) 21",
-        "🇨🇦 加拿大 (Canada) 22",
-        "🇨🇦 加拿大 (Canada) 23",
-        "🇨🇦 加拿大 (Canada) 24",
-        "🇨🇦 加拿大 (Canada) 25",
-        "🇨🇦 加拿大 (Canada) 26",
-        "🇨🇦 加拿大 (Canada) 27",
-        "🇨🇦 加拿大 (Canada) 28",
-        "🇨🇦 加拿大 (Canada) 29"
-      ]
+      "type": "vless",
+      "tag": "🇨🇦 加拿大 (Canada) 26",
+      "server": "185.71.216.94",
+      "server_port": 2093,
+      "uuid": "8b7a8f61-74c0-491f-bbba-ea153edb1a4b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "C_GA8wVjeLmyqLK6em5OHn4WPlsbndA-RyvyNU1aGFM",
+          "short_id": "8a9725533854a7e8"
+        }
+      }
     },
     {
-      "type": "urltest",
-      "tag": "auto",
-      "outbounds": [
-        "🇨🇦 加拿大 (Canada) 01",
-        "🇨🇦 加拿大 (Canada) 02",
-        "🇨🇦 加拿大 (Canada) 03",
-        "🇨🇦 加拿大 (Canada) 04",
-        "🇨🇦 加拿大 (Canada) 05",
-        "🇨🇦 加拿大 (Canada) 06",
-        "🇨🇦 加拿大 (Canada) 07",
-        "🇨🇦 加拿大 (Canada) 08",
-        "🇨🇦 加拿大 (Canada) 09",
-        "🇨🇦 加拿大 (Canada) 10",
-        "🇨🇦 加拿大 (Canada) 11",
-        "🇨🇦 加拿大 (Canada) 12",
-        "🇨🇦 加拿大 (Canada) 13",
-        "🇨🇦 加拿大 (Canada) 14",
-        "🇨🇦 加拿大 (Canada) 15",
-        "🇨🇦 加拿大 (Canada) 16",
-        "🇨🇦 加拿大 (Canada) 17",
-        "🇨🇦 加拿大 (Canada) 18",
-        "🇨🇦 加拿大 (Canada) 19",
-        "🇨🇦 加拿大 (Canada) 20",
-        "🇨🇦 加拿大 (Canada) 21",
-        "🇨🇦 加拿大 (Canada) 22",
-        "🇨🇦 加拿大 (Canada) 23",
-        "🇨🇦 加拿大 (Canada) 24",
-        "🇨🇦 加拿大 (Canada) 25",
-        "🇨🇦 加拿大 (Canada) 26",
-        "🇨🇦 加拿大 (Canada) 27",
-        "🇨🇦 加拿大 (Canada) 28",
-        "🇨🇦 加拿大 (Canada) 29"
-      ],
-      "url": "https://www.gstatic.com/generate_204"
+      "type": "shadowsocks",
+      "tag": "🇨🇦 加拿大 (Canada) 27",
+      "server": "138.197.141.58",
+      "server_port": 8080,
+      "method": "rc4-md5",
+      "password": "14fFPrbezE3HDZzsMOr6"
     },
     {
-      "type": "direct",
-      "tag": "direct"
-    },
-    {
-      "type": "block",
-      "tag": "block"
+      "type": "shadowsocks",
+      "tag": "🇨🇦 加拿大 (Canada) 28",
+      "server": "51.222.12.127",
+      "server_port": 445,
+      "method": "aes-256-gcm",
+      "password": "zDNVedRFPQexG9v"
     }
-  ]
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": {
+      "server": "dns_direct",
+      "strategy": "ipv4_only"
+    },
+    "default_http_client": "http_direct",
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "rule_set": [
+          "geosite-private"
+        ],
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "ip_cidr": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "127.0.0.0/8",
+          "169.254.0.0/16",
+          "fc00::/7",
+          "fe80::/10",
+          "::1/128"
+        ],
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "clash_mode": "direct",
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "clash_mode": "global",
+        "action": "route",
+        "outbound": "🚀 默认代理"
+      },
+      {
+        "rule_set": [
+          "geosite-ads"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "cn-app-direct"
+        ],
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "rule_set": [
+          "geosite-chat"
+        ],
+        "action": "route",
+        "outbound": "🤖 AI"
+      },
+      {
+        "rule_set": [
+          "geosite-google",
+          "geoip-google"
+        ],
+        "action": "route",
+        "outbound": "🍀 Google"
+      },
+      {
+        "rule_set": [
+          "geosite-telegram",
+          "geoip-telegram"
+        ],
+        "action": "route",
+        "outbound": "📲 Telegram"
+      },
+      {
+        "rule_set": [
+          "geosite-steam"
+        ],
+        "action": "route",
+        "outbound": "🎮 Steam"
+      },
+      {
+        "rule_set": [
+          "geosite-geolocation-!cn"
+        ],
+        "action": "route",
+        "outbound": "🚀 默认代理"
+      },
+      {
+        "rule_set": [
+          "geosite-cn",
+          "geoip-cn"
+        ],
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      },
+      {
+        "inbound": [
+          "tun-in",
+          "mixed-in"
+        ],
+        "action": "resolve",
+        "strategy": "prefer_ipv4"
+      },
+      {
+        "rule_set": [
+          "geoip-cn"
+        ],
+        "action": "route",
+        "outbound": "🎯 全球直连"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "geosite-ads",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ads-all.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geosite-private",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/private.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geosite-chat",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-!cn.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geosite-google",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geoip-google",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/google.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geosite-telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/telegram.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geoip-telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/telegram.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geosite-steam",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geosite-geolocation-!cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geosite-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "geoip-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/cn.srs",
+        "http_client": "http_direct",
+        "update_interval": "1d"
+      },
+      {
+        "type": "inline",
+        "tag": "cn-app-direct",
+        "rules": [
+          {
+            "domain_suffix": [
+              "qq.com",
+              "weixin.qq.com",
+              "wechat.com",
+              "tencent.com",
+              "alipay.com",
+              "taobao.com",
+              "tmall.com",
+              "jd.com",
+              "bilibili.com",
+              "bilivideo.com",
+              "douyin.com",
+              "bytedance.com",
+              "baidu.com",
+              "zhihu.com",
+              "wps.cn",
+              "feishu.cn",
+              "dingtalk.com"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "inline",
+        "tag": "fakeipfilter-!cn",
+        "rules": [
+          {
+            "domain": [
+              "stun.l.google.com",
+              "stun.cloudflare.com",
+              "time.google.com",
+              "time.cloudflare.com",
+              "time.windows.com",
+              "connectivitycheck.gstatic.com",
+              "connectivitycheck.android.com",
+              "www.msftconnecttest.com",
+              "dns.msftncsi.com"
+            ],
+            "domain_suffix": [
+              "pool.ntp.org",
+              "msftconnecttest.com",
+              "msftncsi.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "final": "🐟 漏网之鱼"
+  },
+  "experimental": {
+    "clash_api": {
+      "external_controller": "127.0.0.1:9095",
+      "external_ui": "zashboard",
+      "external_ui_download_url": "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
+      "external_ui_download_detour": "🚀 默认代理",
+      "default_mode": "rule"
+    },
+    "cache_file": {
+      "enabled": true,
+      "path": "cache.db",
+      "store_fakeip": true,
+      "store_dns": true
+    }
+  }
 }
