@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01
+  server: 109.238.94.140
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 4fa0ca1b-0742-419d-8fd2-3f698e06b206
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: YhT24GkuI1r7Fwo8pxIYH3CmTtbRlYs5X7fWtYp3vTY
+    short-id: 05f4f85fdc6c1379
+  servername: w-mebel.pro
+  client-fingerprint: firefox
+- name: 🇨🇿 捷克 (Czech) 02
   server: 187.52.45.179
   port: 34812
   udp: true
@@ -146,6 +159,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇿 捷克 (Czech) 01
+  - 🇨🇿 捷克 (Czech) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,6 +257,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇨🇿 捷克 (Czech) 01
+  - 🇨🇿 捷克 (Czech) 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -258,6 +273,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇿 捷克 (Czech) 01
+  - 🇨🇿 捷克 (Czech) 02
 rule-providers:
   private:
     type: http
