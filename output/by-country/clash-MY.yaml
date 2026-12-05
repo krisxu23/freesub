@@ -90,6 +90,13 @@ proxies:
   cipher: aes-256-cfb
   password: amazonskr05
 - name: 🇲🇾 马来西亚 (Malaysia) 02
+  server: 47.250.88.209
+  port: 443
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: amazonskr05
+- name: 🇲🇾 马来西亚 (Malaysia) 03
   server: my-kajang-01.822997.xyz
   port: 50022
   udp: true
@@ -152,6 +159,7 @@ proxy-groups:
   proxies: &id002
   - 🇲🇾 马来西亚 (Malaysia) 01
   - 🇲🇾 马来西亚 (Malaysia) 02
+  - 🇲🇾 马来西亚 (Malaysia) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -250,6 +258,7 @@ proxy-groups:
   proxies:
   - 🇲🇾 马来西亚 (Malaysia) 01
   - 🇲🇾 马来西亚 (Malaysia) 02
+  - 🇲🇾 马来西亚 (Malaysia) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -266,6 +275,7 @@ proxy-groups:
   proxies:
   - 🇲🇾 马来西亚 (Malaysia) 01
   - 🇲🇾 马来西亚 (Malaysia) 02
+  - 🇲🇾 马来西亚 (Malaysia) 03
 rule-providers:
   private:
     type: http

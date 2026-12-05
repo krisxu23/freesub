@@ -91,14 +91,6 @@ proxies:
   alterId: 0
   cipher: auto
 - name: 🇰🇷 韩国 (South Korea) 02
-  server: 129.154.61.196
-  port: 800
-  udp: true
-  type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: 0
-  cipher: auto
-- name: 🇰🇷 韩国 (South Korea) 03
   server: 132.145.80.230
   port: 80
   udp: true
@@ -109,15 +101,33 @@ proxies:
   network: ws
   ws-opts:
     path: /cctv13.m3u8
-- name: 🇰🇷 韩国 (South Korea) 04
+    headers:
+      Host: 'null'
+- name: 🇰🇷 韩国 (South Korea) 03
   server: 152.70.237.123
   port: 2053
   udp: true
   type: hysteria2
   password: maintell
-  sni: bing.comsocks5://152.70.237.238:3128
+  sni: 'off'
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 04
+  server: 132.226.226.189
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 1671a252e2a97dc2bda4e515475931da
+  sni: 'off'
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 05
+  server: 27.102.129.91
+  port: 443
+  udp: true
+  type: hysteria2
+  password: LYJ3SvPxkqdHy1HvgeJcPfFU
+  sni: kd1.kr.fastline0927.com
+  skip-cert-verify: false
+- name: 🇰🇷 韩国 (South Korea) 06
   server: 27.102.129.91
   port: 443
   udp: true
@@ -130,32 +140,15 @@ proxies:
     short-id: 0a8811f9c2090394
   servername: erp.earsheen.com
   client-fingerprint: firefox
-- name: 🇰🇷 韩国 (South Korea) 06
-  server: kd1.kr.fastline0927.com
-  port: 443
-  udp: true
-  type: hysteria2
-  password: LYJ3SvPxkqdHy1HvgeJcPfFU
-  sni: kd1.kr.fastline0927.com
-  skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 07
-  server: 152.69.226.63
-  port: 25555
+  server: 129.154.61.196
+  port: 800
   udp: true
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  ws-opts:
-    path: /
+  type: vmess
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: 0
+  cipher: auto
 - name: 🇰🇷 韩国 (South Korea) 08
-  server: 152.67.200.82
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: 152-67-200-82.liao.kdns.fr
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 09
   server: kd1.kr.fastline0927.com
   port: 443
   udp: true
@@ -168,14 +161,25 @@ proxies:
     short-id: 0a8811f9c2090394
   servername: erp.earsheen.com
   client-fingerprint: firefox
-- name: 🇰🇷 韩国 (South Korea) 10
-  server: 152.69.231.175
-  port: 50160
+- name: 🇰🇷 韩国 (South Korea) 09
+  server: kd1.kr.fastline0927.com
+  port: 443
   udp: true
   type: hysteria2
-  password: 1beb216e3f60aea9555dae60d219a5ca
-  sni: 152.69.231.175
+  password: LYJ3SvPxkqdHy1HvgeJcPfFU
+  sni: kd1.kr.fastline0927.com
   skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 10
+  server: 152.69.226.63
+  port: 25555
+  udp: true
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.69.226.63
 - name: 🇰🇷 韩国 (South Korea) 11
   server: 150.230.252.217
   port: 50160
@@ -185,28 +189,21 @@ proxies:
   sni: 150-230-252-217.liao.kdns.fr
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 12
-  server: 132.226.226.189
+  server: 152.69.231.175
   port: 50160
   udp: true
   type: hysteria2
-  password: 1671a252e2a97dc2bda4e515475931da
-  sni: www.bing.com
+  password: 1beb216e3f60aea9555dae60d219a5ca
+  sni: 152.69.231.175
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 13
-  server: 140.245.78.119
-  port: 8443
+  server: 152.67.200.82
+  port: 50160
   udp: true
-  type: vless
-  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
-  tls: true
-  servername: senflarelink-node-4ov84o.pages.dev
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: senflarelink-node-4ov84o.pages.dev
+  type: hysteria2
+  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
+  sni: css.rbxcdn.com
+  skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 14
   server: 152-69-231-175.liao.kdns.fr
   port: 50160
@@ -221,24 +218,9 @@ proxies:
   udp: true
   type: hysteria2
   password: 9cfc9458e48c028ec03ff86ebc71c744
-  sni: 127.0.0.1
+  sni: 150-230-252-217.liao.kdns.fr
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 16
-  server: linear.app
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg5aUFFQD1wLBxtdQwZbVkcDVwMSEgEWQVoQWRsPCQEdAU4=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
-- name: 🇰🇷 韩国 (South Korea) 17
   server: uspto.gov
   port: 443
   udp: true
@@ -251,6 +233,21 @@ proxies:
   network: ws
   ws-opts:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWghaX1lUBl0FARtdQwZbVkcDVwMSEgEWQVoQWRsPCQUVCE4=
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 17
+  server: linear.app
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg5aUFFQD1wLBxtdQwZbVkcDVwMSEgEWQVoQWRsPCQEdAU4=
     headers:
       Host: edgetunnel.bursaonline.eu.org
 - name: 🇰🇷 韩国 (South Korea) 18

@@ -206,7 +206,8 @@
       "tag": "♻️ 自动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02"
+        "🇨🇿 捷克 (Czech) 02",
+        "🇨🇿 捷克 (Czech) 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -217,7 +218,8 @@
       "tag": "👆 手动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02"
+        "🇨🇿 捷克 (Czech) 02",
+        "🇨🇿 捷克 (Czech) 03"
       ]
     },
     {
@@ -281,6 +283,7 @@
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
         "🇨🇿 捷克 (Czech) 02",
+        "🇨🇿 捷克 (Czech) 03",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -289,7 +292,8 @@
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
         "🇨🇿 捷克 (Czech) 01",
-        "🇨🇿 捷克 (Czech) 02"
+        "🇨🇿 捷克 (Czech) 02",
+        "🇨🇿 捷克 (Czech) 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -306,7 +310,7 @@
         "server_name": "de-modx.nodexphere.net",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
@@ -334,6 +338,29 @@
           "public_key": "YhT24GkuI1r7Fwo8pxIYH3CmTtbRlYs5X7fWtYp3vTY",
           "short_id": "05f4f85fdc6c1379"
         }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇿 捷克 (Czech) 03",
+      "server": "cz-next.mediastvor.cc",
+      "server_port": 443,
+      "uuid": "99dd5942-758b-4cec-8880-65a4edfb2a11",
+      "tls": {
+        "enabled": true,
+        "server_name": "cz-next.mediastvor.cc",
+        "insecure": false,
+        "alpn": [
+          "h2"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "r7Kp4mN9tQ2v"
       }
     }
   ],
