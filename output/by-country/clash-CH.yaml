@@ -83,26 +83,26 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇭 瑞士 (Switzerland) 01
-  server: 23.166.88.189
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇨🇭 瑞士 (Switzerland) 02
   server: 79.127.184.75
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇨🇭 瑞士 (Switzerland) 03
-  server: 208.69.78.133
-  port: 443
+- name: 🇨🇭 瑞士 (Switzerland) 02
+  server: 23.166.88.189
+  port: 19999
   udp: true
   type: ss
-  cipher: chacha20-ietf-poly1305
-  password: ncIkubmoDGslAA
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇨🇭 瑞士 (Switzerland) 03
+  server: 186.190.215.251
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇭 瑞士 (Switzerland) 04
   server: 79.127.184.104
   port: 19999
@@ -111,78 +111,20 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇭 瑞士 (Switzerland) 05
+  server: 208.69.78.133
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: ncIkubmoDGslAA
+- name: 🇨🇭 瑞士 (Switzerland) 06
   server: 23.166.88.127
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇨🇭 瑞士 (Switzerland) 06
-  server: 186.190.215.251
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇭 瑞士 (Switzerland) 07
-  server: 140.238.213.114
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 84a506ca5aca505696a454d828420b3f
-  sni: 140.238.213.114
-  skip-cert-verify: true
-- name: 🇨🇭 瑞士 (Switzerland) 08
-  server: 186.190.215.4
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇭 瑞士 (Switzerland) 09
-  server: 23.166.88.229
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: safari
-- name: 🇨🇭 瑞士 (Switzerland) 10
-  server: 186.190.215.12
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇨🇭 瑞士 (Switzerland) 11
-  server: 186.190.215.47
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇨🇭 瑞士 (Switzerland) 12
   server: 134.195.199.16
   port: 52014
   udp: true
@@ -195,7 +137,33 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: edge
-- name: 🇨🇭 瑞士 (Switzerland) 13
+- name: 🇨🇭 瑞士 (Switzerland) 08
+  server: 23.166.88.229
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: ios
+- name: 🇨🇭 瑞士 (Switzerland) 09
+  server: 186.190.215.12
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: edge
+- name: 🇨🇭 瑞士 (Switzerland) 10
   server: 208.69.78.217
   port: 2053
   udp: true
@@ -206,8 +174,8 @@ proxies:
     public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
     short-id: e5bf7369f94cab43
   servername: www.apple.com
-  client-fingerprint: ''
-- name: 🇨🇭 瑞士 (Switzerland) 14
+  client-fingerprint: firefox
+- name: 🇨🇭 瑞士 (Switzerland) 11
   server: 45.90.59.15
   port: 443
   udp: true
@@ -220,23 +188,18 @@ proxies:
     short-id: 19253fae84102271
   servername: www.cloudflare.com
   client-fingerprint: chrome
-- name: 🇨🇭 瑞士 (Switzerland) 15
-  server: 132.243.167.204
-  port: 443
+- name: 🇨🇭 瑞士 (Switzerland) 12
+  server: 186.190.215.4
+  port: 1270
   udp: true
-  type: hysteria2
-  password: 96c05d38-f509-4968-8970-4a11918983ec
-  sni: ch.alderfield.apruxdomain.xyz
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇨🇭 瑞士 (Switzerland) 16
-  server: ch.alderfield.apruxdomain.xyz
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 96c05d38-f509-4968-8970-4a11918983ec
-  sni: ch.alderfield.apruxdomain.xyz
-  skip-cert-verify: false
-- name: 🇨🇭 瑞士 (Switzerland) 17
+- name: 🇨🇭 瑞士 (Switzerland) 13
   server: 45.90.59.15
   port: 443
   udp: true
@@ -249,19 +212,63 @@ proxies:
     short-id: 19253fae84102271
   servername: www.cloudflare.com
   client-fingerprint: firefox
-- name: 🇨🇭 瑞士 (Switzerland) 18
-  server: 83.141.70.167
-  port: 443
+- name: 🇨🇭 瑞士 (Switzerland) 14
+  server: 186.190.215.47
+  port: 52014
   udp: true
   type: vless
-  uuid: 8c0676ea-ac9f-4de5-9c6f-b0de31e38704
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: rS6r3PZQHZp31tnOmJAuCme4xJgsak_JsZ5hTPwpuiY
-    short-id: 8b8dd8a1c0c468d3
-  servername: ch.primarymaster.online
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: chrome
+- name: 🇨🇭 瑞士 (Switzerland) 15
+  server: 132.243.167.204
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: ch.alderfield.apruxdomain.xyz
+  skip-cert-verify: true
+- name: 🇨🇭 瑞士 (Switzerland) 16
+  server: ch.alderfield.apruxdomain.xyz
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: ch.alderfield.apruxdomain.xyz
+  skip-cert-verify: false
+- name: 🇨🇭 瑞士 (Switzerland) 17
+  server: 140.238.213.114
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 84a506ca5aca505696a454d828420b3f
+  sni: 140.238.213.114
+  skip-cert-verify: true
+- name: 🇨🇭 瑞士 (Switzerland) 18
+  server: 45.59.125.74
+  port: 2408
+  udp: true
+  type: vless
+  uuid: 71fc1517-a797-459d-9b01-ab495dbe17e6
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: eqWWZM3cGV_71px_7TvdqJOrGfonr1apQ8E0cCwSwj4
+    short-id: 85a933120af08de3
+  servername: u7ks.mediastok.shop
   client-fingerprint: firefox
+- name: 🇨🇭 瑞士 (Switzerland) 19
+  server: leviko-ch5435.shopingggg.ir
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: ncIkubmoDGslAA
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -328,6 +335,7 @@ proxy-groups:
   - 🇨🇭 瑞士 (Switzerland) 16
   - 🇨🇭 瑞士 (Switzerland) 17
   - 🇨🇭 瑞士 (Switzerland) 18
+  - 🇨🇭 瑞士 (Switzerland) 19
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -442,6 +450,7 @@ proxy-groups:
   - 🇨🇭 瑞士 (Switzerland) 16
   - 🇨🇭 瑞士 (Switzerland) 17
   - 🇨🇭 瑞士 (Switzerland) 18
+  - 🇨🇭 瑞士 (Switzerland) 19
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -474,6 +483,7 @@ proxy-groups:
   - 🇨🇭 瑞士 (Switzerland) 16
   - 🇨🇭 瑞士 (Switzerland) 17
   - 🇨🇭 瑞士 (Switzerland) 18
+  - 🇨🇭 瑞士 (Switzerland) 19
 rule-providers:
   private:
     type: http

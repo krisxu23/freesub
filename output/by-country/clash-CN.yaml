@@ -83,38 +83,11 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇳 CN 01
-  server: dog-hk.kunlun01dns.com
-  port: 21020
-  udp: true
-  type: vmess
-  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
-  alterId: 0
-  cipher: auto
-- name: 🇨🇳 CN 02
-  server: dog-hk.kunlun01dns.com
-  port: 21021
-  udp: true
-  type: vmess
-  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
-  alterId: 0
-  cipher: auto
-- name: 🇨🇳 CN 03
   server: 120.48.133.162
   port: 10086
   udp: true
   type: vmess
   uuid: a063d297-c577-433d-964f-74dec8287326
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇨🇳 CN 04
-  server: 39.108.113.127
-  port: 10086
-  udp: true
-  type: vmess
-  uuid: a625d148-e988-4008-b957-e9051a6371d2
   alterId: 0
   cipher: auto
   network: ws
@@ -169,9 +142,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
-  - 🇨🇳 CN 03
-  - 🇨🇳 CN 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -269,9 +239,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
-  - 🇨🇳 CN 03
-  - 🇨🇳 CN 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -287,9 +254,6 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
-  - 🇨🇳 CN 03
-  - 🇨🇳 CN 04
 rule-providers:
   private:
     type: http

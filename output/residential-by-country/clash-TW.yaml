@@ -83,14 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT)
-  server: rtifgjdr.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 2902c46c8493
-  sni: rtifgjdr.df6h451rh.xin
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT)
   server: er8u54dh.df6h451rh.xin
   port: 443
   udp: true
@@ -98,13 +90,29 @@ proxies:
   password: 2902c46c8493
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 03 (家宽·Claude)
+- name: 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT+Claude)
+  server: a54ge.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 0324fbc29561
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
   udp: true
   type: anytls
   password: 0324fbc29561
   sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
+  server: rtifgjdr.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 2902c46c8493
+  sni: rtifgjdr.df6h451rh.xin
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -158,8 +166,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT+Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -260,8 +269,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Taiwan.svg
   proxies:
   - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT+Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
   - 台湾-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -277,8 +287,9 @@ proxy-groups:
   name: 台湾-自动选择
   proxies:
   - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT+Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,8 +299,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT+Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -305,8 +317,9 @@ proxy-groups:
   name: 家宽节点-自动选择
   proxies:
   - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT)
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT+Claude)
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT)
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT)
 rule-providers:
   private:
     type: http

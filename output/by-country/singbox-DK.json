@@ -196,7 +196,6 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
-        "🏠 家宽节点",
         "🌐 其他节点",
         "♻️ 自动选择",
         "👆 手动选择"
@@ -206,7 +205,8 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT)"
+        "🇩🇰 丹麦 (Denmark) 01",
+        "🇩🇰 丹麦 (Denmark) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,7 +216,8 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT)"
+        "🇩🇰 丹麦 (Denmark) 01",
+        "🇩🇰 丹麦 (Denmark) 02"
       ]
     },
     {
@@ -226,7 +227,6 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🏠 家宽节点",
         "🌐 其他节点"
       ],
       "default": "🚀 默认代理"
@@ -238,7 +238,6 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -249,7 +248,6 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -260,7 +258,6 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🏠 家宽节点",
         "🌐 其他节点",
         "🎯 全球直连"
       ]
@@ -271,7 +268,6 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
-        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -281,27 +277,10 @@
     },
     {
       "type": "selector",
-      "tag": "🏠 家宽节点",
-      "outbounds": [
-        "🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT)",
-        "🏠 家宽节点-自动选择"
-      ]
-    },
-    {
-      "type": "urltest",
-      "tag": "🏠 家宽节点-自动选择",
-      "outbounds": [
-        "🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT)"
-      ],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "10m",
-      "tolerance": 50
-    },
-    {
-      "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT)",
+        "🇩🇰 丹麦 (Denmark) 01",
+        "🇩🇰 丹麦 (Denmark) 02",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -309,7 +288,8 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT)"
+        "🇩🇰 丹麦 (Denmark) 01",
+        "🇩🇰 丹麦 (Denmark) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -317,13 +297,44 @@
     },
     {
       "type": "vless",
-      "tag": "🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT)",
-      "server": "188.132.174.62",
-      "server_port": 42238,
-      "uuid": "d63b4d0c-dbec-403a-8597-8b4ab557337d",
-      "transport": {
-        "type": "ws",
-        "path": "/websocket"
+      "tag": "🇩🇰 丹麦 (Denmark) 01",
+      "server": "t5hx.mediastok.shop",
+      "server_port": 2401,
+      "uuid": "71fc1517-a797-459d-9b01-ab495dbe17e6",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "t5hx.mediastok.shop",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "eqWWZM3cGV_71px_7TvdqJOrGfonr1apQ8E0cCwSwj4",
+          "short_id": "85a933120af08de3"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇩🇰 丹麦 (Denmark) 02",
+      "server": "144.31.242.217",
+      "server_port": 3443,
+      "uuid": "6b9e1acd-643a-446a-be0b-a59f85d8e9dc",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "dan.appict.vip",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "4fD2bZLgwAjMkggeLpddM3wdlCfx3eLJghtthLOr8Vg",
+          "short_id": "419f18419de495ed"
+        }
       }
     }
   ],

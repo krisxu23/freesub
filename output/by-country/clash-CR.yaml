@@ -83,6 +83,20 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇷 CR 01
+  server: 172.67.209.246
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
+  tls: true
+  servername: rezblheru5ds.8cznx9eeukls.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
+    headers:
+      Host: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇨🇷 CR 02
   server: 104.21.75.4
   port: 443
   udp: true
@@ -94,6 +108,20 @@ proxies:
   network: ws
   ws-opts:
     path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
+    headers:
+      Host: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇨🇷 CR 03
+  server: rezblheru5ds.8cznx9eeukls.workers.dev
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
+  tls: true
+  servername: rezblheru5ds.8cznx9eeukls.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0fp=unsafe
     headers:
       Host: rezblheru5ds.8cznx9eeukls.workers.dev
 - name: 🇨🇳 直连 | 双栈
@@ -145,6 +173,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
+  - 🇨🇷 CR 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -242,6 +272,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
+  - 🇨🇷 CR 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -257,6 +289,8 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
+  - 🇨🇷 CR 03
 rule-providers:
   private:
     type: http

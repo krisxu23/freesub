@@ -205,7 +205,9 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇷 CR 01"
+        "🇨🇷 CR 01",
+        "🇨🇷 CR 02",
+        "🇨🇷 CR 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +217,9 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇷 CR 01"
+        "🇨🇷 CR 01",
+        "🇨🇷 CR 02",
+        "🇨🇷 CR 03"
       ]
     },
     {
@@ -278,6 +282,8 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇨🇷 CR 01",
+        "🇨🇷 CR 02",
+        "🇨🇷 CR 03",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +291,9 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇷 CR 01"
+        "🇨🇷 CR 01",
+        "🇨🇷 CR 02",
+        "🇨🇷 CR 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -294,6 +302,25 @@
     {
       "type": "vless",
       "tag": "🇨🇷 CR 01",
+      "server": "172.67.209.246",
+      "server_port": 443,
+      "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
+      "tls": {
+        "enabled": true,
+        "server_name": "rezblheru5ds.8cznx9eeukls.workers.dev",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/3491f38fc8f6/loc-0",
+        "headers": {
+          "Host": "rezblheru5ds.8cznx9eeukls.workers.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇷 CR 02",
       "server": "104.21.75.4",
       "server_port": 443,
       "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
@@ -305,6 +332,25 @@
       "transport": {
         "type": "ws",
         "path": "/stream/PANEL_ZEUS/3491f38fc8f6/loc-0",
+        "headers": {
+          "Host": "rezblheru5ds.8cznx9eeukls.workers.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇷 CR 03",
+      "server": "rezblheru5ds.8cznx9eeukls.workers.dev",
+      "server_port": 443,
+      "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
+      "tls": {
+        "enabled": true,
+        "server_name": "rezblheru5ds.8cznx9eeukls.workers.dev",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/3491f38fc8f6/loc-0fp=unsafe",
         "headers": {
           "Host": "rezblheru5ds.8cznx9eeukls.workers.dev"
         }
