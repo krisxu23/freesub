@@ -82,32 +82,17 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇨🇾 塞浦路斯 (Cyprus) 01
-  server: vde.b.qaz.it.com
-  port: 9543
+- name: 🇨🇳 CN 01
+  server: 120.48.133.162
+  port: 10086
   udp: true
-  type: vless
-  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: firefox
-- name: 🇨🇾 塞浦路斯 (Cyprus) 02
-  server: df1fa7t.fi6.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: ZekQDzATZuBXxxkszb01Z5Xy7Cmneyaf5e8LgWWmKi4
-    short-id: 371542a1abe2b9f7
-  servername: df1fa7t.fi6.hopnode.icu
-  client-fingerprint: chrome
+  type: vmess
+  uuid: a063d297-c577-433d-964f-74dec8287326
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -156,8 +141,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇨🇳 CN 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -254,8 +238,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇨🇳 CN 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -270,8 +253,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇨🇳 CN 01
 rule-providers:
   private:
     type: http
