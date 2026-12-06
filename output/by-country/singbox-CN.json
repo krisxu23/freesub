@@ -205,7 +205,8 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,8 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02"
       ]
     },
     {
@@ -278,6 +280,7 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +288,8 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -294,6 +298,17 @@
     {
       "type": "vmess",
       "tag": "🇨🇳 CN 01",
+      "server": "39.108.113.127",
+      "server_port": 10086,
+      "uuid": "7875fe17-1cd0-400c-a693-feb163f3b24a",
+      "security": "auto",
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "🇨🇳 CN 02",
       "server": "120.48.133.162",
       "server_port": 10086,
       "uuid": "a063d297-c577-433d-964f-74dec8287326",
