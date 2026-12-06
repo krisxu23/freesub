@@ -211,9 +211,7 @@
         "🇪🇪 爱沙尼亚 (Estonia) 04",
         "🇪🇪 爱沙尼亚 (Estonia) 05",
         "🇪🇪 爱沙尼亚 (Estonia) 06",
-        "🇪🇪 爱沙尼亚 (Estonia) 07",
-        "🇪🇪 爱沙尼亚 (Estonia) 08",
-        "🇪🇪 爱沙尼亚 (Estonia) 09"
+        "🇪🇪 爱沙尼亚 (Estonia) 07"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -229,9 +227,7 @@
         "🇪🇪 爱沙尼亚 (Estonia) 04",
         "🇪🇪 爱沙尼亚 (Estonia) 05",
         "🇪🇪 爱沙尼亚 (Estonia) 06",
-        "🇪🇪 爱沙尼亚 (Estonia) 07",
-        "🇪🇪 爱沙尼亚 (Estonia) 08",
-        "🇪🇪 爱沙尼亚 (Estonia) 09"
+        "🇪🇪 爱沙尼亚 (Estonia) 07"
       ]
     },
     {
@@ -300,8 +296,6 @@
         "🇪🇪 爱沙尼亚 (Estonia) 05",
         "🇪🇪 爱沙尼亚 (Estonia) 06",
         "🇪🇪 爱沙尼亚 (Estonia) 07",
-        "🇪🇪 爱沙尼亚 (Estonia) 08",
-        "🇪🇪 爱沙尼亚 (Estonia) 09",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -315,9 +309,7 @@
         "🇪🇪 爱沙尼亚 (Estonia) 04",
         "🇪🇪 爱沙尼亚 (Estonia) 05",
         "🇪🇪 爱沙尼亚 (Estonia) 06",
-        "🇪🇪 爱沙尼亚 (Estonia) 07",
-        "🇪🇪 爱沙尼亚 (Estonia) 08",
-        "🇪🇪 爱沙尼亚 (Estonia) 09"
+        "🇪🇪 爱沙尼亚 (Estonia) 07"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -356,10 +348,7 @@
       "tls": {
         "enabled": true,
         "server_name": "ex.physics.rest",
-        "insecure": false,
-        "alpn": [
-          "h3"
-        ]
+        "insecure": false
       }
     },
     {
@@ -378,7 +367,8 @@
         }
       },
       "transport": {
-        "type": "httpupgrade"
+        "type": "httpupgrade",
+        "path": "/"
       }
     },
     {
@@ -419,23 +409,6 @@
     {
       "type": "vless",
       "tag": "🇪🇪 爱沙尼亚 (Estonia) 07",
-      "server": "one.alpheratzz.org",
-      "server_port": 8443,
-      "uuid": "adef9c8a-7d40-45c6-86a5-83aa26990e25",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "6b128932-v4.cervantes.org.uk",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇪🇪 爱沙尼亚 (Estonia) 08",
       "server": "0ae841g.ee3.hopnode.icu",
       "server_port": 443,
       "uuid": "2da4ad05-f029-43a1-927c-fa50b817f2b5",
@@ -455,26 +428,6 @@
       "transport": {
         "type": "grpc",
         "service_name": "c202f45df63d"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇪🇪 爱沙尼亚 (Estonia) 09",
-      "server": "984dfbt.ee3.hopnode.icu",
-      "server_port": 443,
-      "uuid": "2da4ad05-f029-43a1-927c-fa50b817f2b5",
-      "tls": {
-        "enabled": true,
-        "server_name": "984dfbt.ee3.hopnode.icu",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "jhZDLhoPCz_XIvaONrfL9MpqRNbRfhHUKzaW3fKk5W4",
-          "short_id": "1d09b10dadc05748"
-        }
       }
     }
   ],
