@@ -90,6 +90,13 @@ proxies:
   cipher: aes-256-cfb
   password: amazonskr05
 - name: 🇲🇾 马来西亚 (Malaysia) 02
+  server: 47.254.200.156
+  port: 443
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: amazonskr05
+- name: 🇲🇾 马来西亚 (Malaysia) 03
   server: 104.19.34.37
   port: 443
   udp: true
@@ -100,29 +107,7 @@ proxies:
   network: ws
   ws-opts:
     path: /images
-- name: 🇲🇾 马来西亚 (Malaysia) 03
-  server: 172.234.89.153
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 04
-  server: 44.240.99.186
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇲🇾 马来西亚 (Malaysia) 05
   server: 85.237.207.141
   port: 443
   udp: true
@@ -130,6 +115,17 @@ proxies:
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   sni: 44-ml-2.ccc4vortex.top
   skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /images
+- name: 🇲🇾 马来西亚 (Malaysia) 05
+  server: 44.240.99.186
+  port: 443
+  udp: true
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /images
@@ -178,8 +174,8 @@ proxies:
   ws-opts:
     path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 10
-  server: 62.171.141.237
-  port: 2053
+  server: 64.226.100.119
+  port: 443
   udp: true
   type: trojan
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
@@ -189,13 +185,13 @@ proxies:
   ws-opts:
     path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 11
-  server: 64.226.100.119
-  port: 443
+  server: 62.171.141.237
+  port: 2053
   udp: true
   type: trojan
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: true
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /images

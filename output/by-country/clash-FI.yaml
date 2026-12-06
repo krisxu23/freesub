@@ -83,19 +83,25 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇫🇮 芬兰 (Finland) 01
-  server: 185.212.149.7
-  port: 2053
+  server: 45.144.234.157
+  port: 14430
   udp: true
-  type: vmess
-  uuid: aeb3c019-ae83-4677-af97-846baa787ad5
-  alterId: 0
-  cipher: auto
-  network: h2
-  h2-opts:
-    host:
-    - down-cdn.dingtalk.com
-    path: /3x
+  type: vless
+  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: 45.144.234.157
 - name: 🇫🇮 芬兰 (Finland) 02
+  server: fi.alderfield.apruxdomain.xyz
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: fi.alderfield.apruxdomain.xyz
+  skip-cert-verify: false
+- name: 🇫🇮 芬兰 (Finland) 03
   server: 177.202.65.183
   port: 443
   udp: true
@@ -103,7 +109,20 @@ proxies:
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: fi.alderfield.apruxdomain.xyz
   skip-cert-verify: true
-- name: 🇫🇮 芬兰 (Finland) 03
+- name: 🇫🇮 芬兰 (Finland) 04
+  server: 2.27.122.255
+  port: 443
+  udp: true
+  type: vless
+  uuid: e307f400-d65e-4afd-bfe2-9a54deca5678
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: Uig-31Ux76EreEvx8Ntb0BwS1TkUGbu0LcsQsiAH6wg
+    short-id: d52d3ecf49447c2a
+  servername: sun9-37.userapi.com
+  client-fingerprint: random
+- name: 🇫🇮 芬兰 (Finland) 05
   server: 77.83.247.149
   port: 443
   udp: true
@@ -116,39 +135,7 @@ proxies:
     short-id: 1b430b2d
   servername: www.cloudflare.com
   client-fingerprint: ''
-- name: 🇫🇮 芬兰 (Finland) 04
-  server: 45.144.234.157
-  port: 14430
-  udp: true
-  type: vless
-  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 45.144.234.157
-- name: 🇫🇮 芬兰 (Finland) 05
-  server: fi3.nucu4ka.space
-  port: 4443
-  udp: true
-  type: vless
-  uuid: a7c34591-cc3c-49fb-a270-6f4ef8e12de3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: s4PV1QA4WKqHma7AKJDTzzv5fJLg3b2BtmPVdk_0Qyg
-    short-id: b6e0c5d0f2d5f45d
-  servername: bobaibiba.site
-  client-fingerprint: edge
 - name: 🇫🇮 芬兰 (Finland) 06
-  server: fi.alderfield.apruxdomain.xyz
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 96c05d38-f509-4968-8970-4a11918983ec
-  sni: fi.alderfield.apruxdomain.xyz
-  skip-cert-verify: false
-- name: 🇫🇮 芬兰 (Finland) 07
   server: 77.232.140.7
   port: 443
   udp: true
@@ -163,7 +150,7 @@ proxies:
     path: /stream/PANEL_ZEUS/5a447647929f
     headers:
       Host: bbz1x6eau6gs.88bahpu62r.workers.dev
-- name: 🇫🇮 芬兰 (Finland) 08
+- name: 🇫🇮 芬兰 (Finland) 07
   server: 72.35.246.39
   port: 2053
   udp: true
@@ -175,7 +162,20 @@ proxies:
     public-key: TSOm7XIZvGzYoCbh_lFFA9PTQJqI-JU5kKIAffGmUWg
     short-id: 5e39e518bfac6392
   servername: vk.ru
-  client-fingerprint: chrome
+  client-fingerprint: random
+- name: 🇫🇮 芬兰 (Finland) 08
+  server: storage-finland.peregrine-sub.net
+  port: 25353
+  udp: true
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 09
   server: 45.15.186.177
   port: 23545
@@ -190,47 +190,6 @@ proxies:
   servername: fi-1.udpstream.shop
   client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 10
-  server: storage-finland.peregrine-sub.net
-  port: 25353
-  udp: true
-  type: vless
-  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
-    short-id: 664b92f5168dd1b4
-  servername: storage-finland.peregrine-sub.net
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 11
-  server: 2.27.122.255
-  port: 443
-  udp: true
-  type: vless
-  uuid: e307f400-d65e-4afd-bfe2-9a54deca5678
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: Uig-31Ux76EreEvx8Ntb0BwS1TkUGbu0LcsQsiAH6wg
-    short-id: d52d3ecf49447c2a
-  servername: sun9-37.userapi.com
-  client-fingerprint: random
-- name: 🇫🇮 芬兰 (Finland) 12
-  server: 84.22.150.39
-  port: 7443
-  udp: true
-  type: vless
-  uuid: 5cc814de-2bbb-4409-ad8c-ee841ca7bad1
-  tls: true
-  servername: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
-- name: 🇫🇮 芬兰 (Finland) 13
   server: nele.neobo-tooth.ru
   port: 2053
   udp: true
@@ -243,28 +202,15 @@ proxies:
     short-id: 5e39e518bfac6392
   servername: vk.ru
   client-fingerprint: random
-- name: 🇫🇮 芬兰 (Finland) 14
-  server: 144.31.119.115
-  port: 4443
-  udp: true
-  type: vless
-  uuid: a7c34591-cc3c-49fb-a270-6f4ef8e12de3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: s4PV1QA4WKqHma7AKJDTzzv5fJLg3b2BtmPVdk_0Qyg
-    short-id: b6e0c5d0f2d5f45d
-  servername: bobaibiba.site
-  client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 15
+- name: 🇫🇮 芬兰 (Finland) 11
   server: 48.102.142.245
   port: 443
   udp: true
   type: hysteria2
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: fi-reserv.alderfield.apruxdomain.xyz
-  skip-cert-verify: false
-- name: 🇫🇮 芬兰 (Finland) 16
+  skip-cert-verify: true
+- name: 🇫🇮 芬兰 (Finland) 12
   server: fi-reserv.alderfield.apruxdomain.xyz
   port: 443
   udp: true
@@ -272,7 +218,7 @@ proxies:
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: fi-reserv.alderfield.apruxdomain.xyz
   skip-cert-verify: false
-- name: 🇫🇮 芬兰 (Finland) 17
+- name: 🇫🇮 芬兰 (Finland) 13
   server: 89.125.234.247
   port: 443
   udp: true
@@ -285,7 +231,7 @@ proxies:
     short-id: 0388c3e2dc1d1caf
   servername: ef5256t.fi23.hopnode.icu
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 18
+- name: 🇫🇮 芬兰 (Finland) 14
   server: ef5256t.fi23.hopnode.icu
   port: 443
   udp: true
@@ -360,10 +306,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 12
   - 🇫🇮 芬兰 (Finland) 13
   - 🇫🇮 芬兰 (Finland) 14
-  - 🇫🇮 芬兰 (Finland) 15
-  - 🇫🇮 芬兰 (Finland) 16
-  - 🇫🇮 芬兰 (Finland) 17
-  - 🇫🇮 芬兰 (Finland) 18
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -474,10 +416,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 12
   - 🇫🇮 芬兰 (Finland) 13
   - 🇫🇮 芬兰 (Finland) 14
-  - 🇫🇮 芬兰 (Finland) 15
-  - 🇫🇮 芬兰 (Finland) 16
-  - 🇫🇮 芬兰 (Finland) 17
-  - 🇫🇮 芬兰 (Finland) 18
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -506,10 +444,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 12
   - 🇫🇮 芬兰 (Finland) 13
   - 🇫🇮 芬兰 (Finland) 14
-  - 🇫🇮 芬兰 (Finland) 15
-  - 🇫🇮 芬兰 (Finland) 16
-  - 🇫🇮 芬兰 (Finland) 17
-  - 🇫🇮 芬兰 (Finland) 18
 rule-providers:
   private:
     type: http
