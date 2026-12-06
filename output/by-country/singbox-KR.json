@@ -221,7 +221,9 @@
         "🇰🇷 韩国 (South Korea) 14",
         "🇰🇷 韩国 (South Korea) 15",
         "🇰🇷 韩国 (South Korea) 16",
-        "🇰🇷 韩国 (South Korea) 17"
+        "🇰🇷 韩国 (South Korea) 17",
+        "🇰🇷 韩国 (South Korea) 18",
+        "🇰🇷 韩国 (South Korea) 19"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -247,7 +249,9 @@
         "🇰🇷 韩国 (South Korea) 14",
         "🇰🇷 韩国 (South Korea) 15",
         "🇰🇷 韩国 (South Korea) 16",
-        "🇰🇷 韩国 (South Korea) 17"
+        "🇰🇷 韩国 (South Korea) 17",
+        "🇰🇷 韩国 (South Korea) 18",
+        "🇰🇷 韩国 (South Korea) 19"
       ]
     },
     {
@@ -326,6 +330,8 @@
         "🇰🇷 韩国 (South Korea) 15",
         "🇰🇷 韩国 (South Korea) 16",
         "🇰🇷 韩国 (South Korea) 17",
+        "🇰🇷 韩国 (South Korea) 18",
+        "🇰🇷 韩国 (South Korea) 19",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -349,7 +355,9 @@
         "🇰🇷 韩国 (South Korea) 14",
         "🇰🇷 韩国 (South Korea) 15",
         "🇰🇷 韩国 (South Korea) 16",
-        "🇰🇷 韩国 (South Korea) 17"
+        "🇰🇷 韩国 (South Korea) 17",
+        "🇰🇷 韩国 (South Korea) 18",
+        "🇰🇷 韩国 (South Korea) 19"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -380,12 +388,16 @@
       "security": "auto"
     },
     {
-      "type": "shadowsocks",
+      "type": "hysteria2",
       "tag": "🇰🇷 韩国 (South Korea) 04",
-      "server": "49.254.204.134",
-      "server_port": 1774,
-      "method": "aes-256-cfb",
-      "password": "1234!@#$"
+      "server": "152.70.237.123",
+      "server_port": 2053,
+      "password": "maintell",
+      "tls": {
+        "enabled": true,
+        "server_name": "bing.com",
+        "insecure": true
+      }
     },
     {
       "type": "hysteria2",
@@ -404,35 +416,8 @@
       }
     },
     {
-      "type": "vmess",
+      "type": "hysteria2",
       "tag": "🇰🇷 韩国 (South Korea) 06",
-      "server": "132.145.80.230",
-      "server_port": 80,
-      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
-      "security": "auto",
-      "transport": {
-        "type": "ws",
-        "path": "/cctv13.m3u8",
-        "headers": {
-          "Host": "132.145.80.230"
-        }
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 07",
-      "server": "152.70.237.123",
-      "server_port": 2053,
-      "password": "maintell",
-      "tls": {
-        "enabled": true,
-        "server_name": "off",
-        "insecure": true
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 08",
       "server": "132.226.226.189",
       "server_port": 50160,
       "password": "1671a252e2a97dc2bda4e515475931da",
@@ -443,50 +428,34 @@
       }
     },
     {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 09",
-      "server": "152.67.200.82",
-      "server_port": 50160,
-      "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
-      "tls": {
-        "enabled": true,
-        "server_name": "css.rbxcdn.com",
-        "insecure": true
+      "type": "vmess",
+      "tag": "🇰🇷 韩国 (South Korea) 07",
+      "server": "132.145.80.230",
+      "server_port": 80,
+      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+      "security": "auto",
+      "transport": {
+        "type": "ws",
+        "path": "/cctv13.m3u8"
       }
     },
     {
       "type": "vless",
-      "tag": "🇰🇷 韩国 (South Korea) 10",
+      "tag": "🇰🇷 韩国 (South Korea) 08",
       "server": "152.69.226.63",
       "server_port": 25555,
       "uuid": "27c5483f-17f4-48ae-9a04-def53d88440d",
       "transport": {
-        "type": "ws"
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "152.69.226.63"
+        }
       }
     },
     {
       "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 11",
-      "server": "152.69.231.175",
-      "server_port": 50160,
-      "password": "1beb216e3f60aea9555dae60d219a5ca",
-      "tls": {
-        "enabled": true,
-        "server_name": "152.69.231.175",
-        "insecure": true
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇰🇷 韩国 (South Korea) 12",
-      "server": "115.161.136.145",
-      "server_port": 10099,
-      "method": "chacha20-ietf-poly1305",
-      "password": "12242"
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 13",
+      "tag": "🇰🇷 韩国 (South Korea) 09",
       "server": "150.230.252.217",
       "server_port": 50160,
       "password": "9cfc9458e48c028ec03ff86ebc71c744",
@@ -497,8 +466,43 @@
       }
     },
     {
+      "type": "hysteria2",
+      "tag": "🇰🇷 韩国 (South Korea) 10",
+      "server": "152.67.200.82",
+      "server_port": 50160,
+      "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇰🇷 韩国 (South Korea) 11",
+      "server": "152.69.231.175",
+      "server_port": 50160,
+      "password": "1beb216e3f60aea9555dae60d219a5ca",
+      "tls": {
+        "enabled": true,
+        "server_name": "152-69-231-175.liao.kdns.fr",
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇰🇷 韩国 (South Korea) 12",
+      "server": "49.254.204.134",
+      "server_port": 1774,
+      "method": "aes-256-cfb",
+      "password": "1234!@#$"
+    },
+    {
       "type": "vless",
-      "tag": "🇰🇷 韩国 (South Korea) 14",
+      "tag": "🇰🇷 韩国 (South Korea) 13",
       "server": "151.245.106.49",
       "server_port": 2053,
       "uuid": "97b915bb-f536-4565-8044-8c11b6cf8fd7",
@@ -518,22 +522,22 @@
     },
     {
       "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 15",
-      "server": "150-230-252-217.liao.kdns.fr",
+      "tag": "🇰🇷 韩国 (South Korea) 14",
+      "server": "152-69-231-175.liao.kdns.fr",
       "server_port": 50160,
-      "password": "9cfc9458e48c028ec03ff86ebc71c744",
+      "password": "1beb216e3f60aea9555dae60d219a5ca",
       "tls": {
         "enabled": true,
-        "server_name": "off",
+        "server_name": "152-69-231-175.liao.kdns.fr",
         "insecure": true
       }
     },
     {
       "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 16",
-      "server": "152-69-231-175.liao.kdns.fr",
+      "tag": "🇰🇷 韩国 (South Korea) 15",
+      "server": "150-230-252-217.liao.kdns.fr",
       "server_port": 50160,
-      "password": "1beb216e3f60aea9555dae60d219a5ca",
+      "password": "9cfc9458e48c028ec03ff86ebc71c744",
       "tls": {
         "enabled": true,
         "server_name": "127.0.0.1",
@@ -542,7 +546,41 @@
     },
     {
       "type": "vless",
+      "tag": "🇰🇷 韩国 (South Korea) 16",
+      "server": "spring.io",
+      "server_port": 443,
+      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
+      "tls": {
+        "enabled": true,
+        "server_name": "edgetunnel.bursaonline.eu.org",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgFSVFdXDlMABxtdQwZbVkcDVwMSEgEWQVoQWRsPCQoaAU4=",
+        "headers": {
+          "Host": "edgetunnel.bursaonline.eu.org"
+        }
+      }
+    },
+    {
+      "type": "vmess",
       "tag": "🇰🇷 韩国 (South Korea) 17",
+      "server": "161.118.136.62",
+      "server_port": 23620,
+      "uuid": "6843fee4-fb63-4e90-bda9-039e68aa0c43",
+      "security": "auto",
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇰🇷 韩国 (South Korea) 18",
       "server": "saas.sin.fan",
       "server_port": 443,
       "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
@@ -558,6 +596,29 @@
       "transport": {
         "type": "ws",
         "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgpUVlBdAVULAxtdQwZbVkcDVwMSEgEWQVoQWRsPCQcbAE4=",
+        "headers": {
+          "Host": "edgetunnel.bursaonline.eu.org"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇰🇷 韩国 (South Korea) 19",
+      "server": "www.carousell.sg",
+      "server_port": 443,
+      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
+      "tls": {
+        "enabled": true,
+        "server_name": "edgetunnel.bursaonline.eu.org",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgBUV1hdDlMABRtdQwZbVkcDVwMSEgEWQVoQWRsPCQQcDk4=",
         "headers": {
           "Host": "edgetunnel.bursaonline.eu.org"
         }

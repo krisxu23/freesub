@@ -83,27 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇿🇦 南非 (South Africa) 01
-  server: 102.37.156.224
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: aduB9HGxQHjA2SBMRjkHX6
-- name: 🇿🇦 南非 (South Africa) 02
   server: 102.133.165.160
   port: 16233
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: Xsy8Ox4yOV3xLlpxtjzs3X
-- name: 🇿🇦 南非 (South Africa) 03
-  server: 130.94.39.48
-  port: 36001
+- name: 🇿🇦 南非 (South Africa) 02
+  server: 102.37.156.224
+  port: 443
   udp: true
-  type: hysteria2
-  password: JbhZCz2tUmXTDvvA
-  sni: rsa-1.nebulacloud.win
-  skip-cert-verify: false
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: aduB9HGxQHjA2SBMRjkHX6
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -154,7 +146,6 @@ proxy-groups:
   proxies: &id002
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
-  - 🇿🇦 南非 (South Africa) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,7 +244,6 @@ proxy-groups:
   proxies:
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
-  - 🇿🇦 南非 (South Africa) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -270,7 +260,6 @@ proxy-groups:
   proxies:
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
-  - 🇿🇦 南非 (South Africa) 03
 rule-providers:
   private:
     type: http
