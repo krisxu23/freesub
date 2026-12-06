@@ -83,18 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01
-  server: 45.145.56.45
-  port: 443
-  udp: true
-  type: vless
-  uuid: c23c9520-ae93-4380-8328-921fd7bedc5f
-  tls: true
-  servername: 45.145.56.78
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
-- name: 🇸🇨 塞舌尔 (Seychelles) 02
   server: 201.4.100.9
   port: 443
   udp: true
@@ -107,6 +95,18 @@ proxies:
     short-id: 29ec2393169cc890
   servername: betmenvpn.store
   client-fingerprint: random
+- name: 🇸🇨 塞舌尔 (Seychelles) 02
+  server: 45.145.56.45
+  port: 443
+  udp: true
+  type: vless
+  uuid: c23c9520-ae93-4380-8328-921fd7bedc5f
+  tls: true
+  servername: 45.145.56.78
+  skip-cert-verify: false
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
 - name: 🇸🇨 塞舌尔 (Seychelles) 03
   server: 45.145.56.87
   port: 443
@@ -116,7 +116,7 @@ proxies:
   tls: true
   servername: de.omgcloud.ru
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: edge
   network: grpc
   grpc-opts:
     grpc-service-name: ''
@@ -129,11 +129,19 @@ proxies:
   tls: true
   servername: de5.omgcloud.ru
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: ''
 - name: 🇸🇨 塞舌尔 (Seychelles) 05
+  server: t29.emnode.top
+  port: 3232
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t29.emnode.top
+  skip-cert-verify: false
+- name: 🇸🇨 塞舌尔 (Seychelles) 06
   server: 196.196.149.13
   port: 25661
   udp: true
@@ -146,20 +154,19 @@ proxies:
     short-id: 515609a16c7e755d
   servername: drive-spain.peregrine-sub.net
   client-fingerprint: ''
-- name: 🇸🇨 塞舌尔 (Seychelles) 06
-  server: 1cdc5at.es4.nodegate.club
+- name: 🇸🇨 塞舌尔 (Seychelles) 07
+  server: ea22e7t.es4.nodegate.club
   port: 443
   udp: true
   type: vless
   uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
-  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: R3qz4EGhV19ZuadMRyVOLYYDS2HAVOKYIBfwdVps8EA
-    short-id: d0507e0658fdb450
-  servername: 1cdc5at.es4.nodegate.club
-  client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 07
+    public-key: tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8
+    short-id: efe2b02155fac1e4
+  servername: ea22e7t.es4.nodegate.club
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 08
   server: e89a95t.es4.nodegate.club
   port: 443
   udp: true
@@ -171,18 +178,27 @@ proxies:
     short-id: 8723d5f85a95359d
   servername: e89a95t.es4.nodegate.club
   client-fingerprint: random
-- name: 🇸🇨 塞舌尔 (Seychelles) 08
-  server: ea22e7t.es4.nodegate.club
+- name: 🇸🇨 塞舌尔 (Seychelles) 09
+  server: 1cdc5at.es4.nodegate.club
   port: 443
   udp: true
   type: vless
   uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8
-    short-id: efe2b02155fac1e4
-  servername: ea22e7t.es4.nodegate.club
-  client-fingerprint: chrome
+    public-key: R3qz4EGhV19ZuadMRyVOLYYDS2HAVOKYIBfwdVps8EA
+    short-id: d0507e0658fdb450
+  servername: 1cdc5at.es4.nodegate.club
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 10
+  server: 156.226.174.41
+  port: 3232
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t29.emnode.top
+  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -239,6 +255,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -343,6 +361,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -365,6 +385,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
 rule-providers:
   private:
     type: http
