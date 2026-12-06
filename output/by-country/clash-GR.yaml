@@ -82,19 +82,19 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇵🇪 秘鲁 (Peru) 01
-  server: 134.185.81.5
-  port: 47881
+- name: 🇬🇷 希腊 (Greece) 01
+  server: 85.90.197.220
+  port: 443
   udp: true
   type: vless
-  uuid: 59b203b2-b1bc-4e9c-a9e5-ccb8f691bf72
+  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: 6XmXX1QXGodmtqU37Zx9CDHnCnPtonRdq8ieLmt__g4
-    short-id: 38d72071
-  servername: www.tesla.com
-  client-fingerprint: chrome
+    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
+    short-id: 94acb54627612d43
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -143,7 +143,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇵🇪 秘鲁 (Peru) 01
+  - 🇬🇷 希腊 (Greece) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,7 +240,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇵🇪 秘鲁 (Peru) 01
+  - 🇬🇷 希腊 (Greece) 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -255,7 +255,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇵🇪 秘鲁 (Peru) 01
+  - 🇬🇷 希腊 (Greece) 01
 rule-providers:
   private:
     type: http

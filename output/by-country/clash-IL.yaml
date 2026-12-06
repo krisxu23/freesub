@@ -94,7 +94,7 @@ proxies:
     public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
     short-id: a3a578ab
   servername: www.apple.com
-  client-fingerprint: ''
+  client-fingerprint: random
 - name: 🇮🇱 以色列 (Israel) 02
   server: 196.242.10.64
   port: 443
@@ -107,7 +107,7 @@ proxies:
     public-key: _PmAltJdmbTFK8AH3rdXjDki7uCLFhfQ3ZNdTY3lUjQ
     short-id: f29a40c384d08fe7
   servername: 805c0et.il1.safetunn.shop
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇮🇱 以色列 (Israel) 03
   server: 170.168.12.18
   port: 8443
@@ -121,14 +121,6 @@ proxies:
     short-id: 583da7ff2ec7efa9
   servername: betmenvpn.store
   client-fingerprint: firefox
-- name: 🇮🇱 以色列 (Israel) 04
-  server: 129.159.156.109
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: f25f19f29ce3fb53a35bf1b35b452a43
-  sni: www.bing.com
-  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -180,7 +172,6 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 01
   - 🇮🇱 以色列 (Israel) 02
   - 🇮🇱 以色列 (Israel) 03
-  - 🇮🇱 以色列 (Israel) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -280,7 +271,6 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 01
   - 🇮🇱 以色列 (Israel) 02
   - 🇮🇱 以色列 (Israel) 03
-  - 🇮🇱 以色列 (Israel) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -298,7 +288,6 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 01
   - 🇮🇱 以色列 (Israel) 02
   - 🇮🇱 以色列 (Israel) 03
-  - 🇮🇱 以色列 (Israel) 04
 rule-providers:
   private:
     type: http
