@@ -83,14 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇷 韩国 (South Korea) 01
-  server: 3.36.122.11
+  server: 13.124.183.182
   port: 443
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: amazonskr05
 - name: 🇰🇷 韩国 (South Korea) 02
-  server: 13.124.183.182
+  server: 3.36.122.11
   port: 443
   udp: true
   type: ss
@@ -105,40 +105,37 @@ proxies:
   alterId: 0
   cipher: auto
 - name: 🇰🇷 韩国 (South Korea) 04
-  server: 49.254.204.134
-  port: 1774
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: 1234!@#$
-- name: 🇰🇷 韩国 (South Korea) 05
-  server: 132.145.80.230
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 'null'
-- name: 🇰🇷 韩国 (South Korea) 06
-  server: 152.70.237.123
-  port: 2053
-  udp: true
-  type: hysteria2
-  password: maintell
-  sni: bing.comsocks5://152.70.237.238:3128
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 07
   server: 132.226.226.189
   port: 50160
   udp: true
   type: hysteria2
   password: 1671a252e2a97dc2bda4e515475931da
-  sni: www.bing.com
+  sni: 132.226.226.189
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 05
+  server: 152.70.237.123
+  port: 2053
+  udp: true
+  type: hysteria2
+  password: maintell
+  sni: 152.70.237.123
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 06
+  server: 152.69.226.63
+  port: 25555
+  udp: true
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇰🇷 韩国 (South Korea) 07
+  server: 152.69.231.175
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 1beb216e3f60aea9555dae60d219a5ca
+  sni: 152.69.231.175
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 08
   server: 150.230.252.217
@@ -154,17 +151,9 @@ proxies:
   udp: true
   type: hysteria2
   password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: 152-67-200-82.liao.kdns.fr
+  sni: www.bing.com
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 10
-  server: 152.69.231.175
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 1beb216e3f60aea9555dae60d219a5ca
-  sni: 152.69.231.175
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 11
   server: 151.245.106.49
   port: 2053
   udp: true
@@ -175,50 +164,24 @@ proxies:
     public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
     short-id: c78cf8492031bfb0
   servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇰🇷 韩国 (South Korea) 12
-  server: 152.69.226.63
-  port: 25555
-  udp: true
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 152.69.226.63
-- name: 🇰🇷 韩国 (South Korea) 13
+  client-fingerprint: chrome
+- name: 🇰🇷 韩国 (South Korea) 11
   server: 150-230-252-217.liao.kdns.fr
   port: 50160
   udp: true
   type: hysteria2
   password: 9cfc9458e48c028ec03ff86ebc71c744
-  sni: 127.0.0.1
+  sni: 150-230-252-217.liao.kdns.fr
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 14
+- name: 🇰🇷 韩国 (South Korea) 12
   server: 152-69-231-175.liao.kdns.fr
   port: 50160
   udp: true
   type: hysteria2
   password: 1beb216e3f60aea9555dae60d219a5ca
-  sni: 127.0.0.1
+  sni: 152-69-231-175.liao.kdns.fr
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 15
-  server: www.carousell.sg
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWghTU1ZUBlcABRtdQwZbVkcDVwMSEgEWQVoQWRsPCQQYDk4=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
-- name: 🇰🇷 韩国 (South Korea) 16
+- name: 🇰🇷 韩国 (South Korea) 13
   server: www.shopify.com
   port: 443
   udp: true
@@ -294,9 +257,6 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 11
   - 🇰🇷 韩国 (South Korea) 12
   - 🇰🇷 韩国 (South Korea) 13
-  - 🇰🇷 韩国 (South Korea) 14
-  - 🇰🇷 韩国 (South Korea) 15
-  - 🇰🇷 韩国 (South Korea) 16
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -406,9 +366,6 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 11
   - 🇰🇷 韩国 (South Korea) 12
   - 🇰🇷 韩国 (South Korea) 13
-  - 🇰🇷 韩国 (South Korea) 14
-  - 🇰🇷 韩国 (South Korea) 15
-  - 🇰🇷 韩国 (South Korea) 16
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -436,9 +393,6 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 11
   - 🇰🇷 韩国 (South Korea) 12
   - 🇰🇷 韩国 (South Korea) 13
-  - 🇰🇷 韩国 (South Korea) 14
-  - 🇰🇷 韩国 (South Korea) 15
-  - 🇰🇷 韩国 (South Korea) 16
 rule-providers:
   private:
     type: http
