@@ -330,13 +330,16 @@
     {
       "type": "vless",
       "tag": "🇸🇨 塞舌尔 (Seychelles) 01",
-      "server": "45.145.56.45",
+      "server": "45.145.56.87",
       "server_port": 443,
-      "uuid": "c23c9520-ae93-4380-8328-921fd7bedc5f",
+      "uuid": "6ff8a124-831e-457f-b63b-1a87f82fe2cf",
       "tls": {
         "enabled": true,
-        "server_name": "45.145.56.78",
+        "server_name": "de.omgcloud.ru",
         "insecure": false,
+        "alpn": [
+          "http/1.1"
+        ],
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
@@ -370,17 +373,13 @@
     {
       "type": "vless",
       "tag": "🇸🇨 塞舌尔 (Seychelles) 03",
-      "server": "45.145.56.134",
+      "server": "45.145.56.45",
       "server_port": 443,
-      "uuid": "881ae950-6a86-491e-aa90-7087d243637c",
+      "uuid": "c23c9520-ae93-4380-8328-921fd7bedc5f",
       "tls": {
         "enabled": true,
-        "server_name": "de5.omgcloud.ru",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
+        "server_name": "45.145.56.78",
+        "insecure": false
       },
       "transport": {
         "type": "grpc"
@@ -389,16 +388,13 @@
     {
       "type": "vless",
       "tag": "🇸🇨 塞舌尔 (Seychelles) 04",
-      "server": "45.145.56.87",
+      "server": "45.145.56.134",
       "server_port": 443,
-      "uuid": "6ff8a124-831e-457f-b63b-1a87f82fe2cf",
+      "uuid": "881ae950-6a86-491e-aa90-7087d243637c",
       "tls": {
         "enabled": true,
-        "server_name": "de.omgcloud.ru",
+        "server_name": "de5.omgcloud.ru",
         "insecure": false,
-        "alpn": [
-          "http/1.1"
-        ],
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
@@ -432,8 +428,20 @@
       }
     },
     {
-      "type": "vless",
+      "type": "trojan",
       "tag": "🇸🇨 塞舌尔 (Seychelles) 06",
+      "server": "t21.emnode.top",
+      "server_port": 8773,
+      "password": "afb659e0-ffab-471e-b682-696f8c5b3c47",
+      "tls": {
+        "enabled": true,
+        "server_name": "t21.emnode.top",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 07",
       "server": "196.196.149.13",
       "server_port": 25661,
       "uuid": "53a44f0c-a480-4042-802c-92e796ed77c9",
@@ -443,7 +451,7 @@
         "server_name": "drive-spain.peregrine-sub.net",
         "utls": {
           "enabled": true,
-          "fingerprint": ""
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
@@ -454,7 +462,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 07",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 08",
       "server": "ea22e7t.es4.nodegate.club",
       "server_port": 443,
       "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
@@ -474,7 +482,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 08",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 09",
       "server": "e89a95t.es4.nodegate.club",
       "server_port": 443,
       "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
@@ -483,7 +491,7 @@
         "server_name": "e89a95t.es4.nodegate.club",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
@@ -494,7 +502,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 09",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 10",
       "server": "1cdc5at.es4.nodegate.club",
       "server_port": 443,
       "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
@@ -510,26 +518,6 @@
           "enabled": true,
           "public_key": "R3qz4EGhV19ZuadMRyVOLYYDS2HAVOKYIBfwdVps8EA",
           "short_id": "d0507e0658fdb450"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 10",
-      "server": "196.242.3.5",
-      "server_port": 443,
-      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
-      "tls": {
-        "enabled": true,
-        "server_name": "ea22e7t.es4.nodegate.club",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8",
-          "short_id": "efe2b02155fac1e4"
         }
       }
     }

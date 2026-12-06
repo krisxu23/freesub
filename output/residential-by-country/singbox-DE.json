@@ -196,6 +196,7 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
+        "🏠 家宽节点",
         "🌐 其他节点",
         "♻️ 自动选择",
         "👆 手动选择"
@@ -205,7 +206,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇩🇪 德国 (Germany) 01 (家宽)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇩🇪 德国 (Germany) 01 (家宽)"
       ]
     },
     {
@@ -225,6 +226,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ],
       "default": "🚀 默认代理"
@@ -236,6 +238,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -246,6 +249,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -256,6 +260,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点",
         "🎯 全球直连"
       ]
@@ -266,6 +271,7 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -275,9 +281,27 @@
     },
     {
       "type": "selector",
+      "tag": "🏠 家宽节点",
+      "outbounds": [
+        "🇩🇪 德国 (Germany) 01 (家宽)",
+        "🏠 家宽节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🏠 家宽节点-自动选择",
+      "outbounds": [
+        "🇩🇪 德国 (Germany) 01 (家宽)"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01",
+        "🇩🇪 德国 (Germany) 01 (家宽)",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +309,7 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇩🇪 德国 (Germany) 01 (家宽)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,20 +317,24 @@
     },
     {
       "type": "vless",
-      "tag": "🇮🇩 印尼 (Indonesia) 01",
-      "server": "kozel.cc.cd",
+      "tag": "🇩🇪 德国 (Germany) 01 (家宽)",
+      "server": "172.64.88.98",
       "server_port": 443,
-      "uuid": "3b01a777-55e7-49f6-8637-d94ee69607c6",
+      "uuid": "afa524de-2b93-4be9-b846-6bc88d8a2ce1",
       "tls": {
         "enabled": true,
-        "server_name": "kozel.cc.cd",
-        "insecure": false
+        "server_name": "1v5Vp5jsQ611A5dsm.PAges.dEV",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
       },
       "transport": {
         "type": "ws",
-        "path": "/118.151.222.66=17317fp=chrome",
+        "path": "/vl/fbo164EXEqNcjQ9WdWcK?ed=2560",
         "headers": {
-          "Host": "kozel.cc.cd"
+          "Host": "1v5Vp5jsQ611A5dsm.PAges.dEV"
         }
       }
     }
