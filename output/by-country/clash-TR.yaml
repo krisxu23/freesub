@@ -89,6 +89,23 @@ proxies:
   type: vless
   uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
 - name: 🇹🇷 土耳其 (Turkey) 02
+  server: netherlandemg.zeromusix.top
+  port: 6464
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM
+- name: 🇹🇷 土耳其 (Turkey) 03
+  server: panel.autonetshop.ir
+  port: 43345
+  udp: true
+  type: hysteria2
+  password: d1gkicdgem3bsoaa
+  sni: panel.autonetshop.ir
+  skip-cert-verify: false
+  obfs: salamander
+  obfs-password: km9oqmefh2km1i5n
+- name: 🇹🇷 土耳其 (Turkey) 04
   server: tr.subscriptionservice.ir
   port: 2089
   udp: true
@@ -145,6 +162,8 @@ proxy-groups:
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,6 +262,8 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -259,6 +280,8 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
 rule-providers:
   private:
     type: http

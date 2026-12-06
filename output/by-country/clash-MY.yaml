@@ -83,20 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇲🇾 马来西亚 (Malaysia) 01
-  server: 47.254.200.156
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: amazonskr05
-- name: 🇲🇾 马来西亚 (Malaysia) 02
   server: 47.250.88.209
   port: 443
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: amazonskr05
-- name: 🇲🇾 马来西亚 (Malaysia) 03
+- name: 🇲🇾 马来西亚 (Malaysia) 02
   server: 23.227.38.61
   port: 443
   udp: true
@@ -107,7 +100,29 @@ proxies:
   network: ws
   ws-opts:
     path: /images
+- name: 🇲🇾 马来西亚 (Malaysia) 03
+  server: 140.238.58.181
+  port: 2053
+  udp: true
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 04
+  server: 44.240.99.186
+  port: 443
+  udp: true
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /images
+- name: 🇲🇾 马来西亚 (Malaysia) 05
   server: 104.19.34.37
   port: 443
   udp: true
@@ -118,7 +133,7 @@ proxies:
   network: ws
   ws-opts:
     path: /images
-- name: 🇲🇾 马来西亚 (Malaysia) 05
+- name: 🇲🇾 马来西亚 (Malaysia) 06
   server: 85.237.207.141
   port: 443
   udp: true
@@ -129,19 +144,8 @@ proxies:
   network: ws
   ws-opts:
     path: /images
-- name: 🇲🇾 马来西亚 (Malaysia) 06
-  server: 172.234.89.153
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 07
-  server: 141.164.44.60
+  server: 179.43.156.121
   port: 443
   udp: true
   type: trojan
@@ -152,6 +156,17 @@ proxies:
   ws-opts:
     path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 08
+  server: 141.164.44.60
+  port: 443
+  udp: true
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+- name: 🇲🇾 马来西亚 (Malaysia) 09
   server: 3456f1.cloudflare.182682.xyz
   port: 443
   udp: true
@@ -162,25 +177,14 @@ proxies:
   network: ws
   ws-opts:
     path: /images
-- name: 🇲🇾 马来西亚 (Malaysia) 09
-  server: 46.250.244.12
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 10
-  server: 62.171.141.237
+  server: 89.125.200.144
   port: 2053
   udp: true
   type: trojan
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: true
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /images
@@ -191,13 +195,13 @@ proxies:
   type: trojan
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: true
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 12
-  server: 179.43.156.121
-  port: 443
+  server: 62.171.141.237
+  port: 2053
   udp: true
   type: trojan
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
@@ -207,7 +211,51 @@ proxies:
   ws-opts:
     path: /images
 - name: 🇲🇾 马来西亚 (Malaysia) 13
-  server: 44.240.99.186
+  server: 46.250.244.12
+  port: 443
+  udp: true
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /images
+- name: 🇲🇾 马来西亚 (Malaysia) 14
+  server: 140.245.65.122
+  port: 443
+  udp: true
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+- name: 🇲🇾 马来西亚 (Malaysia) 15
+  server: 104.156.154.202
+  port: 443
+  udp: true
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+- name: 🇲🇾 马来西亚 (Malaysia) 16
+  server: 131.186.26.94
+  port: 443
+  udp: true
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+- name: 🇲🇾 马来西亚 (Malaysia) 17
+  server: 213.239.156.175
   port: 443
   udp: true
   type: trojan
@@ -278,6 +326,10 @@ proxy-groups:
   - 🇲🇾 马来西亚 (Malaysia) 11
   - 🇲🇾 马来西亚 (Malaysia) 12
   - 🇲🇾 马来西亚 (Malaysia) 13
+  - 🇲🇾 马来西亚 (Malaysia) 14
+  - 🇲🇾 马来西亚 (Malaysia) 15
+  - 🇲🇾 马来西亚 (Malaysia) 16
+  - 🇲🇾 马来西亚 (Malaysia) 17
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -387,6 +439,10 @@ proxy-groups:
   - 🇲🇾 马来西亚 (Malaysia) 11
   - 🇲🇾 马来西亚 (Malaysia) 12
   - 🇲🇾 马来西亚 (Malaysia) 13
+  - 🇲🇾 马来西亚 (Malaysia) 14
+  - 🇲🇾 马来西亚 (Malaysia) 15
+  - 🇲🇾 马来西亚 (Malaysia) 16
+  - 🇲🇾 马来西亚 (Malaysia) 17
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -414,6 +470,10 @@ proxy-groups:
   - 🇲🇾 马来西亚 (Malaysia) 11
   - 🇲🇾 马来西亚 (Malaysia) 12
   - 🇲🇾 马来西亚 (Malaysia) 13
+  - 🇲🇾 马来西亚 (Malaysia) 14
+  - 🇲🇾 马来西亚 (Malaysia) 15
+  - 🇲🇾 马来西亚 (Malaysia) 16
+  - 🇲🇾 马来西亚 (Malaysia) 17
 rule-providers:
   private:
     type: http

@@ -83,21 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇯🇵 日本 (Japan) 01 (家宽·GPT)
-  server: uspto.gov
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgtSV1BTAlIKCxtdQwZbVkcDVwMSEgEWQVoQWRsPCQoaDE4=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
-- name: 🇯🇵 日本 (Japan) 02 (家宽·GPT)
   server: cdn.ctn32.us.kg
   port: 443
   udp: true
@@ -110,6 +95,21 @@ proxies:
   network: ws
   ws-opts:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgBQXlRXBFIKARtdQwZbVkcDVwMSEgEWQVoQWRsPCQcVC04=
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
+- name: 🇯🇵 日本 (Japan) 02 (家宽·GPT)
+  server: uspto.gov
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgtSV1BTAlIKCxtdQwZbVkcDVwMSEgEWQVoQWRsPCQoaDE4=
     headers:
       Host: edgetunnel.bursaonline.eu.org
 - name: 🇨🇳 直连 | 双栈

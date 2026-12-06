@@ -83,26 +83,56 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇪 爱尔兰 (Ireland) 01
-  server: 34.240.234.237
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: amazonskr05
-- name: 🇮🇪 爱尔兰 (Ireland) 02
-  server: 3.250.223.188
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: amazonskr05
-- name: 🇮🇪 爱尔兰 (Ireland) 03
   server: 34.253.72.154
   port: 443
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: amazonskr05
+- name: 🇮🇪 爱尔兰 (Ireland) 02
+  server: 34.240.234.237
+  port: 443
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: amazonskr05
+- name: 🇮🇪 爱尔兰 (Ireland) 03
+  server: 3.250.223.188
+  port: 443
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: amazonskr05
+- name: 🇮🇪 爱尔兰 (Ireland) 04
+  server: 162.159.160.131
+  port: 2087
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-e5e81d100220
+  tls: true
+  servername: g6zw28emu0as.pages.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/e5e81d100220
+    headers:
+      Host: g6zw28emu0as.pages.dev
+- name: 🇮🇪 爱尔兰 (Ireland) 05
+  server: 162.159.160.122
+  port: 2087
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-e5e81d100220
+  tls: true
+  servername: g6zw28emu0as.pages.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/e5e81d100220
+    headers:
+      Host: g6zw28emu0as.pages.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -154,6 +184,8 @@ proxy-groups:
   - 🇮🇪 爱尔兰 (Ireland) 01
   - 🇮🇪 爱尔兰 (Ireland) 02
   - 🇮🇪 爱尔兰 (Ireland) 03
+  - 🇮🇪 爱尔兰 (Ireland) 04
+  - 🇮🇪 爱尔兰 (Ireland) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,6 +285,8 @@ proxy-groups:
   - 🇮🇪 爱尔兰 (Ireland) 01
   - 🇮🇪 爱尔兰 (Ireland) 02
   - 🇮🇪 爱尔兰 (Ireland) 03
+  - 🇮🇪 爱尔兰 (Ireland) 04
+  - 🇮🇪 爱尔兰 (Ireland) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -270,6 +304,8 @@ proxy-groups:
   - 🇮🇪 爱尔兰 (Ireland) 01
   - 🇮🇪 爱尔兰 (Ireland) 02
   - 🇮🇪 爱尔兰 (Ireland) 03
+  - 🇮🇪 爱尔兰 (Ireland) 04
+  - 🇮🇪 爱尔兰 (Ireland) 05
 rule-providers:
   private:
     type: http
