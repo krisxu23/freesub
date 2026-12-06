@@ -88,7 +88,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%253a%252f%252ft.me%252fwangcai2%25f0%259f%2587%25a8%25f0%259f%2587%25b3
+  sni: https
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 02
   server: 160.187.100.109
@@ -96,7 +96,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 127.0.0.1
+  sni: vpn-tw-002.fastervpn.world
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 03
   server: 156.245.236.104
@@ -121,6 +121,14 @@ proxies:
   servername: www.apple.com
   client-fingerprint: chrome
 - name: 🇹🇼 中国台湾 (Taiwan) 05
+  server: vpn-tw-002.fastervpn.world
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: google.com
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 06
   server: 103.246.219.152
   port: 443
   udp: true
@@ -128,28 +136,7 @@ proxies:
   password: YlijfGmWucFyK7CWFSvhzNw9
   sni: sky1.tw.fastline0927.com
   skip-cert-verify: false
-- name: 🇹🇼 中国台湾 (Taiwan) 06
-  server: vpn-tw-002.fastervpn.world
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 127.0.0.1
-  skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 07
-  server: sky1.tw.fastline0927.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6a4fde6c-9cb9-4f5f-a6c2-ce41c61b4a35
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: QvpHpeq4FcHS76UCgy4-jldhWGJZOCbAn_Z7aWRCyTg
-    short-id: 5524f861c3b5d537
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇹🇼 中国台湾 (Taiwan) 08
   server: 103.246.219.153
   port: 443
   udp: true
@@ -162,7 +149,7 @@ proxies:
     short-id: dd15c2dcc096ae67
   servername: www.apple.com
   client-fingerprint: firefox
-- name: 🇹🇼 中国台湾 (Taiwan) 09
+- name: 🇹🇼 中国台湾 (Taiwan) 08
   server: sky1.tw.fastline0927.com
   port: 443
   udp: true
@@ -170,6 +157,19 @@ proxies:
   password: YlijfGmWucFyK7CWFSvhzNw9
   sni: sky1.tw.fastline0927.com
   skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 09
+  server: sky1.tw.fastline0927.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6a4fde6c-9cb9-4f5f-a6c2-ce41c61b4a35
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: QvpHpeq4FcHS76UCgy4-jldhWGJZOCbAn_Z7aWRCyTg
+    short-id: 5524f861c3b5d537
+  servername: www.apple.com
+  client-fingerprint: chrome
 - name: 🇹🇼 中国台湾 (Taiwan) 10
   server: 85.237.207.141
   port: 443

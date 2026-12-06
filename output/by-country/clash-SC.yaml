@@ -91,24 +91,10 @@ proxies:
   tls: true
   servername: 45.145.56.78
   skip-cert-verify: false
-  client-fingerprint: edge
   network: grpc
   grpc-opts:
     grpc-service-name: ''
 - name: 🇸🇨 塞舌尔 (Seychelles) 02
-  server: 45.145.56.134
-  port: 443
-  udp: true
-  type: vless
-  uuid: 881ae950-6a86-491e-aa90-7087d243637c
-  tls: true
-  servername: de5.omgcloud.ru
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
-- name: 🇸🇨 塞舌尔 (Seychelles) 03
   server: 201.4.100.9
   port: 443
   udp: true
@@ -121,7 +107,7 @@ proxies:
     short-id: 29ec2393169cc890
   servername: betmenvpn.store
   client-fingerprint: random
-- name: 🇸🇨 塞舌尔 (Seychelles) 04
+- name: 🇸🇨 塞舌尔 (Seychelles) 03
   server: 45.145.56.87
   port: 443
   udp: true
@@ -131,6 +117,19 @@ proxies:
   servername: de.omgcloud.ru
   skip-cert-verify: false
   client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: 🇸🇨 塞舌尔 (Seychelles) 04
+  server: 45.145.56.134
+  port: 443
+  udp: true
+  type: vless
+  uuid: 881ae950-6a86-491e-aa90-7087d243637c
+  tls: true
+  servername: de5.omgcloud.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
   network: grpc
   grpc-opts:
     grpc-service-name: ''
@@ -148,34 +147,6 @@ proxies:
   servername: drive-spain.peregrine-sub.net
   client-fingerprint: ''
 - name: 🇸🇨 塞舌尔 (Seychelles) 06
-  server: t29.emnode.top
-  port: 3232
-  udp: true
-  type: trojan
-  password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t29.emnode.top
-  skip-cert-verify: true
-- name: 🇸🇨 塞舌尔 (Seychelles) 07
-  server: ea22e7t.es4.nodegate.club
-  port: 443
-  udp: true
-  type: vless
-  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
-  tls: true
-  reality-opts:
-    public-key: tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8
-    short-id: efe2b02155fac1e4
-  servername: ea22e7t.es4.nodegate.club
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 08
-  server: t21.emnode.top
-  port: 8773
-  udp: true
-  type: trojan
-  password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t21.emnode.top
-  skip-cert-verify: true
-- name: 🇸🇨 塞舌尔 (Seychelles) 09
   server: 1cdc5at.es4.nodegate.club
   port: 443
   udp: true
@@ -188,7 +159,7 @@ proxies:
     short-id: d0507e0658fdb450
   servername: 1cdc5at.es4.nodegate.club
   client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 10
+- name: 🇸🇨 塞舌尔 (Seychelles) 07
   server: e89a95t.es4.nodegate.club
   port: 443
   udp: true
@@ -199,6 +170,18 @@ proxies:
     public-key: iUKBATPLoOIEKrcfu55qEAIbp7mBKffOFtuE04H_rxM
     short-id: 8723d5f85a95359d
   servername: e89a95t.es4.nodegate.club
+  client-fingerprint: random
+- name: 🇸🇨 塞舌尔 (Seychelles) 08
+  server: ea22e7t.es4.nodegate.club
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  tls: true
+  reality-opts:
+    public-key: tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8
+    short-id: efe2b02155fac1e4
+  servername: ea22e7t.es4.nodegate.club
   client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -256,8 +239,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
-  - 🇸🇨 塞舌尔 (Seychelles) 09
-  - 🇸🇨 塞舌尔 (Seychelles) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -362,8 +343,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
-  - 🇸🇨 塞舌尔 (Seychelles) 09
-  - 🇸🇨 塞舌尔 (Seychelles) 10
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -386,8 +365,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
-  - 🇸🇨 塞舌尔 (Seychelles) 09
-  - 🇸🇨 塞舌尔 (Seychelles) 10
 rule-providers:
   private:
     type: http
