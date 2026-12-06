@@ -98,6 +98,21 @@ proxies:
     headers:
       Host: edgetunnel.bursaonline.eu.org
 - name: 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  server: saas.sin.fan
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgxQV1JUB1YGBBtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
   server: p.etime.vip
   port: 443
   udp: true
@@ -165,6 +180,7 @@ proxy-groups:
   proxies: &id002
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -266,6 +282,7 @@ proxy-groups:
   proxies:
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -282,6 +299,7 @@ proxy-groups:
   proxies:
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -292,6 +310,7 @@ proxy-groups:
   proxies:
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -308,6 +327,7 @@ proxy-groups:
   proxies:
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
 rule-providers:
   private:
     type: http

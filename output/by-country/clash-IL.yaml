@@ -104,22 +104,6 @@ proxies:
   sni: www.bing.com
   skip-cert-verify: true
 - name: 🇮🇱 以色列 (Israel) 03
-  server: cf.877774.xyz
-  port: 443
-  udp: true
-  type: vmess
-  uuid: 60518fc8-889b-4ef0-8b09-63004f8b2964
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: sap-il.086571.xyz
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /vmess-argo
-    headers:
-      Host: sap-il.086571.xyz
-- name: 🇮🇱 以色列 (Israel) 04
   server: 196.242.10.64
   port: 443
   udp: true
@@ -134,7 +118,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 6b8f273de0a8
-- name: 🇮🇱 以色列 (Israel) 05
+- name: 🇮🇱 以色列 (Israel) 04
   server: 170.168.12.18
   port: 8443
   udp: true
@@ -199,7 +183,6 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 02
   - 🇮🇱 以色列 (Israel) 03
   - 🇮🇱 以色列 (Israel) 04
-  - 🇮🇱 以色列 (Israel) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -300,7 +283,6 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 02
   - 🇮🇱 以色列 (Israel) 03
   - 🇮🇱 以色列 (Israel) 04
-  - 🇮🇱 以色列 (Israel) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -319,7 +301,6 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 02
   - 🇮🇱 以色列 (Israel) 03
   - 🇮🇱 以色列 (Israel) 04
-  - 🇮🇱 以色列 (Israel) 05
 rule-providers:
   private:
     type: http
