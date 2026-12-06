@@ -94,29 +94,6 @@ proxies:
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 31.56.187.52
-  port: 443
-  udp: true
-  type: hysteria2
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  sni: ex.physics.rest
-  skip-cert-verify: false
-- name: 🇪🇪 爱沙尼亚 (Estonia) 03
-  server: 2.27.243.120
-  port: 443
-  udp: true
-  type: vless
-  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
-  tls: true
-  servername: germanyhetz.onlineblog.ir
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: httpupgrade
-  httpupgrade-opts:
-    path: /
-    headers:
-      Host: ''
-- name: 🇪🇪 爱沙尼亚 (Estonia) 04
   server: render.com
   port: 2095
   udp: true
@@ -127,7 +104,34 @@ proxies:
     path: /
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
+- name: 🇪🇪 爱沙尼亚 (Estonia) 03
+  server: 31.56.187.52
+  port: 443
+  udp: true
+  type: hysteria2
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  sni: ex.physics.rest
+  skip-cert-verify: false
+- name: 🇪🇪 爱沙尼亚 (Estonia) 04
+  server: ex.physics.rest
+  port: 443
+  udp: true
+  type: hysteria2
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  sni: ex.physics.rest
+  skip-cert-verify: false
 - name: 🇪🇪 爱沙尼亚 (Estonia) 05
+  server: leviko-us1256.shopingggg.ir
+  port: 2095
+  udp: true
+  type: vless
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
+    headers:
+      Host: xn--alspeedtest.net.onlinewebsite24.ir
+- name: 🇪🇪 爱沙尼亚 (Estonia) 06
   server: germanyhetz.onlineblog.ir
   port: 443
   udp: true
@@ -142,14 +146,6 @@ proxies:
     path: /
     headers:
       Host: germanyhetz.onlineblog.ir
-- name: 🇪🇪 爱沙尼亚 (Estonia) 06
-  server: ex.physics.rest
-  port: 443
-  udp: true
-  type: hysteria2
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  sni: ex.physics.rest
-  skip-cert-verify: false
 - name: 🇪🇪 爱沙尼亚 (Estonia) 07
   server: 0ae841g.ee3.hopnode.icu
   port: 443
@@ -165,6 +161,18 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: c202f45df63d
+- name: 🇪🇪 爱沙尼亚 (Estonia) 08
+  server: 984dfbt.ee3.hopnode.icu
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2da4ad05-f029-43a1-927c-fa50b817f2b5
+  tls: true
+  reality-opts:
+    public-key: jhZDLhoPCz_XIvaONrfL9MpqRNbRfhHUKzaW3fKk5W4
+    short-id: 1d09b10dadc05748
+  servername: 984dfbt.ee3.hopnode.icu
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -220,6 +228,7 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
   - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -323,6 +332,7 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
   - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -344,6 +354,7 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
   - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08
 rule-providers:
   private:
     type: http
