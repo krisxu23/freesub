@@ -83,21 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇯🇵 日本 (Japan) 01 (家宽·GPT)
-  server: cdn.ctn32.us.kg
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgBQXlRXBFIKARtdQwZbVkcDVwMSEgEWQVoQWRsPCQcVC04=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
-- name: 🇯🇵 日本 (Japan) 02 (家宽·GPT)
   server: uspto.gov
   port: 443
   udp: true
@@ -164,7 +149,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇯🇵 日本 (Japan) 01 (家宽·GPT)
-  - 🇯🇵 日本 (Japan) 02 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -265,7 +249,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Japan.svg
   proxies:
   - 🇯🇵 日本 (Japan) 01 (家宽·GPT)
-  - 🇯🇵 日本 (Japan) 02 (家宽·GPT)
   - 日本-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -281,7 +264,6 @@ proxy-groups:
   name: 日本-自动选择
   proxies:
   - 🇯🇵 日本 (Japan) 01 (家宽·GPT)
-  - 🇯🇵 日本 (Japan) 02 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,7 +273,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 🇯🇵 日本 (Japan) 01 (家宽·GPT)
-  - 🇯🇵 日本 (Japan) 02 (家宽·GPT)
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -307,7 +288,6 @@ proxy-groups:
   name: 家宽节点-自动选择
   proxies:
   - 🇯🇵 日本 (Japan) 01 (家宽·GPT)
-  - 🇯🇵 日本 (Japan) 02 (家宽·GPT)
 rule-providers:
   private:
     type: http

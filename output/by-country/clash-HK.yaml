@@ -83,6 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01
+  server: 213.176.92.148
+  port: 40647
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+- name: 🇭🇰 中国香港 (Hong Kong) 02
   server: 156.226.168.221
   port: 35193
   udp: true
@@ -95,7 +102,15 @@ proxies:
     short-id: e8daed2d
   servername: www.apple.com
   client-fingerprint: random
-- name: 🇭🇰 中国香港 (Hong Kong) 02
+- name: 🇭🇰 中国香港 (Hong Kong) 03
+  server: 218.102.165.5
+  port: 16706
+  udp: true
+  type: trojan
+  password: 2229a0db-0fc1-4523-bc85-94c1c8dd3b83
+  sni: hk05-z.ylxblkyndjj.sbs
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 04
   server: 218.102.165.5
   port: 27969
   udp: true
@@ -103,7 +118,7 @@ proxies:
   password: 2229a0db-0fc1-4523-bc85-94c1c8dd3b83
   sni: hk02-z.ylxblkyndjj.sbs
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 03
+- name: 🇭🇰 中国香港 (Hong Kong) 05
   server: 152.32.254.68
   port: 5010
   udp: true
@@ -113,15 +128,7 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
-- name: 🇭🇰 中国香港 (Hong Kong) 04
-  server: 218.102.165.5
-  port: 16706
-  udp: true
-  type: trojan
-  password: 2229a0db-0fc1-4523-bc85-94c1c8dd3b83
-  sni: hk05-z.ylxblkyndjj.sbs
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 05
+- name: 🇭🇰 中国香港 (Hong Kong) 06
   server: 8.217.1.203
   port: 8443
   udp: true
@@ -134,52 +141,7 @@ proxies:
     short-id: 0bf55f64
   servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 06
-  server: 202.146.222.89
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: t.me
-  skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 07
-  server: 202.146.222.174
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%253a%252f%252ft.me%252foneclickvpnkeys
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 08
-  server: 202.146.222.29
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https://t.me/wangcai2\x9f\x87\x9f\x87
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 09
-  server: 202.146.222.54
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vpn-hk-004.fastervpn.world
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 10
-  server: hk3n.wxgqlfx.vip
-  port: 35193
-  udp: true
-  type: vless
-  uuid: 35cbae61-ee10-4cb9-abb8-4950b35e9851
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: d_pn_DMaIxhCkNh80h0Mc7nP94hrlN--I8liOIREDxE
-    short-id: e8daed2d
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 11
   server: 47.244.120.197
   port: 36703
   udp: true
@@ -192,42 +154,60 @@ proxies:
     path: /arki
     headers:
       Host: google.com
-- name: 🇭🇰 中国香港 (Hong Kong) 12
-  server: 167.148.6.161
-  port: 2083
-  udp: true
-  type: vless
-  uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  tls: true
-  servername: eeeccc.tkgogocsgo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: eeeccc.tkgogocsgo.top
-- name: 🇭🇰 中国香港 (Hong Kong) 13
-  server: 91.199.84.134
+- name: 🇭🇰 中国香港 (Hong Kong) 08
+  server: 202.146.222.29
   port: 443
   udp: true
-  type: vless
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-  tls: true
-  servername: speedtest.net
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https%253a%252f%252ft.me%252fwangcai2%25ef%25a3%25bf%25c3%25bc%25c3%25a1
   skip-cert-verify: true
-  client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 14
-  server: 13.158.71.221
+- name: 🇭🇰 中国香港 (Hong Kong) 09
+  server: 202.146.222.89
   port: 443
   udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 15
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: t.me
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 10
+  server: 202.146.222.174
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: 202.146.222.174
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 11
+  server: 202.146.222.54
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-hk-004.fastervpn.world
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 12
+  server: hk3n.wxgqlfx.vip
+  port: 35193
+  udp: true
+  type: vless
+  uuid: 35cbae61-ee10-4cb9-abb8-4950b35e9851
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: d_pn_DMaIxhCkNh80h0Mc7nP94hrlN--I8liOIREDxE
+    short-id: e8daed2d
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇭🇰 中国香港 (Hong Kong) 13
+  server: vpn-hk-004.fastervpn.world
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-hk-004.fastervpn.world
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 14
   server: 185.206.171.66
   port: 8443
   udp: true
@@ -242,54 +222,31 @@ proxies:
     path: /
     headers:
       Host: senflarelink-node-7uv.pages.dev
-- name: 🇭🇰 中国香港 (Hong Kong) 16
-  server: 141.98.41.28
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 17
-  server: 216.167.125.99
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 18
-  server: 43651efe.cf.877774.xyz
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 19
-  server: 138.2.44.32
-  port: 443
+- name: 🇭🇰 中国香港 (Hong Kong) 15
+  server: 103.238.227.211
+  port: 21002
   udp: true
   type: vless
-  uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
   tls: true
-  servername: eeeccc.tkgogocsgo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: eeeccc.tkgogocsgo.top
-- name: 🇭🇰 中国香港 (Hong Kong) 20
+  reality-opts:
+    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
+    short-id: f0e6a8bb98db3efd
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇭🇰 中国香港 (Hong Kong) 16
+  server: 103.238.227.211
+  port: 21003
+  udp: true
+  type: vless
+  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
+  tls: true
+  reality-opts:
+    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
+    short-id: eb9539689690d35c
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇭🇰 中国香港 (Hong Kong) 17
   server: 103.238.227.211
   port: 21001
   udp: true
@@ -300,8 +257,8 @@ proxies:
     public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
     short-id: b6dfd5c750351c57
   servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇭🇰 中国香港 (Hong Kong) 21
+  client-fingerprint: chrome
+- name: 🇭🇰 中国香港 (Hong Kong) 18
   server: 103.238.227.211
   port: 21004
   udp: true
@@ -313,136 +270,7 @@ proxies:
     short-id: 2f34703f16523c80
   servername: www.cloudflare.com
   client-fingerprint: firefox
-- name: 🇭🇰 中国香港 (Hong Kong) 22
-  server: 103.238.227.211
-  port: 21002
-  udp: true
-  type: vless
-  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
-  tls: true
-  reality-opts:
-    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
-    short-id: f0e6a8bb98db3efd
-  servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇭🇰 中国香港 (Hong Kong) 23
-  server: 103.238.227.211
-  port: 21003
-  udp: true
-  type: vless
-  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
-  tls: true
-  reality-opts:
-    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
-    short-id: eb9539689690d35c
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇭🇰 中国香港 (Hong Kong) 24
-  server: 165.245.181.78
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 25
-  server: 206.189.151.133
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 26
-  server: 128.1.186.60
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 27
-  server: 62.72.45.223
-  port: 443
-  udp: true
-  type: vless
-  uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  tls: true
-  servername: eeeccc.tkgogocsgo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: eeeccc.tkgogocsgo.top
-- name: 🇭🇰 中国香港 (Hong Kong) 28
-  server: 167.71.50.110
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 29
-  server: 91.99.169.165
-  port: 8443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 30
-  server: 169.58.204.123
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  tls: true
-  servername: eeeccc.tkgogocsgo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: eeeccc.tkgogocsgo.top
-- name: 🇭🇰 中国香港 (Hong Kong) 31
-  server: 152.89.106.156
-  port: 2087
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 32
-  server: 94.183.191.227
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 33
+- name: 🇭🇰 中国香港 (Hong Kong) 19
   server: cdn3.bpcdn.cc
   port: 443
   udp: true
@@ -456,29 +284,17 @@ proxies:
     path: /images
     headers:
       Host: eeeccc.tkgogocsgo.top
-- name: 🇭🇰 中国香港 (Hong Kong) 34
-  server: 62.238.9.203
+- name: 🇭🇰 中国香港 (Hong Kong) 20
+  server: 91.199.84.134
   port: 443
   udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 35
-  server: 194.180.191.200
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 36
+  type: vless
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  tls: true
+  servername: speedtest.net
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: 🇭🇰 中国香港 (Hong Kong) 21
   server: 23.141.172.229
   port: 50541
   udp: true
@@ -486,45 +302,6 @@ proxies:
   password: ePPsH1bMFD
   sni: is1-ssl.mzstatic.com
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 37
-  server: 157.228.172.171
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  tls: true
-  servername: eeeccc.tkgogocsgo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: eeeccc.tkgogocsgo.top
-- name: 🇭🇰 中国香港 (Hong Kong) 38
-  server: 45.192.201.197
-  port: 443
-  udp: true
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-- name: 🇭🇰 中国香港 (Hong Kong) 39
-  server: 140.245.65.122
-  port: 443
-  udp: true
-  type: vless
-  uuid: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  tls: true
-  servername: eeeccc.tkgogocsgo.top
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: eeeccc.tkgogocsgo.top
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -594,24 +371,6 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 19
   - 🇭🇰 中国香港 (Hong Kong) 20
   - 🇭🇰 中国香港 (Hong Kong) 21
-  - 🇭🇰 中国香港 (Hong Kong) 22
-  - 🇭🇰 中国香港 (Hong Kong) 23
-  - 🇭🇰 中国香港 (Hong Kong) 24
-  - 🇭🇰 中国香港 (Hong Kong) 25
-  - 🇭🇰 中国香港 (Hong Kong) 26
-  - 🇭🇰 中国香港 (Hong Kong) 27
-  - 🇭🇰 中国香港 (Hong Kong) 28
-  - 🇭🇰 中国香港 (Hong Kong) 29
-  - 🇭🇰 中国香港 (Hong Kong) 30
-  - 🇭🇰 中国香港 (Hong Kong) 31
-  - 🇭🇰 中国香港 (Hong Kong) 32
-  - 🇭🇰 中国香港 (Hong Kong) 33
-  - 🇭🇰 中国香港 (Hong Kong) 34
-  - 🇭🇰 中国香港 (Hong Kong) 35
-  - 🇭🇰 中国香港 (Hong Kong) 36
-  - 🇭🇰 中国香港 (Hong Kong) 37
-  - 🇭🇰 中国香港 (Hong Kong) 38
-  - 🇭🇰 中国香港 (Hong Kong) 39
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -729,24 +488,6 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 19
   - 🇭🇰 中国香港 (Hong Kong) 20
   - 🇭🇰 中国香港 (Hong Kong) 21
-  - 🇭🇰 中国香港 (Hong Kong) 22
-  - 🇭🇰 中国香港 (Hong Kong) 23
-  - 🇭🇰 中国香港 (Hong Kong) 24
-  - 🇭🇰 中国香港 (Hong Kong) 25
-  - 🇭🇰 中国香港 (Hong Kong) 26
-  - 🇭🇰 中国香港 (Hong Kong) 27
-  - 🇭🇰 中国香港 (Hong Kong) 28
-  - 🇭🇰 中国香港 (Hong Kong) 29
-  - 🇭🇰 中国香港 (Hong Kong) 30
-  - 🇭🇰 中国香港 (Hong Kong) 31
-  - 🇭🇰 中国香港 (Hong Kong) 32
-  - 🇭🇰 中国香港 (Hong Kong) 33
-  - 🇭🇰 中国香港 (Hong Kong) 34
-  - 🇭🇰 中国香港 (Hong Kong) 35
-  - 🇭🇰 中国香港 (Hong Kong) 36
-  - 🇭🇰 中国香港 (Hong Kong) 37
-  - 🇭🇰 中国香港 (Hong Kong) 38
-  - 🇭🇰 中国香港 (Hong Kong) 39
   - 香港-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -782,24 +523,6 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 19
   - 🇭🇰 中国香港 (Hong Kong) 20
   - 🇭🇰 中国香港 (Hong Kong) 21
-  - 🇭🇰 中国香港 (Hong Kong) 22
-  - 🇭🇰 中国香港 (Hong Kong) 23
-  - 🇭🇰 中国香港 (Hong Kong) 24
-  - 🇭🇰 中国香港 (Hong Kong) 25
-  - 🇭🇰 中国香港 (Hong Kong) 26
-  - 🇭🇰 中国香港 (Hong Kong) 27
-  - 🇭🇰 中国香港 (Hong Kong) 28
-  - 🇭🇰 中国香港 (Hong Kong) 29
-  - 🇭🇰 中国香港 (Hong Kong) 30
-  - 🇭🇰 中国香港 (Hong Kong) 31
-  - 🇭🇰 中国香港 (Hong Kong) 32
-  - 🇭🇰 中国香港 (Hong Kong) 33
-  - 🇭🇰 中国香港 (Hong Kong) 34
-  - 🇭🇰 中国香港 (Hong Kong) 35
-  - 🇭🇰 中国香港 (Hong Kong) 36
-  - 🇭🇰 中国香港 (Hong Kong) 37
-  - 🇭🇰 中国香港 (Hong Kong) 38
-  - 🇭🇰 中国香港 (Hong Kong) 39
 rule-providers:
   private:
     type: http

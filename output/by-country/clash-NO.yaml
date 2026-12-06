@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇳🇴 挪威 (Norway) 01
+  server: 91.217.206.61
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: dKvUWTu7FLs8g46_N_-FSMeGd9OWBFH3x9NrS71bNFM
+    short-id: e956f10dc81ca4e0
+  servername: no2.starmy.store
+  client-fingerprint: firefox
+- name: 🇳🇴 挪威 (Norway) 02
   server: 185.181.61.35
   port: 8443
   udp: true
@@ -94,7 +107,7 @@ proxies:
     public-key: 0umbNTMuKSeaTCDhINV7qSjDVagQtDcXMt1wXoz9TzQ
     short-id: 80658c8c412c90a1
   servername: no1.nfnpx.online
-  client-fingerprint: edge
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -144,6 +157,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇳🇴 挪威 (Norway) 01
+  - 🇳🇴 挪威 (Norway) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -241,6 +255,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇳🇴 挪威 (Norway) 01
+  - 🇳🇴 挪威 (Norway) 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -256,6 +271,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇳🇴 挪威 (Norway) 01
+  - 🇳🇴 挪威 (Norway) 02
 rule-providers:
   private:
     type: http
