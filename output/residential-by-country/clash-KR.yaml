@@ -82,7 +82,7 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇰🇷 韩国 (South Korea) 01 (家宽)
+- name: 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Claude)
   server: uspto.gov
   port: 443
   udp: true
@@ -110,6 +110,21 @@ proxies:
   network: ws
   ws-opts:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgxQV1JUB1YGBBtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
+  server: p.etime.vip
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg1XUVhRBVAKBRtdQwZbVkcDVwMSEgEWQVoQWRsPCQsdCU4=
     headers:
       Host: edgetunnel.bursaonline.eu.org
 - name: 🇨🇳 直连 | 双栈
@@ -163,8 +178,9 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇰🇷 韩国 (South Korea) 01 (家宽)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Claude)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -264,8 +280,9 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Claude)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -280,8 +297,9 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Claude)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -290,8 +308,9 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Claude)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -306,8 +325,9 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Claude)
   - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT)
 rule-providers:
   private:
     type: http
