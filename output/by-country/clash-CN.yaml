@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇳 CN 01
+  server: 39.108.113.127
+  port: 10086
+  udp: true
+  type: vmess
+  uuid: 7875fe17-1cd0-400c-a693-feb163f3b24a
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇨🇳 CN 02
   server: 120.48.133.162
   port: 10086
   udp: true
@@ -142,6 +153,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇳 CN 01
+  - 🇨🇳 CN 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -239,6 +251,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇨🇳 CN 01
+  - 🇨🇳 CN 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -254,6 +267,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇳 CN 01
+  - 🇨🇳 CN 02
 rule-providers:
   private:
     type: http

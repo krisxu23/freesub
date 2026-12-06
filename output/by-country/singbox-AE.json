@@ -213,8 +213,7 @@
         "🇦🇪 阿联酋 (UAE) 06",
         "🇦🇪 阿联酋 (UAE) 07",
         "🇦🇪 阿联酋 (UAE) 08",
-        "🇦🇪 阿联酋 (UAE) 09",
-        "🇦🇪 阿联酋 (UAE) 10"
+        "🇦🇪 阿联酋 (UAE) 09"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -232,8 +231,7 @@
         "🇦🇪 阿联酋 (UAE) 06",
         "🇦🇪 阿联酋 (UAE) 07",
         "🇦🇪 阿联酋 (UAE) 08",
-        "🇦🇪 阿联酋 (UAE) 09",
-        "🇦🇪 阿联酋 (UAE) 10"
+        "🇦🇪 阿联酋 (UAE) 09"
       ]
     },
     {
@@ -304,7 +302,6 @@
         "🇦🇪 阿联酋 (UAE) 07",
         "🇦🇪 阿联酋 (UAE) 08",
         "🇦🇪 阿联酋 (UAE) 09",
-        "🇦🇪 阿联酋 (UAE) 10",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -320,8 +317,7 @@
         "🇦🇪 阿联酋 (UAE) 06",
         "🇦🇪 阿联酋 (UAE) 07",
         "🇦🇪 阿联酋 (UAE) 08",
-        "🇦🇪 阿联酋 (UAE) 09",
-        "🇦🇪 阿联酋 (UAE) 10"
+        "🇦🇪 阿联酋 (UAE) 09"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -330,7 +326,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇦🇪 阿联酋 (UAE) 01",
-      "server": "151.241.19.29",
+      "server": "151.241.19.36",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
@@ -338,7 +334,7 @@
     {
       "type": "shadowsocks",
       "tag": "🇦🇪 阿联酋 (UAE) 02",
-      "server": "151.241.19.36",
+      "server": "151.241.19.29",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
@@ -346,6 +342,25 @@
     {
       "type": "vless",
       "tag": "🇦🇪 阿联酋 (UAE) 03",
+      "server": "217.60.147.54",
+      "server_port": 443,
+      "uuid": "c92f130b-7679-49eb-9473-8b6fea5dd0cf",
+      "tls": {
+        "enabled": true,
+        "server_name": "217.60.147.54",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        }
+      },
+      "transport": {
+        "type": "grpc"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇦🇪 阿联酋 (UAE) 04",
       "server": "144.31.130.140",
       "server_port": 443,
       "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
@@ -366,44 +381,15 @@
     },
     {
       "type": "vless",
-      "tag": "🇦🇪 阿联酋 (UAE) 04",
-      "server": "217.60.147.54",
-      "server_port": 443,
-      "uuid": "c92f130b-7679-49eb-9473-8b6fea5dd0cf",
-      "tls": {
-        "enabled": true,
-        "server_name": "217.60.147.54",
-        "insecure": false,
-        "alpn": [
-          "http/1.1"
-        ],
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        }
-      },
-      "transport": {
-        "type": "grpc"
-      }
-    },
-    {
-      "type": "vless",
       "tag": "🇦🇪 阿联酋 (UAE) 05",
-      "server": "vde.b.qaz.it.com",
-      "server_port": 9543,
-      "uuid": "fdbffe99-2c3f-4e6e-8f95-b630986fba22",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "storage.yandexcloud.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
-          "short_id": "123abcdf"
+      "server": "95.174.68.188",
+      "server_port": 14430,
+      "uuid": "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0",
+      "transport": {
+        "type": "ws",
+        "path": "/vless",
+        "headers": {
+          "Host": "95.174.68.188"
         }
       }
     },
@@ -424,23 +410,11 @@
     {
       "type": "vless",
       "tag": "🇦🇪 阿联酋 (UAE) 07",
-      "server": "95.174.68.188",
-      "server_port": 14430,
-      "uuid": "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0",
-      "transport": {
-        "type": "ws",
-        "path": "/vless"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇦🇪 阿联酋 (UAE) 08",
       "server": "uae.unixzone.us",
       "server_port": 22573,
       "uuid": "39947382-3212-41c9-bc3a-589574ac8b23",
       "transport": {
         "type": "ws",
-        "path": "/",
         "headers": {
           "Host": "uae.unixzone.us"
         }
@@ -448,7 +422,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇦🇪 阿联酋 (UAE) 09",
+      "tag": "🇦🇪 阿联酋 (UAE) 08",
       "server": "static.plumstatic.com",
       "server_port": 443,
       "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
@@ -464,7 +438,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇦🇪 阿联酋 (UAE) 10",
+      "tag": "🇦🇪 阿联酋 (UAE) 09",
       "server": "blob.plumstatic.com",
       "server_port": 443,
       "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",

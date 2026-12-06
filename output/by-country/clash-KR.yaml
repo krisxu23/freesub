@@ -83,44 +83,35 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇷 韩国 (South Korea) 01
-  server: 13.124.183.182
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-256-cfb
-  password: amazonskr05
-- name: 🇰🇷 韩国 (South Korea) 02
   server: 3.36.122.11
   port: 443
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: amazonskr05
+- name: 🇰🇷 韩国 (South Korea) 02
+  server: 13.124.183.182
+  port: 443
+  udp: true
+  type: ss
+  cipher: aes-256-cfb
+  password: amazonskr05
 - name: 🇰🇷 韩国 (South Korea) 03
-  server: 129.154.61.196
-  port: 800
+  server: 49.254.204.134
+  port: 1774
   udp: true
-  type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: 0
-  cipher: auto
+  type: ss
+  cipher: aes-256-cfb
+  password: 1234!@#$
 - name: 🇰🇷 韩国 (South Korea) 04
-  server: 132.226.226.189
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 1671a252e2a97dc2bda4e515475931da
-  sni: 132.226.226.189
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 05
   server: 152.70.237.123
   port: 2053
   udp: true
   type: hysteria2
   password: maintell
-  sni: bing.comsocks5://152.70.237.238:3128
+  sni: 'off'
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 06
+- name: 🇰🇷 韩国 (South Korea) 05
   server: 152.69.226.63
   port: 25555
   udp: true
@@ -129,25 +120,15 @@ proxies:
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: 152.69.226.63
+- name: 🇰🇷 韩国 (South Korea) 06
+  server: 132.226.226.189
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 1671a252e2a97dc2bda4e515475931da
+  sni: 132.226.226.189
+  skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 07
-  server: 152.67.200.82
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: css.rbxcdn.com
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 08
-  server: 150.230.252.217
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 9cfc9458e48c028ec03ff86ebc71c744
-  sni: 150-230-252-217.liao.kdns.fr
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 09
   server: 152.69.231.175
   port: 50160
   udp: true
@@ -155,7 +136,15 @@ proxies:
   password: 1beb216e3f60aea9555dae60d219a5ca
   sni: 152.69.231.175
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 10
+- name: 🇰🇷 韩国 (South Korea) 08
+  server: 152.67.200.82
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
+  sni: vk.com
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 09
   server: 151.245.106.49
   port: 2053
   udp: true
@@ -166,14 +155,22 @@ proxies:
     public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
     short-id: c78cf8492031bfb0
   servername: www.cloudflare.com
-  client-fingerprint: ios
+  client-fingerprint: edge
+- name: 🇰🇷 韩国 (South Korea) 10
+  server: 150.230.252.217
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 9cfc9458e48c028ec03ff86ebc71c744
+  sni: 150-230-252-217.liao.kdns.fr
+  skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 11
   server: 150-230-252-217.liao.kdns.fr
   port: 50160
   udp: true
   type: hysteria2
   password: 9cfc9458e48c028ec03ff86ebc71c744
-  sni: 150-230-252-217.liao.kdns.fr
+  sni: 127.0.0.1
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 12
   server: 152-69-231-175.liao.kdns.fr
@@ -184,6 +181,14 @@ proxies:
   sni: 127.0.0.1
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 13
+  server: 129.154.61.196
+  port: 800
+  udp: true
+  type: vmess
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: 0
+  cipher: auto
+- name: 🇰🇷 韩国 (South Korea) 14
   server: www.shopify.com
   port: 443
   udp: true
@@ -196,6 +201,21 @@ proxies:
   network: ws
   ws-opts:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgBUUFRWBFICABtdQwZbVkcDVwMSEgEWQVoQWRsPCQsZCE4=
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 15
+  server: p.etime.vip
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg1XUVhRBVAKBRtdQwZbVkcDVwMSEgEWQVoQWRsPCQsdCU4=
     headers:
       Host: edgetunnel.bursaonline.eu.org
 - name: 🇨🇳 直连 | 双栈
@@ -259,6 +279,8 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 11
   - 🇰🇷 韩国 (South Korea) 12
   - 🇰🇷 韩国 (South Korea) 13
+  - 🇰🇷 韩国 (South Korea) 14
+  - 🇰🇷 韩国 (South Korea) 15
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -368,6 +390,8 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 11
   - 🇰🇷 韩国 (South Korea) 12
   - 🇰🇷 韩国 (South Korea) 13
+  - 🇰🇷 韩国 (South Korea) 14
+  - 🇰🇷 韩国 (South Korea) 15
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -395,6 +419,8 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 11
   - 🇰🇷 韩国 (South Korea) 12
   - 🇰🇷 韩国 (South Korea) 13
+  - 🇰🇷 韩国 (South Korea) 14
+  - 🇰🇷 韩国 (South Korea) 15
 rule-providers:
   private:
     type: http
