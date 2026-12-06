@@ -196,6 +196,7 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
+        "🏠 家宽节点",
         "🌐 其他节点",
         "♻️ 自动选择",
         "👆 手动选择"
@@ -205,7 +206,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇨🇦 加拿大 (Canada) 01 (家宽·GPT)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇨🇦 加拿大 (Canada) 01 (家宽·GPT)"
       ]
     },
     {
@@ -225,6 +226,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ],
       "default": "🚀 默认代理"
@@ -236,6 +238,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -246,6 +249,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -256,6 +260,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点",
         "🎯 全球直连"
       ]
@@ -266,6 +271,7 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -275,9 +281,27 @@
     },
     {
       "type": "selector",
+      "tag": "🏠 家宽节点",
+      "outbounds": [
+        "🇨🇦 加拿大 (Canada) 01 (家宽·GPT)",
+        "🏠 家宽节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🏠 家宽节点-自动选择",
+      "outbounds": [
+        "🇨🇦 加拿大 (Canada) 01 (家宽·GPT)"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇦 加拿大 (Canada) 01 (家宽·GPT)",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +309,7 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇨🇦 加拿大 (Canada) 01 (家宽·GPT)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,22 +317,24 @@
     },
     {
       "type": "vless",
-      "tag": "🇨🇾 塞浦路斯 (Cyprus) 01",
-      "server": "vde.b.qaz.it.com",
-      "server_port": 9543,
-      "uuid": "8c0690fc-6fc2-45fd-b41d-60ec999eb70f",
-      "flow": "xtls-rprx-vision",
+      "tag": "🇨🇦 加拿大 (Canada) 01 (家宽·GPT)",
+      "server": "184.107.141.234",
+      "server_port": 443,
+      "uuid": "bf4d05cd-d7b3-44c5-96d2-7588d771f6ec",
       "tls": {
         "enabled": true,
-        "server_name": "storage.yandexcloud.net",
+        "server_name": "wallweb-bf4d-web-9d1f46e9.hosted.cumin.dev",
+        "insecure": false,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
-          "short_id": "123abcdf"
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vless",
+        "headers": {
+          "Host": "wallweb-bf4d-web-9d1f46e9.hosted.cumin.dev"
         }
       }
     }
