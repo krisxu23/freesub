@@ -362,7 +362,7 @@
         "server_name": "www.cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
@@ -382,7 +382,7 @@
         "server_name": "www.cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": ""
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
@@ -392,60 +392,45 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "🇮🇳 印度 (India) 04",
-      "server": "40.80.94.58",
-      "server_port": 443,
-      "uuid": "6b08d5f8-26dc-4188-9367-08383530a4a2",
-      "tls": {
-        "enabled": true,
-        "server_name": "wallweb-fae2.shipzo.tech",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/vless",
-        "headers": {
-          "Host": "wallweb-fae2.shipzo.tech"
-        }
-      }
-    },
-    {
       "type": "vmess",
-      "tag": "🇮🇳 印度 (India) 05",
+      "tag": "🇮🇳 印度 (India) 04",
       "server": "152.67.8.205",
       "server_port": 80,
       "uuid": "9db4c708-aef8-4359-821b-38e47990be0d",
       "security": "auto",
       "transport": {
         "type": "ws",
+        "path": "/",
         "headers": {
-          "Host": "in-152.67.8.205-0250"
+          "Host": "in-152.67.8.205-0242"
         }
       }
     },
     {
       "type": "vless",
-      "tag": "🇮🇳 印度 (India) 06",
+      "tag": "🇮🇳 印度 (India) 05",
       "server": "img2.plumstatic.com",
       "server_port": 443,
       "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
       "tls": {
         "enabled": true,
         "server_name": "img2.plumstatic.com",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
+        "insecure": false
       },
       "transport": {
         "type": "ws",
         "path": "/ws"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇮🇳 印度 (India) 06",
+      "server": "13.140.56.100",
+      "server_port": 14430,
+      "uuid": "68512eac-cd53-4de3-8d1e-08f6e04af1a9",
+      "transport": {
+        "type": "ws",
+        "path": "/vless"
       }
     },
     {
@@ -465,21 +450,30 @@
       },
       "transport": {
         "type": "ws",
-        "path": "/0175469f14317d82"
+        "path": "/0175469f14317d82",
+        "headers": {
+          "Host": "xray-dmr3b3hy-calm-maple-7.cloady.io"
+        }
       }
     },
     {
       "type": "vless",
       "tag": "🇮🇳 印度 (India) 08",
-      "server": "13.140.56.100",
-      "server_port": 14430,
-      "uuid": "68512eac-cd53-4de3-8d1e-08f6e04af1a9",
+      "server": "xray-ikmqcro3-rapid-river-6.cloady.io",
+      "server_port": 443,
+      "uuid": "213224a4-6cd1-b7f4-8bbc-4f50e5ed847b",
+      "tls": {
+        "enabled": true,
+        "server_name": "xray-ikmqcro3-rapid-river-6.cloady.io",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
       "transport": {
         "type": "ws",
-        "path": "/vless",
-        "headers": {
-          "Host": "13.140.56.100"
-        }
+        "path": "/c54a815e676d9acc"
       }
     },
     {
@@ -494,7 +488,7 @@
         "insecure": false,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         }
       },
       "transport": {
@@ -508,22 +502,6 @@
     {
       "type": "vless",
       "tag": "🇮🇳 印度 (India) 10",
-      "server": "xray-ikmqcro3-rapid-river-6.cloady.io",
-      "server_port": 443,
-      "uuid": "213224a4-6cd1-b7f4-8bbc-4f50e5ed847b",
-      "tls": {
-        "enabled": true,
-        "server_name": "xray-ikmqcro3-rapid-river-6.cloady.io",
-        "insecure": false
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/c54a815e676d9acc"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇮🇳 印度 (India) 11",
       "server": "13.140.253.35",
       "server_port": 443,
       "uuid": "06a5afa1-2bbc-a5d1-1770-becd1089c636",
@@ -539,6 +517,14 @@
           "Host": "xray-dmr3b3hy-calm-maple-7.cloady.io"
         }
       }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇮🇳 印度 (India) 11",
+      "server": "172.105.39.124",
+      "server_port": 7002,
+      "method": "aes-256-gcm",
+      "password": "RexnBgU7EV5ADxG"
     }
   ],
   "route": {

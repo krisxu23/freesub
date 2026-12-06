@@ -207,7 +207,8 @@
       "outbounds": [
         "🇧🇾 白俄罗斯 (Belarus) 01",
         "🇧🇾 白俄罗斯 (Belarus) 02",
-        "🇧🇾 白俄罗斯 (Belarus) 03"
+        "🇧🇾 白俄罗斯 (Belarus) 03",
+        "🇧🇾 白俄罗斯 (Belarus) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -219,7 +220,8 @@
       "outbounds": [
         "🇧🇾 白俄罗斯 (Belarus) 01",
         "🇧🇾 白俄罗斯 (Belarus) 02",
-        "🇧🇾 白俄罗斯 (Belarus) 03"
+        "🇧🇾 白俄罗斯 (Belarus) 03",
+        "🇧🇾 白俄罗斯 (Belarus) 04"
       ]
     },
     {
@@ -284,6 +286,7 @@
         "🇧🇾 白俄罗斯 (Belarus) 01",
         "🇧🇾 白俄罗斯 (Belarus) 02",
         "🇧🇾 白俄罗斯 (Belarus) 03",
+        "🇧🇾 白俄罗斯 (Belarus) 04",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -293,7 +296,8 @@
       "outbounds": [
         "🇧🇾 白俄罗斯 (Belarus) 01",
         "🇧🇾 白俄罗斯 (Belarus) 02",
-        "🇧🇾 白俄罗斯 (Belarus) 03"
+        "🇧🇾 白俄罗斯 (Belarus) 03",
+        "🇧🇾 白俄罗斯 (Belarus) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -311,7 +315,7 @@
         "server_name": "ads.x5.ru",
         "utls": {
           "enabled": true,
-          "fingerprint": "ios"
+          "fingerprint": "edge"
         },
         "reality": {
           "enabled": true,
@@ -323,19 +327,43 @@
     {
       "type": "vless",
       "tag": "🇧🇾 白俄罗斯 (Belarus) 02",
+      "server": "178.172.227.228",
+      "server_port": 10444,
+      "uuid": "b6e5dc56-836f-48c1-9163-b0b0b43b647d",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "ads.x5.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "safari"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo",
+          "short_id": "8debcf36f1cc69ff"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇧🇾 白俄罗斯 (Belarus) 03",
       "server": "178.172.227.124",
       "server_port": 10443,
       "uuid": "1af36694-b548-4b18-89a0-bc076eab4ed7"
     },
     {
       "type": "vless",
-      "tag": "🇧🇾 白俄罗斯 (Belarus) 03",
+      "tag": "🇧🇾 白俄罗斯 (Belarus) 04",
       "server": "178.172.227.124",
       "server_port": 14430,
       "uuid": "1af36694-b548-4b18-89a0-bc076eab4ed7",
       "transport": {
         "type": "ws",
-        "path": "/vless"
+        "path": "/vless",
+        "headers": {
+          "Host": "178.172.227.124"
+        }
       }
     }
   ],
