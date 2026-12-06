@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇧🇿 BZ 01"
+        "🇩🇰 丹麦 (Denmark) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇧🇿 BZ 01"
+        "🇩🇰 丹麦 (Denmark) 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇧🇿 BZ 01",
+        "🇩🇰 丹麦 (Denmark) 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +285,7 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇧🇿 BZ 01"
+        "🇩🇰 丹麦 (Denmark) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,20 +293,24 @@
     },
     {
       "type": "vless",
-      "tag": "🇧🇿 BZ 01",
-      "server": "172.67.168.139",
-      "server_port": 443,
-      "uuid": "50414e45-4c5f-5a45-5553-647c99716a54",
+      "tag": "🇩🇰 丹麦 (Denmark) 01",
+      "server": "193.181.218.106",
+      "server_port": 8443,
+      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
       "tls": {
         "enabled": true,
-        "server_name": "1pzep5e9up1s.b7zk1gewun8s.workers.dev",
-        "insecure": false
+        "server_name": "senflarelink-node-wj1gsa.pages.dev",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
       },
       "transport": {
         "type": "ws",
-        "path": "/stream/PANEL_ZEUS/647c99716a54/loc-0",
+        "path": "/flow=fp=chrome",
         "headers": {
-          "Host": "1pzep5e9up1s.b7zk1gewun8s.workers.dev"
+          "Host": "senflarelink-node-wj1gsa.pages.dev"
         }
       }
     }

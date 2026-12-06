@@ -197,6 +197,7 @@
       "tag": "🚀 默认代理",
       "outbounds": [
         "🇹🇼 台湾",
+        "🏠 家宽节点",
         "♻️ 自动选择",
         "👆 手动选择"
       ]
@@ -212,7 +213,8 @@
         "🇹🇼 中国台湾 (Taiwan) 05",
         "🇹🇼 中国台湾 (Taiwan) 06",
         "🇹🇼 中国台湾 (Taiwan) 07",
-        "🇹🇼 中国台湾 (Taiwan) 08"
+        "🇹🇼 中国台湾 (Taiwan) 08 (家宽)",
+        "🇹🇼 中国台湾 (Taiwan) 09"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -229,7 +231,8 @@
         "🇹🇼 中国台湾 (Taiwan) 05",
         "🇹🇼 中国台湾 (Taiwan) 06",
         "🇹🇼 中国台湾 (Taiwan) 07",
-        "🇹🇼 中国台湾 (Taiwan) 08"
+        "🇹🇼 中国台湾 (Taiwan) 08 (家宽)",
+        "🇹🇼 中国台湾 (Taiwan) 09"
       ]
     },
     {
@@ -239,7 +242,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇹🇼 台湾"
+        "🇹🇼 台湾",
+        "🏠 家宽节点"
       ],
       "default": "🚀 默认代理"
     },
@@ -250,7 +254,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇹🇼 台湾"
+        "🇹🇼 台湾",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -260,7 +265,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇹🇼 台湾"
+        "🇹🇼 台湾",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -271,6 +277,7 @@
         "👆 手动选择",
         "♻️ 自动选择",
         "🇹🇼 台湾",
+        "🏠 家宽节点",
         "🎯 全球直连"
       ]
     },
@@ -280,7 +287,8 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
-        "🇹🇼 台湾"
+        "🇹🇼 台湾",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -298,7 +306,8 @@
         "🇹🇼 中国台湾 (Taiwan) 05",
         "🇹🇼 中国台湾 (Taiwan) 06",
         "🇹🇼 中国台湾 (Taiwan) 07",
-        "🇹🇼 中国台湾 (Taiwan) 08",
+        "🇹🇼 中国台湾 (Taiwan) 08 (家宽)",
+        "🇹🇼 中国台湾 (Taiwan) 09",
         "🇹🇼 台湾-自动选择"
       ]
     },
@@ -313,7 +322,26 @@
         "🇹🇼 中国台湾 (Taiwan) 05",
         "🇹🇼 中国台湾 (Taiwan) 06",
         "🇹🇼 中国台湾 (Taiwan) 07",
-        "🇹🇼 中国台湾 (Taiwan) 08"
+        "🇹🇼 中国台湾 (Taiwan) 08 (家宽)",
+        "🇹🇼 中国台湾 (Taiwan) 09"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🏠 家宽节点",
+      "outbounds": [
+        "🇹🇼 中国台湾 (Taiwan) 08 (家宽)",
+        "🏠 家宽节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🏠 家宽节点-自动选择",
+      "outbounds": [
+        "🇹🇼 中国台湾 (Taiwan) 08 (家宽)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -327,7 +355,7 @@
       "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
       "tls": {
         "enabled": true,
-        "server_name": "https://t.me/oneclickvpnkeys",
+        "server_name": "https%3A",
         "insecure": true
       }
     },
@@ -344,41 +372,8 @@
       }
     },
     {
-      "type": "vless",
+      "type": "hysteria2",
       "tag": "🇹🇼 中国台湾 (Taiwan) 03",
-      "server": "103.246.219.152",
-      "server_port": 443,
-      "uuid": "6a4fde6c-9cb9-4f5f-a6c2-ce41c61b4a35",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "QvpHpeq4FcHS76UCgy4-jldhWGJZOCbAn_Z7aWRCyTg",
-          "short_id": "5524f861c3b5d537"
-        }
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 04",
-      "server": "vpn-tw-002.fastervpn.world",
-      "server_port": 443,
-      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
-      "tls": {
-        "enabled": true,
-        "server_name": "css.rbxcdn.com",
-        "insecure": true
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 05",
       "server": "103.246.219.152",
       "server_port": 443,
       "password": "YlijfGmWucFyK7CWFSvhzNw9",
@@ -389,19 +384,41 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 06",
-      "server": "156.245.236.104",
-      "server_port": 59317,
-      "uuid": "adac6223-170c-4f1c-8f52-88e5b4020673",
-      "transport": {
-        "type": "ws",
-        "path": "/adac6223"
+      "type": "hysteria2",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 04",
+      "server": "vpn-tw-002.fastervpn.world",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "tls": {
+        "enabled": true,
+        "server_name": "vpn-tw-002.fastervpn.world%5cu0026insecure%3d1%5cu0026allowinsecure%3d1",
+        "insecure": true
       }
     },
     {
       "type": "vless",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 07",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 05",
+      "server": "103.246.219.152",
+      "server_port": 443,
+      "uuid": "6a4fde6c-9cb9-4f5f-a6c2-ce41c61b4a35",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "QvpHpeq4FcHS76UCgy4-jldhWGJZOCbAn_Z7aWRCyTg",
+          "short_id": "5524f861c3b5d537"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 06",
       "server": "sky1.tw.fastline0927.com",
       "server_port": 443,
       "uuid": "6a4fde6c-9cb9-4f5f-a6c2-ce41c61b4a35",
@@ -422,7 +439,7 @@
     },
     {
       "type": "hysteria2",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 08",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 07",
       "server": "sky1.tw.fastline0927.com",
       "server_port": 443,
       "password": "YlijfGmWucFyK7CWFSvhzNw9",
@@ -430,6 +447,48 @@
         "enabled": true,
         "server_name": "sky1.tw.fastline0927.com",
         "insecure": true
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 08 (家宽)",
+      "server": "104.17.187.57",
+      "server_port": 443,
+      "uuid": "918cca0d-641f-4160-b3d2-1e48c15d1dd0",
+      "tls": {
+        "enabled": true,
+        "server_name": "tw1.bbusxxxh.top",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/images",
+        "headers": {
+          "Host": "tw1.bbusxxxh.top"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 09",
+      "server": "85.237.207.141",
+      "server_port": 443,
+      "uuid": "4d945644-69ab-47e0-98b3-d43a6313135d",
+      "tls": {
+        "enabled": true,
+        "server_name": "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vl/SaXqikbSPA3ImtmZKAFin?ed=2560fp=chrome",
+        "headers": {
+          "Host": "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"
+        }
       }
     }
   ],

@@ -82,20 +82,21 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇧🇿 BZ 01
-  server: 172.67.168.139
-  port: 443
+- name: 🇩🇰 丹麦 (Denmark) 01
+  server: 193.181.218.106
+  port: 8443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  uuid: b69cf773-da16-486e-afce-a45b94f998b3
   tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  servername: senflarelink-node-wj1gsa.pages.dev
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    path: /flow=fp=chrome
     headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+      Host: senflarelink-node-wj1gsa.pages.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -144,7 +145,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇧🇿 BZ 01
+  - 🇩🇰 丹麦 (Denmark) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -241,7 +242,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇧🇿 BZ 01
+  - 🇩🇰 丹麦 (Denmark) 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -256,7 +257,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇧🇿 BZ 01
+  - 🇩🇰 丹麦 (Denmark) 01
 rule-providers:
   private:
     type: http
