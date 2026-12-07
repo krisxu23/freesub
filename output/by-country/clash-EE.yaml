@@ -83,20 +83,16 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 2.27.243.120
-  port: 443
+  server: 196.198.111.197
+  port: 8443
   udp: true
   type: vless
-  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
   tls: true
-  servername: germanyhetz.onlineblog.ir
+  servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-  client-fingerprint: firefox
-  network: httpupgrade
-  httpupgrade-opts:
-    path: /
-    headers:
-      Host: ''
+  client-fingerprint: edge
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
   server: 196.198.111.205
   port: 8443
@@ -108,17 +104,21 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
   client-fingerprint: chrome
-- name: 🇪🇪 爱沙尼亚 (Estonia) 03
-  server: 196.198.111.197
-  port: 8443
+- name: 🇪🇪 爱沙尼亚 (Estonia) 03 ⚠TLS
+  server: 2.27.243.120
+  port: 443
   udp: true
   type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
+  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
   tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-  client-fingerprint: edge
+  servername: germanyhetz.onlineblog.ir
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
+    headers:
+      Host: ''
 - name: 🇪🇪 爱沙尼亚 (Estonia) 04 ⚠TLS
   server: 196.198.111.206
   port: 8443
@@ -180,7 +180,7 @@ proxy-groups:
   proxies: &id002
   - 🇪🇪 爱沙尼亚 (Estonia) 01
   - 🇪🇪 爱沙尼亚 (Estonia) 02
-  - 🇪🇪 爱沙尼亚 (Estonia) 03
+  - 🇪🇪 爱沙尼亚 (Estonia) 03 ⚠TLS
   - 🇪🇪 爱沙尼亚 (Estonia) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -280,7 +280,7 @@ proxy-groups:
   proxies:
   - 🇪🇪 爱沙尼亚 (Estonia) 01
   - 🇪🇪 爱沙尼亚 (Estonia) 02
-  - 🇪🇪 爱沙尼亚 (Estonia) 03
+  - 🇪🇪 爱沙尼亚 (Estonia) 03 ⚠TLS
   - 🇪🇪 爱沙尼亚 (Estonia) 04 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
@@ -298,7 +298,7 @@ proxy-groups:
   proxies:
   - 🇪🇪 爱沙尼亚 (Estonia) 01
   - 🇪🇪 爱沙尼亚 (Estonia) 02
-  - 🇪🇪 爱沙尼亚 (Estonia) 03
+  - 🇪🇪 爱沙尼亚 (Estonia) 03 ⚠TLS
   - 🇪🇪 爱沙尼亚 (Estonia) 04 ⚠TLS
 rule-providers:
   private:
