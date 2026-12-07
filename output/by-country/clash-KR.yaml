@@ -133,8 +133,23 @@ proxies:
     public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
     short-id: c78cf8492031bfb0
   servername: www.cloudflare.com
-  client-fingerprint: chrome
+  client-fingerprint: edge
 - name: 🇰🇷 韩国 (South Korea) 06
+  server: 140.245.78.119
+  port: 8443
+  udp: true
+  type: vless
+  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
+  tls: true
+  servername: senflarelink-node-4ov84o.pages.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: senflarelink-node-4ov84o.pages.dev
+- name: 🇰🇷 韩国 (South Korea) 07
   server: 140.245.78.119
   port: 8443
   udp: true
@@ -149,7 +164,7 @@ proxies:
     path: /flow=
     headers:
       Host: senflarelink-node-4ov84o.pages.dev
-- name: 🇰🇷 韩国 (South Korea) 07
+- name: 🇰🇷 韩国 (South Korea) 08
   server: 140.245.78.119
   port: 8443
   udp: true
@@ -164,17 +179,6 @@ proxies:
     path: /flow=
     headers:
       Host: senflarelink-node-4ov84o.pages.dev
-- name: 🇰🇷 韩国 (South Korea) 08
-  server: 161.118.136.62
-  port: 23620
-  udp: true
-  type: vmess
-  uuid: 6843fee4-fb63-4e90-bda9-039e68aa0c43
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
 - name: 🇰🇷 韩国 (South Korea) 09 ⚠TLS
   server: 132.226.226.189
   port: 50160
@@ -192,20 +196,20 @@ proxies:
   sni: bing.comsocks5://152.70.237.238:3128
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 11 ⚠TLS
-  server: 152.67.200.82
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: whatsapp.com
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 12 ⚠TLS
   server: 150.230.252.217
   port: 50160
   udp: true
   type: hysteria2
   password: 9cfc9458e48c028ec03ff86ebc71c744
   sni: 150-230-252-217.liao.kdns.fr
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 12 ⚠TLS
+  server: 152.67.200.82
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
+  sni: whatsapp.com
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 13 ⚠TLS
   server: 152.69.231.175
@@ -229,7 +233,7 @@ proxies:
   udp: true
   type: hysteria2
   password: 1beb216e3f60aea9555dae60d219a5ca
-  sni: 152-69-231-175.liao.kdns.fr
+  sni: 127.0.0.1
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct

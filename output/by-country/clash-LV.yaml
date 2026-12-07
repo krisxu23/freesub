@@ -83,6 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇻 拉脱维亚 (Latvia) 01
+  server: 104.165.205.42
+  port: 8443
+  udp: true
+  type: hysteria2
+  password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
+  sni: speedtestmark.com
+  skip-cert-verify: false
+- name: 🇱🇻 拉脱维亚 (Latvia) 02
   server: 195.123.213.28
   port: 443
   udp: true
@@ -94,20 +102,21 @@ proxies:
     public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
     short-id: 5c256336e3b673fa
   servername: www.cloudflare.com
-  client-fingerprint: safari
-- name: 🇱🇻 拉脱维亚 (Latvia) 02
-  server: dl.plumstatic.com
+  client-fingerprint: random
+- name: 🇱🇻 拉脱维亚 (Latvia) 03
+  server: 195.123.213.28
   port: 443
   udp: true
   type: vless
-  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
+  uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+  flow: xtls-rprx-vision
   tls: true
-  servername: dl.plumstatic.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /ws
-- name: 🇱🇻 拉脱维亚 (Latvia) 03
+  reality-opts:
+    public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
+    short-id: 5c256336e3b673fa
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇱🇻 拉脱维亚 (Latvia) 04
   server: s3.plumstatic.com
   port: 443
   udp: true
@@ -119,29 +128,18 @@ proxies:
   network: ws
   ws-opts:
     path: /ws
-- name: 🇱🇻 拉脱维亚 (Latvia) 04
-  server: 104.165.205.42
-  port: 8443
-  udp: true
-  type: hysteria2
-  password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
-  sni: speedtestmark.com
-  skip-cert-verify: false
 - name: 🇱🇻 拉脱维亚 (Latvia) 05
-  server: 144.31.18.183
-  port: 8443
+  server: dl.plumstatic.com
+  port: 443
   udp: true
   type: vless
-  uuid: 868f8edb-1dad-4ce5-bb3a-57eee507650b
+  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
   tls: true
-  reality-opts:
-    public-key: KVxmRyMeJumhNsTDyn6mcdP-hrqqiGIag137qMeotX8
-    short-id: a7c29e15f40b8d63
-  servername: lv1front.alexdevtool.com
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
+  servername: dl.plumstatic.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
