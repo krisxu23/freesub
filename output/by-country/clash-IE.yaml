@@ -82,32 +82,12 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇨🇾 塞浦路斯 (Cyprus) 01
-  server: vde.b.qaz.it.com
-  port: 9543
+- name: 🇮🇪 爱尔兰 (Ireland) 01
+  server: zibanabz.jonsonvip.ir
+  port: 8080
   udp: true
   type: vless
-  uuid: a47bfd8d-1bcd-4724-ac9e-caf6b04eb8e1
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: chrome
-- name: 🇨🇾 塞浦路斯 (Cyprus) 02
-  server: vde.b.qaz.it.com
-  port: 9543
-  udp: true
-  type: vless
-  uuid: fdbffe99-2c3f-4e6e-8f95-b630986fba22
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: firefox
+  uuid: 28148d85-ca5a-4068-b3f4-25300ef37f7a
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -156,8 +136,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇮🇪 爱尔兰 (Ireland) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -254,8 +233,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇮🇪 爱尔兰 (Ireland) 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -270,8 +248,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇮🇪 爱尔兰 (Ireland) 01
 rule-providers:
   private:
     type: http

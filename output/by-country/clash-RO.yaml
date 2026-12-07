@@ -94,21 +94,27 @@ proxies:
     public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: random
 - name: 🇷🇴 罗马尼亚 (Romania) 02
-  server: 82.152.132.211
-  port: 8044
+  server: 46.28.67.55
+  port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f
+  type: vless
+  uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
+    short-id: d06d78e974491b6e
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
 - name: 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
   server: 185.156.44.99
   port: 443
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: google.com
+  sni: www.amazon.com
   skip-cert-verify: true
 - name: 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
   server: 185.156.44.99
@@ -116,7 +122,7 @@ proxies:
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: vk.com
+  sni: 185.156.44.99
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct

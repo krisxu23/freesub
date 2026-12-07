@@ -94,8 +94,21 @@ proxies:
     public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
     short-id: 5c256336e3b673fa
   servername: www.cloudflare.com
-  client-fingerprint: safari
+  client-fingerprint: chrome
 - name: 🇱🇻 拉脱维亚 (Latvia) 02
+  server: 195.123.213.28
+  port: 443
+  udp: true
+  type: vless
+  uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
+    short-id: 5c256336e3b673fa
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇱🇻 拉脱维亚 (Latvia) 03
   server: 104.165.205.42
   port: 8443
   udp: true
@@ -103,7 +116,7 @@ proxies:
   password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
   sni: speedtestmark.com
   skip-cert-verify: false
-- name: 🇱🇻 拉脱维亚 (Latvia) 03
+- name: 🇱🇻 拉脱维亚 (Latvia) 04
   server: dl.plumstatic.com
   port: 443
   udp: true
@@ -112,11 +125,10 @@ proxies:
   tls: true
   servername: dl.plumstatic.com
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /ws
-- name: 🇱🇻 拉脱维亚 (Latvia) 04
+- name: 🇱🇻 拉脱维亚 (Latvia) 05
   server: s3.plumstatic.com
   port: 443
   udp: true
@@ -180,6 +192,7 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -280,6 +293,7 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -298,6 +312,7 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
 rule-providers:
   private:
     type: http
