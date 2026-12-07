@@ -276,6 +276,47 @@ def run_test():
     else:
         print(f"  ✅ sing-box 1.14 动态分组与引用完整性正常 (outbounds={len(sb_outbounds)})")
 
+    # P0/P1/P2 回归: 反雪崩收缩保护 + 日期URL + Gemini正则 + 安全策略 + 综合评分 + 命名标签
+    from datetime import datetime as _dt, timezone as _tz
+    shrink_yes, _ = mv.check_shrink_guard(10, 100)
+    shrink_no, _ = mv.check_shrink_guard(50, 100)
+    shrink_small, _ = mv.check_shrink_guard(5, 10)
+    date_urls = mv.resolve_date_url("https://example.com/{YYYY}/{MM}/{YYYYMMDD}.txt", _dt(2026, 12, 7, tzinfo=_tz.utc))
+    gm_match = mv._GEMINI_REGION_RE.search('[1,null,null,12,34,"USA","en"]')
+    ss_weak, _, _ = mv.assess_node_security({"type": "shadowsocks", "method": "rc4-md5"}, "ss")
+    vm_old, _, _ = mv.assess_node_security({"type": "vmess", "alter_id": 1}, "vmess")
+    tls_ok, tls_insec, _ = mv.assess_node_security({"type": "vless", "tls": {"enabled": True, "insecure": True}}, "vless")
+    s_good = mv.compute_node_score({"latency_ms": 80, "speed_mbps": 15.0, "ai_tags": ["GPT⁺", "Gemini"], "udp_ok": True}, is_residential=True)
+    s_bad = mv.compute_node_score({"latency_ms": 80, "insecure_tls": True, "fraud_score": 60}, is_residential=False)
+    spd_name = mv.make_node_name({"country": "US", "net_type": "residential", "confidence": 90, "fraud_score": 0, "ai_tags": ["GPT⁺"], "speed_mbps": 12.34, "insecure_tls": True}, 1)
+
+    if not shrink_yes or shrink_no or shrink_small:
+        FAIL.append(f"[P0-SHRINK] 反雪崩判定异常: yes={shrink_yes}, no={shrink_no}, small={shrink_small}")
+    elif date_urls != ["https://example.com/2026/12/20261207.txt", "https://example.com/2026/12/20261206.txt"]:
+        FAIL.append(f"[P1-DATE] 日期URL解析异常: {date_urls}")
+    elif not gm_match or gm_match.group(1) != "USA":
+        FAIL.append("[P1-GEMINI] Gemini 地区正则匹配失败")
+    elif ss_weak or vm_old or not (tls_ok and tls_insec):
+        FAIL.append(f"[P2-SEC] 安全策略异常: ss_weak={ss_weak}, vm_old={vm_old}, tls=({tls_ok},{tls_insec})")
+    elif not (s_good > s_bad):
+        FAIL.append(f"[P2-SCORE] 综合评分排序异常: good={s_good}, bad={s_bad}")
+    elif "⚡12.3M" not in spd_name or "⚠TLS" not in spd_name or "GPT⁺" not in spd_name:
+        FAIL.append(f"[P1/P2-NAME] 速度/TLS/AI 命名异常: {spd_name}")
+    else:
+        import tempfile, base64 as _b64, yaml as _yaml
+        with tempfile.TemporaryDirectory() as td:
+            with open(os.path.join(td, "v2ray.txt"), "w", encoding="utf-8") as vf:
+                vf.write(_b64.b64encode(b"ss://YWVzLTI1Ni1nY206cHc=@1.1.1.1:443#TW").decode())
+            with open(os.path.join(td, "clash.yaml"), "w", encoding="utf-8") as cf:
+                _yaml.safe_dump(clash_cfg, cf, allow_unicode=True)
+            with open(os.path.join(td, "singbox.json"), "w", encoding="utf-8") as sf:
+                json.dump(sb_cfg, sf, ensure_ascii=False)
+            v_errs = mv.verify_output_artifacts(td)
+        if v_errs:
+            FAIL.append(f"[P0-VERIFY] 产物门禁校验失败: {v_errs}")
+        else:
+            print(f"  ✅ P0/P1/P2 回归及产物门禁正常 (score={s_good}>{s_bad}, name={spd_name})")
+
     print()
     print("=" * 70)
     if FAIL:

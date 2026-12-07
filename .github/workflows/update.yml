@@ -35,6 +35,10 @@ jobs:
           # 便于 ip-api 等识别限速; GitHub runner 出口为美国 Azure
           PYTHONUNBUFFERED: '1'
 
+      - name: Verify Generated Subscription Outputs
+        run: |
+          python scripts/main_v2.py --verify-output
+
       - name: Upload test artifacts (调试用, 7天保留)
         uses: actions/upload-artifact@v4
         if: always()
@@ -42,6 +46,7 @@ jobs:
           name: run-report
           path: |
             output/e2e_test_report.json
+            output/sources_health.json
           retention-days: 7
           if-no-files-found: ignore
 

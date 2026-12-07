@@ -40,7 +40,7 @@ import subprocess
 import ipaddress
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed, wait, FIRST_COMPLETED
 
 try:
@@ -126,6 +126,13 @@ MAX_WORKERS_FETCH   = 8
 MAX_WORKERS_CLASSIFY = 32
 IP_INTEL_CACHE_TTL  = 86400         # IP 情报本地缓存有效期 (秒)
 TOTAL_TIME_BUDGET_SEC = int(os.environ.get("FREESUB_TIME_BUDGET_SEC", str(45 * 60)))  # 全局 45 分钟软预算 (适配 1h 高频调度)
+
+# 反雪崩/防收缩保护与轻量测速阈值
+MIN_SHRINK_RATIO      = 0.4         # 本轮存活 < 上轮 40% 且上轮 >= 30 时拒绝覆盖
+MIN_SHRINK_FLOOR      = 30
+SPEED_PROBE_TOP_N     = 40          # 仅对家宽 + 低延迟 Top N 做 1.5MB 截断吞吐测速
+SPEED_PROBE_BYTES     = 1_500_000
+SPEED_PROBE_TIMEOUT   = 4.0
 
 # ip-api.com 免费批量: 15 req/min, 每 req ≤100 IP (仅 HTTP)
 IP_API_BATCH_URL = "http://ip-api.com/batch?fields=status,countryCode,isp,org,as,asname,reverse,mobile,proxy,hosting,query"
@@ -377,13 +384,16 @@ def get_country_flag(country_code: str) -> str:
 
 
 def b64_decode(data: str) -> str:
-    """容错 base64 解码 (支持 URL-safe / 缺失 padding)"""
+    """容错 base64 解码 (支持标准/URL-safe/缺失 padding)"""
     data = data.strip()
     try:
         pad = -len(data) % 4
         if data and data[-1] not in "=":
             data += "=" * pad
-        raw = base64.urlsafe_b64decode(data)
+        if "+" in data or "/" in data:
+            raw = base64.b64decode(data)
+        else:
+            raw = base64.urlsafe_b64decode(data)
         return raw.decode("utf-8", errors="ignore")
     except Exception:
         pass
@@ -1017,35 +1027,88 @@ def extract_nodes_from_text(text: str) -> set:
     return results
 
 
+def resolve_date_url(url: str, ref_date: datetime = None) -> list[str]:
+    """支持日期模板占位符 ({YYYY}/{MM}/{DD}/{YYYYMMDD}/{YYYY-MM-DD})，并生成昨日回退候选"""
+    if not any(tok in url for tok in ("{YYYY}", "{YY}", "{MM}", "{DD}", "{YYYYMMDD}", "{YYYY-MM-DD}")):
+        return [url]
+    now = ref_date or datetime.now(timezone.utc)
+    candidates = []
+    for delta in (0, 1):
+        dt = now - timedelta(days=delta)
+        resolved = (
+            url.replace("{YYYYMMDD}", dt.strftime("%Y%m%d"))
+            .replace("{YYYY-MM-DD}", dt.strftime("%Y-%m-%d"))
+            .replace("{YYYY}", dt.strftime("%Y"))
+            .replace("{YY}", dt.strftime("%y"))
+            .replace("{MM}", dt.strftime("%m"))
+            .replace("{DD}", dt.strftime("%d"))
+        )
+        if resolved not in candidates:
+            candidates.append(resolved)
+    return candidates
+
+
 def fetch_raw_nodes() -> list:
     nodes = set()
+    health_records = []
     print("[*] 抓取全部订阅源 ...")
 
     def _fetch(url):
+        candidates = resolve_date_url(url)
         last_err = None
-        # 重试 2 次 (网络抖动/GFW 间歇性重置; 退避 3s)
-        for attempt in range(3):
-            try:
-                r = http_get(url, timeout=30)
-                if r.status_code == 200:
-                    got = extract_nodes_from_text(r.text)
-                    return url, got, None
-                last_err = f"HTTP {r.status_code}"
-            except Exception as e:
-                last_err = str(e)[:70]
-            if attempt < 2:
-                time.sleep(3)
-        return url, set(), last_err
+        last_status = None
+        t0 = time.time()
+        for cand_url in candidates:
+            for attempt in range(3):
+                try:
+                    r = http_get(cand_url, timeout=30)
+                    last_status = r.status_code
+                    if r.status_code == 200:
+                        got = extract_nodes_from_text(r.text)
+                        return url, cand_url, got, None, last_status, round((time.time() - t0) * 1000)
+                    last_err = f"HTTP {r.status_code}"
+                    if r.status_code in (404, 410):
+                        break
+                except Exception as e:
+                    last_err = str(e)[:70]
+                if attempt < 2:
+                    time.sleep(3)
+        return url, candidates[-1], set(), last_err, last_status, round((time.time() - t0) * 1000)
 
     with ThreadPoolExecutor(MAX_WORKERS_FETCH) as ex:
         futs = [ex.submit(_fetch, u) for u in SOURCE_URLS]
         for f in as_completed(futs):
-            url, got, err = f.result()
+            url, resolved_url, got, err, status_code, elapsed_ms = f.result()
+            health_records.append({
+                "url": url,
+                "resolved_url": resolved_url,
+                "ok": err is None,
+                "status_code": status_code,
+                "raw_count": len(got),
+                "error": err,
+                "elapsed_ms": elapsed_ms,
+            })
             if err:
                 print(f"[!] 拉取失败 {url} → {err}")
             else:
                 print(f"[+] {url} → {len(got)} 节点")
             nodes.update(got)
+
+    try:
+        ensure_directories()
+        health_payload = {
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "total_sources": len(health_records),
+            "ok_sources": sum(1 for h in health_records if h["ok"]),
+            "failed_sources": sum(1 for h in health_records if not h["ok"]),
+            "total_raw_unique": len(nodes),
+            "sources": sorted(health_records, key=lambda x: (not x["ok"], -x["raw_count"], x["url"])),
+        }
+        with open(os.path.join(OUTPUT_DIR, "sources_health.json"), "w", encoding="utf-8") as f:
+            json.dump(health_payload, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"[!] 写入 sources_health.json 失败: {e}")
+
     print(f"[*] 初始抓取总量: {len(nodes)}")
     return list(nodes)
 
@@ -2601,30 +2664,195 @@ def classify_and_export(test_results: list):
     #    保留在总订阅/国家订阅里 (直连场景仍可用), 只是退出家宽专区
 
     # 重建 outbound (测活阶段的 outbound 已验证可用); 剥离测试专用字段 (detour 等绝不入订阅)
+    # P2 安全分级: 剔除明文/弱加密协议，对 allowInsecure/insecure 节点打标降权
+    filtered_nodes = []
+    weak_dropped = 0
     for n in unique_nodes:
         parsed = parse_node_uri(n["raw"])
         if parsed:
             ob = parsed[0]
             ob.pop("detour", None)
             n["outbound"] = ob
+            sec_ok, insecure_tls, sec_reason = assess_node_security(ob, n.get("proto", ""))
+            if not sec_ok:
+                weak_dropped += 1
+                continue
+            n["insecure_tls"] = insecure_tls
+            if sec_reason:
+                n["security_note"] = sec_reason
         else:
             n["outbound"] = None
+        filtered_nodes.append(n)
+    if weak_dropped:
+        print(f"[*] 安全策略剔除弱加密/不安全节点: {weak_dropped} 个")
+    unique_nodes = filtered_nodes
+    unique_set = {id(n) for n in unique_nodes}
+    residential = [n for n in residential if id(n) in unique_set]
+    non_residential = [n for n in unique_nodes if n not in residential]
 
-    # 对精选家宽节点执行轻量 AI 解锁探测 (ChatGPT / Claude)
+    # P1 精选节点轻量吞吐测速 (家宽 + 低延迟 Top N)
+    probe_top_nodes_speed(residential, non_residential)
+
+    # P1 对精选家宽节点执行 AI 解锁探测 (OpenAI GPT⁺/GPT · Gemini · Claude)
     probe_residential_ai_unlock(residential)
+
+    # P2 多维综合评分排序 (家宽加权 + 延迟 + 吞吐 + AI解锁 + UDP - 安全/风控惩罚)
+    res_ids = {id(n) for n in residential}
+    for n in unique_nodes:
+        n["quality_score"] = compute_node_score(n, is_residential=(id(n) in res_ids))
+    unique_nodes.sort(key=lambda x: (-x["quality_score"], x["latency_ms"]))
+    residential.sort(key=lambda x: (-x["quality_score"], x["latency_ms"]))
+    non_residential.sort(key=lambda x: (-x["quality_score"], x["latency_ms"]))
 
     return unique_nodes, residential, non_residential
 
 
+_WEAK_SS_CIPHERS = {
+    "rc4", "rc4-md5", "aes-128-cfb", "aes-192-cfb", "aes-256-cfb",
+    "aes-128-ctr", "aes-192-ctr", "aes-256-ctr", "bf-cfb", "chacha20",
+    "salsa20", "none", "plain", "table",
+}
+_GEMINI_REGION_RE = re.compile(r'\[1,null,null,\d+,\d+,\\?"([A-Z]{3})\\?"')
+_GEMINI_BLOCKED_REGIONS = {"CHN", "RUS", "BLR", "CUB", "IRN", "PRK", "SYR"}
+
+
+def assess_node_security(outbound: dict, proto: str) -> tuple[bool, bool, str]:
+    """评估节点传输安全策略 (借鉴 node-quality security.go):
+    返回 (is_allowed, is_insecure_tls, reason)
+    """
+    if not isinstance(outbound, dict):
+        return False, False, "empty outbound"
+    kind = (outbound.get("type") or proto or "").lower()
+    tls_cfg = outbound.get("tls") if isinstance(outbound.get("tls"), dict) else {}
+    insecure_tls = bool(tls_cfg.get("insecure"))
+
+    if kind == "shadowsocks":
+        method = str(outbound.get("method") or "").lower().strip()
+        if method in _WEAK_SS_CIPHERS or method.startswith("camellia-"):
+            return False, insecure_tls, f"weak ss cipher: {method}"
+    elif kind == "vmess":
+        if int(outbound.get("alter_id") or 0) > 0:
+            return False, insecure_tls, "vmess legacy alterId > 0"
+        sec = str(outbound.get("security") or "auto").lower().strip()
+        if sec == "none" and not tls_cfg.get("enabled"):
+            return False, insecure_tls, "vmess plaintext without TLS"
+    return True, insecure_tls, ("insecure TLS" if insecure_tls else "")
+
+
+def compute_node_score(node: dict, is_residential: bool = False) -> float:
+    """多维综合质量评分: 越高越靠前"""
+    score = 300.0 if is_residential else 0.0
+    lat = max(0, int(node.get("latency_ms") or 0))
+    score += max(0.0, 200.0 - lat * 0.2)
+    speed_mbps = float(node.get("speed_mbps") or 0.0)
+    if speed_mbps > 0:
+        score += min(200.0, speed_mbps * 10.0)
+    ai_tags = node.get("ai_tags") or []
+    score += len(ai_tags) * 40.0
+    if node.get("udp_ok"):
+        score += 20.0
+    if node.get("insecure_tls"):
+        score -= 150.0
+    fraud = int(node.get("fraud_score") if node.get("fraud_score") is not None else -1)
+    if fraud >= 40:
+        score -= fraud * 1.5
+    if node.get("speed_stalled"):
+        score -= 250.0
+    return round(score, 2)
+
+
+def probe_top_nodes_speed(residential_nodes: list, non_residential_nodes: list):
+    """对家宽池 + 低延迟 Top N 节点做 1.5MB 截断式轻量吞吐测速 (避免假活慢节点排在前列)"""
+    candidates = []
+    seen = set()
+    for n in residential_nodes + non_residential_nodes:
+        if not n.get("outbound"):
+            continue
+        k = id(n)
+        if k not in seen:
+            seen.add(k)
+            candidates.append(n)
+        if len(candidates) >= SPEED_PROBE_TOP_N:
+            break
+    if not candidates:
+        return
+    exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
+    if not os.path.exists(exe):
+        return
+    print(f"[*] 精选节点轻量吞吐测速 (≤{SPEED_PROBE_BYTES // 1000}KB / {SPEED_PROBE_TIMEOUT:.0f}s): {len(candidates)} 个 ...")
+    batch_size = min(16, len(candidates))
+    for i in range(0, len(candidates), batch_size):
+        batch = candidates[i:i + batch_size]
+        ports = [_alloc_socks_port() for _ in batch]
+        cfg_path = os.path.join(RUNTIME_DIR, f"sb_spd_{uuid.uuid4().hex[:8]}.json")
+        cfg = build_batch_test_config([(n["outbound"], p) for n, p in zip(batch, ports)])
+        with open(cfg_path, "w", encoding="utf-8") as f:
+            json.dump(cfg, f)
+        proc = None
+        try:
+            proc = subprocess.Popen(
+                [exe, "run", "-c", cfg_path],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
+            )
+            if not _wait_ports_ready(proc, ports, timeout=6.0):
+                continue
+
+            def _speed_one(pair):
+                node, sport = pair
+                sess = get_probe_session()
+                proxies = {"http": f"socks5h://127.0.0.1:{sport}", "https": f"socks5h://127.0.0.1:{sport}"}
+                url = f"https://speed.cloudflare.com/__down?bytes={SPEED_PROBE_BYTES}"
+                t0 = time.time()
+                got_bytes = 0
+                try:
+                    with sess.get(url, proxies=proxies, timeout=SPEED_PROBE_TIMEOUT, stream=True) as r:
+                        if r.status_code == 200:
+                            for chunk in r.iter_content(chunk_size=32768):
+                                if chunk:
+                                    got_bytes += len(chunk)
+                                if got_bytes >= SPEED_PROBE_BYTES or (time.time() - t0) >= SPEED_PROBE_TIMEOUT:
+                                    break
+                except Exception:
+                    pass
+                dt = max(0.05, time.time() - t0)
+                if got_bytes > 0:
+                    mbps = round((got_bytes * 8.0) / (dt * 1_000_000.0), 2)
+                    node["speed_mbps"] = mbps
+                    if (got_bytes / dt) < SPEED_MIN_BYTES_PER_S:
+                        node["speed_stalled"] = True
+
+            with ThreadPoolExecutor(max_workers=min(8, len(batch))) as ex:
+                list(ex.map(_speed_one, zip(batch, ports)))
+        except Exception:
+            pass
+        finally:
+            if proc and proc.poll() is None:
+                proc.kill()
+                try:
+                    proc.wait(timeout=3)
+                except Exception:
+                    pass
+            try:
+                if os.path.exists(cfg_path):
+                    os.remove(cfg_path)
+            except OSError:
+                pass
+    measured = [n for n in candidates if n.get("speed_mbps")]
+    if measured:
+        avg_mbps = sum(n["speed_mbps"] for n in measured) / len(measured)
+        print(f"[+] 轻量测速完成: {len(measured)}/{len(candidates)} 有效测速 (均值 {avg_mbps:.1f} Mbps)")
+
+
 def probe_residential_ai_unlock(residential_nodes: list):
-    """对精选家宽节点探测 ChatGPT / Claude 可达性，在 ai_tags 中标注解锁状态"""
+    """对精选家宽节点探测 ChatGPT (Web+App -> GPT⁺/GPT) / Gemini / Claude 可达性"""
     targets = [n for n in residential_nodes if n.get("outbound")][:16]
     if not targets:
         return
     exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
     if not os.path.exists(exe):
         return
-    print(f"[*] 精选家宽 AI 解锁探测 (ChatGPT / Claude): {len(targets)} 个节点 ...")
+    print(f"[*] 精选家宽 AI 解锁探测 (ChatGPT / Gemini / Claude): {len(targets)} 个节点 ...")
     ports = [_alloc_socks_port() for _ in targets]
     cfg_path = os.path.join(RUNTIME_DIR, f"sb_ai_{uuid.uuid4().hex[:8]}.json")
     cfg = build_batch_test_config([(n["outbound"], p) for n, p in zip(targets, ports)])
@@ -2646,12 +2874,48 @@ def probe_residential_ai_unlock(residential_nodes: list):
             sess = get_probe_session()
             proxies = {"http": f"socks5h://127.0.0.1:{sport}", "https": f"socks5h://127.0.0.1:{sport}"}
             tags = []
+            # 1) OpenAI Web + Mobile App 双检测 (参考 subs-check-pro/check/platform/openai.go)
+            cookies_ok = False
+            client_ok = False
             try:
-                r = sess.get("https://api.openai.com/v1/models", proxies=proxies, timeout=5, allow_redirects=False)
-                if r.status_code in (200, 401):
-                    tags.append("GPT")
+                r = sess.get("https://api.openai.com/compliance/cookie_requirements", proxies=proxies, timeout=5)
+                if r.status_code < 500 and "unsupported_country" not in (r.text or "").lower():
+                    cookies_ok = True
             except Exception:
                 pass
+            try:
+                r = sess.get(
+                    "https://ios.chat.openai.com",
+                    proxies=proxies,
+                    timeout=5,
+                    headers={
+                        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6_0 like Mac OS X) AppleWebKit/537.36 (KHTML, like Gecko) Mobile/16G29 ChatGPT/3.0",
+                        "X-Requested-With": "com.openai.chatgpt",
+                        "Accept": "application/json",
+                    },
+                )
+                low = (r.text or "").lower()
+                if r.status_code < 500 and "unsupported_country" not in low and "vpn" not in low:
+                    client_ok = True
+            except Exception:
+                pass
+            if cookies_ok and client_ok:
+                tags.append("GPT⁺")
+            elif cookies_ok or client_ok:
+                tags.append("GPT")
+
+            # 2) Gemini 检测 (参考 subs-check-pro/check/platform/gemini.go)
+            try:
+                r = sess.get("https://gemini.google.com/", proxies=proxies, timeout=5, allow_redirects=True)
+                sorry_hit = "/sorry/" in (r.url or "") or any("/sorry/" in (h.url or "") for h in (r.history or []))
+                if not sorry_hit and r.status_code == 200:
+                    m = _GEMINI_REGION_RE.search(r.text or "")
+                    if m and m.group(1) not in _GEMINI_BLOCKED_REGIONS:
+                        tags.append("Gemini")
+            except Exception:
+                pass
+
+            # 3) Claude 检测
             try:
                 r = sess.get("https://claude.ai/", proxies=proxies, timeout=5, allow_redirects=False)
                 cf_mitigated = (r.headers.get("cf-mitigated") or "").lower()
@@ -2664,7 +2928,7 @@ def probe_residential_ai_unlock(residential_nodes: list):
         with ThreadPoolExecutor(max_workers=min(8, len(targets))) as ex:
             list(ex.map(_check_one, zip(targets, ports)))
         unlocked = sum(1 for n in targets if n.get("ai_tags"))
-        print(f"[+] AI 解锁探测完成: {unlocked}/{len(targets)} 个家宽支持 GPT/Claude")
+        print(f"[+] AI 解锁探测完成: {unlocked}/{len(targets)} 个家宽支持 GPT/Gemini/Claude")
     except Exception:
         pass
     finally:
@@ -2694,7 +2958,10 @@ def make_node_name(item, idx, force_residential=False):
     # Scamalytics 风控分: 高风险节点名内标注 (R分数), 低危不标 (保持简洁)
     fraud = item.get("fraud_score", -1)
     risk_tag = f" R{fraud}" if 0 <= fraud < 75 and fraud >= 40 else (" ⚠R" if fraud >= 75 else "")
-    return f"{flag} {cname} {idx:02d}{tag}{risk_tag}"
+    speed_mbps = float(item.get("speed_mbps") or 0.0)
+    spd_tag = f" ⚡{speed_mbps:.1f}M" if speed_mbps >= 1.0 else ""
+    tls_tag = " ⚠TLS" if item.get("insecure_tls") else ""
+    return f"{flag} {cname} {idx:02d}{tag}{spd_tag}{risk_tag}{tls_tag}"
 
 
 def export_all(unique_nodes, residential, non_residential):
@@ -3512,6 +3779,107 @@ def cred_fingerprint(outbound: dict, proto: str) -> str:
         return uuid.uuid4().hex[:16]
 
 
+def load_previous_export_count(output_dir: str = OUTPUT_DIR) -> int:
+    """读取上一轮成功导出的存活节点数，用于反雪崩收缩保护"""
+    report_path = os.path.join(output_dir, "e2e_test_report.json")
+    if os.path.isfile(report_path):
+        try:
+            with open(report_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict) and isinstance(data.get("unique_exported"), int):
+                return data["unique_exported"]
+        except Exception:
+            pass
+    v2_path = os.path.join(output_dir, "v2ray.txt")
+    if os.path.isfile(v2_path):
+        try:
+            with open(v2_path, "r", encoding="utf-8") as f:
+                raw = f.read().strip()
+            decoded = b64_decode(raw) if raw else ""
+            return len([ln for ln in (decoded or "").splitlines() if "://" in ln])
+        except Exception:
+            pass
+    return 0
+
+
+def check_shrink_guard(new_count: int, prev_count: int) -> tuple[bool, str]:
+    """若本轮存活较上轮暴跌超过阈值 (默认 <40% 且上轮 >=30), 返回 (True, reason)"""
+    if os.environ.get("FREESUB_ALLOW_SHRINK") == "1":
+        return False, ""
+    if prev_count >= MIN_SHRINK_FLOOR and new_count < prev_count * MIN_SHRINK_RATIO:
+        return True, (
+            f"本轮存活 {new_count} < 上轮 {prev_count} × {int(MIN_SHRINK_RATIO * 100)}% "
+            f"(最低阈值 {MIN_SHRINK_FLOOR})，拒绝覆盖以防雪崩"
+        )
+    return False, ""
+
+
+def verify_output_artifacts(output_dir: str = OUTPUT_DIR) -> list[str]:
+    """发布前产物一致性门禁 (借鉴 free-vpn-anti-rkn verify_configs.py)"""
+    errs = []
+    v2_path = os.path.join(output_dir, "v2ray.txt")
+    if not os.path.isfile(v2_path):
+        errs.append("missing output/v2ray.txt")
+    else:
+        raw = open(v2_path, "r", encoding="utf-8").read().strip()
+        dec = b64_decode(raw) if raw else ""
+        lines = [ln.strip() for ln in (dec or "").splitlines() if "://" in ln]
+        if not lines:
+            errs.append("output/v2ray.txt decodes to 0 valid URIs")
+
+    def _check_clash_file(path: str):
+        if not os.path.isfile(path):
+            errs.append(f"missing {path}")
+            return
+        try:
+            cfg = yaml.safe_load(open(path, "r", encoding="utf-8"))
+        except Exception as e:
+            errs.append(f"invalid YAML {path}: {e}")
+            return
+        if not isinstance(cfg, dict) or not cfg.get("proxies") or not cfg.get("proxy-groups"):
+            errs.append(f"empty proxies or proxy-groups in {path}")
+            return
+        names = {p.get("name") for p in cfg["proxies"] if p.get("name")} | {
+            g.get("name") for g in cfg["proxy-groups"] if g.get("name")
+        } | {"DIRECT", "REJECT", "REJECT-DROP", "PASS"}
+        for g in cfg["proxy-groups"]:
+            for ref in g.get("proxies", []):
+                if ref not in names:
+                    errs.append(f"dangling Clash group ref in {path}: {g.get('name')} -> {ref}")
+
+    def _check_sb_file(path: str):
+        if not os.path.isfile(path):
+            errs.append(f"missing {path}")
+            return
+        try:
+            cfg = json.load(open(path, "r", encoding="utf-8"))
+        except Exception as e:
+            errs.append(f"invalid JSON {path}: {e}")
+            return
+        obs = cfg.get("outbounds") or []
+        tags = {o.get("tag") for o in obs if o.get("tag")}
+        if not tags or "dns" not in cfg or "route" not in cfg:
+            errs.append(f"incomplete sing-box structure in {path}")
+            return
+        for o in obs:
+            for ref in o.get("outbounds", []):
+                if ref not in tags:
+                    errs.append(f"dangling sing-box ref in {path}: {o.get('tag')} -> {ref}")
+            d = o.get("default")
+            if d and d not in tags:
+                errs.append(f"dangling sing-box default in {path}: {o.get('tag')} -> {d}")
+
+    _check_clash_file(os.path.join(output_dir, "clash.yaml"))
+    _check_sb_file(os.path.join(output_dir, "singbox.json"))
+    res_clash = os.path.join(output_dir, "residential-clash.yaml")
+    res_sb = os.path.join(output_dir, "residential-singbox.json")
+    if os.path.isfile(res_clash):
+        _check_clash_file(res_clash)
+    if os.path.isfile(res_sb):
+        _check_sb_file(res_sb)
+    return errs
+
+
 def main():
     t_start = time.time()
     print(f"==== 免费节点测活订阅池 v2 · 启动于 {datetime.now(timezone.utc).isoformat()} ====")
@@ -3626,15 +3994,25 @@ def main():
     #    (模拟用户 v2rayN 链式场景, 双跳失败的家宽降级普通区 — 提高链式可用率)
     test_results = chain_retest(test_results)
 
-    # 6. 分类 + 导出 (无真活节点时保留上次 output, 不写空订阅覆盖线上数据)
+    # 6. 分类 + 导出 (无真活节点或触发反雪崩收缩保护时保留上次 output, 不覆盖线上数据)
     if not test_results:
         print("[!] 全部节点测活失败 — 保留上次 output, 不覆盖订阅文件")
         return
+    prev_export_count = load_previous_export_count(OUTPUT_DIR)
     unique_nodes, residential, non_residential = classify_and_export(test_results)
     if not unique_nodes:
         print("[!] 分类后无存活节点 — 保留上次 output")
         return
+    shrink_hit, shrink_msg = check_shrink_guard(len(unique_nodes), prev_export_count)
+    if shrink_hit:
+        print(f"[!] 反雪崩保护触发: {shrink_msg}")
+        return
     total, res = export_all(unique_nodes, residential, non_residential)
+    verify_errs = verify_output_artifacts(OUTPUT_DIR)
+    if verify_errs:
+        print(f"[!] 产物一致性门禁告警 ({len(verify_errs)} 项): {verify_errs[:3]}")
+    else:
+        print("[+] 产物一致性门禁通过 ✅")
     update_readme(total, res)
 
 
@@ -3682,4 +4060,12 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--verify-output" in sys.argv:
+        v_errs = verify_output_artifacts(OUTPUT_DIR)
+        if v_errs:
+            for e in v_errs:
+                print(f"[!] {e}")
+            sys.exit(1)
+        print("[+] output 产物一致性校验通过 ✅")
+        sys.exit(0)
     main()
