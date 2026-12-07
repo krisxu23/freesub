@@ -209,8 +209,7 @@
         "🇱🇻 拉脱维亚 (Latvia) 02",
         "🇱🇻 拉脱维亚 (Latvia) 03",
         "🇱🇻 拉脱维亚 (Latvia) 04",
-        "🇱🇻 拉脱维亚 (Latvia) 05",
-        "🇱🇻 拉脱维亚 (Latvia) 06"
+        "🇱🇻 拉脱维亚 (Latvia) 05"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -224,8 +223,7 @@
         "🇱🇻 拉脱维亚 (Latvia) 02",
         "🇱🇻 拉脱维亚 (Latvia) 03",
         "🇱🇻 拉脱维亚 (Latvia) 04",
-        "🇱🇻 拉脱维亚 (Latvia) 05",
-        "🇱🇻 拉脱维亚 (Latvia) 06"
+        "🇱🇻 拉脱维亚 (Latvia) 05"
       ]
     },
     {
@@ -292,7 +290,6 @@
         "🇱🇻 拉脱维亚 (Latvia) 03",
         "🇱🇻 拉脱维亚 (Latvia) 04",
         "🇱🇻 拉脱维亚 (Latvia) 05",
-        "🇱🇻 拉脱维亚 (Latvia) 06",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -304,8 +301,7 @@
         "🇱🇻 拉脱维亚 (Latvia) 02",
         "🇱🇻 拉脱维亚 (Latvia) 03",
         "🇱🇻 拉脱维亚 (Latvia) 04",
-        "🇱🇻 拉脱维亚 (Latvia) 05",
-        "🇱🇻 拉脱维亚 (Latvia) 06"
+        "🇱🇻 拉脱维亚 (Latvia) 05"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -335,27 +331,38 @@
     {
       "type": "vless",
       "tag": "🇱🇻 拉脱维亚 (Latvia) 02",
-      "server": "195.123.213.28",
+      "server": "dl.plumstatic.com",
       "server_port": 443,
-      "uuid": "02fcc1a4-ee90-4970-8bbb-4ffaa8109d24",
-      "flow": "xtls-rprx-vision",
+      "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
       "tls": {
         "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo",
-          "short_id": "5c256336e3b673fa"
-        }
+        "server_name": "dl.plumstatic.com",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇱🇻 拉脱维亚 (Latvia) 03",
+      "server": "s3.plumstatic.com",
+      "server_port": 443,
+      "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
+      "tls": {
+        "enabled": true,
+        "server_name": "s3.plumstatic.com",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws"
       }
     },
     {
       "type": "hysteria2",
-      "tag": "🇱🇻 拉脱维亚 (Latvia) 03",
+      "tag": "🇱🇻 拉脱维亚 (Latvia) 04",
       "server": "104.165.205.42",
       "server_port": 8443,
       "password": "54d2f622-fd71-4f5f-8813-832b68f4ca3b",
@@ -367,7 +374,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇱🇻 拉脱维亚 (Latvia) 04",
+      "tag": "🇱🇻 拉脱维亚 (Latvia) 05",
       "server": "144.31.18.183",
       "server_port": 8443,
       "uuid": "868f8edb-1dad-4ce5-bb3a-57eee507650b",
@@ -387,42 +394,6 @@
       "transport": {
         "type": "grpc",
         "service_name": "grpc"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇱🇻 拉脱维亚 (Latvia) 05",
-      "server": "dl.plumstatic.com",
-      "server_port": 443,
-      "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
-      "tls": {
-        "enabled": true,
-        "server_name": "dl.plumstatic.com",
-        "insecure": false
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇱🇻 拉脱维亚 (Latvia) 06",
-      "server": "s3.plumstatic.com",
-      "server_port": 443,
-      "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
-      "tls": {
-        "enabled": true,
-        "server_name": "s3.plumstatic.com",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws"
       }
     }
   ],

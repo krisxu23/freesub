@@ -96,19 +96,30 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: safari
 - name: 🇱🇻 拉脱维亚 (Latvia) 02
-  server: 195.123.213.28
+  server: dl.plumstatic.com
   port: 443
   udp: true
   type: vless
-  uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
-  flow: xtls-rprx-vision
+  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
   tls: true
-  reality-opts:
-    public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
-    short-id: 5c256336e3b673fa
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
+  servername: dl.plumstatic.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
 - name: 🇱🇻 拉脱维亚 (Latvia) 03
+  server: s3.plumstatic.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
+  tls: true
+  servername: s3.plumstatic.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+- name: 🇱🇻 拉脱维亚 (Latvia) 04
   server: 104.165.205.42
   port: 8443
   udp: true
@@ -116,7 +127,7 @@ proxies:
   password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
   sni: speedtestmark.com
   skip-cert-verify: false
-- name: 🇱🇻 拉脱维亚 (Latvia) 04
+- name: 🇱🇻 拉脱维亚 (Latvia) 05
   server: 144.31.18.183
   port: 8443
   udp: true
@@ -131,31 +142,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: 🇱🇻 拉脱维亚 (Latvia) 05
-  server: dl.plumstatic.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
-  tls: true
-  servername: dl.plumstatic.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /ws
-- name: 🇱🇻 拉脱维亚 (Latvia) 06
-  server: s3.plumstatic.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
-  tls: true
-  servername: s3.plumstatic.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -209,7 +195,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
   - 🇱🇻 拉脱维亚 (Latvia) 05
-  - 🇱🇻 拉脱维亚 (Latvia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -311,7 +296,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
   - 🇱🇻 拉脱维亚 (Latvia) 05
-  - 🇱🇻 拉脱维亚 (Latvia) 06
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -331,7 +315,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
   - 🇱🇻 拉脱维亚 (Latvia) 05
-  - 🇱🇻 拉脱维亚 (Latvia) 06
 rule-providers:
   private:
     type: http
