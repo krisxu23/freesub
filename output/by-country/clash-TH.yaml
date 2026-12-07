@@ -94,7 +94,7 @@ proxies:
     headers:
       Host: d3saayob5cvi7l.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 02
-  server: aisplay.ais.co.th
+  server: 13.227.65.57
   port: 80
   udp: true
   type: vless
@@ -105,6 +105,17 @@ proxies:
     headers:
       Host: d18hybc8il36ui.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 03
+  server: aisplay.ais.co.th
+  port: 80
+  udp: true
+  type: vless
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+- name: 🇹🇭 泰国 (Thailand) 04
   server: aisplay.ais.co.th
   port: 80
   udp: true
@@ -166,6 +177,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 01
   - 🇹🇭 泰国 (Thailand) 02
   - 🇹🇭 泰国 (Thailand) 03
+  - 🇹🇭 泰国 (Thailand) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -265,6 +277,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 01
   - 🇹🇭 泰国 (Thailand) 02
   - 🇹🇭 泰国 (Thailand) 03
+  - 🇹🇭 泰国 (Thailand) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -282,6 +295,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 01
   - 🇹🇭 泰国 (Thailand) 02
   - 🇹🇭 泰国 (Thailand) 03
+  - 🇹🇭 泰国 (Thailand) 04
 rule-providers:
   private:
     type: http

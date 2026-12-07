@@ -107,10 +107,10 @@ proxies:
     public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
     short-id: c8ac2d3510a3907b
   servername: betmenvpn.store
-  client-fingerprint: chrome
+  client-fingerprint: random
 - name: 🇧🇬 保加利亚 (Bulgaria) 03
-  server: 170.168.43.28
-  port: 443
+  server: 194.147.88.91
+  port: 20116
   udp: true
   type: vless
   uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
@@ -120,7 +120,7 @@ proxies:
     public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
     short-id: c8ac2d3510a3907b
   servername: betmenvpn.store
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇧🇬 保加利亚 (Bulgaria) 04
   server: 194.147.88.91
   port: 20116
@@ -133,20 +133,19 @@ proxies:
     public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
     short-id: c8ac2d3510a3907b
   servername: betmenvpn.store
-  client-fingerprint: edge
+  client-fingerprint: ios
 - name: 🇧🇬 保加利亚 (Bulgaria) 05
-  server: 194.147.88.91
-  port: 20116
+  server: mirror.plumstatic.com
+  port: 443
   udp: true
   type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
+  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
   tls: true
-  reality-opts:
-    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-    short-id: c8ac2d3510a3907b
-  servername: betmenvpn.store
-  client-fingerprint: firefox
+  servername: mirror.plumstatic.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
 - name: 🇧🇬 保加利亚 (Bulgaria) 06
   server: assets2.plumstatic.com
   port: 443
@@ -155,19 +154,6 @@ proxies:
   uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
   tls: true
   servername: assets2.plumstatic.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-- name: 🇧🇬 保加利亚 (Bulgaria) 07
-  server: mirror.plumstatic.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
-  tls: true
-  servername: mirror.plumstatic.com
   skip-cert-verify: false
   network: ws
   ws-opts:
@@ -226,7 +212,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 04
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
-  - 🇧🇬 保加利亚 (Bulgaria) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -329,7 +314,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 04
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
-  - 🇧🇬 保加利亚 (Bulgaria) 07
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -350,7 +334,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 04
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
-  - 🇧🇬 保加利亚 (Bulgaria) 07
 rule-providers:
   private:
     type: http
