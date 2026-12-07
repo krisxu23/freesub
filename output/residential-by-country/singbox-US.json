@@ -196,7 +196,8 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
-        "🌐 其他节点",
+        "🇺🇸 美国",
+        "🏠 家宽节点",
         "♻️ 自动选择",
         "👆 手动选择"
       ]
@@ -205,10 +206,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇧🇪 比利时 (Belgium) 01",
-        "🇧🇪 比利时 (Belgium) 02",
-        "🇧🇪 比利时 (Belgium) 03",
-        "🇧🇪 比利时 (Belgium) 04"
+        "🇺🇸 美国 (United States) 01 (移动家宽)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -218,10 +216,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇧🇪 比利时 (Belgium) 01",
-        "🇧🇪 比利时 (Belgium) 02",
-        "🇧🇪 比利时 (Belgium) 03",
-        "🇧🇪 比利时 (Belgium) 04"
+        "🇺🇸 美国 (United States) 01 (移动家宽)"
       ]
     },
     {
@@ -231,9 +226,10 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🌐 其他节点"
+        "🇺🇸 美国",
+        "🏠 家宽节点"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇺🇸 美国"
     },
     {
       "type": "selector",
@@ -242,7 +238,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🌐 其他节点"
+        "🇺🇸 美国",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -252,7 +249,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🌐 其他节点"
+        "🇺🇸 美国",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -262,7 +260,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🌐 其他节点",
+        "🇺🇸 美国",
+        "🏠 家宽节点",
         "🎯 全球直连"
       ]
     },
@@ -272,7 +271,8 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
-        "🌐 其他节点"
+        "🇺🇸 美国",
+        "🏠 家宽节点"
       ]
     },
     {
@@ -281,23 +281,35 @@
     },
     {
       "type": "selector",
-      "tag": "🌐 其他节点",
+      "tag": "🇺🇸 美国",
       "outbounds": [
-        "🇧🇪 比利时 (Belgium) 01",
-        "🇧🇪 比利时 (Belgium) 02",
-        "🇧🇪 比利时 (Belgium) 03",
-        "🇧🇪 比利时 (Belgium) 04",
-        "🌐 其他节点-自动选择"
+        "🇺🇸 美国 (United States) 01 (移动家宽)",
+        "🇺🇸 美国-自动选择"
       ]
     },
     {
       "type": "urltest",
-      "tag": "🌐 其他节点-自动选择",
+      "tag": "🇺🇸 美国-自动选择",
       "outbounds": [
-        "🇧🇪 比利时 (Belgium) 01",
-        "🇧🇪 比利时 (Belgium) 02",
-        "🇧🇪 比利时 (Belgium) 03",
-        "🇧🇪 比利时 (Belgium) 04"
+        "🇺🇸 美国 (United States) 01 (移动家宽)"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🏠 家宽节点",
+      "outbounds": [
+        "🇺🇸 美国 (United States) 01 (移动家宽)",
+        "🏠 家宽节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🏠 家宽节点-自动选择",
+      "outbounds": [
+        "🇺🇸 美国 (United States) 01 (移动家宽)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -305,13 +317,13 @@
     },
     {
       "type": "vless",
-      "tag": "🇧🇪 比利时 (Belgium) 01",
-      "server": "172.67.134.136",
+      "tag": "🇺🇸 美国 (United States) 01 (移动家宽)",
+      "server": "mybb.com",
       "server_port": 443,
-      "uuid": "fa45096d-bed0-ad80-c773-23c300000003",
+      "uuid": "aebe5a70-0ca3-46ce-8208-8b5bab1346ce",
       "tls": {
         "enabled": true,
-        "server_name": "xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev",
+        "server_name": "rAyAn-007.nAsTaRaN.DpDnS.OrG",
         "insecure": false,
         "utls": {
           "enabled": true,
@@ -322,76 +334,7 @@
         "type": "ws",
         "path": "/",
         "headers": {
-          "Host": "xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇧🇪 比利时 (Belgium) 02",
-      "server": "172.67.209.13",
-      "server_port": 443,
-      "uuid": "fa45096d-bed0-ad80-c773-23c30000001b",
-      "tls": {
-        "enabled": true,
-        "server_name": "xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/sync",
-        "headers": {
-          "Host": "xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇧🇪 比利时 (Belgium) 03",
-      "server": "152.53.255.10",
-      "server_port": 443,
-      "uuid": "fa45096d-bed0-ad80-c773-23c30000001b",
-      "tls": {
-        "enabled": true,
-        "server_name": "xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/sync",
-        "headers": {
-          "Host": "xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇧🇪 比利时 (Belgium) 04",
-      "server": "103.107.53.42",
-      "server_port": 443,
-      "uuid": "fa45096d-bed0-ad80-c773-23c30000001b",
-      "tls": {
-        "enabled": true,
-        "server_name": "xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/sync",
-        "headers": {
-          "Host": "xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev"
+          "Host": "rayan-007.nastaran.dpdns.org"
         }
       }
     }
