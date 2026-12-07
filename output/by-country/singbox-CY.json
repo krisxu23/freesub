@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇮🇪 爱尔兰 (Ireland) 01"
+        "🇨🇾 塞浦路斯 (Cyprus) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇮🇪 爱尔兰 (Ireland) 01"
+        "🇨🇾 塞浦路斯 (Cyprus) 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇮🇪 爱尔兰 (Ireland) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +285,7 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇮🇪 爱尔兰 (Ireland) 01"
+        "🇨🇾 塞浦路斯 (Cyprus) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,10 +293,24 @@
     },
     {
       "type": "vless",
-      "tag": "🇮🇪 爱尔兰 (Ireland) 01",
-      "server": "zibanabz.jonsonvip.ir",
-      "server_port": 8080,
-      "uuid": "28148d85-ca5a-4068-b3f4-25300ef37f7a"
+      "tag": "🇨🇾 塞浦路斯 (Cyprus) 01",
+      "server": "vde.b.qaz.it.com",
+      "server_port": 9543,
+      "uuid": "a47bfd8d-1bcd-4724-ac9e-caf6b04eb8e1",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "storage.yandexcloud.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+          "short_id": "123abcdf"
+        }
+      }
     }
   ],
   "route": {
