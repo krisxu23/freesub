@@ -2,7 +2,7 @@ name: Cleanup Old Workflow Runs
 
 on:
   schedule:
-    # 每天 2 次清理 (UTC 02:30 / 14:30)，删掉 7 天前的运行记录，最少保留 10 条
+    # 每天 2 次清理 (UTC 02:30 / 14:30)，仅保留最近 3 条已完成的运行记录
     - cron: '30 2,14 * * *'
   workflow_dispatch: # 支持手动点击运行
 
@@ -13,9 +13,50 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - name: Delete old workflow runs
-        uses: Mattraks/delete-workflow-runs@v2
-        with:
-          token: ${{ github.token }}
-          retain_days: 1
-          keep_minimum_runs: 1
+      - name: Keep only the latest 3 completed workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          repo = os.environ["REPO"]
+          cur_id = int(os.environ["CURRENT_RUN_ID"])
+          raw = subprocess.check_output(
+              ["gh", "api", "--paginate", f"/repos/{repo}/actions/runs?per_page=100"],
+              text=True,
+          )
+          decoder = json.JSONDecoder()
+          runs = []
+          idx = 0
+          raw = raw.strip()
+          while idx < len(raw):
+              obj, next_idx = decoder.raw_decode(raw, idx)
+              runs.extend(obj.get("workflow_runs", []))
+              idx = next_idx
+              while idx < len(raw) and raw[idx].isspace():
+                  idx += 1
+
+          completed = [
+              r for r in runs
+              if r.get("status") == "completed" and r.get("id") != cur_id
+          ]
+          completed.sort(key=lambda r: r.get("created_at", ""), reverse=True)
+
+          to_delete = completed[3:]
+          print(f"Total fetched: {len(runs)} | Completed(excl. self): {len(completed)} | Keep: 3 | Delete: {len(to_delete)}")
+          deleted = 0
+          for r in to_delete:
+              rid = r["id"]
+              res = subprocess.run(
+                  ["gh", "api", "-X", "DELETE", f"/repos/{repo}/actions/runs/{rid}"],
+                  capture_output=True, text=True,
+              )
+              if res.returncode == 0:
+                  deleted += 1
+              else:
+                  print(f"Failed to delete {rid}: {res.stderr.strip()}")
+          print(f"Deleted {deleted}/{len(to_delete)} old workflow runs.")
+          PY
