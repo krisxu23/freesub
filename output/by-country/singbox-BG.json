@@ -369,7 +369,7 @@
         "server_name": "betmenvpn.store",
         "utls": {
           "enabled": true,
-          "fingerprint": "ios"
+          "fingerprint": "edge"
         },
         "reality": {
           "enabled": true,
@@ -390,7 +390,7 @@
         "server_name": "betmenvpn.store",
         "utls": {
           "enabled": true,
-          "fingerprint": "safari"
+          "fingerprint": ""
         },
         "reality": {
           "enabled": true,
@@ -402,12 +402,12 @@
     {
       "type": "vless",
       "tag": "🇧🇬 保加利亚 (Bulgaria) 05",
-      "server": "mirror.plumstatic.com",
+      "server": "assets2.plumstatic.com",
       "server_port": 443,
       "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
       "tls": {
         "enabled": true,
-        "server_name": "mirror.plumstatic.com",
+        "server_name": "assets2.plumstatic.com",
         "insecure": false
       },
       "transport": {
@@ -418,12 +418,12 @@
     {
       "type": "vless",
       "tag": "🇧🇬 保加利亚 (Bulgaria) 06",
-      "server": "assets2.plumstatic.com",
+      "server": "mirror.plumstatic.com",
       "server_port": 443,
       "uuid": "eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf",
       "tls": {
         "enabled": true,
-        "server_name": "assets2.plumstatic.com",
+        "server_name": "mirror.plumstatic.com",
         "insecure": false,
         "utls": {
           "enabled": true,
@@ -432,7 +432,10 @@
       },
       "transport": {
         "type": "ws",
-        "path": "/ws"
+        "path": "/ws",
+        "headers": {
+          "Host": "mirror.plumstatic.com"
+        }
       }
     },
     {

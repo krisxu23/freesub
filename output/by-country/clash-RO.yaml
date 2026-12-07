@@ -94,22 +94,29 @@ proxies:
     public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS
-  server: 185.156.44.99
-  port: 443
+  client-fingerprint: random
+- name: 🇷🇴 罗马尼亚 (Romania) 02
+  server: 82.152.132.211
+  port: 8044
   udp: true
-  type: hysteria2
-  password: gf1:gfhysteria2024
-  sni: speedtest.tinkoff.ru
-  skip-cert-verify: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f
 - name: 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
   server: 185.156.44.99
   port: 443
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: speedtest.tinkoff.ru
+  sni: www.amazon.com
+  skip-cert-verify: true
+- name: 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  server: 185.156.44.99
+  port: 443
+  udp: true
+  type: hysteria2
+  password: gf1:gfhysteria2024
+  sni: whatsapp.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -160,8 +167,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇷🇴 罗马尼亚 (Romania) 01
-  - 🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -259,8 +267,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇷🇴 罗马尼亚 (Romania) 01
-  - 🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -276,8 +285,9 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇷🇴 罗马尼亚 (Romania) 01
-  - 🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
 rule-providers:
   private:
     type: http
