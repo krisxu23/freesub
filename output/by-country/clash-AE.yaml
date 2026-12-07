@@ -97,31 +97,27 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇪 阿联酋 (UAE) 03
-  server: 212.192.3.113
-  port: 9543
+  server: 144.31.130.140
+  port: 443
   udp: true
   type: vless
-  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: firefox
+    public-key: nvdzu8ldQpQG4mvSQO9qOaePyHmaezdqB7VI80y4sFo
+    short-id: eda3fdbedf69a6a3
+  servername: ae1.nfnpx.online
+  client-fingerprint: chrome
 - name: 🇦🇪 阿联酋 (UAE) 04
-  server: vde.b.qaz.it.com
-  port: 9543
+  server: uae.unixzone.us
+  port: 22573
   udp: true
   type: vless
-  uuid: a9b542bb-38ef-4cb4-9bba-0741f84222af
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: firefox
+  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
+  network: ws
+  ws-opts:
+    path: /
 - name: 🇦🇪 阿联酋 (UAE) 05
   server: 95.174.68.188
   port: 14430
@@ -134,15 +130,6 @@ proxies:
     headers:
       Host: 95.174.68.188
 - name: 🇦🇪 阿联酋 (UAE) 06
-  server: uae.unixzone.us
-  port: 22573
-  udp: true
-  type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇦🇪 阿联酋 (UAE) 07
   server: blob.plumstatic.com
   port: 443
   udp: true
@@ -154,7 +141,7 @@ proxies:
   network: ws
   ws-opts:
     path: /ws
-- name: 🇦🇪 阿联酋 (UAE) 08
+- name: 🇦🇪 阿联酋 (UAE) 07
   server: static.plumstatic.com
   port: 443
   udp: true
@@ -163,10 +150,11 @@ proxies:
   tls: true
   servername: static.plumstatic.com
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /ws
-- name: 🇦🇪 阿联酋 (UAE) 09
+- name: 🇦🇪 阿联酋 (UAE) 08
   server: 84.235.244.108
   port: 22573
   udp: true
@@ -177,24 +165,13 @@ proxies:
     path: /
     headers:
       Host: uae.unixzone.us
-- name: 🇦🇪 阿联酋 (UAE) 10
+- name: 🇦🇪 阿联酋 (UAE) 09
   server: 89.125.151.127
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: 2RXtncRmxOCPnNJvr9E2Ko
-- name: 🇦🇪 阿联酋 (UAE) 11
-  server: 151.241.19.44
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -252,8 +229,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
-  - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -359,8 +334,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
-  - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -384,8 +357,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
-  - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
 rule-providers:
   private:
     type: http
