@@ -102,7 +102,7 @@ proxies:
   tls: true
   servername: germanyhetz.onlineblog.ir
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   network: httpupgrade
   httpupgrade-opts:
     path: /
@@ -146,17 +146,6 @@ proxies:
     headers:
       Host: germanyhetz.onlineblog.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 06
-  server: one.alpheratzz.org
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: 🇪🇪 爱沙尼亚 (Estonia) 07
   server: 984dfbt.ee3.hopnode.icu
   port: 443
   udp: true
@@ -222,7 +211,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 04
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
-  - 🇪🇪 爱沙尼亚 (Estonia) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -325,7 +313,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 04
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
-  - 🇪🇪 爱沙尼亚 (Estonia) 07
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -346,7 +333,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 04
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
-  - 🇪🇪 爱沙尼亚 (Estonia) 07
 rule-providers:
   private:
     type: http

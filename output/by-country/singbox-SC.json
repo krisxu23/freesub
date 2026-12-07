@@ -350,6 +350,21 @@
     {
       "type": "vless",
       "tag": "🇸🇨 塞舌尔 (Seychelles) 01",
+      "server": "45.145.56.45",
+      "server_port": 443,
+      "uuid": "c23c9520-ae93-4380-8328-921fd7bedc5f",
+      "tls": {
+        "enabled": true,
+        "server_name": "45.145.56.78",
+        "insecure": false
+      },
+      "transport": {
+        "type": "grpc"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 02",
       "server": "201.4.100.9",
       "server_port": 443,
       "uuid": "cc84e386-b814-4cc8-bef1-a0732da9a6b3",
@@ -359,7 +374,7 @@
         "server_name": "betmenvpn.store",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
@@ -369,30 +384,31 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 02",
-      "server": "45.145.56.45",
+      "type": "trojan",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 03",
+      "server": "31.77.138.33",
       "server_port": 443,
-      "uuid": "c23c9520-ae93-4380-8328-921fd7bedc5f",
+      "password": "dUM1T9ENeVo2XnH04YE7UrjuN-7MTM-w",
       "tls": {
         "enabled": true,
-        "server_name": "45.145.56.78",
+        "server_name": "fl.global-cdn.org",
         "insecure": false,
         "alpn": [
-          "http/1.1"
+          "h2"
         ],
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         }
       },
       "transport": {
-        "type": "grpc"
+        "type": "grpc",
+        "service_name": "ajv"
       }
     },
     {
       "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 03",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 04",
       "server": "196.196.149.13",
       "server_port": 25661,
       "uuid": "53a44f0c-a480-4042-802c-92e796ed77c9",
@@ -402,7 +418,7 @@
         "server_name": "drive-spain.peregrine-sub.net",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": ""
         },
         "reality": {
           "enabled": true,
@@ -413,7 +429,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 04",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 05",
       "server": "196.199.122.3",
       "server_port": 25661,
       "uuid": "53a44f0c-a480-4042-802c-92e796ed77c9",
@@ -433,74 +449,28 @@
       }
     },
     {
-      "type": "trojan",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 05",
-      "server": "156.226.174.41",
-      "server_port": 8773,
-      "password": "afb659e0-ffab-471e-b682-696f8c5b3c47",
-      "tls": {
-        "enabled": true,
-        "server_name": "t21.emnode.top",
-        "insecure": false
-      }
-    },
-    {
-      "type": "trojan",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 06",
-      "server": "t29.emnode.top",
-      "server_port": 3232,
-      "password": "afb659e0-ffab-471e-b682-696f8c5b3c47",
-      "tls": {
-        "enabled": true,
-        "server_name": "t29.emnode.top",
-        "insecure": true
-      }
-    },
-    {
       "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 07",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 06",
       "server": "196.242.3.5",
       "server_port": 443,
       "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
-      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "1cdc5at.es4.nodegate.club",
+        "server_name": "ea22e7t.es4.nodegate.club",
         "utls": {
           "enabled": true,
           "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
-          "public_key": "R3qz4EGhV19ZuadMRyVOLYYDS2HAVOKYIBfwdVps8EA",
-          "short_id": "d0507e0658fdb450"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 08",
-      "server": "drive-spain.peregrine-sub.net",
-      "server_port": 25661,
-      "uuid": "53a44f0c-a480-4042-802c-92e796ed77c9",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "drive-spain.peregrine-sub.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "6KMo18LYdywJS5XccfIC2cRHxPrJ51MIMOHpqa5MRT4",
-          "short_id": "515609a16c7e755d"
+          "public_key": "tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8",
+          "short_id": "efe2b02155fac1e4"
         }
       }
     },
     {
       "type": "trojan",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 09",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 07",
       "server": "t21.emnode.top",
       "server_port": 8773,
       "password": "afb659e0-ffab-471e-b682-696f8c5b3c47",
@@ -511,101 +481,8 @@
       }
     },
     {
-      "type": "trojan",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 10",
-      "server": "156.226.174.41",
-      "server_port": 3232,
-      "password": "afb659e0-ffab-471e-b682-696f8c5b3c47",
-      "tls": {
-        "enabled": true,
-        "server_name": "t29.emnode.top",
-        "insecure": false
-      }
-    },
-    {
       "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 11",
-      "server": "196.242.10.24",
-      "server_port": 443,
-      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
-      "tls": {
-        "enabled": true,
-        "server_name": "ea22e7t.es4.nodegate.club",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8",
-          "short_id": "efe2b02155fac1e4"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 12",
-      "server": "1cdc5at.es4.nodegate.club",
-      "server_port": 443,
-      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "1cdc5at.es4.nodegate.club",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "R3qz4EGhV19ZuadMRyVOLYYDS2HAVOKYIBfwdVps8EA",
-          "short_id": "d0507e0658fdb450"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 13",
-      "server": "ea22e7t.es4.nodegate.club",
-      "server_port": 443,
-      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
-      "tls": {
-        "enabled": true,
-        "server_name": "ea22e7t.es4.nodegate.club",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8",
-          "short_id": "efe2b02155fac1e4"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 14",
-      "server": "e89a95t.es4.nodegate.club",
-      "server_port": 443,
-      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
-      "tls": {
-        "enabled": true,
-        "server_name": "e89a95t.es4.nodegate.club",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "iUKBATPLoOIEKrcfu55qEAIbp7mBKffOFtuE04H_rxM",
-          "short_id": "8723d5f85a95359d"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇨 塞舌尔 (Seychelles) 15",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 08",
       "server": "ec5a2bg.es2.hopnode.icu",
       "server_port": 443,
       "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
@@ -625,6 +502,132 @@
       "transport": {
         "type": "grpc",
         "service_name": "fbff9296e4c2"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 09",
+      "server": "drive-spain.peregrine-sub.net",
+      "server_port": 25661,
+      "uuid": "53a44f0c-a480-4042-802c-92e796ed77c9",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "drive-spain.peregrine-sub.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "6KMo18LYdywJS5XccfIC2cRHxPrJ51MIMOHpqa5MRT4",
+          "short_id": "515609a16c7e755d"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 10",
+      "server": "196.242.10.24",
+      "server_port": 443,
+      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
+      "tls": {
+        "enabled": true,
+        "server_name": "ea22e7t.es4.nodegate.club",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8",
+          "short_id": "efe2b02155fac1e4"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 11",
+      "server": "1cdc5at.es4.nodegate.club",
+      "server_port": 443,
+      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "1cdc5at.es4.nodegate.club",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "R3qz4EGhV19ZuadMRyVOLYYDS2HAVOKYIBfwdVps8EA",
+          "short_id": "d0507e0658fdb450"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 12",
+      "server": "ea22e7t.es4.nodegate.club",
+      "server_port": 443,
+      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
+      "tls": {
+        "enabled": true,
+        "server_name": "ea22e7t.es4.nodegate.club",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "tc2A9SqxwO5DPLv8gk3grcs7S03IooBQwcWRQP1IDF8",
+          "short_id": "efe2b02155fac1e4"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 13",
+      "server": "e89a95t.es4.nodegate.club",
+      "server_port": 443,
+      "uuid": "fa68695f-0b9a-444b-9c7a-654cdc44203d",
+      "tls": {
+        "enabled": true,
+        "server_name": "e89a95t.es4.nodegate.club",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iUKBATPLoOIEKrcfu55qEAIbp7mBKffOFtuE04H_rxM",
+          "short_id": "8723d5f85a95359d"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 14",
+      "server": "t29.emnode.top",
+      "server_port": 3232,
+      "password": "afb659e0-ffab-471e-b682-696f8c5b3c47",
+      "tls": {
+        "enabled": true,
+        "server_name": "t29.emnode.top",
+        "insecure": true
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇸🇨 塞舌尔 (Seychelles) 15",
+      "server": "156.226.174.41",
+      "server_port": 8773,
+      "password": "afb659e0-ffab-471e-b682-696f8c5b3c47",
+      "tls": {
+        "enabled": true,
+        "server_name": "t21.emnode.top",
+        "insecure": true
       }
     }
   ],
