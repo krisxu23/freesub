@@ -196,6 +196,7 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
+        "🏠 家宽节点",
         "🌐 其他节点",
         "♻️ 自动选择",
         "👆 手动选择"
@@ -205,7 +206,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini)"
       ]
     },
     {
@@ -225,6 +226,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ],
       "default": "🚀 默认代理"
@@ -236,6 +238,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -246,6 +249,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -256,6 +260,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点",
         "🎯 全球直连"
       ]
@@ -266,6 +271,7 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -275,9 +281,27 @@
     },
     {
       "type": "selector",
+      "tag": "🏠 家宽节点",
+      "outbounds": [
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini)",
+        "🏠 家宽节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🏠 家宽节点-自动选择",
+      "outbounds": [
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini)"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini)",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +309,7 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,22 +317,24 @@
     },
     {
       "type": "vless",
-      "tag": "🇨🇾 塞浦路斯 (Cyprus) 01",
-      "server": "vde.b.qaz.it.com",
-      "server_port": 9543,
-      "uuid": "fdbffe99-2c3f-4e6e-8f95-b630986fba22",
-      "flow": "xtls-rprx-vision",
+      "tag": "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini)",
+      "server": "172.64.88.98",
+      "server_port": 443,
+      "uuid": "afa524de-2b93-4be9-b846-6bc88d8a2ce1",
       "tls": {
         "enabled": true,
-        "server_name": "storage.yandexcloud.net",
+        "server_name": "1v5Vp5jsQ611A5dsm.PAges.dEV",
+        "insecure": false,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
-          "short_id": "123abcdf"
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vl/fbo164EXEqNcjQ9WdWcK?ed=2560",
+        "headers": {
+          "Host": "1v5Vp5jsQ611A5dsm.PAges.dEV"
         }
       }
     }

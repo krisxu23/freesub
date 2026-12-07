@@ -108,8 +108,6 @@ proxies:
   network: ws
   ws-opts:
     path: /vless
-    headers:
-      Host: 178.172.227.124
 - name: 🇧🇾 白俄罗斯 (Belarus) 04
   server: 178.172.227.228
   port: 10444
@@ -135,7 +133,20 @@ proxies:
     public-key: 0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo
     short-id: 8debcf36f1cc69ff
   servername: ads.x5.ru
-  client-fingerprint: random
+  client-fingerprint: qq
+- name: 🇧🇾 白俄罗斯 (Belarus) 06
+  server: 95.128.71.79
+  port: 10444
+  udp: true
+  type: vless
+  uuid: 8cef7621-c6f0-486e-b51d-59c30c5b0b25
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo
+    short-id: 8debcf36f1cc69ff
+  servername: ads.x5.ru
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -189,6 +200,7 @@ proxy-groups:
   - 🇧🇾 白俄罗斯 (Belarus) 03
   - 🇧🇾 白俄罗斯 (Belarus) 04
   - 🇧🇾 白俄罗斯 (Belarus) 05
+  - 🇧🇾 白俄罗斯 (Belarus) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -290,6 +302,7 @@ proxy-groups:
   - 🇧🇾 白俄罗斯 (Belarus) 03
   - 🇧🇾 白俄罗斯 (Belarus) 04
   - 🇧🇾 白俄罗斯 (Belarus) 05
+  - 🇧🇾 白俄罗斯 (Belarus) 06
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -309,6 +322,7 @@ proxy-groups:
   - 🇧🇾 白俄罗斯 (Belarus) 03
   - 🇧🇾 白俄罗斯 (Belarus) 04
   - 🇧🇾 白俄罗斯 (Belarus) 05
+  - 🇧🇾 白俄罗斯 (Belarus) 06
 rule-providers:
   private:
     type: http
