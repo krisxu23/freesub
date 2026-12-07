@@ -82,24 +82,9 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇨🇦 加拿大 (Canada) 01 (家宽·GPT⁺) ⚡9.0M
-  server: 184.107.141.234
-  port: 443
-  udp: true
-  type: vless
-  uuid: bf4d05cd-d7b3-44c5-96d2-7588d771f6ec
-  tls: true
-  servername: wallweb-bf4d-web-9d1f46e9.hosted.cumin.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: wallweb-bf4d-web-9d1f46e9.hosted.cumin.dev
-- name: 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.5M
-  server: cf.090227.xyz
-  port: 443
+- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.7M
+  server: 162.159.197.1
+  port: 8443
   udp: true
   type: vless
   uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
@@ -112,23 +97,22 @@ proxies:
     path: /video/SRdGShNQEwoPURISQF4WHRcKQkpBVlNAXBEDFglUDlUQWg9VRlNVWxZUVVRPDAhWW0VTAEAETlNXDFVCAAdaWgBSUAdSAVRDAFYFV1VaBUNIVA0FCEoaU0xPWEoYXl9ZFAYUUV0FA0xUGQdBW1tVSgxAQx5OVgtEHA9EXkcWDwMCCQEaRA==
     headers:
       Host: edgetunnel.bursaonline.eu.org
-- name: 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺+Gemini) ⚡5.3M ⚠TLS
-  server: rtifgjdr.df6h451rh.xin
+- name: 🇨🇦 加拿大 (Canada) 02 (家宽·GPT⁺+Claude) ⚡5.8M
+  server: 184.107.141.234
   port: 443
   udp: true
-  type: anytls
-  password: 2902c46c8493
-  sni: docs.microsoft.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini) ⚡5.2M ⚠TLS
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 0324fbc29561
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 05 (家宽·GPT⁺+Gemini)
+  type: vless
+  uuid: 34828cb8-369c-4aae-8814-24c2e4e60559
+  tls: true
+  servername: wallweb-3482-web-9ec8daf9.hosted.cumin.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: wallweb-3482-web-9ec8daf9.hosted.cumin.dev
+- name: 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺+Gemini)
   server: ctsg.cfyx.aliyun.20237737.xyz
   port: 443
   udp: true
@@ -143,21 +127,37 @@ proxies:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgBWVFZSBVAKCxtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==
     headers:
       Host: edgetunnel.bursaonline.eu.org
-- name: 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT⁺+Gemini) ⚠TLS
-  server: er8u54dh.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 2902c46c8493
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT⁺+Gemini) ⚠TLS
+- name: 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini+Claude) ⚡1.0M ⚠TLS
   server: a54ge.df6h451rh.xin
   port: 443
   udp: true
   type: anytls
   password: 0324fbc29561
   sni: docs.microsoft.com
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺+Gemini) ⚡4.5M ⚠TLS
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 0324fbc29561
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 06 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
+  server: 5641sdds.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 0324fbc29561
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT⁺+Gemini) ⚠TLS
+  server: er8u54dh.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 2902c46c8493
+  sni: px.ads.linkedin.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -186,6 +186,8 @@ proxy-groups:
   - AdBlock
   - 漏网之鱼
   - 直连
+  - 香港
+  - 香港-自动选择
   - 美国
   - 美国-自动选择
   - 台湾
@@ -202,6 +204,7 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
+  - 香港
   - 美国
   - 台湾
   - 家宽节点
@@ -216,12 +219,12 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇨🇦 加拿大 (Canada) 01 (家宽·GPT⁺) ⚡9.0M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.5M
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺+Gemini) ⚡5.3M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini) ⚡5.2M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 05 (家宽·GPT⁺+Gemini)
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.7M
+  - 🇨🇦 加拿大 (Canada) 02 (家宽·GPT⁺+Claude) ⚡5.8M
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺+Gemini)
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini+Claude) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺+Gemini) ⚡4.5M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 06 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT⁺+Gemini) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -247,6 +250,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
+  - 香港
   - 美国
   - 台湾
   - 家宽节点
@@ -279,6 +283,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
+  - 香港
   - 美国
   - 台湾
   - 家宽节点
@@ -305,6 +310,7 @@ proxy-groups:
   proxies:
   - 默认代理
   - 直连
+  - 香港
   - 美国
   - 台湾
   - 家宽节点
@@ -325,10 +331,34 @@ proxy-groups:
   max-failed-times: 3
   empty-fallback: REJECT
   type: select
+  name: 香港
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg
+  proxies:
+  - 🇭🇰 中国香港 (Hong Kong) 06 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
+  - 香港-自动选择
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: url-test
+  interval: 600
+  lazy: true
+  tolerance: 50
+  exclude-type: DIRECT
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
+  hidden: true
+  name: 香港-自动选择
+  proxies:
+  - 🇭🇰 中国香港 (Hong Kong) 06 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: select
   name: 美国
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.5M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.7M
   - 美国-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -343,7 +373,7 @@ proxy-groups:
   hidden: true
   name: 美国-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.5M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.7M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -352,9 +382,8 @@ proxy-groups:
   name: 台湾
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Taiwan.svg
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺+Gemini) ⚡5.3M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini) ⚡5.2M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini+Claude) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺+Gemini) ⚡4.5M ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT⁺+Gemini) ⚠TLS
   - 台湾-自动选择
 - timeout: 5000
@@ -370,9 +399,8 @@ proxy-groups:
   hidden: true
   name: 台湾-自动选择
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺+Gemini) ⚡5.3M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini) ⚡5.2M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini+Claude) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺+Gemini) ⚡4.5M ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT⁺+Gemini) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -382,12 +410,12 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇨🇦 加拿大 (Canada) 01 (家宽·GPT⁺) ⚡9.0M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.5M
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺+Gemini) ⚡5.3M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini) ⚡5.2M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 05 (家宽·GPT⁺+Gemini)
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.7M
+  - 🇨🇦 加拿大 (Canada) 02 (家宽·GPT⁺+Claude) ⚡5.8M
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺+Gemini)
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini+Claude) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺+Gemini) ⚡4.5M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 06 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT⁺+Gemini) ⚠TLS
   - 家宽节点-自动选择
 - timeout: 5000
@@ -403,12 +431,12 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇨🇦 加拿大 (Canada) 01 (家宽·GPT⁺) ⚡9.0M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.5M
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺+Gemini) ⚡5.3M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini) ⚡5.2M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 05 (家宽·GPT⁺+Gemini)
-  - 🇹🇼 中国台湾 (Taiwan) 06 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.7M
+  - 🇨🇦 加拿大 (Canada) 02 (家宽·GPT⁺+Claude) ⚡5.8M
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺+Gemini)
+  - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺+Gemini+Claude) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺+Gemini) ⚡4.5M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 06 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 07 (家宽·GPT⁺+Gemini) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -418,8 +446,8 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇨🇦 加拿大 (Canada) 01 (家宽·GPT⁺) ⚡9.0M
-  - 🇰🇷 韩国 (South Korea) 05 (家宽·GPT⁺+Gemini)
+  - 🇨🇦 加拿大 (Canada) 02 (家宽·GPT⁺+Claude) ⚡5.8M
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺+Gemini)
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -434,8 +462,8 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇨🇦 加拿大 (Canada) 01 (家宽·GPT⁺) ⚡9.0M
-  - 🇰🇷 韩国 (South Korea) 05 (家宽·GPT⁺+Gemini)
+  - 🇨🇦 加拿大 (Canada) 02 (家宽·GPT⁺+Claude) ⚡5.8M
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺+Gemini)
 rule-providers:
   private:
     type: http
