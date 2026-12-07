@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
+  server: 104.16.90.120
+  port: 2095
+  udp: true
+  type: vless
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
+    headers:
+      Host: xn--alspeedtest.net.onlinewebsite24.ir
+- name: 🇪🇪 爱沙尼亚 (Estonia) 02
   server: 2.27.243.120
   port: 443
   udp: true
@@ -91,13 +102,13 @@ proxies:
   tls: true
   servername: germanyhetz.onlineblog.ir
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: httpupgrade
   httpupgrade-opts:
     path: /
     headers:
       Host: ''
-- name: 🇪🇪 爱沙尼亚 (Estonia) 02
+- name: 🇪🇪 爱沙尼亚 (Estonia) 03
   server: render.com
   port: 2095
   udp: true
@@ -108,7 +119,7 @@ proxies:
     path: /
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
-- name: 🇪🇪 爱沙尼亚 (Estonia) 03
+- name: 🇪🇪 爱沙尼亚 (Estonia) 04
   server: 196.198.111.197
   port: 8443
   udp: true
@@ -119,7 +130,7 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
   client-fingerprint: edge
-- name: 🇪🇪 爱沙尼亚 (Estonia) 04
+- name: 🇪🇪 爱沙尼亚 (Estonia) 05
   server: germanyhetz.onlineblog.ir
   port: 443
   udp: true
@@ -134,17 +145,6 @@ proxies:
     path: /
     headers:
       Host: germanyhetz.onlineblog.ir
-- name: 🇪🇪 爱沙尼亚 (Estonia) 05
-  server: 104.16.90.120
-  port: 2095
-  udp: true
-  type: vless
-  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-  network: httpupgrade
-  httpupgrade-opts:
-    path: /
-    headers:
-      Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 06
   server: 984dfbt.ee3.hopnode.icu
   port: 443

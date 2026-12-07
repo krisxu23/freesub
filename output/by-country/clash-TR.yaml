@@ -83,11 +83,12 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
-  server: 188.132.174.237
-  port: 44309
+  server: 194.87.41.228
+  port: 443
   udp: true
-  type: vless
-  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: JU2q16VbzePsdasZEbPXWT
 - name: 🇹🇷 土耳其 (Turkey) 02
   server: 144.31.130.96
   port: 443
@@ -102,12 +103,11 @@ proxies:
   servername: tr1.nfnpx.online
   client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 03
-  server: 194.87.41.228
-  port: 443
+  server: 188.132.174.237
+  port: 44309
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: JU2q16VbzePsdasZEbPXWT
+  type: vless
+  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
