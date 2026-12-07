@@ -340,16 +340,8 @@
       "tolerance": 50
     },
     {
-      "type": "vmess",
-      "tag": "🇰🇷 韩国 (South Korea) 01",
-      "server": "129.154.61.196",
-      "server_port": 800,
-      "uuid": "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0",
-      "security": "auto"
-    },
-    {
       "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 02",
+      "tag": "🇰🇷 韩国 (South Korea) 01",
       "server": "193.122.106.29",
       "server_port": 20000,
       "password": "C0DD7bgChaltqnh/T2az6ijM",
@@ -364,6 +356,14 @@
       }
     },
     {
+      "type": "vmess",
+      "tag": "🇰🇷 韩国 (South Korea) 02",
+      "server": "129.154.61.196",
+      "server_port": 800,
+      "uuid": "a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0",
+      "security": "auto"
+    },
+    {
       "type": "vless",
       "tag": "🇰🇷 韩国 (South Korea) 03",
       "server": "151.245.106.49",
@@ -374,7 +374,7 @@
         "server_name": "www.cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
@@ -406,7 +406,7 @@
         "insecure": false,
         "utls": {
           "enabled": true,
-          "fingerprint": "safari"
+          "fingerprint": "firefox"
         }
       },
       "transport": {
@@ -449,10 +449,7 @@
       "tls": {
         "enabled": true,
         "server_name": "132.226.226.189",
-        "insecure": true,
-        "alpn": [
-          "h3"
-        ]
+        "insecure": true
       }
     },
     {
@@ -463,7 +460,7 @@
       "password": "maintell",
       "tls": {
         "enabled": true,
-        "server_name": "bing.comsocks5://152.70.237.238:3128",
+        "server_name": "bing.com",
         "insecure": true
       }
     },
@@ -475,25 +472,13 @@
       "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
       "tls": {
         "enabled": true,
-        "server_name": "google.com",
+        "server_name": "vk.com",
         "insecure": true
       }
     },
     {
       "type": "hysteria2",
       "tag": "🇰🇷 韩国 (South Korea) 10 ⚠TLS",
-      "server": "152.69.231.175",
-      "server_port": 50160,
-      "password": "1beb216e3f60aea9555dae60d219a5ca",
-      "tls": {
-        "enabled": true,
-        "server_name": "152.69.231.175",
-        "insecure": true
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 11 ⚠TLS",
       "server": "150.230.252.217",
       "server_port": 50160,
       "password": "9cfc9458e48c028ec03ff86ebc71c744",
@@ -505,13 +490,25 @@
     },
     {
       "type": "hysteria2",
+      "tag": "🇰🇷 韩国 (South Korea) 11 ⚠TLS",
+      "server": "152.69.231.175",
+      "server_port": 50160,
+      "password": "1beb216e3f60aea9555dae60d219a5ca",
+      "tls": {
+        "enabled": true,
+        "server_name": "152.69.231.175",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
       "tag": "🇰🇷 韩国 (South Korea) 12 ⚠TLS",
       "server": "152-69-231-175.liao.kdns.fr",
       "server_port": 50160,
       "password": "1beb216e3f60aea9555dae60d219a5ca",
       "tls": {
         "enabled": true,
-        "server_name": "127.0.0.1",
+        "server_name": "152-69-231-175.liao.kdns.fr",
         "insecure": true
       }
     },

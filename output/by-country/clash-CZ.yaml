@@ -95,21 +95,6 @@ proxies:
     short-id: 05f4f85fdc6c1379
   servername: w-mebel.pro
   client-fingerprint: firefox
-- name: 🇨🇿 捷克 (Czech) 02
-  server: 187.52.45.179
-  port: 34812
-  udp: true
-  type: vless
-  uuid: a449d403-11e5-4378-a215-b9b3c1c4e21d
-  tls: true
-  reality-opts:
-    public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
-    short-id: 8643513c64b7f35e
-  servername: cz2.jetstoreapp.ru
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 7acacc2cc9d3
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -159,7 +144,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇿 捷克 (Czech) 01
-  - 🇨🇿 捷克 (Czech) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,7 +241,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇨🇿 捷克 (Czech) 01
-  - 🇨🇿 捷克 (Czech) 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -273,7 +256,6 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇿 捷克 (Czech) 01
-  - 🇨🇿 捷克 (Czech) 02
 rule-providers:
   private:
     type: http
