@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: render.com
+  server: 216.24.57.1
   port: 2095
   udp: true
   type: vless
@@ -94,42 +94,28 @@ proxies:
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 2.27.243.120
-  port: 443
+  server: 104.16.90.120
+  port: 2095
   udp: true
   type: vless
-  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
-  tls: true
-  servername: germanyhetz.onlineblog.ir
-  skip-cert-verify: false
-  client-fingerprint: firefox
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
   network: httpupgrade
   httpupgrade-opts:
     path: /
     headers:
-      Host: ''
+      Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 03
-  server: 196.198.111.197
-  port: 8443
+  server: render.com
+  port: 2095
   udp: true
   type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-  client-fingerprint: edge
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
+    headers:
+      Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 04
-  server: one.alpheratzz.org
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-- name: 🇪🇪 爱沙尼亚 (Estonia) 05
   server: 177.202.118.198
   port: 3257
   udp: true
@@ -142,8 +128,44 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
+- name: 🇪🇪 爱沙尼亚 (Estonia) 05
+  server: 2.27.243.120
+  port: 443
+  udp: true
+  type: vless
+  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
+  tls: true
+  servername: germanyhetz.onlineblog.ir
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
+    headers:
+      Host: ''
 - name: 🇪🇪 爱沙尼亚 (Estonia) 06
-  server: 0ae841g.ee3.hopnode.icu
+  server: 196.198.111.197
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: edge
+- name: 🇪🇪 爱沙尼亚 (Estonia) 07
+  server: one.alpheratzz.org
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+- name: 🇪🇪 爱沙尼亚 (Estonia) 08
+  server: 185.255.115.82
   port: 443
   udp: true
   type: vless
@@ -157,17 +179,18 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: c202f45df63d
-- name: 🇪🇪 爱沙尼亚 (Estonia) 07
-  server: 216.24.57.1
-  port: 2095
+- name: 🇪🇪 爱沙尼亚 (Estonia) 09
+  server: 984dfbt.ee3.hopnode.icu
+  port: 443
   udp: true
   type: vless
-  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-  network: httpupgrade
-  httpupgrade-opts:
-    path: /
-    headers:
-      Host: xn--alspeedtest.net.onlinewebsite24.ir
+  uuid: 2da4ad05-f029-43a1-927c-fa50b817f2b5
+  tls: true
+  reality-opts:
+    public-key: jhZDLhoPCz_XIvaONrfL9MpqRNbRfhHUKzaW3fKk5W4
+    short-id: 1d09b10dadc05748
+  servername: 984dfbt.ee3.hopnode.icu
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -223,6 +246,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
   - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08
+  - 🇪🇪 爱沙尼亚 (Estonia) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -326,6 +351,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
   - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08
+  - 🇪🇪 爱沙尼亚 (Estonia) 09
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -347,6 +374,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
   - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08
+  - 🇪🇪 爱沙尼亚 (Estonia) 09
 rule-providers:
   private:
     type: http

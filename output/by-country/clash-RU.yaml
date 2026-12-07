@@ -83,6 +83,29 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01
+  server: 176.114.83.155
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 3f41c413-4304-0001-8048-fe09b30ec58c
+  sni: uzrwfepdkafipaehfh.fcloudservices.site
+  skip-cert-verify: false
+- name: 🇷🇺 俄罗斯 (Russia) 02
+  server: 130.49.189.158
+  port: 43558
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: dTCiTFnz/P5Md2FSaBBQGhO5BUxzxfEK15KRrR5d1Ck=
+- name: 🇷🇺 俄罗斯 (Russia) 03
+  server: 176.114.83.149
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 28165592-a385-0001-8195-6dbf2985ddc8
+  sni: ybozcecwygfzwnshos.fcloudservices.site
+  skip-cert-verify: false
+- name: 🇷🇺 俄罗斯 (Russia) 04
   server: 79.182.70.220
   port: 443
   udp: true
@@ -97,45 +120,46 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 02
-  server: 176.114.83.155
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 3f41c413-4304-0001-8048-fe09b30ec58c
-  sni: uzrwfepdkafipaehfh.fcloudservices.site
-  skip-cert-verify: false
-- name: 🇷🇺 俄罗斯 (Russia) 03
-  server: 201.8.64.254
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  servername: 15b171g.nl7.h1clayd.click
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 04
-  server: 196.245.153.104
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  servername: 15b171g.nl7.h1clayd.click
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
 - name: 🇷🇺 俄罗斯 (Russia) 05
+  server: 164.37.224.51
+  port: 443
+  udp: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  servername: 5d0319t.nl7.h1clayd.click
+  client-fingerprint: firefox
+- name: 🇷🇺 俄罗斯 (Russia) 06
+  server: 79.182.39.135
+  port: 443
+  udp: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  servername: 15b171g.nl7.h1clayd.click
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: 🇷🇺 俄罗斯 (Russia) 07
+  server: 5d0319t.nl7.h1clayd.click
+  port: 443
+  udp: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  servername: 5d0319t.nl7.h1clayd.click
+  client-fingerprint: firefox
+- name: 🇷🇺 俄罗斯 (Russia) 08
   server: 195.206.235.232
   port: 443
   udp: true
@@ -147,7 +171,7 @@ proxies:
     short-id: 361d0dd59c70516f
   servername: 5d0319t.nl7.h1clayd.click
   client-fingerprint: random
-- name: 🇷🇺 俄罗斯 (Russia) 06
+- name: 🇷🇺 俄罗斯 (Russia) 09
   server: 194.238.79.86
   port: 443
   udp: true
@@ -162,32 +186,8 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 07
-  server: 164.37.224.51
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  servername: 5d0319t.nl7.h1clayd.click
-  client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 08
-  server: 79.182.70.232
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  servername: 5d0319t.nl7.h1clayd.click
-  client-fingerprint: chrome
-- name: 🇷🇺 俄罗斯 (Russia) 09
-  server: 79.182.39.135
+- name: 🇷🇺 俄罗斯 (Russia) 10
+  server: 15b171g.nl7.h1clayd.click
   port: 443
   udp: true
   type: vless
@@ -201,8 +201,8 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 10
-  server: 13.141.36.10
+- name: 🇷🇺 俄罗斯 (Russia) 11
+  server: 79.182.70.232
   port: 443
   udp: true
   type: vless
@@ -213,7 +213,7 @@ proxies:
     short-id: 361d0dd59c70516f
   servername: 5d0319t.nl7.h1clayd.click
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 11
+- name: 🇷🇺 俄罗斯 (Russia) 12
   server: 196.196.148.85
   port: 443
   udp: true
@@ -224,8 +224,50 @@ proxies:
     public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
     short-id: 361d0dd59c70516f
   servername: 5d0319t.nl7.h1clayd.click
+  client-fingerprint: firefox
+- name: 🇷🇺 俄罗斯 (Russia) 13
+  server: 13.141.36.10
+  port: 443
+  udp: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  servername: 15b171g.nl7.h1clayd.click
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: 🇷🇺 俄罗斯 (Russia) 14
+  server: 196.245.153.104
+  port: 443
+  udp: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  servername: 15b171g.nl7.h1clayd.click
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: 🇷🇺 俄罗斯 (Russia) 15
+  server: 201.8.64.254
+  port: 443
+  udp: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  servername: 5d0319t.nl7.h1clayd.click
   client-fingerprint: chrome
-- name: 🇷🇺 俄罗斯 (Russia) 12
+- name: 🇷🇺 俄罗斯 (Russia) 16
   server: ctsg.cfyx.aliyun.20237737.xyz
   port: 443
   udp: true
@@ -240,34 +282,7 @@ proxies:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgxRVlBSBFcBBBtdQwZbVkcDVwMSEgEWQVoQWRsPCQUdCk4=
     headers:
       Host: edgetunnel.bursaonline.eu.org
-- name: 🇷🇺 俄罗斯 (Russia) 13
-  server: 15b171g.nl7.h1clayd.click
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  servername: 15b171g.nl7.h1clayd.click
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 14
-  server: 5d0319t.nl7.h1clayd.click
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  servername: 5d0319t.nl7.h1clayd.click
-  client-fingerprint: chrome
-- name: 🇷🇺 俄罗斯 (Russia) 15
+- name: 🇷🇺 俄罗斯 (Russia) 17
   server: 176.114.83.149
   port: 443
   udp: true
@@ -277,13 +292,21 @@ proxies:
   servername: ybozcecwygfzwnshos.fcloudservices.site
   skip-cert-verify: false
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 16 ⚠TLS
+- name: 🇷🇺 俄罗斯 (Russia) 18 ⚠TLS
   server: 103.88.243.142
   port: 11592
   udp: true
   type: hysteria2
   password: 41edb44c8e
   sni: 103.88.243.142
+  skip-cert-verify: true
+- name: 🇷🇺 俄罗斯 (Russia) 19 ⚠TLS
+  server: 176.114.83.153
+  port: 443
+  udp: true
+  type: hysteria2
+  password: ab1bc753-a43a-0001-8d61-e08d17d1e5c2
+  sni: lazpynmupcjfvkguwy.fcloudservices.site
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -348,7 +371,10 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 13
   - 🇷🇺 俄罗斯 (Russia) 14
   - 🇷🇺 俄罗斯 (Russia) 15
-  - 🇷🇺 俄罗斯 (Russia) 16 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 16
+  - 🇷🇺 俄罗斯 (Russia) 17
+  - 🇷🇺 俄罗斯 (Russia) 18 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 19 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -460,7 +486,10 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 13
   - 🇷🇺 俄罗斯 (Russia) 14
   - 🇷🇺 俄罗斯 (Russia) 15
-  - 🇷🇺 俄罗斯 (Russia) 16 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 16
+  - 🇷🇺 俄罗斯 (Russia) 17
+  - 🇷🇺 俄罗斯 (Russia) 18 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 19 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -490,7 +519,10 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 13
   - 🇷🇺 俄罗斯 (Russia) 14
   - 🇷🇺 俄罗斯 (Russia) 15
-  - 🇷🇺 俄罗斯 (Russia) 16 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 16
+  - 🇷🇺 俄罗斯 (Russia) 17
+  - 🇷🇺 俄罗斯 (Russia) 18 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 19 ⚠TLS
 rule-providers:
   private:
     type: http

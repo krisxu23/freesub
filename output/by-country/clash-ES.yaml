@@ -83,12 +83,18 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇸 西班牙 (Spain) 01
-  server: 108.181.121.170
+  server: 83.147.18.3
   port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: qItG8SueYQcP
+  type: vless
+  uuid: 9f61cdf4-810d-4052-bbc7-2da0c8e20104
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 3iVJAIGPx6JMlhlRmfpGrHkSmLpHJ4CPvBBH7KsFrFA
+    short-id: fd8cf7e1173f0edb
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
 - name: 🇪🇸 西班牙 (Spain) 02
   server: 108.181.121.178
   port: 443
@@ -107,35 +113,29 @@ proxies:
     public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
     short-id: 385366c80310403d
   servername: www.apple.com
-  client-fingerprint: safari
+  client-fingerprint: chrome
 - name: 🇪🇸 西班牙 (Spain) 04
-  server: 164.5.225.105
+  server: 108.181.121.170
   port: 443
   udp: true
-  type: vless
-  uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: F-QRCTOgAul242ISSobCpwO8G6JGN0qeIdJdv60HIRo
-    short-id: bd35558b17a4930b
-  servername: 03e488t.es10.nodegate.club
-  client-fingerprint: firefox
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: qItG8SueYQcP
 - name: 🇪🇸 西班牙 (Spain) 05
-  server: 03e488t.es10.nodegate.club
-  port: 443
+  server: 179.255.176.26
+  port: 20113
   udp: true
   type: vless
-  uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
+  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: F-QRCTOgAul242ISSobCpwO8G6JGN0qeIdJdv60HIRo
-    short-id: bd35558b17a4930b
-  servername: 03e488t.es10.nodegate.club
-  client-fingerprint: firefox
+    public-key: zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY
+    short-id: fcfff30694e4a94b
+  servername: betmenvpn.store
+  client-fingerprint: ios
 - name: 🇪🇸 西班牙 (Spain) 06
-  server: 199.19.77.70
+  server: 164.5.225.105
   port: 443
   udp: true
   type: vless
@@ -144,12 +144,24 @@ proxies:
   reality-opts:
     public-key: oPz8AWPIEHou9NjoZJhQRNLTwqOSronH0BxdUHqXlVU
     short-id: a682bd9b1dc20feb
-  servername: 035677g.es2.hopnode.icu
-  client-fingerprint: chrome
+  servername: 035677g.es10.nodegate.club
+  client-fingerprint: firefox
   network: grpc
   grpc-opts:
     grpc-service-name: fd7b2ebfdde7
 - name: 🇪🇸 西班牙 (Spain) 07
+  server: 196.242.3.9
+  port: 443
+  udp: true
+  type: vless
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  reality-opts:
+    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
+    short-id: 81aa48dc17a132ee
+  servername: c12d96t.es7.h1clayd.click
+  client-fingerprint: firefox
+- name: 🇪🇸 西班牙 (Spain) 08
   server: 13.143.137.15
   port: 31001
   udp: true
@@ -161,45 +173,7 @@ proxies:
     public-key: 2gPjlDKHzQ8r5bfg_m7ekyEOfyh16WxD21-1GZYISXc
     short-id: 5bc6cbb663c9561d
   servername: a7e9803d2255.j.cloudfront.hls.ttvnw.net
-  client-fingerprint: firefox
-- name: 🇪🇸 西班牙 (Spain) 08
-  server: 196.242.3.9
-  port: 443
-  udp: true
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
-    short-id: 81aa48dc17a132ee
-  servername: c12d96t.es7.h1clayd.click
   client-fingerprint: chrome
-- name: 🇪🇸 西班牙 (Spain) 09
-  server: 46.28.71.247
-  port: 443
-  udp: true
-  type: vless
-  uuid: 12c53e32-e589-47d6-b857-e4132294f767
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
-    short-id: 0dfc23fe80778c00
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇪🇸 西班牙 (Spain) 10
-  server: 46.28.71.247
-  port: 443
-  udp: true
-  type: vless
-  uuid: 12c53e32-e589-47d6-b857-e4132294f767
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
-    short-id: 0dfc23fe80778c00
-  servername: www.cloudflare.com
-  client-fingerprint: safari
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -256,8 +230,6 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 06
   - 🇪🇸 西班牙 (Spain) 07
   - 🇪🇸 西班牙 (Spain) 08
-  - 🇪🇸 西班牙 (Spain) 09
-  - 🇪🇸 西班牙 (Spain) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -362,8 +334,6 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 06
   - 🇪🇸 西班牙 (Spain) 07
   - 🇪🇸 西班牙 (Spain) 08
-  - 🇪🇸 西班牙 (Spain) 09
-  - 🇪🇸 西班牙 (Spain) 10
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -386,8 +356,6 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 06
   - 🇪🇸 西班牙 (Spain) 07
   - 🇪🇸 西班牙 (Spain) 08
-  - 🇪🇸 西班牙 (Spain) 09
-  - 🇪🇸 西班牙 (Spain) 10
 rule-providers:
   private:
     type: http
