@@ -94,7 +94,7 @@ proxies:
     public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
     short-id: 5c256336e3b673fa
   servername: www.cloudflare.com
-  client-fingerprint: safari
+  client-fingerprint: chrome
 - name: 🇱🇻 拉脱维亚 (Latvia) 02
   server: 104.165.205.42
   port: 8443
@@ -104,17 +104,18 @@ proxies:
   sni: speedtestmark.com
   skip-cert-verify: false
 - name: 🇱🇻 拉脱维亚 (Latvia) 03
-  server: dl.plumstatic.com
+  server: 195.123.213.28
   port: 443
   udp: true
   type: vless
-  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
+  uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+  flow: xtls-rprx-vision
   tls: true
-  servername: dl.plumstatic.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /ws
+  reality-opts:
+    public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
+    short-id: 5c256336e3b673fa
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
 - name: 🇱🇻 拉脱维亚 (Latvia) 04
   server: s3.plumstatic.com
   port: 443
@@ -124,10 +125,34 @@ proxies:
   tls: true
   servername: s3.plumstatic.com
   skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+- name: 🇱🇻 拉脱维亚 (Latvia) 05
+  server: dl.plumstatic.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
+  tls: true
+  servername: dl.plumstatic.com
+  skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /ws
+- name: 🇱🇻 拉脱维亚 (Latvia) 06
+  server: 45.38.143.210
+  port: 30584
+  udp: true
+  type: vless
+  uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
+  tls: true
+  reality-opts:
+    public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
+    short-id: 67ece882d65d0f1a
+  servername: m.vk.com
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -180,6 +205,8 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -280,6 +307,8 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -298,6 +327,8 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06
 rule-providers:
   private:
     type: http

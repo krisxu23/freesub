@@ -83,19 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇹 立陶宛 (Lithuania) 01
-  server: lt.glassgrove.cloud
-  port: 443
-  udp: true
-  type: vless
-  uuid: bb91dcce-035d-4759-b2d5-bd5bd63a283c
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: QPj-ZKNv0duWyAyI8vbBedzxtoansEwxi9SF4XEJWjQ
-    short-id: a1ab5a56bcca15
-  servername: lt.glassgrove.cloud
-  client-fingerprint: chrome
-- name: 🇱🇹 立陶宛 (Lithuania) 02
   server: 5.199.171.198
   port: 443
   udp: true
@@ -108,6 +95,19 @@ proxies:
     short-id: a1ab5a56bcca15
   servername: lt.glassgrove.cloud
   client-fingerprint: firefox
+- name: 🇱🇹 立陶宛 (Lithuania) 02
+  server: lt.glassgrove.cloud
+  port: 443
+  udp: true
+  type: vless
+  uuid: bb91dcce-035d-4759-b2d5-bd5bd63a283c
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: QPj-ZKNv0duWyAyI8vbBedzxtoansEwxi9SF4XEJWjQ
+    short-id: a1ab5a56bcca15
+  servername: lt.glassgrove.cloud
+  client-fingerprint: random
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先

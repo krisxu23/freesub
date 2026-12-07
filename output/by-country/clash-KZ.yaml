@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
+  server: 95.57.50.234
+  port: 443
+  udp: true
+  type: vless
+  uuid: 09cebed6-106d-49a9-8bbf-a27e0fcebd56
+  flow: xtls-rprx-vision
+  tls: true
+  servername: kz-cdn.cdcult.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   server: 194.87.138.206
   port: 443
   udp: true
@@ -95,7 +106,7 @@ proxies:
     short-id: c47eebaddf019503
   servername: kz4.nfnpx.online
   client-fingerprint: chrome
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
   server: 38.107.234.57
   port: 80
   udp: true
@@ -107,34 +118,8 @@ proxies:
   ws-opts:
     path: /vmess/
     headers:
-      Host: google.com
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
-  server: 95.57.50.234
-  port: 443
-  udp: true
-  type: vless
-  uuid: 09cebed6-106d-49a9-8bbf-a27e0fcebd56
-  flow: xtls-rprx-vision
-  tls: true
-  servername: kz-cdn.cdcult.ru
-  skip-cert-verify: false
-  client-fingerprint: firefox
+      Host: 38.107.234.57
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
-  server: 38.107.234.57
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
-  tls: true
-  servername: 3h-kazakhstan1.09vpn.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 3h-kazakhstan1.09vpn.com
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 05
   server: 185.224.210.89
   port: 443
   udp: true
@@ -146,6 +131,18 @@ proxies:
     short-id: '31'
   servername: google.com
   client-fingerprint: chrome
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 05
+  server: 3h-kazakhstan1.09vpn.com
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  tls: true
+  servername: 3h-kazakhstan1.09vpn.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vless/
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
