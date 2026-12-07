@@ -83,53 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01
-  server: 187.55.160.52
-  port: 443
-  udp: true
-  type: vless
-  uuid: 7ea5cbf3-79eb-40f2-98d1-d50e51a6e3e5
-  tls: true
-  servername: thistle-reach.cdn.cachefleet.com
-  skip-cert-verify: false
-  client-fingerprint: qq
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 67h2o3erm0t9imsj
-- name: 🇷🇺 俄罗斯 (Russia) 02
   server: 130.49.189.158
   port: 43558
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
-  password: 0SxLXFtomY9ypO4o8rrNWEpNSZEFzsMnfhBETUd3oOw=
-- name: 🇷🇺 俄罗斯 (Russia) 03
-  server: xinnusvpn.duckdns.org
-  port: 8443
-  udp: true
-  type: vless
-  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
-  tls: true
-  servername: xinnusvpn.duckdns.org
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /wsnl
-    headers:
-      Host: xinnusvpn.duckdns.org
-- name: 🇷🇺 俄罗斯 (Russia) 04
-  server: 95.129.234.108
-  port: 8443
-  udp: true
-  type: vless
-  uuid: d86e6fda-e519-46ab-98eb-9ff9a9da5984
-  tls: true
-  servername: rowan-quay.cdn.cachefleet.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 01ef4cdceb3b3439
-- name: 🇷🇺 俄罗斯 (Russia) 05
+  password: yZiPrr484OdSYcivDUv+UIygwvyW+HQYytKsIgTw9tU=
+- name: 🇷🇺 俄罗斯 (Russia) 02
   server: 176.114.83.149
   port: 443
   udp: true
@@ -139,7 +99,35 @@ proxies:
   servername: ybozcecwygfzwnshos.fcloudservices.site
   skip-cert-verify: false
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 06
+- name: 🇷🇺 俄罗斯 (Russia) 03
+  server: 176.57.215.54
+  port: 37508
+  udp: true
+  type: vless
+  uuid: ef02c262-77a0-429f-8b8f-9eb6ad18f8c0
+  tls: true
+  reality-opts:
+    public-key: _Iqh4SUi85b59zoNhLWVZrSGMNa45OTgK3fWrjZI0l8
+    short-id: d3
+  servername: www.oracle.com
+  client-fingerprint: ''
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: 🇷🇺 俄罗斯 (Russia) 04
+  server: 95.129.234.108
+  port: 8443
+  udp: true
+  type: vless
+  uuid: d86e6fda-e519-46ab-98eb-9ff9a9da5984
+  tls: true
+  servername: rowan-quay.cdn.cachefleet.com
+  skip-cert-verify: false
+  client-fingerprint: android
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 01ef4cdceb3b3439
+- name: 🇷🇺 俄罗斯 (Russia) 05
   server: ru1.safe-connect.info
   port: 44343
   udp: true
@@ -152,8 +140,8 @@ proxies:
     short-id: 15cb5771dc67a8e9
   servername: yandex.ru
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 07
-  server: 13.141.36.10
+- name: 🇷🇺 俄罗斯 (Russia) 06
+  server: 196.245.153.104
   port: 443
   udp: true
   type: vless
@@ -164,20 +152,8 @@ proxies:
     short-id: 361d0dd59c70516f
   servername: 5d0319t.nl7.h1clayd.click
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 08
-  server: 164.37.224.51
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  servername: 5d0319t.nl7.h1clayd.click
-  client-fingerprint: random
-- name: 🇷🇺 俄罗斯 (Russia) 09
-  server: 79.182.70.232
+- name: 🇷🇺 俄罗斯 (Russia) 07
+  server: 201.8.64.254
   port: 443
   udp: true
   type: vless
@@ -188,7 +164,7 @@ proxies:
     short-id: 361d0dd59c70516f
   servername: 5d0319t.nl7.h1clayd.click
   client-fingerprint: chrome
-- name: 🇷🇺 俄罗斯 (Russia) 10
+- name: 🇷🇺 俄罗斯 (Russia) 08
   server: 176.57.215.54
   port: 37508
   udp: true
@@ -203,8 +179,34 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: ''
+- name: 🇷🇺 俄罗斯 (Russia) 09
+  server: 13.141.36.10
+  port: 443
+  udp: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  servername: 5d0319t.nl7.h1clayd.click
+  client-fingerprint: firefox
+- name: 🇷🇺 俄罗斯 (Russia) 10
+  server: xinnusvpn.duckdns.org
+  port: 8443
+  udp: true
+  type: vless
+  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
+  tls: true
+  servername: xinnusvpn.duckdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /wsnl
+    headers:
+      Host: xinnusvpn.duckdns.org
 - name: 🇷🇺 俄罗斯 (Russia) 11
-  server: 201.8.64.254
+  server: 164.37.224.51
   port: 443
   udp: true
   type: vless
@@ -219,18 +221,6 @@ proxies:
   grpc-opts:
     grpc-service-name: 5b79e8a94241
 - name: 🇷🇺 俄罗斯 (Russia) 12
-  server: 195.206.235.232
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  servername: 5d0319t.nl7.h1clayd.click
-  client-fingerprint: chrome
-- name: 🇷🇺 俄罗斯 (Russia) 13
   server: 79.182.70.220
   port: 443
   udp: true
@@ -245,8 +235,8 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 14
-  server: 196.245.153.104
+- name: 🇷🇺 俄罗斯 (Russia) 13
+  server: 194.238.79.86
   port: 443
   udp: true
   type: vless
@@ -256,11 +246,11 @@ proxies:
     public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
     short-id: 50a749f0eccb628c
   servername: 15b171g.nl7.h1clayd.click
-  client-fingerprint: ios
+  client-fingerprint: firefox
   network: grpc
   grpc-opts:
     grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 15
+- name: 🇷🇺 俄罗斯 (Russia) 14
   server: 195.206.235.240
   port: 443
   udp: true
@@ -275,6 +265,18 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 5b79e8a94241
+- name: 🇷🇺 俄罗斯 (Russia) 15
+  server: 196.196.148.85
+  port: 443
+  udp: true
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  servername: 5d0319t.nl7.h1clayd.click
+  client-fingerprint: firefox
 - name: 🇷🇺 俄罗斯 (Russia) 16
   server: 79.182.39.135
   port: 443
@@ -291,7 +293,7 @@ proxies:
   grpc-opts:
     grpc-service-name: 5b79e8a94241
 - name: 🇷🇺 俄罗斯 (Russia) 17
-  server: 196.196.148.85
+  server: 195.206.235.232
   port: 443
   udp: true
   type: vless
@@ -303,36 +305,18 @@ proxies:
   servername: 5d0319t.nl7.h1clayd.click
   client-fingerprint: chrome
 - name: 🇷🇺 俄罗斯 (Russia) 18
-  server: 196.242.10.38
+  server: 79.182.70.232
   port: 443
   udp: true
   type: vless
   uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   tls: true
   reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  servername: 15b171g.nl7.h1clayd.click
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 19
-  server: 194.238.79.86
-  port: 443
-  udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  servername: 15b171g.nl7.h1clayd.click
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  servername: 5d0319t.nl7.h1clayd.click
   client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-- name: 🇷🇺 俄罗斯 (Russia) 20 ⚠TLS
+- name: 🇷🇺 俄罗斯 (Russia) 19 ⚠TLS
   server: 103.88.243.142
   port: 11592
   udp: true
@@ -406,8 +390,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 16
   - 🇷🇺 俄罗斯 (Russia) 17
   - 🇷🇺 俄罗斯 (Russia) 18
-  - 🇷🇺 俄罗斯 (Russia) 19
-  - 🇷🇺 俄罗斯 (Russia) 20 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 19 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -522,8 +505,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 16
   - 🇷🇺 俄罗斯 (Russia) 17
   - 🇷🇺 俄罗斯 (Russia) 18
-  - 🇷🇺 俄罗斯 (Russia) 19
-  - 🇷🇺 俄罗斯 (Russia) 20 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 19 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -556,8 +538,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 16
   - 🇷🇺 俄罗斯 (Russia) 17
   - 🇷🇺 俄罗斯 (Russia) 18
-  - 🇷🇺 俄罗斯 (Russia) 19
-  - 🇷🇺 俄罗斯 (Russia) 20 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 19 ⚠TLS
 rule-providers:
   private:
     type: http

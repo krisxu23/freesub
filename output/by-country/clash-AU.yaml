@@ -82,17 +82,23 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇦🇺 澳大利亚 (Australia) 01
-  server: 159.13.55.48
-  port: 20000
+- name: 🇦🇺 澳大利亚 (Australia) 01 ⚠TLS
+  server: 192.9.179.140
+  port: 51000
   udp: true
   type: hysteria2
-  password: b42d90fa667942aebc734d60
-  sni: hy2-au2.whuiy.xyz
-  skip-cert-verify: false
-  obfs: salamander
-  obfs-password: b42d90fa667942aebc734d60
+  password: 8b1faf91-b14b-49fb-8b48-5e836d1969ce
+  sni: cn.cremedelamer.com
+  skip-cert-verify: true
 - name: 🇦🇺 澳大利亚 (Australia) 02 ⚠TLS
+  server: 140.238.201.8
+  port: 51000
+  udp: true
+  type: hysteria2
+  password: 89a3f2e7-5746-437f-8bb7-0739928a4c05
+  sni: cn.cremedelamer.com
+  skip-cert-verify: true
+- name: 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
   server: 152.67.115.203
   port: 443
   udp: true
@@ -102,22 +108,17 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 850a3fb1cd33a28f12d837578ae1a2e7
-- name: 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
-  server: 140.238.201.8
-  port: 51000
-  udp: true
-  type: hysteria2
-  password: 89a3f2e7-5746-437f-8bb7-0739928a4c05
-  sni: cn.cremedelamer.com
-  skip-cert-verify: true
 - name: 🇦🇺 澳大利亚 (Australia) 04 ⚠TLS
-  server: 192.9.179.140
-  port: 51000
+  server: 159.13.55.48
+  port: 20000
   udp: true
   type: hysteria2
-  password: 8b1faf91-b14b-49fb-8b48-5e836d1969ce
-  sni: cn.cremedelamer.com
+  password: b42d90fa667942aebc734d60
+  sni: hy2-au2.whuiy.xyz
   skip-cert-verify: true
+  obfs: salamander
+  obfs-password: b42d90fa667942aebc734d60
+  ports: 20000-30000,20000-20000
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -166,7 +167,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇦🇺 澳大利亚 (Australia) 01
+  - 🇦🇺 澳大利亚 (Australia) 01 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 02 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 04 ⚠TLS
@@ -266,7 +267,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇦🇺 澳大利亚 (Australia) 01
+  - 🇦🇺 澳大利亚 (Australia) 01 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 02 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 04 ⚠TLS
@@ -284,7 +285,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇦🇺 澳大利亚 (Australia) 01
+  - 🇦🇺 澳大利亚 (Australia) 01 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 02 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 04 ⚠TLS
