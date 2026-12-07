@@ -196,6 +196,7 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
+        "🏠 家宽节点",
         "🌐 其他节点",
         "♻️ 自动选择",
         "👆 手动选择"
@@ -205,7 +206,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇿 捷克 (Czech) 01"
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇿 捷克 (Czech) 01"
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini)"
       ]
     },
     {
@@ -225,6 +226,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ],
       "default": "🚀 默认代理"
@@ -236,6 +238,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -246,6 +249,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -256,6 +260,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点",
         "🎯 全球直连"
       ]
@@ -266,6 +271,7 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -275,9 +281,27 @@
     },
     {
       "type": "selector",
+      "tag": "🏠 家宽节点",
+      "outbounds": [
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini)",
+        "🏠 家宽节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🏠 家宽节点-自动选择",
+      "outbounds": [
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini)"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇨🇿 捷克 (Czech) 01",
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini)",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +309,7 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇿 捷克 (Czech) 01"
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,22 +317,24 @@
     },
     {
       "type": "vless",
-      "tag": "🇨🇿 捷克 (Czech) 01",
-      "server": "109.238.94.140",
-      "server_port": 8443,
-      "uuid": "4fa0ca1b-0742-419d-8fd2-3f698e06b206",
-      "flow": "xtls-rprx-vision",
+      "tag": "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini)",
+      "server": "ctsg.cfyx.aliyun.20237737.xyz",
+      "server_port": 443,
+      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
       "tls": {
         "enabled": true,
-        "server_name": "w-mebel.pro",
+        "server_name": "edgetunnel.bursaonline.eu.org",
+        "insecure": false,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "YhT24GkuI1r7Fwo8pxIYH3CmTtbRlYs5X7fWtYp3vTY",
-          "short_id": "05f4f85fdc6c1379"
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgBWVFZSBVAKCxtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==",
+        "headers": {
+          "Host": "edgetunnel.bursaonline.eu.org"
         }
       }
     }
