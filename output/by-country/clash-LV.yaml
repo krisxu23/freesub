@@ -104,14 +104,6 @@ proxies:
   sni: speedtestmark.com
   skip-cert-verify: false
 - name: 🇱🇻 拉脱维亚 (Latvia) 03
-  server: 141.98.164.131
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 8f25ca56-090e-4a74-b7cd-89222a0bdfb0
-  sni: media.embrofree.org
-  skip-cert-verify: false
-- name: 🇱🇻 拉脱维亚 (Latvia) 04
   server: 195.123.213.28
   port: 443
   udp: true
@@ -123,7 +115,7 @@ proxies:
     public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
     short-id: 5c256336e3b673fa
   servername: www.cloudflare.com
-  client-fingerprint: edge
+  client-fingerprint: random
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -175,7 +167,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -275,7 +266,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -293,7 +283,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
 rule-providers:
   private:
     type: http
