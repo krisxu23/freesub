@@ -82,8 +82,8 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇨🇾 塞浦路斯 (Cyprus) 01
-  server: 9a7c6ct.msk5.hopnode.icu
+- name: 🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT⁺+Gemini) ⚡6.0M
+  server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
   type: vless
@@ -91,25 +91,10 @@ proxies:
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4
-    short-id: 2c88f347d4db6b6c
-  servername: 9a7c6ct.msk5.hopnode.icu
-  client-fingerprint: ''
-- name: 🇨🇾 塞浦路斯 (Cyprus) 02
-  server: 3ac64dg.msk5.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  tls: true
-  reality-opts:
-    public-key: 4nhF89BIEKCqs1qhHMVjYYh-cxtyd1_OlSQ43szlLn0
-    short-id: 36042356472229fd
-  servername: 3ac64dg.msk5.hopnode.icu
-  client-fingerprint: ''
-  network: grpc
-  grpc-opts:
-    grpc-service-name: df15f9ab7ee1
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -137,6 +122,8 @@ proxy-groups:
   - AdBlock
   - 漏网之鱼
   - 直连
+  - 家宽节点
+  - 家宽节点-自动选择
   - 其他节点
   - 其他节点-自动选择
 - timeout: 5000
@@ -147,6 +134,7 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
+  - 家宽节点
   - 其他节点
   - 手动选择
   - 自动选择
@@ -158,8 +146,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT⁺+Gemini) ⚡6.0M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -184,6 +171,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
+  - 家宽节点
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -213,6 +201,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
+  - 家宽节点
   - 其他节点
   - 直连
 - timeout: 5000
@@ -236,6 +225,7 @@ proxy-groups:
   proxies:
   - 默认代理
   - 直连
+  - 家宽节点
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -253,11 +243,34 @@ proxy-groups:
   max-failed-times: 3
   empty-fallback: REJECT
   type: select
+  name: 家宽节点
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
+  proxies:
+  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT⁺+Gemini) ⚡6.0M
+  - 家宽节点-自动选择
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: url-test
+  interval: 600
+  lazy: true
+  tolerance: 50
+  exclude-type: DIRECT
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
+  hidden: true
+  name: 家宽节点-自动选择
+  proxies:
+  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT⁺+Gemini) ⚡6.0M
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: select
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT⁺+Gemini) ⚡6.0M
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -272,8 +285,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
-  - 🇨🇾 塞浦路斯 (Cyprus) 02
+  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽·GPT⁺+Gemini) ⚡6.0M
 rule-providers:
   private:
     type: http
