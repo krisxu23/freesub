@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇨🇱 智利 (Chile) 01 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇨🇱 智利 (Chile) 01 ⚠TLS"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01",
+        "🇨🇱 智利 (Chile) 01 ⚠TLS",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,31 +285,22 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇨🇱 智利 (Chile) 01 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vless",
-      "tag": "🇨🇱 智利 (Chile) 01",
-      "server": "155.181.43.62",
-      "server_port": 60702,
-      "uuid": "4193ba00-4edd-4d44-a36d-def1ef0b5b47",
-      "flow": "xtls-rprx-vision",
+      "type": "hysteria2",
+      "tag": "🇨🇱 智利 (Chile) 01 ⚠TLS",
+      "server": "starlink-cl.251313.xyz",
+      "server_port": 443,
+      "password": "224KGDpajJ8B4SYqxtC-lfh2",
       "tls": {
         "enabled": true,
         "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU",
-          "short_id": "1f2519bb96e5589c"
-        }
+        "insecure": true
       }
     }
   ],

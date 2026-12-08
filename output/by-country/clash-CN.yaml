@@ -83,17 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇳 CN 01
-  server: 39.108.113.127
-  port: 10086
-  udp: true
-  type: vmess
-  uuid: 7875fe17-1cd0-400c-a693-feb163f3b24a
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇨🇳 CN 02
   server: 120.48.133.162
   port: 10086
   udp: true
@@ -104,8 +93,17 @@ proxies:
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: 120.48.133.162
+- name: 🇨🇳 CN 02
+  server: 39.108.113.127
+  port: 10086
+  udp: true
+  type: vmess
+  uuid: 7875fe17-1cd0-400c-a693-feb163f3b24a
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
