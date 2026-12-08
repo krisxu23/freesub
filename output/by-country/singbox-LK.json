@@ -196,8 +196,7 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
-        "🇯🇵 日本",
-        "🏠 家宽节点",
+        "🌐 其他节点",
         "♻️ 自动选择",
         "👆 手动选择"
       ]
@@ -206,7 +205,9 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇯🇵 日本 (Japan) 01 (家宽·GPT⁺+Gemini)"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 02",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,7 +217,9 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇯🇵 日本 (Japan) 01 (家宽·GPT⁺+Gemini)"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 02",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 03"
       ]
     },
     {
@@ -226,8 +229,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇯🇵 日本",
-        "🏠 家宽节点"
+        "🌐 其他节点"
       ],
       "default": "🚀 默认代理"
     },
@@ -238,8 +240,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇯🇵 日本",
-        "🏠 家宽节点"
+        "🌐 其他节点"
       ]
     },
     {
@@ -249,8 +250,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇯🇵 日本",
-        "🏠 家宽节点"
+        "🌐 其他节点"
       ]
     },
     {
@@ -260,8 +260,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇯🇵 日本",
-        "🏠 家宽节点",
+        "🌐 其他节点",
         "🎯 全球直连"
       ]
     },
@@ -271,8 +270,7 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
-        "🇯🇵 日本",
-        "🏠 家宽节点"
+        "🌐 其他节点"
       ]
     },
     {
@@ -281,35 +279,21 @@
     },
     {
       "type": "selector",
-      "tag": "🇯🇵 日本",
+      "tag": "🌐 其他节点",
       "outbounds": [
-        "🇯🇵 日本 (Japan) 01 (家宽·GPT⁺+Gemini)",
-        "🇯🇵 日本-自动选择"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 02",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 03",
+        "🌐 其他节点-自动选择"
       ]
     },
     {
       "type": "urltest",
-      "tag": "🇯🇵 日本-自动选择",
+      "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇯🇵 日本 (Japan) 01 (家宽·GPT⁺+Gemini)"
-      ],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "10m",
-      "tolerance": 50
-    },
-    {
-      "type": "selector",
-      "tag": "🏠 家宽节点",
-      "outbounds": [
-        "🇯🇵 日本 (Japan) 01 (家宽·GPT⁺+Gemini)",
-        "🏠 家宽节点-自动选择"
-      ]
-    },
-    {
-      "type": "urltest",
-      "tag": "🏠 家宽节点-自动选择",
-      "outbounds": [
-        "🇯🇵 日本 (Japan) 01 (家宽·GPT⁺+Gemini)"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 02",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -317,24 +301,43 @@
     },
     {
       "type": "vless",
-      "tag": "🇯🇵 日本 (Japan) 01 (家宽·GPT⁺+Gemini)",
-      "server": "china-unicom.cname.cloudflare.468123.xyz",
-      "server_port": 443,
-      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
-      "tls": {
-        "enabled": true,
-        "server_name": "edgetunnel.bursaonline.eu.org",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
+      "tag": "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+      "server": "170.114.45.6",
+      "server_port": 80,
+      "uuid": "674a9b19-5c04-4041-a453-135d41eb8aae",
       "transport": {
         "type": "ws",
-        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg5UVVFSBlEEChtdQwZbVkcDVwMSEgEWQVoQWRsPCQEeCU4=",
+        "path": "/@Mr_crazy_Heart_Hacker",
         "headers": {
-          "Host": "edgetunnel.bursaonline.eu.org"
+          "Host": "lk-free.crazyhearthacker.store"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇱🇰 斯里兰卡 (Sri Lanka) 02",
+      "server": "support.zoom.us",
+      "server_port": 80,
+      "uuid": "674a9b19-5c04-4041-a453-135d41eb8aae",
+      "transport": {
+        "type": "ws",
+        "path": "/@Mr_crazy_Heart_Hacker",
+        "headers": {
+          "Host": "lk-free.crazyhearthacker.store"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇱🇰 斯里兰卡 (Sri Lanka) 03",
+      "server": "170.114.46.6",
+      "server_port": 80,
+      "uuid": "674a9b19-5c04-4041-a453-135d41eb8aae",
+      "transport": {
+        "type": "ws",
+        "path": "/@Mr_crazy_Heart_Hacker",
+        "headers": {
+          "Host": "lk-free.crazyhearthacker.store"
         }
       }
     }
