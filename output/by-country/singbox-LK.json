@@ -205,7 +205,8 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,8 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 02"
       ]
     },
     {
@@ -277,7 +279,8 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 02",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +288,8 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,18 +297,30 @@
     },
     {
       "type": "vless",
-      "tag": "🇮🇩 印尼 (Indonesia) 01",
-      "server": "kozel.cc.cd",
-      "server_port": 443,
-      "uuid": "3b01a777-55e7-49f6-8637-d94ee69607c6",
-      "tls": {
-        "enabled": true,
-        "server_name": "kozel.cc.cd",
-        "insecure": false
-      },
+      "tag": "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+      "server": "170.114.45.6",
+      "server_port": 80,
+      "uuid": "674a9b19-5c04-4041-a453-135d41eb8aae",
       "transport": {
         "type": "ws",
-        "path": "/118.151.222.66=17317fp=chrome"
+        "path": "/@Mr_crazy_Heart_Hacker",
+        "headers": {
+          "Host": "lk-free.crazyhearthacker.store"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇱🇰 斯里兰卡 (Sri Lanka) 02",
+      "server": "170.114.46.6",
+      "server_port": 80,
+      "uuid": "674a9b19-5c04-4041-a453-135d41eb8aae",
+      "transport": {
+        "type": "ws",
+        "path": "/@Mr_crazy_Heart_Hacker",
+        "headers": {
+          "Host": "lk-free.crazyhearthacker.store"
+        }
       }
     }
   ],
