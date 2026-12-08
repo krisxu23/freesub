@@ -83,19 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇳🇴 挪威 (Norway) 01
-  server: 91.217.206.61
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: dKvUWTu7FLs8g46_N_-FSMeGd9OWBFH3x9NrS71bNFM
-    short-id: e956f10dc81ca4e0
-  servername: no2.starmy.store
-  client-fingerprint: firefox
-- name: 🇳🇴 挪威 (Norway) 02
   server: 185.181.61.35
   port: 8443
   udp: true
@@ -108,8 +95,8 @@ proxies:
     short-id: 80658c8c412c90a1
   servername: no1.nfnpx.online
   client-fingerprint: chrome
-- name: 🇳🇴 挪威 (Norway) 03
-  server: leviko-no4383.shopingggg.ir
+- name: 🇳🇴 挪威 (Norway) 02
+  server: 91.217.206.61
   port: 443
   udp: true
   type: vless
@@ -121,8 +108,8 @@ proxies:
     short-id: e956f10dc81ca4e0
   servername: no2.starmy.store
   client-fingerprint: chrome
-- name: 🇳🇴 挪威 (Norway) 04
-  server: no2.starmy.store
+- name: 🇳🇴 挪威 (Norway) 03
+  server: leviko-no4383.shopingggg.ir
   port: 443
   udp: true
   type: vless
@@ -185,7 +172,6 @@ proxy-groups:
   - 🇳🇴 挪威 (Norway) 01
   - 🇳🇴 挪威 (Norway) 02
   - 🇳🇴 挪威 (Norway) 03
-  - 🇳🇴 挪威 (Norway) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -285,7 +271,6 @@ proxy-groups:
   - 🇳🇴 挪威 (Norway) 01
   - 🇳🇴 挪威 (Norway) 02
   - 🇳🇴 挪威 (Norway) 03
-  - 🇳🇴 挪威 (Norway) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -303,7 +288,6 @@ proxy-groups:
   - 🇳🇴 挪威 (Norway) 01
   - 🇳🇴 挪威 (Norway) 02
   - 🇳🇴 挪威 (Norway) 03
-  - 🇳🇴 挪威 (Norway) 04
 rule-providers:
   private:
     type: http

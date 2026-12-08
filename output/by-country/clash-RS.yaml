@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇸 塞尔维亚 (Serbia) 01
+  server: 150.40.126.39
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+  tls: true
+  servername: store-s73x.sagereef.org
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+- name: 🇷🇸 塞尔维亚 (Serbia) 02
   server: store-s73x.sagereef.org
   port: 443
   udp: true
@@ -144,6 +157,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇷🇸 塞尔维亚 (Serbia) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -241,6 +255,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇷🇸 塞尔维亚 (Serbia) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -256,6 +271,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇷🇸 塞尔维亚 (Serbia) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 02
 rule-providers:
   private:
     type: http

@@ -83,14 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇷 韩国 (South Korea) 01
-  server: 129.154.61.196
-  port: 800
-  udp: true
-  type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: 0
-  cipher: auto
-- name: 🇰🇷 韩国 (South Korea) 02
   server: 193.122.106.29
   port: 20000
   udp: true
@@ -100,19 +92,7 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: C0DD7bgChaltqnh/T2az6ijM
-- name: 🇰🇷 韩国 (South Korea) 03
-  server: 151.245.106.49
-  port: 2053
-  udp: true
-  type: vless
-  uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
-  tls: true
-  reality-opts:
-    public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
-    short-id: c78cf8492031bfb0
-  servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇰🇷 韩国 (South Korea) 04
+- name: 🇰🇷 韩国 (South Korea) 02
   server: 132.145.80.230
   port: 80
   udp: true
@@ -124,8 +104,8 @@ proxies:
   ws-opts:
     path: /cctv13.m3u8
     headers:
-      Host: kr02.a0a.xyz
-- name: 🇰🇷 韩国 (South Korea) 05
+      Host: none
+- name: 🇰🇷 韩国 (South Korea) 03
   server: 152.69.226.63
   port: 25555
   udp: true
@@ -134,22 +114,30 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: 🇰🇷 韩国 (South Korea) 06
-  server: cf.nyanya.moe
-  port: 443
+- name: 🇰🇷 韩国 (South Korea) 04
+  server: 151.245.106.49
+  port: 2053
   udp: true
   type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
   tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
+  reality-opts:
+    public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
+    short-id: c78cf8492031bfb0
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇰🇷 韩国 (South Korea) 05
+  server: 161.118.136.62
+  port: 23620
+  udp: true
+  type: vmess
+  uuid: 6843fee4-fb63-4e90-bda9-039e68aa0c43
+  alterId: 0
+  cipher: auto
   network: ws
   ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg5VVlJdBFICBxtdQwZbVkcDVwMSEgEWQVoQWRsPCQceCU4=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
-- name: 🇰🇷 韩国 (South Korea) 07
+    path: /
+- name: 🇰🇷 韩国 (South Korea) 06
   server: cf.877774.xyz
   port: 443
   udp: true
@@ -164,13 +152,28 @@ proxies:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg9XUVdcB10KBBtdQwZbVkcDVwMSEgEWQVoQWRsPCQsbD04=
     headers:
       Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 07
+  server: cf.nyanya.moe
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg5VVlJdBFICBxtdQwZbVkcDVwMSEgEWQVoQWRsPCQceCU4=
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
 - name: 🇰🇷 韩国 (South Korea) 08 ⚠TLS
   server: 152.70.237.123
   port: 2053
   udp: true
   type: hysteria2
   password: maintell
-  sni: 152.70.237.123
+  sni: bing.comsocks5%3a%2f%2f152.70.237.238%3a3128
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 09 ⚠TLS
   server: 132.226.226.189
@@ -178,17 +181,9 @@ proxies:
   udp: true
   type: hysteria2
   password: 1671a252e2a97dc2bda4e515475931da
-  sni: 'off'
+  sni: www.bing.com
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 10 ⚠TLS
-  server: 152.67.200.82
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: 'off'
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 11 ⚠TLS
   server: 152.69.231.175
   port: 50160
   udp: true
@@ -196,13 +191,21 @@ proxies:
   password: 1beb216e3f60aea9555dae60d219a5ca
   sni: 152.69.231.175
   skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 11 ⚠TLS
+  server: 152.67.200.82
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
+  sni: vk.com
+  skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 12 ⚠TLS
   server: 152-69-231-175.liao.kdns.fr
   port: 50160
   udp: true
   type: hysteria2
   password: 1beb216e3f60aea9555dae60d219a5ca
-  sni: 152-69-231-175.liao.kdns.fr
+  sni: 127.0.0.1
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
