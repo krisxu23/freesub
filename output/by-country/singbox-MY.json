@@ -205,8 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇧🇾 白俄罗斯 (Belarus) 01",
-        "🇧🇾 白俄罗斯 (Belarus) 02"
+        "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,8 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇧🇾 白俄罗斯 (Belarus) 01",
-        "🇧🇾 白俄罗斯 (Belarus) 02"
+        "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS"
       ]
     },
     {
@@ -279,8 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇧🇾 白俄罗斯 (Belarus) 01",
-        "🇧🇾 白俄罗斯 (Belarus) 02",
+        "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -288,52 +285,25 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇧🇾 白俄罗斯 (Belarus) 01",
-        "🇧🇾 白俄罗斯 (Belarus) 02"
+        "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vless",
-      "tag": "🇧🇾 白俄罗斯 (Belarus) 01",
-      "server": "144.31.131.15",
+      "type": "trojan",
+      "tag": "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS",
+      "server": "47.250.84.25",
       "server_port": 443,
-      "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
-      "flow": "xtls-rprx-vision",
+      "password": "5931134d1cde66bf83a54acdfebe7ab2",
       "tls": {
         "enabled": true,
-        "server_name": "by1.nfnpx.online",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8",
-          "short_id": "9169314a19131b2f"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇧🇾 白俄罗斯 (Belarus) 02",
-      "server": "by1.nfnpx.online",
-      "server_port": 443,
-      "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "by1.nfnpx.online",
+        "server_name": "47.250.84.25",
+        "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8",
-          "short_id": "9169314a19131b2f"
         }
       }
     }

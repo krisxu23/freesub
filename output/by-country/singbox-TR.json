@@ -210,7 +210,9 @@
         "🇹🇷 土耳其 (Turkey) 03",
         "🇹🇷 土耳其 (Turkey) 04",
         "🇹🇷 土耳其 (Turkey) 05",
-        "🇹🇷 土耳其 (Turkey) 06"
+        "🇹🇷 土耳其 (Turkey) 06",
+        "🇹🇷 土耳其 (Turkey) 07",
+        "🇹🇷 土耳其 (Turkey) 08"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -225,7 +227,9 @@
         "🇹🇷 土耳其 (Turkey) 03",
         "🇹🇷 土耳其 (Turkey) 04",
         "🇹🇷 土耳其 (Turkey) 05",
-        "🇹🇷 土耳其 (Turkey) 06"
+        "🇹🇷 土耳其 (Turkey) 06",
+        "🇹🇷 土耳其 (Turkey) 07",
+        "🇹🇷 土耳其 (Turkey) 08"
       ]
     },
     {
@@ -293,6 +297,8 @@
         "🇹🇷 土耳其 (Turkey) 04",
         "🇹🇷 土耳其 (Turkey) 05",
         "🇹🇷 土耳其 (Turkey) 06",
+        "🇹🇷 土耳其 (Turkey) 07",
+        "🇹🇷 土耳其 (Turkey) 08",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -305,7 +311,9 @@
         "🇹🇷 土耳其 (Turkey) 03",
         "🇹🇷 土耳其 (Turkey) 04",
         "🇹🇷 土耳其 (Turkey) 05",
-        "🇹🇷 土耳其 (Turkey) 06"
+        "🇹🇷 土耳其 (Turkey) 06",
+        "🇹🇷 土耳其 (Turkey) 07",
+        "🇹🇷 土耳其 (Turkey) 08"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -323,7 +331,7 @@
         "server_name": "tr1.nfnpx.online",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
@@ -340,8 +348,50 @@
       "uuid": "9cb270cb-c2c2-4a1b-bd89-6da68541f51f"
     },
     {
-      "type": "vless",
+      "type": "shadowsocks",
       "tag": "🇹🇷 土耳其 (Turkey) 03",
+      "server": "tr.subscriptionservice.ir",
+      "server_port": 2089,
+      "method": "chacha20-ietf-poly1305",
+      "password": "bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH"
+    },
+    {
+      "type": "vless",
+      "tag": "🇹🇷 土耳其 (Turkey) 04",
+      "server": "78.135.73.190",
+      "server_port": 443,
+      "uuid": "4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18",
+      "tls": {
+        "enabled": true,
+        "server_name": "direct-turkey.gamecenter-apple.info",
+        "insecure": false,
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/2PDrNF7CCXQrRUSXflJ1Mw3l",
+        "headers": {
+          "Host": "direct-turkey.gamecenter-apple.info"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇹🇷 土耳其 (Turkey) 05",
+      "server": "netherlandemg.zeromusix.top",
+      "server_port": 6464,
+      "method": "chacha20-ietf-poly1305",
+      "password": "I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM"
+    },
+    {
+      "type": "vless",
+      "tag": "🇹🇷 土耳其 (Turkey) 06",
       "server": "172.67.209.246",
       "server_port": 443,
       "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
@@ -364,26 +414,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇹🇷 土耳其 (Turkey) 04",
-      "server": "rezblheru5ds.8cznx9eeukls.workers.dev",
-      "server_port": 443,
-      "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
-      "tls": {
-        "enabled": true,
-        "server_name": "rezblheru5ds.8cznx9eeukls.workers.dev",
-        "insecure": false
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/stream/PANEL_ZEUS/3491f38fc8f6/loc-0fp=unsafe",
-        "headers": {
-          "Host": "rezblheru5ds.8cznx9eeukls.workers.dev"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇹🇷 土耳其 (Turkey) 05",
+      "tag": "🇹🇷 土耳其 (Turkey) 07",
       "server": "104.21.75.4",
       "server_port": 443,
       "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
@@ -406,27 +437,20 @@
     },
     {
       "type": "vless",
-      "tag": "🇹🇷 土耳其 (Turkey) 06",
-      "server": "78.135.73.190",
+      "tag": "🇹🇷 土耳其 (Turkey) 08",
+      "server": "rezblheru5ds.8cznx9eeukls.workers.dev",
       "server_port": 443,
-      "uuid": "4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18",
+      "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
       "tls": {
         "enabled": true,
-        "server_name": "direct-turkey.gamecenter-apple.info",
-        "insecure": false,
-        "alpn": [
-          "http/1.1"
-        ],
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
+        "server_name": "rezblheru5ds.8cznx9eeukls.workers.dev",
+        "insecure": false
       },
       "transport": {
         "type": "ws",
-        "path": "/2PDrNF7CCXQrRUSXflJ1Mw3l",
+        "path": "/stream/PANEL_ZEUS/3491f38fc8f6/loc-0fp=unsafe",
         "headers": {
-          "Host": "direct-turkey.gamecenter-apple.info"
+          "Host": "rezblheru5ds.8cznx9eeukls.workers.dev"
         }
       }
     }
