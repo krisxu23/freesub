@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇭 泰国 (Thailand) 01
-  server: 13.227.65.121
+  server: aisplay.ais.co.th
   port: 80
   udp: true
   type: vless
@@ -94,17 +94,6 @@ proxies:
     headers:
       Host: d18hybc8il36ui.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 02
-  server: 13.227.65.33
-  port: 80
-  udp: true
-  type: vless
-  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
-  network: ws
-  ws-opts:
-    path: /zaya
-    headers:
-      Host: d18hybc8il36ui.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 03
   server: aisplay.ais.co.th
   port: 80
   udp: true
@@ -115,29 +104,7 @@ proxies:
     path: /atm
     headers:
       Host: d3saayob5cvi7l.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 04
-  server: 13.227.65.57
-  port: 80
-  udp: true
-  type: vless
-  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
-  network: ws
-  ws-opts:
-    path: /zaya
-    headers:
-      Host: d18hybc8il36ui.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 05
-  server: 13.227.65.73
-  port: 80
-  udp: true
-  type: vless
-  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
-  network: ws
-  ws-opts:
-    path: /zaya
-    headers:
-      Host: d18hybc8il36ui.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 06
+- name: 🇹🇭 泰国 (Thailand) 03
   server: aisplay.ais.co.th
   port: 80
   udp: true
@@ -148,8 +115,19 @@ proxies:
     path: /pro
     headers:
       Host: d3ovxdam53bl8f.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 07
-  server: aisplay.ais.co.th
+- name: 🇹🇭 泰国 (Thailand) 04
+  server: 13.227.65.73
+  port: 80
+  udp: true
+  type: vless
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+- name: 🇹🇭 泰国 (Thailand) 05
+  server: 13.227.65.33
   port: 80
   udp: true
   type: vless
@@ -212,8 +190,6 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 03
   - 🇹🇭 泰国 (Thailand) 04
   - 🇹🇭 泰国 (Thailand) 05
-  - 🇹🇭 泰国 (Thailand) 06
-  - 🇹🇭 泰国 (Thailand) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -315,8 +291,6 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 03
   - 🇹🇭 泰国 (Thailand) 04
   - 🇹🇭 泰国 (Thailand) 05
-  - 🇹🇭 泰国 (Thailand) 06
-  - 🇹🇭 泰国 (Thailand) 07
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -336,8 +310,6 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 03
   - 🇹🇭 泰国 (Thailand) 04
   - 🇹🇭 泰国 (Thailand) 05
-  - 🇹🇭 泰国 (Thailand) 06
-  - 🇹🇭 泰国 (Thailand) 07
 rule-providers:
   private:
     type: http

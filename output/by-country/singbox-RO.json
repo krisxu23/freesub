@@ -206,9 +206,8 @@
       "tag": "♻️ 自动选择",
       "outbounds": [
         "🇷🇴 罗马尼亚 (Romania) 01",
-        "🇷🇴 罗马尼亚 (Romania) 02",
-        "🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS",
-        "🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS"
+        "🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS",
+        "🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -219,9 +218,8 @@
       "tag": "👆 手动选择",
       "outbounds": [
         "🇷🇴 罗马尼亚 (Romania) 01",
-        "🇷🇴 罗马尼亚 (Romania) 02",
-        "🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS",
-        "🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS"
+        "🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS",
+        "🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS"
       ]
     },
     {
@@ -284,9 +282,8 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇷🇴 罗马尼亚 (Romania) 01",
-        "🇷🇴 罗马尼亚 (Romania) 02",
+        "🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS",
         "🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS",
-        "🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -295,9 +292,8 @@
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
         "🇷🇴 罗马尼亚 (Romania) 01",
-        "🇷🇴 罗马尼亚 (Romania) 02",
-        "🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS",
-        "🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS"
+        "🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS",
+        "🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -325,12 +321,16 @@
       }
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇷🇴 罗马尼亚 (Romania) 02",
-      "server": "82.152.132.211",
-      "server_port": 8044,
-      "method": "chacha20-ietf-poly1305",
-      "password": "iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f"
+      "type": "hysteria2",
+      "tag": "🇷🇴 罗马尼亚 (Romania) 02 ⚠TLS",
+      "server": "185.156.44.99",
+      "server_port": 443,
+      "password": "gf1:gfhysteria2024",
+      "tls": {
+        "enabled": true,
+        "server_name": "google.com",
+        "insecure": true
+      }
     },
     {
       "type": "hysteria2",
@@ -340,19 +340,7 @@
       "password": "gf1:gfhysteria2024",
       "tls": {
         "enabled": true,
-        "server_name": "speedtest.tinkoff.ru",
-        "insecure": true
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS",
-      "server": "185.156.44.99",
-      "server_port": 443,
-      "password": "gf1:gfhysteria2024",
-      "tls": {
-        "enabled": true,
-        "server_name": "whatsapp.com",
+        "server_name": "www.amazon.com",
         "insecure": true
       }
     }

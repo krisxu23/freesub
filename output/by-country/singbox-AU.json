@@ -208,7 +208,8 @@
         "🇦🇺 澳大利亚 (Australia) 01",
         "🇦🇺 澳大利亚 (Australia) 02 ⚠TLS",
         "🇦🇺 澳大利亚 (Australia) 03 ⚠TLS",
-        "🇦🇺 澳大利亚 (Australia) 04 ⚠TLS"
+        "🇦🇺 澳大利亚 (Australia) 04 ⚠TLS",
+        "🇦🇺 澳大利亚 (Australia) 05 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -221,7 +222,8 @@
         "🇦🇺 澳大利亚 (Australia) 01",
         "🇦🇺 澳大利亚 (Australia) 02 ⚠TLS",
         "🇦🇺 澳大利亚 (Australia) 03 ⚠TLS",
-        "🇦🇺 澳大利亚 (Australia) 04 ⚠TLS"
+        "🇦🇺 澳大利亚 (Australia) 04 ⚠TLS",
+        "🇦🇺 澳大利亚 (Australia) 05 ⚠TLS"
       ]
     },
     {
@@ -287,6 +289,7 @@
         "🇦🇺 澳大利亚 (Australia) 02 ⚠TLS",
         "🇦🇺 澳大利亚 (Australia) 03 ⚠TLS",
         "🇦🇺 澳大利亚 (Australia) 04 ⚠TLS",
+        "🇦🇺 澳大利亚 (Australia) 05 ⚠TLS",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -297,7 +300,8 @@
         "🇦🇺 澳大利亚 (Australia) 01",
         "🇦🇺 澳大利亚 (Australia) 02 ⚠TLS",
         "🇦🇺 澳大利亚 (Australia) 03 ⚠TLS",
-        "🇦🇺 澳大利亚 (Australia) 04 ⚠TLS"
+        "🇦🇺 澳大利亚 (Australia) 04 ⚠TLS",
+        "🇦🇺 澳大利亚 (Australia) 05 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -307,7 +311,6 @@
       "type": "hysteria2",
       "tag": "🇦🇺 澳大利亚 (Australia) 01",
       "server": "159.13.55.48",
-      "server_port": 20000,
       "password": "b42d90fa667942aebc734d60",
       "tls": {
         "enabled": true,
@@ -317,7 +320,10 @@
       "obfs": {
         "type": "salamander",
         "password": "b42d90fa667942aebc734d60"
-      }
+      },
+      "server_ports": [
+        "20000:30000"
+      ]
     },
     {
       "type": "vless",
@@ -334,14 +340,21 @@
     {
       "type": "hysteria2",
       "tag": "🇦🇺 澳大利亚 (Australia) 03 ⚠TLS",
-      "server": "140.238.201.8",
-      "server_port": 51000,
-      "password": "89a3f2e7-5746-437f-8bb7-0739928a4c05",
+      "server": "159.13.55.48",
+      "password": "b42d90fa667942aebc734d60",
       "tls": {
         "enabled": true,
-        "server_name": "cn.cremedelamer.com",
+        "server_name": "hy2-au2.whuiy.xyz",
         "insecure": true
-      }
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "b42d90fa667942aebc734d60"
+      },
+      "server_ports": [
+        "20000:30000",
+        "20000:20000"
+      ]
     },
     {
       "type": "hysteria2",
@@ -357,6 +370,18 @@
       "obfs": {
         "type": "salamander",
         "password": "850a3fb1cd33a28f12d837578ae1a2e7"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇦🇺 澳大利亚 (Australia) 05 ⚠TLS",
+      "server": "140.238.201.8",
+      "server_port": 51000,
+      "password": "89a3f2e7-5746-437f-8bb7-0739928a4c05",
+      "tls": {
+        "enabled": true,
+        "server_name": "cn.cremedelamer.com",
+        "insecure": true
       }
     }
   ],
