@@ -83,16 +83,20 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 196.198.111.197
-  port: 8443
+  server: 2.27.243.120
+  port: 443
   udp: true
   type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
+  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
   tls: true
-  servername: 6b128932-v4.cervantes.org.uk
+  servername: germanyhetz.onlineblog.ir
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: firefox
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
+    headers:
+      Host: ''
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
   server: 196.198.111.198
   port: 8443
@@ -104,21 +108,39 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
 - name: 🇪🇪 爱沙尼亚 (Estonia) 03
-  server: 2.27.243.120
-  port: 443
+  server: 196.198.111.197
+  port: 8443
   udp: true
   type: vless
-  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
   tls: true
-  servername: germanyhetz.onlineblog.ir
+  servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
   client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 04
+  server: 196.198.111.205
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 05
+  server: render.com
+  port: 2095
+  udp: true
+  type: vless
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
   network: httpupgrade
   httpupgrade-opts:
     path: /
     headers:
-      Host: ''
-- name: 🇪🇪 爱沙尼亚 (Estonia) 04 ⚠TLS
+      Host: xn--alspeedtest.net.onlinewebsite24.ir
+- name: 🇪🇪 爱沙尼亚 (Estonia) 06 ⚠TLS
   server: 196.198.111.206
   port: 8443
   udp: true
@@ -129,7 +151,7 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: true
   client-fingerprint: edge
-- name: 🇪🇪 爱沙尼亚 (Estonia) 05 ⚠TLS
+- name: 🇪🇪 爱沙尼亚 (Estonia) 07 ⚠TLS
   server: germanyhetz.onlineblog.ir
   port: 443
   udp: true
@@ -195,8 +217,10 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 01
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
-  - 🇪🇪 爱沙尼亚 (Estonia) 04 ⚠TLS
-  - 🇪🇪 爱沙尼亚 (Estonia) 05 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -296,8 +320,10 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 01
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
-  - 🇪🇪 爱沙尼亚 (Estonia) 04 ⚠TLS
-  - 🇪🇪 爱沙尼亚 (Estonia) 05 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 07 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -315,8 +341,10 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 01
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
-  - 🇪🇪 爱沙尼亚 (Estonia) 04 ⚠TLS
-  - 🇪🇪 爱沙尼亚 (Estonia) 05 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 07 ⚠TLS
 rule-providers:
   private:
     type: http
