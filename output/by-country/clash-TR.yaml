@@ -84,7 +84,7 @@ hosts:
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
   server: 188.132.174.237
-  port: 44309
+  port: 55164
   udp: true
   type: vless
   uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
@@ -100,8 +100,27 @@ proxies:
     public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
-  client-fingerprint: chrome
+  client-fingerprint: random
 - name: 🇹🇷 土耳其 (Turkey) 03
+  server: 188.132.174.237
+  port: 44309
+  udp: true
+  type: vless
+  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  server: 188.132.174.106
+  port: 443
+  udp: true
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 05
   server: 78.135.73.190
   port: 443
   udp: true
@@ -111,6 +130,28 @@ proxies:
   servername: direct-turkey.gamecenter-apple.info
   skip-cert-verify: false
   client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /2PDrNF7CCXQrRUSXflJ1Mw3l
+    headers:
+      Host: direct-turkey.gamecenter-apple.info
+- name: 🇹🇷 土耳其 (Turkey) 06
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+- name: 🇹🇷 土耳其 (Turkey) 07
+  server: direct-turkey.gamecenter-apple.info
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18
+  tls: true
+  servername: direct-turkey.gamecenter-apple.info
+  skip-cert-verify: false
+  client-fingerprint: ios
   network: ws
   ws-opts:
     path: /2PDrNF7CCXQrRUSXflJ1Mw3l
@@ -143,6 +184,8 @@ proxy-groups:
   - AdBlock
   - 漏网之鱼
   - 直连
+  - 家宽节点
+  - 家宽节点-自动选择
   - 其他节点
   - 其他节点-自动选择
 - timeout: 5000
@@ -153,6 +196,7 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
+  - 家宽节点
   - 其他节点
   - 手动选择
   - 自动选择
@@ -167,6 +211,10 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
   - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -191,6 +239,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
+  - 家宽节点
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -220,6 +269,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
+  - 家宽节点
   - 其他节点
   - 直连
 - timeout: 5000
@@ -243,6 +293,7 @@ proxy-groups:
   proxies:
   - 默认代理
   - 直连
+  - 家宽节点
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -260,12 +311,40 @@ proxy-groups:
   max-failed-times: 3
   empty-fallback: REJECT
   type: select
+  name: 家宽节点
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
+  proxies:
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 家宽节点-自动选择
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: url-test
+  interval: 600
+  lazy: true
+  tolerance: 50
+  exclude-type: DIRECT
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
+  hidden: true
+  name: 家宽节点-自动选择
+  proxies:
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: select
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
   - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -283,6 +362,10 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
   - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 rule-providers:
   private:
     type: http
