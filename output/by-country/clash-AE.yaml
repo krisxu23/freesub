@@ -90,6 +90,39 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇪 阿联酋 (UAE) 02
+  server: 151.241.19.36
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇦🇪 阿联酋 (UAE) 03
+  server: 212.192.3.237
+  port: 9543
+  udp: true
+  type: vless
+  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
+    short-id: 123abcdf
+  servername: storage.yandexcloud.net
+  client-fingerprint: chrome
+- name: 🇦🇪 阿联酋 (UAE) 04
+  server: 212.192.3.113
+  port: 9543
+  udp: true
+  type: vless
+  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
+    short-id: 123abcdf
+  servername: storage.yandexcloud.net
+  client-fingerprint: chrome
+- name: 🇦🇪 阿联酋 (UAE) 05
   server: 31.59.169.173
   port: 443
   udp: true
@@ -104,57 +137,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: 🇦🇪 阿联酋 (UAE) 03
-  server: 144.31.130.140
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: nvdzu8ldQpQG4mvSQO9qOaePyHmaezdqB7VI80y4sFo
-    short-id: eda3fdbedf69a6a3
-  servername: ae1.nfnpx.online
-  client-fingerprint: random
-- name: 🇦🇪 阿联酋 (UAE) 04
-  server: 212.192.3.63
-  port: 9543
-  udp: true
-  type: vless
-  uuid: ff893538-4260-4236-8a20-055e9d45c0ce
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: chrome
-- name: 🇦🇪 阿联酋 (UAE) 05
-  server: 212.192.3.113
-  port: 9543
-  udp: true
-  type: vless
-  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: chrome
 - name: 🇦🇪 阿联酋 (UAE) 06
-  server: 95.174.68.188
-  port: 14430
-  udp: true
-  type: vless
-  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 95.174.68.188
-- name: 🇦🇪 阿联酋 (UAE) 07
   server: 84.235.244.108
   port: 22573
   udp: true
@@ -165,7 +148,7 @@ proxies:
     path: /
     headers:
       Host: uae.unixzone.us
-- name: 🇦🇪 阿联酋 (UAE) 08
+- name: 🇦🇪 阿联酋 (UAE) 07
   server: uae.unixzone.us
   port: 22573
   udp: true
@@ -174,9 +157,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: uae.unixzone.us
-- name: 🇦🇪 阿联酋 (UAE) 09
+- name: 🇦🇪 阿联酋 (UAE) 08
   server: 138.124.121.153
   port: 443
   udp: true
@@ -187,6 +168,15 @@ proxies:
   servername: img.photostockhub.online
   skip-cert-verify: false
   client-fingerprint: firefox
+- name: 🇦🇪 阿联酋 (UAE) 09
+  server: 95.174.68.188
+  port: 14430
+  udp: true
+  type: vless
+  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+  network: ws
+  ws-opts:
+    path: /vless
 - name: 🇦🇪 阿联酋 (UAE) 10
   server: 89.125.151.127
   port: 443
@@ -194,24 +184,6 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: 2RXtncRmxOCPnNJvr9E2Ko
-- name: 🇦🇪 阿联酋 (UAE) 11
-  server: 151.241.19.36
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇦🇪 阿联酋 (UAE) 12
-  server: 151.241.19.41
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -270,8 +242,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
   - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
-  - 🇦🇪 阿联酋 (UAE) 12
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -378,8 +348,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
   - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
-  - 🇦🇪 阿联酋 (UAE) 12
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -404,8 +372,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
   - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
-  - 🇦🇪 阿联酋 (UAE) 12
 rule-providers:
   private:
     type: http

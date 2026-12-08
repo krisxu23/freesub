@@ -328,12 +328,30 @@
       }
     },
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "🇹🇷 土耳其 (Turkey) 03",
-      "server": "tr.subscriptionservice.ir",
-      "server_port": 2089,
-      "method": "chacha20-ietf-poly1305",
-      "password": "bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH"
+      "server": "78.135.73.190",
+      "server_port": 443,
+      "uuid": "4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18",
+      "tls": {
+        "enabled": true,
+        "server_name": "direct-turkey.gamecenter-apple.info",
+        "insecure": false,
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/2PDrNF7CCXQrRUSXflJ1Mw3l",
+        "headers": {
+          "Host": "direct-turkey.gamecenter-apple.info"
+        }
+      }
     }
   ],
   "route": {
