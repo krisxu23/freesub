@@ -210,11 +210,13 @@
         "🇰🇷 韩国 (South Korea) 03",
         "🇰🇷 韩国 (South Korea) 04",
         "🇰🇷 韩国 (South Korea) 05",
-        "🇰🇷 韩国 (South Korea) 06 ⚠TLS",
-        "🇰🇷 韩国 (South Korea) 07 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 06",
+        "🇰🇷 韩国 (South Korea) 07",
         "🇰🇷 韩国 (South Korea) 08 ⚠TLS",
         "🇰🇷 韩国 (South Korea) 09 ⚠TLS",
-        "🇰🇷 韩国 (South Korea) 10 ⚠TLS"
+        "🇰🇷 韩国 (South Korea) 10 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 11 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 12 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -229,11 +231,13 @@
         "🇰🇷 韩国 (South Korea) 03",
         "🇰🇷 韩国 (South Korea) 04",
         "🇰🇷 韩国 (South Korea) 05",
-        "🇰🇷 韩国 (South Korea) 06 ⚠TLS",
-        "🇰🇷 韩国 (South Korea) 07 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 06",
+        "🇰🇷 韩国 (South Korea) 07",
         "🇰🇷 韩国 (South Korea) 08 ⚠TLS",
         "🇰🇷 韩国 (South Korea) 09 ⚠TLS",
-        "🇰🇷 韩国 (South Korea) 10 ⚠TLS"
+        "🇰🇷 韩国 (South Korea) 10 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 11 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 12 ⚠TLS"
       ]
     },
     {
@@ -300,11 +304,13 @@
         "🇰🇷 韩国 (South Korea) 03",
         "🇰🇷 韩国 (South Korea) 04",
         "🇰🇷 韩国 (South Korea) 05",
-        "🇰🇷 韩国 (South Korea) 06 ⚠TLS",
-        "🇰🇷 韩国 (South Korea) 07 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 06",
+        "🇰🇷 韩国 (South Korea) 07",
         "🇰🇷 韩国 (South Korea) 08 ⚠TLS",
         "🇰🇷 韩国 (South Korea) 09 ⚠TLS",
         "🇰🇷 韩国 (South Korea) 10 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 11 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 12 ⚠TLS",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -317,11 +323,13 @@
         "🇰🇷 韩国 (South Korea) 03",
         "🇰🇷 韩国 (South Korea) 04",
         "🇰🇷 韩国 (South Korea) 05",
-        "🇰🇷 韩国 (South Korea) 06 ⚠TLS",
-        "🇰🇷 韩国 (South Korea) 07 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 06",
+        "🇰🇷 韩国 (South Korea) 07",
         "🇰🇷 韩国 (South Korea) 08 ⚠TLS",
         "🇰🇷 韩国 (South Korea) 09 ⚠TLS",
-        "🇰🇷 韩国 (South Korea) 10 ⚠TLS"
+        "🇰🇷 韩国 (South Korea) 10 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 11 ⚠TLS",
+        "🇰🇷 韩国 (South Korea) 12 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -359,6 +367,7 @@
       "uuid": "27c5483f-17f4-48ae-9a04-def53d88440d",
       "transport": {
         "type": "ws",
+        "path": "/",
         "headers": {
           "Host": "152.69.226.63"
         }
@@ -400,20 +409,39 @@
       }
     },
     {
-      "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 06 ⚠TLS",
-      "server": "132.226.226.189",
-      "server_port": 50160,
-      "password": "1671a252e2a97dc2bda4e515475931da",
+      "type": "shadowsocks",
+      "tag": "🇰🇷 韩国 (South Korea) 06",
+      "server": "203.236.144.48",
+      "server_port": 8388,
+      "method": "aes-256-gcm",
+      "password": "NekoClaudeKorean2026!"
+    },
+    {
+      "type": "vless",
+      "tag": "🇰🇷 韩国 (South Korea) 07",
+      "server": "cf.877774.xyz",
+      "server_port": 443,
+      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
       "tls": {
         "enabled": true,
-        "server_name": "www.bing.com",
-        "insecure": true
+        "server_name": "edgetunnel.bursaonline.eu.org",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgFSV1lRBlUECxtdQwZbVkcDVwMSEgEWQVoQWRsPCQQfDk4=",
+        "headers": {
+          "Host": "edgetunnel.bursaonline.eu.org"
+        }
       }
     },
     {
       "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 07 ⚠TLS",
+      "tag": "🇰🇷 韩国 (South Korea) 08 ⚠TLS",
       "server": "152.70.237.123",
       "server_port": 2053,
       "password": "maintell",
@@ -425,19 +453,31 @@
     },
     {
       "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 08 ⚠TLS",
-      "server": "152.67.200.82",
+      "tag": "🇰🇷 韩国 (South Korea) 09 ⚠TLS",
+      "server": "132.226.226.189",
       "server_port": 50160,
-      "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
+      "password": "1671a252e2a97dc2bda4e515475931da",
       "tls": {
         "enabled": true,
-        "server_name": "152-67-200-82.liao.kdns.fr",
+        "server_name": "off",
         "insecure": true
       }
     },
     {
       "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 09 ⚠TLS",
+      "tag": "🇰🇷 韩国 (South Korea) 10 ⚠TLS",
+      "server": "152.67.200.82",
+      "server_port": 50160,
+      "password": "3d7634af8cb2c6cb4bac1c0efad8b43d",
+      "tls": {
+        "enabled": true,
+        "server_name": "vk.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇰🇷 韩国 (South Korea) 11 ⚠TLS",
       "server": "152.69.231.175",
       "server_port": 50160,
       "password": "1beb216e3f60aea9555dae60d219a5ca",
@@ -449,7 +489,7 @@
     },
     {
       "type": "hysteria2",
-      "tag": "🇰🇷 韩国 (South Korea) 10 ⚠TLS",
+      "tag": "🇰🇷 韩国 (South Korea) 12 ⚠TLS",
       "server": "152-69-231-175.liao.kdns.fr",
       "server_port": 50160,
       "password": "1beb216e3f60aea9555dae60d219a5ca",
