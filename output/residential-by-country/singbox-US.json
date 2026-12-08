@@ -206,7 +206,8 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡5.1M"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡2.8M",
+        "🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.9M"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,7 +217,8 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡5.1M"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡2.8M",
+        "🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.9M"
       ]
     },
     {
@@ -283,7 +285,8 @@
       "type": "selector",
       "tag": "🇺🇸 美国",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡5.1M",
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡2.8M",
+        "🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.9M",
         "🇺🇸 美国-自动选择"
       ]
     },
@@ -291,7 +294,8 @@
       "type": "urltest",
       "tag": "🇺🇸 美国-自动选择",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡5.1M"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡2.8M",
+        "🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.9M"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -301,7 +305,8 @@
       "type": "selector",
       "tag": "🏠 家宽节点",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡5.1M",
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡2.8M",
+        "🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.9M",
         "🏠 家宽节点-自动选择"
       ]
     },
@@ -309,7 +314,8 @@
       "type": "urltest",
       "tag": "🏠 家宽节点-自动选择",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡5.1M"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡2.8M",
+        "🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.9M"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -317,8 +323,29 @@
     },
     {
       "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡5.1M",
-      "server": "www.asda.com",
+      "tag": "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡2.8M",
+      "server": "186.244.245.117",
+      "server_port": 443,
+      "uuid": "996e64f3-33f4-4cf1-8c0b-34221c2660a2",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "gateway.icloud.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "MTckR4GDlgw8BzqJQh5l5f9N_kUyc1RdkY4otPcmEV0",
+          "short_id": "c5265be9bcd5c30c"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡5.9M",
+      "server": "mail.notion.com",
       "server_port": 443,
       "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
       "tls": {

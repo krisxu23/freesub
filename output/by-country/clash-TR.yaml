@@ -101,14 +101,8 @@ proxies:
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
   client-fingerprint: random
-- name: 🇹🇷 土耳其 (Turkey) 03
-  server: 188.132.174.237
-  port: 44309
-  udp: true
-  type: vless
-  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
-- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  server: 188.132.174.106
+- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
   type: vless
@@ -120,7 +114,7 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 05
+- name: 🇹🇷 土耳其 (Turkey) 04
   server: 78.135.73.190
   port: 443
   udp: true
@@ -135,14 +129,7 @@ proxies:
     path: /2PDrNF7CCXQrRUSXflJ1Mw3l
     headers:
       Host: direct-turkey.gamecenter-apple.info
-- name: 🇹🇷 土耳其 (Turkey) 06
-  server: tr.subscriptionservice.ir
-  port: 2089
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-- name: 🇹🇷 土耳其 (Turkey) 07
+- name: 🇹🇷 土耳其 (Turkey) 05
   server: direct-turkey.gamecenter-apple.info
   port: 443
   udp: true
@@ -157,6 +144,13 @@ proxies:
     path: /2PDrNF7CCXQrRUSXflJ1Mw3l
     headers:
       Host: direct-turkey.gamecenter-apple.info
+- name: 🇹🇷 土耳其 (Turkey) 06
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -210,11 +204,10 @@ proxy-groups:
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
-  - 🇹🇷 土耳其 (Turkey) 03
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -314,7 +307,7 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -329,7 +322,7 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -340,11 +333,10 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
-  - 🇹🇷 土耳其 (Turkey) 03
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -361,11 +353,10 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
-  - 🇹🇷 土耳其 (Turkey) 03
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
 rule-providers:
   private:
     type: http
