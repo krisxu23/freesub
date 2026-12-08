@@ -83,20 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇸 西班牙 (Spain) 01
-  server: 108.181.121.170
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: qItG8SueYQcP
-- name: 🇪🇸 西班牙 (Spain) 02
   server: 108.181.121.178
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: WSyL4XTwNsdv
-- name: 🇪🇸 西班牙 (Spain) 03
+- name: 🇪🇸 西班牙 (Spain) 02
   server: 212.227.235.66
   port: 2053
   udp: true
@@ -107,7 +100,14 @@ proxies:
     public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
     short-id: 385366c80310403d
   servername: www.apple.com
-  client-fingerprint: ios
+  client-fingerprint: firefox
+- name: 🇪🇸 西班牙 (Spain) 03
+  server: 108.181.121.170
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: qItG8SueYQcP
 - name: 🇪🇸 西班牙 (Spain) 04
   server: 94.183.234.245
   port: 443
@@ -121,44 +121,6 @@ proxies:
     short-id: 7f1e29593aa94ad1
   servername: www.bing.com
   client-fingerprint: firefox
-- name: 🇪🇸 西班牙 (Spain) 05
-  server: 83.147.18.3
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9f61cdf4-810d-4052-bbc7-2da0c8e20104
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 3iVJAIGPx6JMlhlRmfpGrHkSmLpHJ4CPvBBH7KsFrFA
-    short-id: fd8cf7e1173f0edb
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇪🇸 西班牙 (Spain) 06
-  server: 46.28.71.247
-  port: 443
-  udp: true
-  type: vless
-  uuid: 12c53e32-e589-47d6-b857-e4132294f767
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
-    short-id: 0dfc23fe80778c00
-  servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇪🇸 西班牙 (Spain) 07
-  server: 206.1.101.221
-  port: 443
-  udp: true
-  type: vless
-  uuid: 618f55cd-951d-411e-aa0f-ef8adc64930b
-  tls: true
-  reality-opts:
-    public-key: zj0D-D5ss1L0lNjmLWOKzP2VKYtTQsgv9O66MS6njjs
-    short-id: a62377ef6d7fb210
-  servername: 9b6f0dt.es17.hopnode.icu
-  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -211,9 +173,6 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 02
   - 🇪🇸 西班牙 (Spain) 03
   - 🇪🇸 西班牙 (Spain) 04
-  - 🇪🇸 西班牙 (Spain) 05
-  - 🇪🇸 西班牙 (Spain) 06
-  - 🇪🇸 西班牙 (Spain) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -314,9 +273,6 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 02
   - 🇪🇸 西班牙 (Spain) 03
   - 🇪🇸 西班牙 (Spain) 04
-  - 🇪🇸 西班牙 (Spain) 05
-  - 🇪🇸 西班牙 (Spain) 06
-  - 🇪🇸 西班牙 (Spain) 07
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -335,9 +291,6 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 02
   - 🇪🇸 西班牙 (Spain) 03
   - 🇪🇸 西班牙 (Spain) 04
-  - 🇪🇸 西班牙 (Spain) 05
-  - 🇪🇸 西班牙 (Spain) 06
-  - 🇪🇸 西班牙 (Spain) 07
 rule-providers:
   private:
     type: http

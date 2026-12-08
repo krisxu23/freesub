@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01
+  server: 201.4.100.9
+  port: 443
+  udp: true
+  type: vless
+  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: D2vgGR7KojsxONEWfX5P-zLnM_wNuYx0eeI5s3wjcHA
+    short-id: 29ec2393169cc890
+  servername: betmenvpn.store
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 02
   server: 45.145.56.45
   port: 443
   udp: true
@@ -95,28 +108,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: ''
-- name: 🇸🇨 塞舌尔 (Seychelles) 02
-  server: 201.4.100.9
-  port: 443
-  udp: true
-  type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: D2vgGR7KojsxONEWfX5P-zLnM_wNuYx0eeI5s3wjcHA
-    short-id: 29ec2393169cc890
-  servername: betmenvpn.store
-  client-fingerprint: random
 - name: 🇸🇨 塞舌尔 (Seychelles) 03
-  server: t29.emnode.top
-  port: 3232
-  udp: true
-  type: trojan
-  password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t29.emnode.top
-  skip-cert-verify: false
-- name: 🇸🇨 塞舌尔 (Seychelles) 04
   server: 199.19.77.70
   port: 443
   udp: true
@@ -131,14 +123,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: fbff9296e4c2
-- name: 🇸🇨 塞舌尔 (Seychelles) 05 ⚠TLS
-  server: t21.emnode.top
-  port: 8773
-  udp: true
-  type: trojan
-  password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t21.emnode.top
-  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -190,8 +174,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 01
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
-  - 🇸🇨 塞舌尔 (Seychelles) 04
-  - 🇸🇨 塞舌尔 (Seychelles) 05 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,8 +273,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 01
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
-  - 🇸🇨 塞舌尔 (Seychelles) 04
-  - 🇸🇨 塞舌尔 (Seychelles) 05 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -310,8 +290,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 01
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
-  - 🇸🇨 塞舌尔 (Seychelles) 04
-  - 🇸🇨 塞舌尔 (Seychelles) 05 ⚠TLS
 rule-providers:
   private:
     type: http

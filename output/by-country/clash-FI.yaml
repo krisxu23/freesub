@@ -96,6 +96,19 @@ proxies:
   servername: fin1.nfnpx.online
   client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 02
+  server: 45.14.201.96
+  port: 443
+  udp: true
+  type: vless
+  uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: mn-bcb_mvTwVbf7snPclXh89wue3YqXu0aqmSs1yjRE
+    short-id: 470f6bb244a06faa
+  servername: c3b9d8t.fi7.nodegate.club
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 03
   server: fin1.nfnpx.online
   port: 443
   udp: true
@@ -108,7 +121,7 @@ proxies:
     short-id: c47eebaddf019503
   servername: fin1.nfnpx.online
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 03
+- name: 🇫🇮 芬兰 (Finland) 04
   server: 95.216.27.15
   port: 2054
   udp: true
@@ -120,7 +133,18 @@ proxies:
     short-id: abc0f18b2c98bc7e
   servername: www.google.com
   client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 04
+- name: 🇫🇮 芬兰 (Finland) 05
+  server: 45.144.234.157
+  port: 14430
+  udp: true
+  type: vless
+  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: 45.144.234.157
+- name: 🇫🇮 芬兰 (Finland) 06
   server: 201.24.125.191
   port: 25570
   udp: true
@@ -133,22 +157,7 @@ proxies:
     short-id: 43dcff53849b81e6
   servername: kookas.fi
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 05
-  server: fi-hel-1.opentun.net
-  port: 8443
-  udp: true
-  type: vless
-  uuid: faf1e445-794c-4c2d-8838-ccd886c99e8b
-  tls: true
-  reality-opts:
-    public-key: 6B80eGvZTu3nok29MYn4INX5PGYYreEMi_Y6uuxVaBA
-    short-id: be7988e8
-  servername: www.bing.com
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: opentun-grpc
-- name: 🇫🇮 芬兰 (Finland) 06
+- name: 🇫🇮 芬兰 (Finland) 07
   server: 77.83.247.149
   port: 443
   udp: true
@@ -160,20 +169,7 @@ proxies:
     public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
     short-id: 1b430b2d
   servername: www.cloudflare.com
-  client-fingerprint: ''
-- name: 🇫🇮 芬兰 (Finland) 07
-  server: 87.232.123.63
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1b62ebfb-0329-42c5-b26c-358c9efa8a14
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 6B80eGvZTu3nok29MYn4INX5PGYYreEMi_Y6uuxVaBA
-    short-id: be7988e8
-  servername: www.bing.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 08
   server: 144.31.119.115
   port: 4443
@@ -186,16 +182,7 @@ proxies:
     public-key: s4PV1QA4WKqHma7AKJDTzzv5fJLg3b2BtmPVdk_0Qyg
     short-id: b6e0c5d0f2d5f45d
   servername: bobaibiba.site
-  client-fingerprint: edge
-- name: 🇫🇮 芬兰 (Finland) 09
-  server: 45.144.234.157
-  port: 14430
-  udp: true
-  type: vless
-  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
-  network: ws
-  ws-opts:
-    path: /vless
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -252,7 +239,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
   - 🇫🇮 芬兰 (Finland) 08
-  - 🇫🇮 芬兰 (Finland) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -357,7 +343,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
   - 🇫🇮 芬兰 (Finland) 08
-  - 🇫🇮 芬兰 (Finland) 09
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -380,7 +365,6 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
   - 🇫🇮 芬兰 (Finland) 08
-  - 🇫🇮 芬兰 (Finland) 09
 rule-providers:
   private:
     type: http

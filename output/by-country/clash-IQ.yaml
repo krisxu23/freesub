@@ -83,19 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇶 IQ 01
-  server: 81.90.25.216
-  port: 443
-  udp: true
-  type: vless
-  uuid: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: Zt0h6JXTBSsDwgl1duhGNc3q6tpE1IVYbJcThjTN9gY
-    short-id: 072e288e84e5dd58
-  servername: gm2.cdnbeelinebp.space
-  client-fingerprint: firefox
-- name: 🇮🇶 IQ 02
   server: gm2.cdnbeelinebp.space
   port: 443
   udp: true
@@ -108,6 +95,19 @@ proxies:
     short-id: 072e288e84e5dd58
   servername: gm2.cdnbeelinebp.space
   client-fingerprint: chrome
+- name: 🇮🇶 IQ 02
+  server: 81.90.25.216
+  port: 443
+  udp: true
+  type: vless
+  uuid: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: Zt0h6JXTBSsDwgl1duhGNc3q6tpE1IVYbJcThjTN9gY
+    short-id: 072e288e84e5dd58
+  servername: gm2.cdnbeelinebp.space
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先

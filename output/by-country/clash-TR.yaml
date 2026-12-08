@@ -83,18 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
-  server: 188.132.174.237
-  port: 44309
-  udp: true
-  type: vless
-  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
-- name: 🇹🇷 土耳其 (Turkey) 02
-  server: 188.132.174.237
-  port: 55164
-  udp: true
-  type: vless
-  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
-- name: 🇹🇷 土耳其 (Turkey) 03
   server: 144.31.130.96
   port: 443
   udp: true
@@ -106,15 +94,14 @@ proxies:
     public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04
-  server: tr.subscriptionservice.ir
-  port: 2089
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 02
+  server: 188.132.174.237
+  port: 44309
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-- name: 🇹🇷 土耳其 (Turkey) 05
+  type: vless
+  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+- name: 🇹🇷 土耳其 (Turkey) 03
   server: 172.67.209.246
   port: 443
   udp: true
@@ -129,7 +116,7 @@ proxies:
     path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
     headers:
       Host: rezblheru5ds.8cznx9eeukls.workers.dev
-- name: 🇹🇷 土耳其 (Turkey) 06
+- name: 🇹🇷 土耳其 (Turkey) 04
   server: rezblheru5ds.8cznx9eeukls.workers.dev
   port: 443
   udp: true
@@ -143,7 +130,7 @@ proxies:
     path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0fp=unsafe
     headers:
       Host: rezblheru5ds.8cznx9eeukls.workers.dev
-- name: 🇹🇷 土耳其 (Turkey) 07
+- name: 🇹🇷 土耳其 (Turkey) 05
   server: 104.21.75.4
   port: 443
   udp: true
@@ -158,7 +145,7 @@ proxies:
     path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
     headers:
       Host: rezblheru5ds.8cznx9eeukls.workers.dev
-- name: 🇹🇷 土耳其 (Turkey) 08
+- name: 🇹🇷 土耳其 (Turkey) 06
   server: 78.135.73.190
   port: 443
   udp: true
@@ -227,8 +214,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
-  - 🇹🇷 土耳其 (Turkey) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -331,8 +316,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
-  - 🇹🇷 土耳其 (Turkey) 08
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -353,8 +336,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
-  - 🇹🇷 土耳其 (Turkey) 08
 rule-providers:
   private:
     type: http
