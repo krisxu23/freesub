@@ -102,6 +102,22 @@ proxies:
   servername: kuruish.org
   skip-cert-verify: true
 - name: 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
+  server: 140.238.201.8
+  port: 51000
+  udp: true
+  type: hysteria2
+  password: 89a3f2e7-5746-437f-8bb7-0739928a4c05
+  sni: cn.cremedelamer.com
+  skip-cert-verify: true
+- name: 🇦🇺 澳大利亚 (Australia) 04 ⚠TLS
+  server: 192.9.179.140
+  port: 51000
+  udp: true
+  type: hysteria2
+  password: 8b1faf91-b14b-49fb-8b48-5e836d1969ce
+  sni: cn.cremedelamer.com
+  skip-cert-verify: true
+- name: 🇦🇺 澳大利亚 (Australia) 05 ⚠TLS
   server: 152.67.115.203
   port: 443
   udp: true
@@ -162,6 +178,8 @@ proxy-groups:
   - 🇦🇺 澳大利亚 (Australia) 01
   - 🇦🇺 澳大利亚 (Australia) 02 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 04 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 05 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -261,6 +279,8 @@ proxy-groups:
   - 🇦🇺 澳大利亚 (Australia) 01
   - 🇦🇺 澳大利亚 (Australia) 02 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 04 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 05 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -278,6 +298,8 @@ proxy-groups:
   - 🇦🇺 澳大利亚 (Australia) 01
   - 🇦🇺 澳大利亚 (Australia) 02 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 03 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 04 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 05 ⚠TLS
 rule-providers:
   private:
     type: http

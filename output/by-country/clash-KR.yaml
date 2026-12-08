@@ -102,8 +102,19 @@ proxies:
   ws-opts:
     path: /cctv13.m3u8
     headers:
-      Host: 132.145.80.230
+      Host: 'null'
 - name: 🇰🇷 韩国 (South Korea) 03
+  server: 161.118.136.62
+  port: 23620
+  udp: true
+  type: vmess
+  uuid: 6843fee4-fb63-4e90-bda9-039e68aa0c43
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇰🇷 韩国 (South Korea) 04
   server: 193.122.106.29
   port: 20000
   udp: true
@@ -113,7 +124,7 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: C0DD7bgChaltqnh/T2az6ijM
-- name: 🇰🇷 韩国 (South Korea) 04
+- name: 🇰🇷 韩国 (South Korea) 05
   server: 152.69.226.63
   port: 25555
   udp: true
@@ -122,7 +133,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: 🇰🇷 韩国 (South Korea) 05
+- name: 🇰🇷 韩国 (South Korea) 06
   server: 151.245.106.49
   port: 2053
   udp: true
@@ -133,8 +144,8 @@ proxies:
     public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
     short-id: c78cf8492031bfb0
   servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇰🇷 韩国 (South Korea) 06
+  client-fingerprint: safari
+- name: 🇰🇷 韩国 (South Korea) 07
   server: 140.245.78.119
   port: 8443
   udp: true
@@ -149,35 +160,28 @@ proxies:
     path: /flow=
     headers:
       Host: senflarelink-node-4ov84o.pages.dev
-- name: 🇰🇷 韩国 (South Korea) 07
-  server: 131.186.22.95
-  port: 8443
+- name: 🇰🇷 韩国 (South Korea) 08
+  server: cf.877774.xyz
+  port: 443
   udp: true
   type: vless
-  uuid: b69cf773-da16-486e-afce-a45b94f998b3
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
   tls: true
-  servername: senflarelink-node-il65vh.pages.dev
+  servername: edgetunnel.bursaonline.eu.org
   skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /flow=
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg9XUVdcB10KBBtdQwZbVkcDVwMSEgEWQVoQWRsPCQsbD04=
     headers:
-      Host: senflarelink-node-il65vh.pages.dev
-- name: 🇰🇷 韩国 (South Korea) 08
-  server: 211.233.33.228
-  port: 8388
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: qpowi_vip_tunnel_2026_secure
+      Host: edgetunnel.bursaonline.eu.org
 - name: 🇰🇷 韩国 (South Korea) 09 ⚠TLS
   server: 132.226.226.189
   port: 50160
   udp: true
   type: hysteria2
   password: 1671a252e2a97dc2bda4e515475931da
-  sni: 'off'
+  sni: www.bing.com
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 10 ⚠TLS
   server: 152.70.237.123
@@ -185,7 +189,7 @@ proxies:
   udp: true
   type: hysteria2
   password: maintell
-  sni: bing.comsocks5://152.70.237.238:3128
+  sni: 152.70.237.123
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 11 ⚠TLS
   server: 150.230.252.217
@@ -201,7 +205,7 @@ proxies:
   udp: true
   type: hysteria2
   password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: 152-67-200-82.liao.kdns.fr
+  sni: t.me
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 13 ⚠TLS
   server: 152.69.231.175
@@ -212,20 +216,20 @@ proxies:
   sni: 152.69.231.175
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 14 ⚠TLS
-  server: 152-69-231-175.liao.kdns.fr
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 1beb216e3f60aea9555dae60d219a5ca
-  sni: 152-69-231-175.liao.kdns.fr
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 15 ⚠TLS
   server: 150-230-252-217.liao.kdns.fr
   port: 50160
   udp: true
   type: hysteria2
   password: 9cfc9458e48c028ec03ff86ebc71c744
-  sni: 'off'
+  sni: 127.0.0.1
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 15 ⚠TLS
+  server: 152-69-231-175.liao.kdns.fr
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 1beb216e3f60aea9555dae60d219a5ca
+  sni: 127.0.0.1
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct

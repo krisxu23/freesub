@@ -82,19 +82,18 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇲🇩 摩尔多瓦 (Moldova) 01
-  server: 89.35.14.41
+- name: 🇮🇩 印尼 (Indonesia) 01
+  server: kozel.cc.cd
   port: 443
   udp: true
   type: vless
-  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
   tls: true
-  servername: feeds-k8uw.sagereef.org
+  servername: kozel.cc.cd
   skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
+  network: ws
+  ws-opts:
+    path: /118.151.222.66=17317fp=chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -143,7 +142,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇲🇩 摩尔多瓦 (Moldova) 01
+  - 🇮🇩 印尼 (Indonesia) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,7 +239,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇲🇩 摩尔多瓦 (Moldova) 01
+  - 🇮🇩 印尼 (Indonesia) 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -255,7 +254,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇲🇩 摩尔多瓦 (Moldova) 01
+  - 🇮🇩 印尼 (Indonesia) 01
 rule-providers:
   private:
     type: http

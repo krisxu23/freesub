@@ -82,21 +82,19 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇭🇺 匈牙利 (Hungary) 01
-  server: 172.67.131.125
-  port: 2083
+- name: 🇷🇸 塞尔维亚 (Serbia) 01
+  server: store-s73x.sagereef.org
+  port: 443
   udp: true
   type: vless
-  uuid: f418674e-f518-4318-8ff9-e10000000046
+  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
   tls: true
-  servername: smart-edge-424.arti98399-1905.workers.dev
+  servername: store-s73x.sagereef.org
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: smart-edge-424.arti98399-1905.workers.dev
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -145,7 +143,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇭🇺 匈牙利 (Hungary) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -242,7 +240,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇭🇺 匈牙利 (Hungary) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -257,7 +255,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇭🇺 匈牙利 (Hungary) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 01
 rule-providers:
   private:
     type: http
