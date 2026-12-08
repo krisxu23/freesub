@@ -82,51 +82,23 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡3.3M
-  server: 186.244.245.117
-  port: 443
+- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  server: 188.114.97.3
+  port: 2083
   udp: true
   type: vless
-  uuid: 996e64f3-33f4-4cf1-8c0b-34221c2660a2
-  flow: xtls-rprx-vision
+  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
   tls: true
-  reality-opts:
-    public-key: MTckR4GDlgw8BzqJQh5l5f9N_kUyc1RdkY4otPcmEV0
-    short-id: c5265be9bcd5c30c
-  servername: gateway.icloud.com
-  client-fingerprint: firefox
-- name: 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.0M
-  server: 104.16.72.30
-  port: 443
-  udp: true
-  type: vless
-  uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
-  tls: true
-  servername: xstack.mahanfixe.workers.dev
+  servername: newwk1.f1w.de5.net
   skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /xiron
+    path: /
     headers:
-      Host: xstack.mahanfixe.workers.dev
-- name: 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
-  server: 199.181.197.99
-  port: 443
-  udp: true
-  type: vless
-  uuid: 70756c73-0000-4000-8000-650000000000
-  tls: true
-  servername: parsa-panel-u48we.wotic15356.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /pulse
-    headers:
-      Host: parsa-panel-u48we.wotic15356.workers.dev
-- name: 🇺🇸 美国 (United States) 04 (家宽·GPT⁺+Gemini)
-  server: m.iyf.tv
+      Host: newwk1.f1w.de5.net
+- name: 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.5M
+  server: www.decathlon.com
   port: 443
   udp: true
   type: vless
@@ -191,10 +163,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡3.3M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.0M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
-  - 🇺🇸 美国 (United States) 04 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.5M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -294,10 +264,8 @@ proxy-groups:
   name: 美国
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡3.3M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.0M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
-  - 🇺🇸 美国 (United States) 04 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.5M
   - 美国-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -312,10 +280,8 @@ proxy-groups:
   hidden: true
   name: 美国-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡3.3M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.0M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
-  - 🇺🇸 美国 (United States) 04 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.5M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -324,10 +290,8 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡3.3M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.0M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
-  - 🇺🇸 美国 (United States) 04 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.5M
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -342,10 +306,8 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡3.3M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.0M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
-  - 🇺🇸 美国 (United States) 04 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡4.5M
 rule-providers:
   private:
     type: http
