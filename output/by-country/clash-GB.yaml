@@ -89,32 +89,6 @@ proxies:
   type: vless
   uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
 - name: 🇬🇧 英国 (United Kingdom) 02
-  server: 38.114.120.221
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇬🇧 英国 (United Kingdom) 03
-  server: 142.202.51.22
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇬🇧 英国 (United Kingdom) 04
-  server: 51.89.194.151
-  port: 2053
-  udp: true
-  type: vless
-  uuid: 7a321450-69a3-4fe5-b347-ad2169e5d284
-  tls: true
-  reality-opts:
-    public-key: OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA
-    short-id: c36042c276917a43
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇬🇧 英国 (United Kingdom) 05
   server: 82.148.230.250
   port: 443
   udp: true
@@ -127,6 +101,32 @@ proxies:
     short-id: 34d522eb873ccc55
   servername: www.apple.com
   client-fingerprint: ''
+- name: 🇬🇧 英国 (United Kingdom) 03
+  server: 38.114.120.221
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇬🇧 英国 (United Kingdom) 04
+  server: 142.202.51.22
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇬🇧 英国 (United Kingdom) 05
+  server: 51.89.194.151
+  port: 2053
+  udp: true
+  type: vless
+  uuid: 7a321450-69a3-4fe5-b347-ad2169e5d284
+  tls: true
+  reality-opts:
+    public-key: OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA
+    short-id: c36042c276917a43
+  servername: www.apple.com
+  client-fingerprint: random
 - name: 🇬🇧 英国 (United Kingdom) 06
   server: 57.129.132.223
   port: 80
@@ -138,20 +138,7 @@ proxies:
   network: ws
   ws-opts:
     path: /vmess/
-    headers:
-      Host: google.com
 - name: 🇬🇧 英国 (United Kingdom) 07
-  server: 142.202.51.42
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇬🇧 英国 (United Kingdom) 08
   server: 136.176.68.34
   port: 443
   udp: true
@@ -163,32 +150,8 @@ proxies:
     public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
     short-id: a6040129ad7f4b74
   servername: www.apple.com
-  client-fingerprint: edge
-- name: 🇬🇧 英国 (United Kingdom) 09
-  server: 66.163.117.245
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: n87cM0Lv7Y3T
-- name: 🇬🇧 英国 (United Kingdom) 10
-  server: 104.194.145.26
-  port: 52856
-  udp: true
-  type: vless
-  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
-- name: 🇬🇧 英国 (United Kingdom) 11
-  server: 149.7.16.228
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇬🇧 英国 (United Kingdom) 12
+  client-fingerprint: firefox
+- name: 🇬🇧 英国 (United Kingdom) 08
   server: 45.61.138.145
   port: 443
   udp: true
@@ -201,7 +164,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: assets0949de8b9829
-- name: 🇬🇧 英国 (United Kingdom) 13
+- name: 🇬🇧 英国 (United Kingdom) 09
   server: 128.254.186.222
   port: 13337
   udp: true
@@ -209,33 +172,23 @@ proxies:
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   sni: mother-earth.fyi
   skip-cert-verify: false
-- name: 🇬🇧 英国 (United Kingdom) 14
-  server: 51.38.71.147
-  port: 443
+- name: 🇬🇧 英国 (United Kingdom) 10
+  server: 128.254.186.113
+  port: 13337
   udp: true
-  type: vless
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  tls: true
-  servername: uk1.connectsuite.org
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /cdn-cgi/ws
-- name: 🇬🇧 英国 (United Kingdom) 15
-  server: 138.124.125.193
-  port: 10444
+- name: 🇬🇧 英国 (United Kingdom) 11
+  server: 128.254.186.190
+  port: 13337
   udp: true
-  type: vless
-  uuid: e57ce64d-5a1a-4a90-96df-9e1bd3ad26e4
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo
-    short-id: 8debcf36f1cc69ff
-  servername: ads.x5.ru
-  client-fingerprint: safari
-- name: 🇬🇧 英国 (United Kingdom) 16
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
+  skip-cert-verify: false
+- name: 🇬🇧 英国 (United Kingdom) 12
   server: uk01a.anyco.vip
   port: 443
   udp: true
@@ -251,7 +204,20 @@ proxies:
     path: /ccLS/fsldse_192.m3u8
     headers:
       Host: www.bing.com
-- name: 🇬🇧 英国 (United Kingdom) 17
+- name: 🇬🇧 英国 (United Kingdom) 13
+  server: 138.124.125.193
+  port: 10444
+  udp: true
+  type: vless
+  uuid: e57ce64d-5a1a-4a90-96df-9e1bd3ad26e4
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo
+    short-id: 8debcf36f1cc69ff
+  servername: ads.x5.ru
+  client-fingerprint: edge
+- name: 🇬🇧 英国 (United Kingdom) 14
   server: gb002.fjolskylduoryggisverndar.com
   port: 443
   udp: true
@@ -259,35 +225,19 @@ proxies:
   password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
   sni: gb002.fjolskylduoryggisverndar.com
   skip-cert-verify: false
-- name: 🇬🇧 英国 (United Kingdom) 18
-  server: de-fra-2.opentun.net
-  port: 8443
+- name: 🇬🇧 英国 (United Kingdom) 15
+  server: 142.202.51.42
+  port: 1270
   udp: true
-  type: vless
-  uuid: 1b62ebfb-0329-42c5-b26c-358c9efa8a14
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   tls: true
-  reality-opts:
-    public-key: 6B80eGvZTu3nok29MYn4INX5PGYYreEMi_Y6uuxVaBA
-    short-id: be7988e8
-  servername: www.bing.com
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: opentun-grpc
-- name: 🇬🇧 英国 (United Kingdom) 19
-  server: 46.250.250.149
-  port: 2053
-  udp: true
-  type: vless
-  uuid: e7109e79-7211-445a-a8e5-8a2c914bee9c
-  tls: true
-  reality-opts:
-    public-key: zitRNbwTR9MOToLwIhWjBsSfPD1h4ZJqOXLaLq_anGE
-    short-id: 1ae3e2a180b2e0f8
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇬🇧 英国 (United Kingdom) 20
-  server: uk1.connectsuite.org
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇬🇧 英国 (United Kingdom) 16
+  server: 194.147.173.117
   port: 443
   udp: true
   type: vless
@@ -299,29 +249,21 @@ proxies:
   network: ws
   ws-opts:
     path: /cdn-cgi/ws
-- name: 🇬🇧 英国 (United Kingdom) 21
-  server: 185.176.206.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇬🇧 英国 (United Kingdom) 22
-  server: 172.67.160.188
-  port: 443
+    headers:
+      Host: uk1.connectsuite.org
+- name: 🇬🇧 英国 (United Kingdom) 17
+  server: 46.250.250.149
+  port: 2053
   udp: true
   type: vless
-  uuid: 443b1e88-41fa-43bb-ff6c-982544254b74
+  uuid: e7109e79-7211-445a-a8e5-8a2c914bee9c
   tls: true
-  servername: wandering-river-cd33.mramezanian1375.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /87fab74555d6e093
-    headers:
-      Host: wandering-river-cd33.mramezanian1375.workers.dev
-- name: 🇬🇧 英国 (United Kingdom) 23
+  reality-opts:
+    public-key: zitRNbwTR9MOToLwIhWjBsSfPD1h4ZJqOXLaLq_anGE
+    short-id: 1ae3e2a180b2e0f8
+  servername: www.cloudflare.com
+  client-fingerprint: safari
+- name: 🇬🇧 英国 (United Kingdom) 18
   server: 46.250.240.80
   port: 2053
   udp: true
@@ -333,50 +275,40 @@ proxies:
     short-id: 3611e663b53177f2
   servername: www.cloudflare.com
   client-fingerprint: firefox
-- name: 🇬🇧 英国 (United Kingdom) 24
-  server: de-fra-2.opentun.net
+- name: 🇬🇧 英国 (United Kingdom) 19
+  server: 104.194.145.26
+  port: 52856
+  udp: true
+  type: vless
+  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+- name: 🇬🇧 英国 (United Kingdom) 20
+  server: uk1.connectsuite.org
   port: 443
   udp: true
   type: vless
-  uuid: 1b62ebfb-0329-42c5-b26c-358c9efa8a14
-  flow: xtls-rprx-vision
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
   tls: true
-  reality-opts:
-    public-key: 6B80eGvZTu3nok29MYn4INX5PGYYreEMi_Y6uuxVaBA
-    short-id: be7988e8
-  servername: www.bing.com
-  client-fingerprint: firefox
-- name: 🇬🇧 英国 (United Kingdom) 25
-  server: wandering-river-cd33.mramezanian1375.workers.dev
-  port: 443
-  udp: true
-  type: vless
-  uuid: 443b1e88-41fa-43bb-ff6c-982544254b74
-  tls: true
-  servername: wandering-river-cd33.mramezanian1375.workers.dev
+  servername: uk1.connectsuite.org
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /87fab74555d6e093
-    headers:
-      Host: wandering-river-cd33.mramezanian1375.workers.dev
-- name: 🇬🇧 英国 (United Kingdom) 26
-  server: 104.21.14.228
-  port: 443
+    path: /cdn-cgi/ws
+- name: 🇬🇧 英国 (United Kingdom) 21
+  server: 185.176.206.9
+  port: 19999
   udp: true
-  type: vless
-  uuid: 443b1e88-41fa-43bb-ff6c-982544254b74
-  tls: true
-  servername: wandering-river-cd33.mramezanian1375.workers.dev
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇬🇧 英国 (United Kingdom) 22
+  server: hy2.u-xo.ru
+  port: 25443
+  udp: true
+  type: hysteria2
+  password: BAB6yev8LDJAh6sRhyjSsAT5eXMt_bfsZ6CAM_bHTxPhLXnZRIYIGaq3RLHA9yOceCA
+  sni: hy2.u-xo.ru
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /87fab74555d6e093
-    headers:
-      Host: wandering-river-cd33.mramezanian1375.workers.dev
-- name: 🇬🇧 英国 (United Kingdom) 27
+- name: 🇬🇧 英国 (United Kingdom) 23
   server: 51.20.160.11
   port: 443
   udp: true
@@ -385,12 +317,58 @@ proxies:
   tls: true
   servername: uk1.connectsuite.org
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /cdn-cgi/ws
     headers:
       Host: uk1.connectsuite.org
+- name: 🇬🇧 英国 (United Kingdom) 24
+  server: 194.147.173.117
+  port: 443
+  udp: true
+  type: vless
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  tls: true
+  servername: uk1.connectsuite.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+    headers:
+      Host: uk1.connectsuite.org
+- name: 🇬🇧 英国 (United Kingdom) 25
+  server: 51.38.71.147
+  port: 443
+  udp: true
+  type: vless
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  tls: true
+  servername: uk1.connectsuite.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+- name: 🇬🇧 英国 (United Kingdom) 26
+  server: 154.9.227.100
+  port: 443
+  udp: true
+  type: vless
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  tls: true
+  servername: uk1.connectsuite.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+- name: 🇬🇧 英国 (United Kingdom) 27
+  server: 66.163.117.245
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: n87cM0Lv7Y3T
 - name: 🇬🇧 英国 (United Kingdom) 28
   server: 154.9.227.100
   port: 443
@@ -404,7 +382,7 @@ proxies:
   ws-opts:
     path: /cdn-cgi/ws
 - name: 🇬🇧 英国 (United Kingdom) 29
-  server: 194.147.173.117
+  server: uk1.connectsuite.org
   port: 443
   udp: true
   type: vless
@@ -412,6 +390,7 @@ proxies:
   tls: true
   servername: uk1.connectsuite.org
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /cdn-cgi/ws
@@ -445,7 +424,103 @@ proxies:
     path: /cdn-cgi/ws
     headers:
       Host: uk1.connectsuite.org
-- name: 🇬🇧 英国 (United Kingdom) 32 ⚠TLS
+- name: 🇬🇧 英国 (United Kingdom) 32
+  server: 94.156.250.148
+  port: 7001
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: RexnBgU7EV5ADxG
+- name: 🇬🇧 英国 (United Kingdom) 33
+  server: 149.7.16.228
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇬🇧 英国 (United Kingdom) 34
+  server: 51.38.71.147
+  port: 443
+  udp: true
+  type: vless
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  tls: true
+  servername: uk1.connectsuite.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+    headers:
+      Host: uk1.connectsuite.org
+- name: 🇬🇧 英国 (United Kingdom) 35
+  server: leviko-gb2035.shopingggg.ir
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇬🇧 英国 (United Kingdom) 36 ⚠TLS
+  server: 128.254.186.38
+  port: 13337
+  udp: true
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
+  skip-cert-verify: true
+- name: 🇬🇧 英国 (United Kingdom) 37 ⚠TLS
+  server: 128.254.186.163
+  port: 13337
+  udp: true
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: 128.254.186.163
+  skip-cert-verify: true
+- name: 🇬🇧 英国 (United Kingdom) 38 ⚠TLS
+  server: 128.254.186.213
+  port: 13337
+  udp: true
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
+  skip-cert-verify: true
+- name: 🇬🇧 英国 (United Kingdom) 39 ⚠TLS
+  server: 128.254.186.82
+  port: 13337
+  udp: true
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: uk-tube-01.stre4m.net
+  skip-cert-verify: true
+- name: 🇬🇧 英国 (United Kingdom) 40 ⚠TLS
+  server: 128.254.186.80
+  port: 13337
+  udp: true
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: uk-tube-01.stre4m.net
+  skip-cert-verify: true
+- name: 🇬🇧 英国 (United Kingdom) 41 ⚠TLS
+  server: 128.254.186.146
+  port: 13337
+  udp: true
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: 'off'
+  skip-cert-verify: true
+- name: 🇬🇧 英国 (United Kingdom) 42 ⚠TLS
+  server: 128.254.186.57
+  port: 13337
+  udp: true
+  type: hysteria2
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
+  skip-cert-verify: true
+- name: 🇬🇧 英国 (United Kingdom) 43 ⚠TLS
   server: 51.38.71.147
   port: 8443
   udp: true
@@ -454,87 +529,23 @@ proxies:
   tls: true
   servername: node-uk.connectsuite.org
   skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 33 ⚠TLS
-  server: 128.254.186.190
-  port: 13337
-  udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: mother-earth.fyi
-  skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 34 ⚠TLS
-  server: 128.254.186.163
-  port: 13337
-  udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: 'off'
-  skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 35 ⚠TLS
-  server: 128.254.186.82
-  port: 13337
-  udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: 127.0.0.1
-  skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 36 ⚠TLS
-  server: 128.254.186.213
-  port: 13337
-  udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: 128.254.186.213
-  skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 37 ⚠TLS
-  server: 128.254.186.146
-  port: 13337
-  udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: 127.0.0.1
-  skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 38 ⚠TLS
-  server: 128.254.186.57
-  port: 13337
-  udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: mother-earth.fyi
-  skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 39 ⚠TLS
-  server: 128.254.186.38
-  port: 13337
-  udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: mother-earth.fyi
-  skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 40 ⚠TLS
-  server: 128.254.186.113
-  port: 13337
-  udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: mother-earth.fyi
-  skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 41 ⚠TLS
-  server: 128.254.186.80
+- name: 🇬🇧 英国 (United Kingdom) 44 ⚠TLS
+  server: uk-tube-01.stre4m.net
   port: 13337
   udp: true
   type: hysteria2
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   sni: uk-tube-01.stre4m.net
   skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 42 ⚠TLS
-  server: uk-tube-01.stre4m.net
-  port: 13337
+- name: 🇬🇧 英国 (United Kingdom) 45 ⚠TLS
+  server: gb011.fjolskylduoryggisverndar.com
+  port: 443
   udp: true
-  type: hysteria2
-  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-  sni: mother-earth.fyi
+  type: anytls
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+  sni: gb011.fjolskylduoryggisverndar.com
   skip-cert-verify: true
-- name: 🇬🇧 英国 (United Kingdom) 43 ⚠TLS
+- name: 🇬🇧 英国 (United Kingdom) 46 ⚠TLS
   server: node-uk.connectsuite.org
   port: 8443
   udp: true
@@ -544,14 +555,6 @@ proxies:
   servername: node-uk.connectsuite.org
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: 🇬🇧 英国 (United Kingdom) 44 ⚠TLS
-  server: gb011.fjolskylduoryggisverndar.com
-  port: 443
-  udp: true
-  type: anytls
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  sni: gb011.fjolskylduoryggisverndar.com
-  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -631,10 +634,10 @@ proxy-groups:
   - 🇬🇧 英国 (United Kingdom) 29
   - 🇬🇧 英国 (United Kingdom) 30
   - 🇬🇧 英国 (United Kingdom) 31
-  - 🇬🇧 英国 (United Kingdom) 32 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 33 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 34 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 35 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 32
+  - 🇬🇧 英国 (United Kingdom) 33
+  - 🇬🇧 英国 (United Kingdom) 34
+  - 🇬🇧 英国 (United Kingdom) 35
   - 🇬🇧 英国 (United Kingdom) 36 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 37 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 38 ⚠TLS
@@ -644,6 +647,8 @@ proxy-groups:
   - 🇬🇧 英国 (United Kingdom) 42 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 43 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 44 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 45 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 46 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -771,10 +776,10 @@ proxy-groups:
   - 🇬🇧 英国 (United Kingdom) 29
   - 🇬🇧 英国 (United Kingdom) 30
   - 🇬🇧 英国 (United Kingdom) 31
-  - 🇬🇧 英国 (United Kingdom) 32 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 33 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 34 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 35 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 32
+  - 🇬🇧 英国 (United Kingdom) 33
+  - 🇬🇧 英国 (United Kingdom) 34
+  - 🇬🇧 英国 (United Kingdom) 35
   - 🇬🇧 英国 (United Kingdom) 36 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 37 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 38 ⚠TLS
@@ -784,6 +789,8 @@ proxy-groups:
   - 🇬🇧 英国 (United Kingdom) 42 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 43 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 44 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 45 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 46 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -829,10 +836,10 @@ proxy-groups:
   - 🇬🇧 英国 (United Kingdom) 29
   - 🇬🇧 英国 (United Kingdom) 30
   - 🇬🇧 英国 (United Kingdom) 31
-  - 🇬🇧 英国 (United Kingdom) 32 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 33 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 34 ⚠TLS
-  - 🇬🇧 英国 (United Kingdom) 35 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 32
+  - 🇬🇧 英国 (United Kingdom) 33
+  - 🇬🇧 英国 (United Kingdom) 34
+  - 🇬🇧 英国 (United Kingdom) 35
   - 🇬🇧 英国 (United Kingdom) 36 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 37 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 38 ⚠TLS
@@ -842,6 +849,8 @@ proxy-groups:
   - 🇬🇧 英国 (United Kingdom) 42 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 43 ⚠TLS
   - 🇬🇧 英国 (United Kingdom) 44 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 45 ⚠TLS
+  - 🇬🇧 英国 (United Kingdom) 46 ⚠TLS
 rule-providers:
   private:
     type: http

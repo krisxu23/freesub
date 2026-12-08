@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
+  server: 38.107.234.57
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: viber.com
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   server: 185.224.210.89
   port: 443
   udp: true
@@ -143,6 +156,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,6 +254,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -255,6 +270,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
 rule-providers:
   private:
     type: http
