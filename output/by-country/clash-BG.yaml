@@ -83,45 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇬 保加利亚 (Bulgaria) 01
-  server: 170.168.43.28
-  port: 443
-  udp: true
-  type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-    short-id: c8ac2d3510a3907b
-  servername: betmenvpn.store
-  client-fingerprint: firefox
-- name: 🇧🇬 保加利亚 (Bulgaria) 02
-  server: 195.123.226.21
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6589c320-db68-43cd-a273-b46299bab355
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
-    short-id: 77bb0d07bddbc832
-  servername: gateway.icloud.com
-  client-fingerprint: random
-- name: 🇧🇬 保加利亚 (Bulgaria) 03
-  server: 170.168.43.28
-  port: 443
-  udp: true
-  type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-    short-id: c8ac2d3510a3907b
-  servername: betmenvpn.store
-  client-fingerprint: ''
-- name: 🇧🇬 保加利亚 (Bulgaria) 04
   server: 195.123.226.21
   port: 443
   udp: true
@@ -134,6 +95,40 @@ proxies:
     short-id: 77bb0d07bddbc832
   servername: gateway.icloud.com
   client-fingerprint: chrome
+- name: 🇧🇬 保加利亚 (Bulgaria) 02
+  server: 170.168.43.28
+  port: 443
+  udp: true
+  type: vless
+  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
+    short-id: c8ac2d3510a3907b
+  servername: betmenvpn.store
+  client-fingerprint: firefox
+- name: 🇧🇬 保加利亚 (Bulgaria) 03
+  server: 170.168.43.28
+  port: 443
+  udp: true
+  type: vless
+  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
+    short-id: c8ac2d3510a3907b
+  servername: betmenvpn.store
+  client-fingerprint: chrome
+- name: 🇧🇬 保加利亚 (Bulgaria) 04
+  server: 131.123.42.245
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 93cd9d9c-5cb8-4377-8604-0c366d424282
+  sni: bg.santexsaratov.com
+  skip-cert-verify: false
 - name: 🇧🇬 保加利亚 (Bulgaria) 05
   server: 194.147.88.91
   port: 20116
@@ -146,20 +141,20 @@ proxies:
     public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
     short-id: c8ac2d3510a3907b
   servername: betmenvpn.store
-  client-fingerprint: ios
+  client-fingerprint: chrome
 - name: 🇧🇬 保加利亚 (Bulgaria) 06
-  server: 194.147.88.91
-  port: 20116
+  server: mirror.plumstatic.com
+  port: 443
   udp: true
   type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
+  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
   tls: true
-  reality-opts:
-    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-    short-id: c8ac2d3510a3907b
-  servername: betmenvpn.store
-  client-fingerprint: firefox
+  servername: mirror.plumstatic.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
 - name: 🇧🇬 保加利亚 (Bulgaria) 07
   server: assets2.plumstatic.com
   port: 443
@@ -168,18 +163,6 @@ proxies:
   uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
   tls: true
   servername: assets2.plumstatic.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /ws
-- name: 🇧🇬 保加利亚 (Bulgaria) 08
-  server: mirror.plumstatic.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
-  tls: true
-  servername: mirror.plumstatic.com
   skip-cert-verify: false
   network: ws
   ws-opts:
@@ -239,7 +222,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
   - 🇧🇬 保加利亚 (Bulgaria) 07
-  - 🇧🇬 保加利亚 (Bulgaria) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -343,7 +325,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
   - 🇧🇬 保加利亚 (Bulgaria) 07
-  - 🇧🇬 保加利亚 (Bulgaria) 08
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -365,7 +346,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
   - 🇧🇬 保加利亚 (Bulgaria) 07
-  - 🇧🇬 保加利亚 (Bulgaria) 08
 rule-providers:
   private:
     type: http
