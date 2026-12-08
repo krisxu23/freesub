@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇳 印度 (India) 01
-  server: in.smrtai.top
+  server: 178.212.35.198
   port: 443
   udp: true
   type: vless
@@ -93,8 +93,21 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇮🇳 印度 (India) 02
+  server: 152.67.8.205
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: in-152.67.8.205-0242
+- name: 🇮🇳 印度 (India) 03
   server: 194.61.31.126
   port: 2053
   udp: true
@@ -106,8 +119,8 @@ proxies:
     short-id: 83877c9bc8b1934e
   servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇮🇳 印度 (India) 03
-  server: 178.212.35.198
+- name: 🇮🇳 印度 (India) 04
+  server: in.smrtai.top
   port: 443
   udp: true
   type: vless
@@ -117,8 +130,8 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇮🇳 印度 (India) 04
+  client-fingerprint: random
+- name: 🇮🇳 印度 (India) 05
   server: 13.140.56.100
   port: 14430
   udp: true
@@ -129,37 +142,8 @@ proxies:
     path: /vless
     headers:
       Host: 13.140.56.100
-- name: 🇮🇳 印度 (India) 05
-  server: 13.140.74.242
-  port: 443
-  udp: true
-  type: vless
-  uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
-  tls: true
-  servername: xray-dmr3b3hy-calm-maple-7.cloady.io
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /0175469f14317d82
-    headers:
-      Host: xray-dmr3b3hy-calm-maple-7.cloady.io
 - name: 🇮🇳 印度 (India) 06
-  server: xray-dmr3b3hy-calm-maple-7.cloady.io
-  port: 443
-  udp: true
-  type: vless
-  uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
-  tls: true
-  servername: xray-dmr3b3hy-calm-maple-7.cloady.io
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /0175469f14317d82
-    headers:
-      Host: xray-dmr3b3hy-calm-maple-7.cloady.io
-- name: 🇮🇳 印度 (India) 07
-  server: xray-ikmqcro3-rapid-river-6.cloady.io
+  server: 13.140.74.242
   port: 443
   udp: true
   type: vless
@@ -172,26 +156,36 @@ proxies:
     path: /c54a815e676d9acc
     headers:
       Host: xray-ikmqcro3-rapid-river-6.cloady.io
-- name: 🇮🇳 印度 (India) 08
-  server: 152.67.8.205
-  port: 80
+- name: 🇮🇳 印度 (India) 07
+  server: xray-dmr3b3hy-calm-maple-7.cloady.io
+  port: 443
   udp: true
-  type: vmess
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
+  tls: true
+  servername: xray-dmr3b3hy-calm-maple-7.cloady.io
+  skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /
+    path: /0175469f14317d82
     headers:
-      Host: 152.67.8.205
-- name: 🇮🇳 印度 (India) 09
-  server: 172.105.39.124
-  port: 7002
+      Host: xray-dmr3b3hy-calm-maple-7.cloady.io
+- name: 🇮🇳 印度 (India) 08
+  server: xray-ikmqcro3-rapid-river-6.cloady.io
+  port: 443
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: RexnBgU7EV5ADxG
+  type: vless
+  uuid: 213224a4-6cd1-b7f4-8bbc-4f50e5ed847b
+  tls: true
+  servername: xray-ikmqcro3-rapid-river-6.cloady.io
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /c54a815e676d9acc
+    headers:
+      Host: xray-ikmqcro3-rapid-river-6.cloady.io
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -248,7 +242,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
   - 🇮🇳 印度 (India) 08
-  - 🇮🇳 印度 (India) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -353,7 +346,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
   - 🇮🇳 印度 (India) 08
-  - 🇮🇳 印度 (India) 09
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -376,7 +368,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
   - 🇮🇳 印度 (India) 08
-  - 🇮🇳 印度 (India) 09
 rule-providers:
   private:
     type: http
