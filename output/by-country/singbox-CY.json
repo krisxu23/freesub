@@ -205,7 +205,9 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +217,9 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 03"
       ]
     },
     {
@@ -278,6 +282,8 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 03",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +291,9 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇾 塞浦路斯 (Cyprus) 01"
+        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -294,6 +302,27 @@
     {
       "type": "vless",
       "tag": "🇨🇾 塞浦路斯 (Cyprus) 01",
+      "server": "vde.b.qaz.it.com",
+      "server_port": 9543,
+      "uuid": "a9b542bb-38ef-4cb4-9bba-0741f84222af",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "storage.yandexcloud.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+          "short_id": "123abcdf"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇾 塞浦路斯 (Cyprus) 02",
       "server": "9a7c6ct.msk5.hopnode.icu",
       "server_port": 443,
       "uuid": "45e66283-51ea-4184-8104-bef27b73b989",
@@ -310,6 +339,30 @@
           "public_key": "lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4",
           "short_id": "2c88f347d4db6b6c"
         }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇾 塞浦路斯 (Cyprus) 03",
+      "server": "3ac64dg.msk5.hopnode.icu",
+      "server_port": 443,
+      "uuid": "45e66283-51ea-4184-8104-bef27b73b989",
+      "tls": {
+        "enabled": true,
+        "server_name": "3ac64dg.msk5.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": ""
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "4nhF89BIEKCqs1qhHMVjYYh-cxtyd1_OlSQ43szlLn0",
+          "short_id": "36042356472229fd"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "df15f9ab7ee1"
       }
     }
   ],

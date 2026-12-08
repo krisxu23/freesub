@@ -91,14 +91,14 @@ proxies:
   tls: true
   servername: germanyhetz.onlineblog.ir
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   network: httpupgrade
   httpupgrade-opts:
     path: /
     headers:
       Host: ''
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 196.198.111.197
+  server: 196.198.111.205
   port: 8443
   udp: true
   type: vless
@@ -107,7 +107,7 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-  client-fingerprint: edge
+  client-fingerprint: chrome
 - name: 🇪🇪 爱沙尼亚 (Estonia) 03
   server: 196.198.111.198
   port: 8443
@@ -119,7 +119,7 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
 - name: 🇪🇪 爱沙尼亚 (Estonia) 04
-  server: 196.198.111.205
+  server: 196.198.111.197
   port: 8443
   udp: true
   type: vless
@@ -128,8 +128,20 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-  client-fingerprint: chrome
-- name: 🇪🇪 爱沙尼亚 (Estonia) 05 ⚠TLS
+  client-fingerprint: edge
+- name: 🇪🇪 爱沙尼亚 (Estonia) 05
+  server: ee-tcp.h1.vpnprime.ru
+  port: 443
+  udp: true
+  type: vless
+  uuid: 63752397-93b6-4508-960e-d02af372e220
+  tls: true
+  reality-opts:
+    public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
+    short-id: e8295d03424ff37a
+  servername: 4d4f0et.ee5.safetunn.shop
+  client-fingerprint: firefox
+- name: 🇪🇪 爱沙尼亚 (Estonia) 06 ⚠TLS
   server: 196.198.111.206
   port: 8443
   udp: true
@@ -192,7 +204,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -293,7 +306,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -312,7 +326,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06 ⚠TLS
 rule-providers:
   private:
     type: http

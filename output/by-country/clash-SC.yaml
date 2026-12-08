@@ -83,18 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01
-  server: 45.145.56.45
-  port: 443
-  udp: true
-  type: vless
-  uuid: c23c9520-ae93-4380-8328-921fd7bedc5f
-  tls: true
-  servername: 45.145.56.78
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
-- name: 🇸🇨 塞舌尔 (Seychelles) 02
   server: 201.4.100.9
   port: 443
   udp: true
@@ -107,20 +95,36 @@ proxies:
     short-id: 29ec2393169cc890
   servername: betmenvpn.store
   client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 03
-  server: 45.158.185.170
+- name: 🇸🇨 塞舌尔 (Seychelles) 02
+  server: 45.145.56.45
   port: 443
   udp: true
   type: vless
-  uuid: e0491fdb-aa3f-4b6b-b96e-f2f91aa5a38f
-  flow: xtls-rprx-vision
+  uuid: c23c9520-ae93-4380-8328-921fd7bedc5f
+  tls: true
+  servername: 45.145.56.78
+  skip-cert-verify: false
+  client-fingerprint: edge
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: 🇸🇨 塞舌尔 (Seychelles) 03
+  server: 196.196.149.4
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
   tls: true
   reality-opts:
-    public-key: PaV9QKmhmbD8EthYg97mLHe6MKbj1CJprvE_1F3MjgM
-  servername: pl3.omgcloud.ru
-  client-fingerprint: edge
+    public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
+    short-id: 5bdc33e6167b1475
+  servername: ec5a2bg.es2.hopnode.icu
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: fbff9296e4c2
 - name: 🇸🇨 塞舌尔 (Seychelles) 04
-  server: 196.196.149.4
+  server: 199.19.77.70
   port: 443
   udp: true
   type: vless
@@ -162,28 +166,13 @@ proxies:
     short-id: 495b02e4ce9bacd3
   servername: da1c91t.es2.hopnode.icu
   client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 07
-  server: 199.19.77.70
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  tls: true
-  reality-opts:
-    public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
-    short-id: 5bdc33e6167b1475
-  servername: ec5a2bg.es2.hopnode.icu
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: fbff9296e4c2
-- name: 🇸🇨 塞舌尔 (Seychelles) 08 ⚠TLS
-  server: t29.emnode.top
-  port: 3232
+- name: 🇸🇨 塞舌尔 (Seychelles) 07 ⚠TLS
+  server: 156.226.174.41
+  port: 8773
   udp: true
   type: trojan
   password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t29.emnode.top
+  sni: t21.emnode.top
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -239,8 +228,7 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 04
   - 🇸🇨 塞舌尔 (Seychelles) 05
   - 🇸🇨 塞舌尔 (Seychelles) 06
-  - 🇸🇨 塞舌尔 (Seychelles) 07
-  - 🇸🇨 塞舌尔 (Seychelles) 08 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -343,8 +331,7 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 04
   - 🇸🇨 塞舌尔 (Seychelles) 05
   - 🇸🇨 塞舌尔 (Seychelles) 06
-  - 🇸🇨 塞舌尔 (Seychelles) 07
-  - 🇸🇨 塞舌尔 (Seychelles) 08 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 07 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -365,8 +352,7 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 04
   - 🇸🇨 塞舌尔 (Seychelles) 05
   - 🇸🇨 塞舌尔 (Seychelles) 06
-  - 🇸🇨 塞舌尔 (Seychelles) 07
-  - 🇸🇨 塞舌尔 (Seychelles) 08 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 07 ⚠TLS
 rule-providers:
   private:
     type: http
