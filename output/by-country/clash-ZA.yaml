@@ -83,13 +83,26 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇿🇦 南非 (South Africa) 01
+  server: 187.55.160.251
+  port: 443
+  udp: true
+  type: vless
+  uuid: 69177c5d-f933-483e-adae-9f5b42af7e99
+  tls: true
+  servername: quartz-nook.cdn.cachefleet.com
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: grpc
+  grpc-opts:
+    grpc-service-name: c8x3crmft37rre36
+- name: 🇿🇦 南非 (South Africa) 02
   server: 102.37.156.224
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: aduB9HGxQHjA2SBMRjkHX6
-- name: 🇿🇦 南非 (South Africa) 02
+- name: 🇿🇦 南非 (South Africa) 03
   server: 102.133.165.160
   port: 16233
   udp: true
@@ -146,6 +159,7 @@ proxy-groups:
   proxies: &id002
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
+  - 🇿🇦 南非 (South Africa) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -244,6 +258,7 @@ proxy-groups:
   proxies:
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
+  - 🇿🇦 南非 (South Africa) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -260,6 +275,7 @@ proxy-groups:
   proxies:
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
+  - 🇿🇦 南非 (South Africa) 03
 rule-providers:
   private:
     type: http

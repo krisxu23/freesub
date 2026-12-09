@@ -100,9 +100,9 @@ proxies:
     public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
-  client-fingerprint: chrome
+  client-fingerprint: ''
 - name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  server: 6eceedt.tr2.safetunn.shop
+  server: 188.132.174.106
   port: 443
   udp: true
   type: vless
@@ -159,13 +159,6 @@ proxies:
     headers:
       Host: rezblheru5ds.8cznx9eeukls.workers.dev
 - name: 🇹🇷 土耳其 (Turkey) 07
-  server: tr.subscriptionservice.ir
-  port: 2089
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-- name: 🇹🇷 土耳其 (Turkey) 08
   server: 104.21.75.4
   port: 443
   udp: true
@@ -174,11 +167,19 @@ proxies:
   tls: true
   servername: rezblheru5ds.8cznx9eeukls.workers.dev
   skip-cert-verify: false
+  client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
     headers:
       Host: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 08
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
