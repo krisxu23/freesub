@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇵🇪 秘鲁 (Peru) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇵🇪 秘鲁 (Peru) 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01",
+        "🇵🇪 秘鲁 (Peru) 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +285,7 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇮🇩 印尼 (Indonesia) 01"
+        "🇵🇪 秘鲁 (Peru) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,22 +293,23 @@
     },
     {
       "type": "vless",
-      "tag": "🇮🇩 印尼 (Indonesia) 01",
-      "server": "kozel.cc.cd",
-      "server_port": 443,
-      "uuid": "3b01a777-55e7-49f6-8637-d94ee69607c6",
+      "tag": "🇵🇪 秘鲁 (Peru) 01",
+      "server": "134.185.81.5",
+      "server_port": 47881,
+      "uuid": "59b203b2-b1bc-4e9c-a9e5-ccb8f691bf72",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "kozel.cc.cd",
-        "insecure": false,
+        "server_name": "www.tesla.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "6XmXX1QXGodmtqU37Zx9CDHnCnPtonRdq8ieLmt__g4",
+          "short_id": "38d72071"
         }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/118.151.222.66=17317"
       }
     }
   ],
