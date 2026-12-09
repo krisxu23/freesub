@@ -83,12 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
-  server: 188.132.174.237
-  port: 55164
-  udp: true
-  type: vless
-  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
-- name: 🇹🇷 土耳其 (Turkey) 02
   server: 144.31.130.96
   port: 443
   udp: true
@@ -100,7 +94,13 @@ proxies:
     public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
-  client-fingerprint: ''
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 02
+  server: 188.132.174.237
+  port: 55164
+  udp: true
+  type: vless
+  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
 - name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   server: 188.132.174.106
   port: 443
@@ -123,7 +123,7 @@ proxies:
   tls: true
   servername: direct-turkey.gamecenter-apple.info
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: ios
   network: ws
   ws-opts:
     path: /2PDrNF7CCXQrRUSXflJ1Mw3l

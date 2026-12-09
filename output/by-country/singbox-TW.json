@@ -205,10 +205,9 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇹🇼 中国台湾 (Taiwan) 01",
+        "🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS",
         "🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS",
-        "🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS",
-        "🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS"
+        "🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -218,10 +217,9 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇹🇼 中国台湾 (Taiwan) 01",
+        "🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS",
         "🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS",
-        "🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS",
-        "🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS"
+        "🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS"
       ]
     },
     {
@@ -283,10 +281,9 @@
       "type": "selector",
       "tag": "🇹🇼 台湾",
       "outbounds": [
-        "🇹🇼 中国台湾 (Taiwan) 01",
+        "🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS",
         "🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS",
         "🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS",
-        "🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS",
         "🇹🇼 台湾-自动选择"
       ]
     },
@@ -294,71 +291,47 @@
       "type": "urltest",
       "tag": "🇹🇼 台湾-自动选择",
       "outbounds": [
-        "🇹🇼 中国台湾 (Taiwan) 01",
+        "🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS",
         "🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS",
-        "🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS",
-        "🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS"
+        "🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vless",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 01",
-      "server": "85.237.207.141",
-      "server_port": 443,
-      "uuid": "4d945644-69ab-47e0-98b3-d43a6313135d",
-      "tls": {
-        "enabled": true,
-        "server_name": "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/vl/SaXqikbSPA3ImtmZKAFin?ed=2560fp=chrome",
-        "headers": {
-          "Host": "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"
-        }
-      }
-    },
-    {
       "type": "hysteria2",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS",
       "server": "103.115.109.49",
       "server_port": 443,
       "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
       "tls": {
         "enabled": true,
-        "server_name": "https%253a%252f%252ft.me%252fwangcai2%25f0%259f%2587%25a8%25f0%259f%2587%25b3",
+        "server_name": "https://t.me/WangCai2",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS",
+      "server": "160.187.100.109",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "tls": {
+        "enabled": true,
+        "server_name": "160.187.100.109",
         "insecure": true
       }
     },
     {
       "type": "hysteria2",
       "tag": "🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS",
-      "server": "160.187.100.109",
-      "server_port": 443,
-      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
-      "tls": {
-        "enabled": true,
-        "server_name": "127.0.0.1",
-        "insecure": true
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS",
       "server": "vpn-tw-002.fastervpn.world",
       "server_port": 443,
       "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
       "tls": {
         "enabled": true,
-        "server_name": "vk.com",
+        "server_name": "vpn-tw-002.fastervpn.world%5cu0026insecure%3d1%5cu0026allowinsecure%3d1",
         "insecure": true
       }
     }
