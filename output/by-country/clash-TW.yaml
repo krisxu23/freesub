@@ -88,7 +88,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 103.115.109.49
+  sni: https%3a%2f%2ft.me%2fwangcai2
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   server: 160.187.100.109
@@ -96,7 +96,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 127.0.0.1
+  sni: 'off'
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   server: vpn-tw-002.fastervpn.world
@@ -104,15 +104,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vk.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
-  server: qlql-b.catcat321.com
-  port: 20082
-  udp: true
-  type: trojan
-  password: 086d7ac4-72c9-46e6-bd40-c925715ceb88
-  sni: hk.catxstar.com
+  sni: 'off'
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -165,7 +157,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -265,7 +256,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 台湾-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -283,7 +273,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
 rule-providers:
   private:
     type: http
