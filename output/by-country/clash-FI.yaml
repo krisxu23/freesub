@@ -108,18 +108,18 @@ proxies:
   servername: www.google.com
   client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 03
-  server: 77.83.247.149
-  port: 443
+  server: 196.196.204.138
+  port: 25353
   udp: true
   type: vless
-  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
-    short-id: 1b430b2d
-  servername: www.cloudflare.com
-  client-fingerprint: random
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 04
   server: 84.75.64.127
   port: 25353
@@ -134,19 +134,6 @@ proxies:
   servername: storage-finland.peregrine-sub.net
   client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 05
-  server: fi-outgress.cdn.msemse.ru
-  port: 443
-  udp: true
-  type: vless
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
-  servername: fi-outgress.cdn.msemse.ru
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 06
   server: fin1.nfnpx.online
   port: 443
   udp: true
@@ -159,7 +146,72 @@ proxies:
     short-id: c47eebaddf019503
   servername: fin1.nfnpx.online
   client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 06
+  server: 153.56.228.250
+  port: 25353
+  udp: true
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 07
+  server: 77.83.247.149
+  port: 443
+  udp: true
+  type: vless
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+  servername: www.cloudflare.com
+  client-fingerprint: ios
+- name: 🇫🇮 芬兰 (Finland) 08
+  server: storage-finland.peregrine-sub.net
+  port: 25353
+  udp: true
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 09
+  server: fi-outgress.cdn.msemse.ru
+  port: 443
+  udp: true
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+  servername: fi-outgress.cdn.msemse.ru
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 10
+  server: 196.196.204.164
+  port: 25353
+  udp: true
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 11
   server: 196.196.204.165
   port: 25353
   udp: true
@@ -227,6 +279,10 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
+  - 🇫🇮 芬兰 (Finland) 09
+  - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -330,6 +386,10 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
+  - 🇫🇮 芬兰 (Finland) 09
+  - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -351,6 +411,10 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
+  - 🇫🇮 芬兰 (Finland) 09
+  - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
 rule-providers:
   private:
     type: http

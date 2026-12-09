@@ -136,12 +136,20 @@ proxies:
   sni: tr-bur-01.theunknows.com
   skip-cert-verify: false
 - name: 🇹🇷 土耳其 (Turkey) 06
-  server: 107.161.174.215
-  port: 2089
+  server: direct-turkey.gamecenter-apple.info
+  port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+  type: vless
+  uuid: 4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18
+  tls: true
+  servername: direct-turkey.gamecenter-apple.info
+  skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /2PDrNF7CCXQrRUSXflJ1Mw3l
+    headers:
+      Host: direct-turkey.gamecenter-apple.info
 - name: 🇹🇷 土耳其 (Turkey) 07
   server: 78.135.73.190
   port: 443
@@ -158,20 +166,19 @@ proxies:
     headers:
       Host: direct-turkey.gamecenter-apple.info
 - name: 🇹🇷 土耳其 (Turkey) 08
-  server: direct-turkey.gamecenter-apple.info
-  port: 443
+  server: 107.161.174.215
+  port: 2089
   udp: true
-  type: vless
-  uuid: 4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18
-  tls: true
-  servername: direct-turkey.gamecenter-apple.info
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /2PDrNF7CCXQrRUSXflJ1Mw3l
-    headers:
-      Host: direct-turkey.gamecenter-apple.info
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+- name: 🇹🇷 土耳其 (Turkey) 09
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -231,6 +238,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
   - 🇹🇷 土耳其 (Turkey) 08
+  - 🇹🇷 土耳其 (Turkey) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -364,6 +372,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
   - 🇹🇷 土耳其 (Turkey) 08
+  - 🇹🇷 土耳其 (Turkey) 09
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -386,6 +395,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
   - 🇹🇷 土耳其 (Turkey) 08
+  - 🇹🇷 土耳其 (Turkey) 09
 rule-providers:
   private:
     type: http
