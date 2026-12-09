@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇷 巴西 (Brazil) 01
+  server: 172.233.21.78
+  port: 65008
+  udp: true
+  type: vless
+  uuid: bb7021de-934a-4d67-a339-9ca00c4ff2f3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
+    short-id: 1f2519bb96e5589c
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🇧🇷 巴西 (Brazil) 02
   server: 137.131.177.121
   port: 20000
   udp: true
@@ -92,7 +105,7 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: z/yIxn3sBV03PkAxbnX8rg==
-- name: 🇧🇷 巴西 (Brazil) 02
+- name: 🇧🇷 巴西 (Brazil) 03
   server: 150.230.229.100
   port: 20000
   udp: true
@@ -102,7 +115,7 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: CyG0RFxMjzs41uQD4OLuHQ==
-- name: 🇧🇷 巴西 (Brazil) 03
+- name: 🇧🇷 巴西 (Brazil) 04
   server: 103.88.232.55
   port: 1270
   udp: true
@@ -113,7 +126,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇧🇷 巴西 (Brazil) 04
+- name: 🇧🇷 巴西 (Brazil) 05
   server: 103.14.27.207
   port: 1270
   udp: true
@@ -176,6 +189,7 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
+  - 🇧🇷 巴西 (Brazil) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,6 +290,7 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
+  - 🇧🇷 巴西 (Brazil) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -294,6 +309,7 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
+  - 🇧🇷 巴西 (Brazil) 05
 rule-providers:
   private:
     type: http

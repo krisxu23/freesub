@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇺 CU 01
-  server: 104.21.26.207
+  server: 172.67.168.139
   port: 443
   udp: true
   type: vless
@@ -92,6 +92,20 @@ proxies:
   servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
   skip-cert-verify: false
   client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+- name: 🇨🇺 CU 02
+  server: 104.21.26.207
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /stream/PANEL_ZEUS/647c99716a54/loc-0
@@ -146,6 +160,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇺 CU 01
+  - 🇨🇺 CU 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,6 +258,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇨🇺 CU 01
+  - 🇨🇺 CU 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -258,6 +274,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇺 CU 01
+  - 🇨🇺 CU 02
 rule-providers:
   private:
     type: http

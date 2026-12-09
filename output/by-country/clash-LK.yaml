@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇰 斯里兰卡 (Sri Lanka) 01
-  server: support.zoom.us
+  server: 170.114.46.6
   port: 80
   udp: true
   type: vless
@@ -94,6 +94,17 @@ proxies:
     headers:
       Host: lk-free.crazyhearthacker.store
 - name: 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  server: support.zoom.us
+  port: 80
+  udp: true
+  type: vless
+  uuid: 674a9b19-5c04-4041-a453-135d41eb8aae
+  network: ws
+  ws-opts:
+    path: /@Mr_crazy_Heart_Hacker
+    headers:
+      Host: lk-free.crazyhearthacker.store
+- name: 🇱🇰 斯里兰卡 (Sri Lanka) 03
   server: 170.114.45.6
   port: 80
   udp: true
@@ -154,6 +165,7 @@ proxy-groups:
   proxies: &id002
   - 🇱🇰 斯里兰卡 (Sri Lanka) 01
   - 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -252,6 +264,7 @@ proxy-groups:
   proxies:
   - 🇱🇰 斯里兰卡 (Sri Lanka) 01
   - 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -268,6 +281,7 @@ proxy-groups:
   proxies:
   - 🇱🇰 斯里兰卡 (Sri Lanka) 01
   - 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 03
 rule-providers:
   private:
     type: http
