@@ -100,8 +100,16 @@ proxies:
     public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 03
+  server: tr-bur-01.theunknows.com
+  port: 444
+  udp: true
+  type: hysteria2
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: tr-bur-01.theunknows.com
+  skip-cert-verify: false
+- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
@@ -114,14 +122,6 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04
-  server: tr-bur-01.theunknows.com
-  port: 444
-  udp: true
-  type: hysteria2
-  password: a8dffcbf-d83e-4711-8694-3a865c39704f
-  sni: tr-bur-01.theunknows.com
-  skip-cert-verify: false
 - name: 🇹🇷 土耳其 (Turkey) 05
   server: tr.subscriptionservice.ir
   port: 2089
@@ -182,8 +182,8 @@ proxy-groups:
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
-  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -284,7 +284,7 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -299,7 +299,7 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -310,8 +310,8 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
-  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05
   - 其他节点-自动选择
 - timeout: 5000
@@ -329,8 +329,8 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02
-  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05
 rule-providers:
   private:
