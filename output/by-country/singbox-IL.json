@@ -311,7 +311,7 @@
         "server_name": "www.apple.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "random"
+          "fingerprint": ""
         },
         "reality": {
           "enabled": true,
@@ -350,7 +350,10 @@
       "tls": {
         "enabled": true,
         "server_name": "www.bing.com",
-        "insecure": true
+        "insecure": true,
+        "alpn": [
+          "h3"
+        ]
       }
     }
   ],

@@ -208,7 +208,7 @@
         "🇭🇷 克罗地亚 (Croatia) 01",
         "🇭🇷 克罗地亚 (Croatia) 02",
         "🇭🇷 克罗地亚 (Croatia) 03",
-        "🇭🇷 克罗地亚 (Croatia) 04 ⚠TLS"
+        "🇭🇷 克罗地亚 (Croatia) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -221,7 +221,7 @@
         "🇭🇷 克罗地亚 (Croatia) 01",
         "🇭🇷 克罗地亚 (Croatia) 02",
         "🇭🇷 克罗地亚 (Croatia) 03",
-        "🇭🇷 克罗地亚 (Croatia) 04 ⚠TLS"
+        "🇭🇷 克罗地亚 (Croatia) 04"
       ]
     },
     {
@@ -286,7 +286,7 @@
         "🇭🇷 克罗地亚 (Croatia) 01",
         "🇭🇷 克罗地亚 (Croatia) 02",
         "🇭🇷 克罗地亚 (Croatia) 03",
-        "🇭🇷 克罗地亚 (Croatia) 04 ⚠TLS",
+        "🇭🇷 克罗地亚 (Croatia) 04",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -297,7 +297,7 @@
         "🇭🇷 克罗地亚 (Croatia) 01",
         "🇭🇷 克罗地亚 (Croatia) 02",
         "🇭🇷 克罗地亚 (Croatia) 03",
-        "🇭🇷 克罗地亚 (Croatia) 04 ⚠TLS"
+        "🇭🇷 克罗地亚 (Croatia) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -329,19 +329,16 @@
     {
       "type": "vless",
       "tag": "🇭🇷 克罗地亚 (Croatia) 02",
-      "server": "shop-2pbd.sagereef.org",
+      "server": "45.95.169.44",
       "server_port": 443,
       "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
       "tls": {
         "enabled": true,
         "server_name": "shop-2pbd.sagereef.org",
         "insecure": false,
-        "alpn": [
-          "h2"
-        ],
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         }
       },
       "transport": {
@@ -352,13 +349,17 @@
     {
       "type": "vless",
       "tag": "🇭🇷 克罗地亚 (Croatia) 03",
-      "server": "45.95.169.44",
+      "server": "shop-2pbd.sagereef.org",
       "server_port": 443,
       "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
       "tls": {
         "enabled": true,
         "server_name": "shop-2pbd.sagereef.org",
-        "insecure": false
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
       },
       "transport": {
         "type": "grpc",
@@ -367,14 +368,18 @@
     },
     {
       "type": "vless",
-      "tag": "🇭🇷 克罗地亚 (Croatia) 04 ⚠TLS",
+      "tag": "🇭🇷 克罗地亚 (Croatia) 04",
       "server": "45.95.169.35",
       "server_port": 443,
       "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
       "tls": {
         "enabled": true,
         "server_name": "pages-q2dd.sagereef.org",
-        "insecure": true
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
       },
       "transport": {
         "type": "grpc",

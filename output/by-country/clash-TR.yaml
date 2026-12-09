@@ -102,7 +102,7 @@ proxies:
   type: vless
   uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
 - name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  server: 6eceedt.tr2.safetunn.shop
+  server: 188.132.174.106
   port: 443
   udp: true
   type: vless
@@ -123,13 +123,6 @@ proxies:
   sni: tr-bur-01.theunknows.com
   skip-cert-verify: false
 - name: 🇹🇷 土耳其 (Turkey) 05
-  server: netherlandemg.zeromusix.top
-  port: 6464
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM
-- name: 🇹🇷 土耳其 (Turkey) 06
   server: 78.135.73.190
   port: 443
   udp: true
@@ -144,28 +137,20 @@ proxies:
     path: /2PDrNF7CCXQrRUSXflJ1Mw3l
     headers:
       Host: direct-turkey.gamecenter-apple.info
-- name: 🇹🇷 土耳其 (Turkey) 07
+- name: 🇹🇷 土耳其 (Turkey) 06
   server: tr.subscriptionservice.ir
   port: 2089
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-- name: 🇹🇷 土耳其 (Turkey) 08
-  server: direct-turkey.gamecenter-apple.info
-  port: 443
+  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
+- name: 🇹🇷 土耳其 (Turkey) 07
+  server: netherlandemg.zeromusix.top
+  port: 6464
   udp: true
-  type: vless
-  uuid: 4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18
-  tls: true
-  servername: direct-turkey.gamecenter-apple.info
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /2PDrNF7CCXQrRUSXflJ1Mw3l
-    headers:
-      Host: direct-turkey.gamecenter-apple.info
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -224,7 +209,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
-  - 🇹🇷 土耳其 (Turkey) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -355,7 +339,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
-  - 🇹🇷 土耳其 (Turkey) 08
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -377,7 +360,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
-  - 🇹🇷 土耳其 (Turkey) 08
 rule-providers:
   private:
     type: http
