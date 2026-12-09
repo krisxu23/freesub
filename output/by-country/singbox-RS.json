@@ -208,7 +208,7 @@
         "🇷🇸 塞尔维亚 (Serbia) 01",
         "🇷🇸 塞尔维亚 (Serbia) 02",
         "🇷🇸 塞尔维亚 (Serbia) 03",
-        "🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS"
+        "🇷🇸 塞尔维亚 (Serbia) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -221,7 +221,7 @@
         "🇷🇸 塞尔维亚 (Serbia) 01",
         "🇷🇸 塞尔维亚 (Serbia) 02",
         "🇷🇸 塞尔维亚 (Serbia) 03",
-        "🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS"
+        "🇷🇸 塞尔维亚 (Serbia) 04"
       ]
     },
     {
@@ -286,7 +286,7 @@
         "🇷🇸 塞尔维亚 (Serbia) 01",
         "🇷🇸 塞尔维亚 (Serbia) 02",
         "🇷🇸 塞尔维亚 (Serbia) 03",
-        "🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS",
+        "🇷🇸 塞尔维亚 (Serbia) 04",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -297,7 +297,7 @@
         "🇷🇸 塞尔维亚 (Serbia) 01",
         "🇷🇸 塞尔维亚 (Serbia) 02",
         "🇷🇸 塞尔维亚 (Serbia) 03",
-        "🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS"
+        "🇷🇸 塞尔维亚 (Serbia) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -306,6 +306,22 @@
     {
       "type": "vless",
       "tag": "🇷🇸 塞尔维亚 (Serbia) 01",
+      "server": "150.40.126.36",
+      "server_port": 443,
+      "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
+      "tls": {
+        "enabled": true,
+        "server_name": "static-7wpa.sagereef.org",
+        "insecure": false
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "mobile.api.Event"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇷🇸 塞尔维亚 (Serbia) 02",
       "server": "150.40.126.39",
       "server_port": 443,
       "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
@@ -325,7 +341,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇷🇸 塞尔维亚 (Serbia) 02",
+      "tag": "🇷🇸 塞尔维亚 (Serbia) 03",
       "server": "store-s73x.sagereef.org",
       "server_port": 443,
       "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
@@ -333,6 +349,9 @@
         "enabled": true,
         "server_name": "store-s73x.sagereef.org",
         "insecure": false,
+        "alpn": [
+          "h2"
+        ],
         "utls": {
           "enabled": true,
           "fingerprint": "firefox"
@@ -345,30 +364,18 @@
     },
     {
       "type": "vless",
-      "tag": "🇷🇸 塞尔维亚 (Serbia) 03",
+      "tag": "🇷🇸 塞尔维亚 (Serbia) 04",
       "server": "static-7wpa.sagereef.org",
       "server_port": 443,
       "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
       "tls": {
         "enabled": true,
         "server_name": "static-7wpa.sagereef.org",
-        "insecure": false
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "mobile.api.Event"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS",
-      "server": "150.40.126.36",
-      "server_port": 443,
-      "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
-      "tls": {
-        "enabled": true,
-        "server_name": "static-7wpa.sagereef.org",
-        "insecure": true
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
       },
       "transport": {
         "type": "grpc",
