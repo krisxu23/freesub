@@ -205,8 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇻🇳 越南 (Vietnam) 01",
-        "🇻🇳 越南 (Vietnam) 02"
+        "🇻🇳 越南 (Vietnam) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,8 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇻🇳 越南 (Vietnam) 01",
-        "🇻🇳 越南 (Vietnam) 02"
+        "🇻🇳 越南 (Vietnam) 01"
       ]
     },
     {
@@ -280,7 +278,6 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇻🇳 越南 (Vietnam) 01",
-        "🇻🇳 越南 (Vietnam) 02",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -288,8 +285,7 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇻🇳 越南 (Vietnam) 01",
-        "🇻🇳 越南 (Vietnam) 02"
+        "🇻🇳 越南 (Vietnam) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -298,40 +294,23 @@
     {
       "type": "vless",
       "tag": "🇻🇳 越南 (Vietnam) 01",
-      "server": "kir3.crackerbinam.org",
-      "server_port": 56026,
-      "uuid": "a1f0cbb8-c74a-4c27-b881-7b14d96aece1",
+      "server": "cmcc.vvvv.ee",
+      "server_port": 443,
+      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
       "tls": {
         "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls",
-          "short_id": "99676967e6867063"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇻🇳 越南 (Vietnam) 02",
-      "server": "103.163.24.22",
-      "server_port": 56026,
-      "uuid": "a1f0cbb8-c74a-4c27-b881-7b14d96aece1",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
+        "server_name": "edgetunnel.bursaonline.eu.org",
+        "insecure": false,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls",
-          "short_id": "99676967e6867063"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgpVVlhdAVQLAxtdQwZbVkcDVwMSEgEWQVoQWRsPCQcfAU4=",
+        "headers": {
+          "Host": "edgetunnel.bursaonline.eu.org"
         }
       }
     }

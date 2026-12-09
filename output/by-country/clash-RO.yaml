@@ -83,14 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇴 罗马尼亚 (Romania) 01
-  server: 72.5.43.195
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
-  sni: buch-3.turbo-tunnel.com
-  skip-cert-verify: false
-- name: 🇷🇴 罗马尼亚 (Romania) 02
   server: 46.28.67.55
   port: 443
   udp: true
@@ -103,7 +95,7 @@ proxies:
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
   client-fingerprint: chrome
-- name: 🇷🇴 罗马尼亚 (Romania) 03
+- name: 🇷🇴 罗马尼亚 (Romania) 02
   server: buch-3.turbo-tunnel.com
   port: 443
   udp: true
@@ -111,41 +103,29 @@ proxies:
   password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
   sni: buch-3.turbo-tunnel.com
   skip-cert-verify: false
-- name: 🇷🇴 罗马尼亚 (Romania) 04
-  server: 46.28.67.55
-  port: 443
-  udp: true
-  type: vless
-  uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
-    short-id: d06d78e974491b6e
-  servername: www.cloudflare.com
-  client-fingerprint: ''
-- name: 🇷🇴 罗马尼亚 (Romania) 05
-  server: 82.152.132.211
-  port: 8044
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f
-- name: 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
-  server: 185.156.44.99
+- name: 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  server: 72.5.43.195
   port: 443
   udp: true
   type: hysteria2
-  password: gf1:gfhysteria2024
-  sni: whatsapp.com
+  password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
+  sni: buch-3.turbo-tunnel.com
   skip-cert-verify: true
-- name: 🇷🇴 罗马尼亚 (Romania) 07 ⚠TLS
+- name: 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
   server: 185.156.44.99
   port: 443
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: google.com
+  sni: 185.156.44.99
+  skip-cert-verify: true
+- name: 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
+  server: 185.156.44.99
+  port: 443
+  udp: true
+  type: hysteria2
+  password: gf1:gfhysteria2024
+  sni: css.rbxcdn.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -197,11 +177,9 @@ proxy-groups:
   proxies: &id002
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
-  - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04
-  - 🇷🇴 罗马尼亚 (Romania) 05
-  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
-  - 🇷🇴 罗马尼亚 (Romania) 07 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -300,11 +278,9 @@ proxy-groups:
   proxies:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
-  - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04
-  - 🇷🇴 罗马尼亚 (Romania) 05
-  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
-  - 🇷🇴 罗马尼亚 (Romania) 07 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -321,11 +297,9 @@ proxy-groups:
   proxies:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
-  - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04
-  - 🇷🇴 罗马尼亚 (Romania) 05
-  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
-  - 🇷🇴 罗马尼亚 (Romania) 07 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
 rule-providers:
   private:
     type: http
