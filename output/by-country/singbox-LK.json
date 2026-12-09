@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01",
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,19 +285,25 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇱🇰 斯里兰卡 (Sri Lanka) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇨🇱 智利 (Chile) 01",
-      "server": "64.176.2.21",
-      "server_port": 8388,
-      "method": "aes-256-gcm",
-      "password": "xBStBEVqvGwHPocc"
+      "type": "vless",
+      "tag": "🇱🇰 斯里兰卡 (Sri Lanka) 01",
+      "server": "170.114.46.6",
+      "server_port": 80,
+      "uuid": "674a9b19-5c04-4041-a453-135d41eb8aae",
+      "transport": {
+        "type": "ws",
+        "path": "/@Mr_crazy_Heart_Hacker",
+        "headers": {
+          "Host": "lk-free.crazyhearthacker.store"
+        }
+      }
     }
   ],
   "route": {
