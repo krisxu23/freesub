@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇧🇭 BH 01"
+        "🇩🇰 丹麦 (Denmark) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇧🇭 BH 01"
+        "🇩🇰 丹麦 (Denmark) 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇧🇭 BH 01",
+        "🇩🇰 丹麦 (Denmark) 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,19 +285,32 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇧🇭 BH 01"
+        "🇩🇰 丹麦 (Denmark) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇧🇭 BH 01",
-      "server": "credit.last-man-app.tokenized.name",
-      "server_port": 21655,
-      "method": "2022-blake3-aes-256-gcm",
-      "password": "xsJ1P6STGKfIMQeEYxV7nz/89/4UARIulGK8gpJ5OnU=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw="
+      "type": "vless",
+      "tag": "🇩🇰 丹麦 (Denmark) 01",
+      "server": "9.205.153.93",
+      "server_port": 443,
+      "uuid": "4001213f-540e-42b3-8b70-b812a6ae981f",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.msftconnecttest.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "2aaXoXf7hqQi_f0vYkhu_1oAcxrwwf4F6h51ljvz-lg",
+          "short_id": "3e58f1cd0d95a553"
+        }
+      }
     }
   ],
   "route": {
