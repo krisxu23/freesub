@@ -96,14 +96,6 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: random
 - name: 🇷🇴 罗马尼亚 (Romania) 02
-  server: 72.5.43.195
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
-  sni: buch-3.turbo-tunnel.com
-  skip-cert-verify: false
-- name: 🇷🇴 罗马尼亚 (Romania) 03
   server: buch-3.turbo-tunnel.com
   port: 443
   udp: true
@@ -111,22 +103,23 @@ proxies:
   password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
   sni: buch-3.turbo-tunnel.com
   skip-cert-verify: false
-- name: 🇷🇴 罗马尼亚 (Romania) 04
-  server: 82.152.132.211
-  port: 8044
+- name: 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  server: 72.5.43.195
+  port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f
-- name: 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
+  type: hysteria2
+  password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
+  sni: buch-3.turbo-tunnel.com
+  skip-cert-verify: true
+- name: 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
   server: 185.156.44.99
   port: 443
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: css.rbxcdn.com
+  sni: www.amazon.com
   skip-cert-verify: true
-- name: 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
+- name: 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
   server: 185.156.44.99
   port: 443
   udp: true
@@ -184,10 +177,9 @@ proxy-groups:
   proxies: &id002
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
-  - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04
+  - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
-  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -286,10 +278,9 @@ proxy-groups:
   proxies:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
-  - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04
+  - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
-  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -306,10 +297,9 @@ proxy-groups:
   proxies:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
-  - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04
+  - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
-  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
 rule-providers:
   private:
     type: http

@@ -123,9 +123,9 @@ proxies:
     public-key: nvdzu8ldQpQG4mvSQO9qOaePyHmaezdqB7VI80y4sFo
     short-id: eda3fdbedf69a6a3
   servername: ae1.nfnpx.online
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇦🇪 阿联酋 (UAE) 05
-  server: 212.192.3.63
+  server: vde.b.qaz.it.com
   port: 9543
   udp: true
   type: vless
@@ -138,45 +138,6 @@ proxies:
   servername: storage.yandexcloud.net
   client-fingerprint: chrome
 - name: 🇦🇪 阿联酋 (UAE) 06
-  server: 212.192.3.237
-  port: 9543
-  udp: true
-  type: vless
-  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: chrome
-- name: 🇦🇪 阿联酋 (UAE) 07
-  server: 212.192.3.113
-  port: 9543
-  udp: true
-  type: vless
-  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: firefox
-- name: 🇦🇪 阿联酋 (UAE) 08
-  server: 212.192.3.222
-  port: 9543
-  udp: true
-  type: vless
-  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: firefox
-- name: 🇦🇪 阿联酋 (UAE) 09
   server: 95.174.68.188
   port: 14430
   udp: true
@@ -185,7 +146,9 @@ proxies:
   network: ws
   ws-opts:
     path: /vless
-- name: 🇦🇪 阿联酋 (UAE) 10
+    headers:
+      Host: 95.174.68.188
+- name: 🇦🇪 阿联酋 (UAE) 07
   server: uae.unixzone.us
   port: 22573
   udp: true
@@ -194,6 +157,19 @@ proxies:
   network: ws
   ws-opts:
     path: /
+    headers:
+      Host: uae.unixzone.us
+- name: 🇦🇪 阿联酋 (UAE) 08
+  server: 84.235.244.108
+  port: 22573
+  udp: true
+  type: vless
+  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: uae.unixzone.us
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -250,8 +226,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
-  - 🇦🇪 阿联酋 (UAE) 09
-  - 🇦🇪 阿联酋 (UAE) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -356,8 +330,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
-  - 🇦🇪 阿联酋 (UAE) 09
-  - 🇦🇪 阿联酋 (UAE) 10
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -380,8 +352,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
-  - 🇦🇪 阿联酋 (UAE) 09
-  - 🇦🇪 阿联酋 (UAE) 10
 rule-providers:
   private:
     type: http

@@ -100,7 +100,7 @@ proxies:
     public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   server: 6eceedt.tr2.safetunn.shop
   port: 443
@@ -123,35 +123,12 @@ proxies:
   sni: tr-bur-01.theunknows.com
   skip-cert-verify: false
 - name: 🇹🇷 土耳其 (Turkey) 05
-  server: 78.135.73.190
-  port: 443
+  server: tr.subscriptionservice.ir
+  port: 2089
   udp: true
-  type: vless
-  uuid: 4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18
-  tls: true
-  servername: direct-turkey.gamecenter-apple.info
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /2PDrNF7CCXQrRUSXflJ1Mw3l
-    headers:
-      Host: direct-turkey.gamecenter-apple.info
-- name: 🇹🇷 土耳其 (Turkey) 06
-  server: direct-turkey.gamecenter-apple.info
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18
-  tls: true
-  servername: direct-turkey.gamecenter-apple.info
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /2PDrNF7CCXQrRUSXflJ1Mw3l
-    headers:
-      Host: direct-turkey.gamecenter-apple.info
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -208,7 +185,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
-  - 🇹🇷 土耳其 (Turkey) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -337,7 +313,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
-  - 🇹🇷 土耳其 (Turkey) 06
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -357,7 +332,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04
   - 🇹🇷 土耳其 (Turkey) 05
-  - 🇹🇷 土耳其 (Turkey) 06
 rule-providers:
   private:
     type: http
