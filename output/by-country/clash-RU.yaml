@@ -111,9 +111,12 @@ proxies:
   tls: true
   servername: xinnusvpn.duckdns.org
   skip-cert-verify: false
+  client-fingerprint: ios
   network: ws
   ws-opts:
     path: /wsnl
+    headers:
+      Host: xinnusvpn.duckdns.org
 - name: 🇷🇺 俄罗斯 (Russia) 04
   server: 9a7c6ct.msk5.hopnode.icu
   port: 443
@@ -126,7 +129,7 @@ proxies:
     public-key: lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4
     short-id: 2c88f347d4db6b6c
   servername: 9a7c6ct.msk5.hopnode.icu
-  client-fingerprint: ''
+  client-fingerprint: chrome
 - name: 🇷🇺 俄罗斯 (Russia) 05
   server: 3ac64dg.msk5.hopnode.icu
   port: 443
@@ -163,7 +166,7 @@ proxies:
   udp: true
   type: hysteria2
   password: 41edb44c8e
-  sni: srv-17e124.21freedom.net
+  sni: srv-17e124
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct

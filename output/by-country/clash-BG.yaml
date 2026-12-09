@@ -83,14 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇬 保加利亚 (Bulgaria) 01
-  server: 131.123.42.245
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 93cd9d9c-5cb8-4377-8604-0c366d424282
-  sni: bg.santexsaratov.com
-  skip-cert-verify: false
-- name: 🇧🇬 保加利亚 (Bulgaria) 02
   server: 170.168.43.28
   port: 443
   udp: true
@@ -102,7 +94,15 @@ proxies:
     public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
     short-id: c8ac2d3510a3907b
   servername: betmenvpn.store
-  client-fingerprint: chrome
+  client-fingerprint: firefox
+- name: 🇧🇬 保加利亚 (Bulgaria) 02
+  server: 131.123.42.245
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 93cd9d9c-5cb8-4377-8604-0c366d424282
+  sni: bg.santexsaratov.com
+  skip-cert-verify: false
 - name: 🇧🇬 保加利亚 (Bulgaria) 03
   server: 195.123.226.21
   port: 443
@@ -115,7 +115,7 @@ proxies:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
     short-id: 77bb0d07bddbc832
   servername: gateway.icloud.com
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇧🇬 保加利亚 (Bulgaria) 04
   server: 194.147.88.91
   port: 20116
@@ -128,34 +128,8 @@ proxies:
     public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
     short-id: c8ac2d3510a3907b
   servername: betmenvpn.store
-  client-fingerprint: edge
+  client-fingerprint: random
 - name: 🇧🇬 保加利亚 (Bulgaria) 05
-  server: 170.168.43.28
-  port: 443
-  udp: true
-  type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-    short-id: c8ac2d3510a3907b
-  servername: betmenvpn.store
-  client-fingerprint: ''
-- name: 🇧🇬 保加利亚 (Bulgaria) 06
-  server: 194.147.88.91
-  port: 20116
-  udp: true
-  type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-    short-id: c8ac2d3510a3907b
-  servername: betmenvpn.store
-  client-fingerprint: safari
-- name: 🇧🇬 保加利亚 (Bulgaria) 07
   server: leviko-bg7273.shopingggg.ir
   port: 443
   udp: true
@@ -221,8 +195,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 03
   - 🇧🇬 保加利亚 (Bulgaria) 04
   - 🇧🇬 保加利亚 (Bulgaria) 05
-  - 🇧🇬 保加利亚 (Bulgaria) 06
-  - 🇧🇬 保加利亚 (Bulgaria) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -324,8 +296,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 03
   - 🇧🇬 保加利亚 (Bulgaria) 04
   - 🇧🇬 保加利亚 (Bulgaria) 05
-  - 🇧🇬 保加利亚 (Bulgaria) 06
-  - 🇧🇬 保加利亚 (Bulgaria) 07
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -345,8 +315,6 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 03
   - 🇧🇬 保加利亚 (Bulgaria) 04
   - 🇧🇬 保加利亚 (Bulgaria) 05
-  - 🇧🇬 保加利亚 (Bulgaria) 06
-  - 🇧🇬 保加利亚 (Bulgaria) 07
 rule-providers:
   private:
     type: http

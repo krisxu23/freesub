@@ -111,15 +111,26 @@ proxies:
     path: /
     headers:
       Host: 152.69.226.63
-- name: 🇰🇷 韩国 (South Korea) 04 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 04
+  server: 132.145.80.230
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+- name: 🇰🇷 韩国 (South Korea) 05 ⚠TLS
   server: 152.70.237.123
   port: 2053
   udp: true
   type: hysteria2
   password: maintell
-  sni: 'off'
+  sni: 152.70.237.123
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 05 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 06 ⚠TLS
   server: 132.226.226.189
   port: 50160
   udp: true
@@ -127,7 +138,7 @@ proxies:
   password: 1671a252e2a97dc2bda4e515475931da
   sni: 'off'
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 06 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 07 ⚠TLS
   server: 152.69.231.175
   port: 50160
   udp: true
@@ -135,15 +146,15 @@ proxies:
   password: 1beb216e3f60aea9555dae60d219a5ca
   sni: 152.69.231.175
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 07 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 08 ⚠TLS
   server: 152.67.200.82
   port: 50160
   udp: true
   type: hysteria2
   password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: t.me
+  sni: 152.67.200.82
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 08 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 09 ⚠TLS
   server: 152-69-231-175.liao.kdns.fr
   port: 50160
   udp: true
@@ -202,11 +213,12 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
-  - 🇰🇷 韩国 (South Korea) 04 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 04
   - 🇰🇷 韩国 (South Korea) 05 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 06 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 07 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 08 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 09 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -306,11 +318,12 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
-  - 🇰🇷 韩国 (South Korea) 04 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 04
   - 🇰🇷 韩国 (South Korea) 05 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 06 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 07 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 08 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 09 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -328,11 +341,12 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
-  - 🇰🇷 韩国 (South Korea) 04 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 04
   - 🇰🇷 韩国 (South Korea) 05 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 06 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 07 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 08 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 09 ⚠TLS
 rule-providers:
   private:
     type: http
