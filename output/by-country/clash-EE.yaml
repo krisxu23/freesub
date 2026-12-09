@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 104.16.7.70
+  server: 104.16.62.25
   port: 2095
   udp: true
   type: vless
@@ -94,7 +94,7 @@ proxies:
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 216.24.57.1
+  server: render.com
   port: 2095
   udp: true
   type: vless
@@ -113,7 +113,7 @@ proxies:
   tls: true
   servername: germanyhetz.onlineblog.ir
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   network: httpupgrade
   httpupgrade-opts:
     path: /
@@ -129,7 +129,7 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: edge
 - name: 🇪🇪 爱沙尼亚 (Estonia) 05
   server: 196.198.111.205
   port: 8443
@@ -140,6 +140,7 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
+  client-fingerprint: chrome
 - name: 🇪🇪 爱沙尼亚 (Estonia) 06
   server: 196.198.111.197
   port: 8443
@@ -150,8 +151,19 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-  client-fingerprint: edge
-- name: 🇪🇪 爱沙尼亚 (Estonia) 07 ⚠TLS
+  client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 07
+  server: 104.16.7.70
+  port: 2095
+  udp: true
+  type: vless
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
+    headers:
+      Host: xn--alspeedtest.net.onlinewebsite24.ir
+- name: 🇪🇪 爱沙尼亚 (Estonia) 08 ⚠TLS
   server: 196.198.111.206
   port: 8443
   udp: true
@@ -216,7 +228,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 04
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
-  - 🇪🇪 爱沙尼亚 (Estonia) 07 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -319,7 +332,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 04
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
-  - 🇪🇪 爱沙尼亚 (Estonia) 07 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -340,7 +354,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 04
   - 🇪🇪 爱沙尼亚 (Estonia) 05
   - 🇪🇪 爱沙尼亚 (Estonia) 06
-  - 🇪🇪 爱沙尼亚 (Estonia) 07 ⚠TLS
+  - 🇪🇪 爱沙尼亚 (Estonia) 07
+  - 🇪🇪 爱沙尼亚 (Estonia) 08 ⚠TLS
 rule-providers:
   private:
     type: http
