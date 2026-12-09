@@ -95,7 +95,7 @@ proxies:
   grpc-opts:
     grpc-service-name: mobile.api.Event
 - name: 🇷🇸 塞尔维亚 (Serbia) 02
-  server: static-7wpa.sagereef.org
+  server: 150.40.126.36
   port: 443
   udp: true
   type: vless
@@ -103,7 +103,6 @@ proxies:
   tls: true
   servername: static-7wpa.sagereef.org
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: mobile.api.Event
@@ -116,20 +115,18 @@ proxies:
   tls: true
   servername: store-s73x.sagereef.org
   skip-cert-verify: false
-  client-fingerprint: firefox
   network: grpc
   grpc-opts:
     grpc-service-name: mobile.api.Event
-- name: 🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS
-  server: 150.40.126.36
+- name: 🇷🇸 塞尔维亚 (Serbia) 04
+  server: static-7wpa.sagereef.org
   port: 443
   udp: true
   type: vless
   uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
   tls: true
   servername: static-7wpa.sagereef.org
-  skip-cert-verify: true
-  client-fingerprint: chrome
+  skip-cert-verify: false
   network: grpc
   grpc-opts:
     grpc-service-name: mobile.api.Event
@@ -184,7 +181,7 @@ proxy-groups:
   - 🇷🇸 塞尔维亚 (Serbia) 01
   - 🇷🇸 塞尔维亚 (Serbia) 02
   - 🇷🇸 塞尔维亚 (Serbia) 03
-  - 🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS
+  - 🇷🇸 塞尔维亚 (Serbia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -284,7 +281,7 @@ proxy-groups:
   - 🇷🇸 塞尔维亚 (Serbia) 01
   - 🇷🇸 塞尔维亚 (Serbia) 02
   - 🇷🇸 塞尔维亚 (Serbia) 03
-  - 🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS
+  - 🇷🇸 塞尔维亚 (Serbia) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -302,7 +299,7 @@ proxy-groups:
   - 🇷🇸 塞尔维亚 (Serbia) 01
   - 🇷🇸 塞尔维亚 (Serbia) 02
   - 🇷🇸 塞尔维亚 (Serbia) 03
-  - 🇷🇸 塞尔维亚 (Serbia) 04 ⚠TLS
+  - 🇷🇸 塞尔维亚 (Serbia) 04
 rule-providers:
   private:
     type: http

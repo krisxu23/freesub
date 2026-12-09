@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01
+  server: 45.145.56.45
+  port: 443
+  udp: true
+  type: vless
+  uuid: c23c9520-ae93-4380-8328-921fd7bedc5f
+  tls: true
+  servername: 45.145.56.78
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: 🇸🇨 塞舌尔 (Seychelles) 02
   server: 201.4.100.9
   port: 443
   udp: true
@@ -94,18 +107,7 @@ proxies:
     public-key: D2vgGR7KojsxONEWfX5P-zLnM_wNuYx0eeI5s3wjcHA
     short-id: 29ec2393169cc890
   servername: betmenvpn.store
-  client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 02
-  server: 132.243.223.7
-  port: 443
-  udp: true
-  type: trojan
-  password: RYu8qCUwDP80Ts6d36977u6o0ea1qb0U
-  sni: fl.global-cdn.org
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ajv
+  client-fingerprint: firefox
 - name: 🇸🇨 塞舌尔 (Seychelles) 03
   server: leviko-de0840.shopingggg.ir
   port: 443
@@ -120,14 +122,6 @@ proxies:
   grpc-opts:
     grpc-service-name: ''
 - name: 🇸🇨 塞舌尔 (Seychelles) 04
-  server: 156.226.174.41
-  port: 3232
-  udp: true
-  type: trojan
-  password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t29.emnode.top
-  skip-cert-verify: false
-- name: 🇸🇨 塞舌尔 (Seychelles) 05
   server: 196.196.149.4
   port: 443
   udp: true
@@ -142,8 +136,19 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: fbff9296e4c2
+- name: 🇸🇨 塞舌尔 (Seychelles) 05
+  server: 132.243.223.7
+  port: 443
+  udp: true
+  type: trojan
+  password: RYu8qCUwDP80Ts6d36977u6o0ea1qb0U
+  sni: fl.global-cdn.org
+  skip-cert-verify: false
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ajv
 - name: 🇸🇨 塞舌尔 (Seychelles) 06
-  server: da1c91t.es2.hopnode.icu
+  server: 196.242.3.52
   port: 443
   udp: true
   type: vless
@@ -171,7 +176,15 @@ proxies:
   grpc-opts:
     grpc-service-name: fbff9296e4c2
 - name: 🇸🇨 塞舌尔 (Seychelles) 08
-  server: 196.242.3.52
+  server: 156.226.174.41
+  port: 3232
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t29.emnode.top
+  skip-cert-verify: false
+- name: 🇸🇨 塞舌尔 (Seychelles) 09
+  server: da1c91t.es2.hopnode.icu
   port: 443
   udp: true
   type: vless
@@ -183,19 +196,30 @@ proxies:
     short-id: 495b02e4ce9bacd3
   servername: da1c91t.es2.hopnode.icu
   client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 09 ⚠TLS
-  server: 45.145.56.45
-  port: 443
+- name: 🇸🇨 塞舌尔 (Seychelles) 10 ⚠TLS
+  server: t29.emnode.top
+  port: 3232
   udp: true
-  type: vless
-  uuid: c23c9520-ae93-4380-8328-921fd7bedc5f
-  tls: true
-  servername: 45.145.56.78
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t29.emnode.top
   skip-cert-verify: true
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
+- name: 🇸🇨 塞舌尔 (Seychelles) 11 ⚠TLS
+  server: t21.emnode.top
+  port: 8773
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t21.emnode.top
+  skip-cert-verify: true
+- name: 🇸🇨 塞舌尔 (Seychelles) 12 ⚠TLS
+  server: 156.226.174.41
+  port: 8773
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t21.emnode.top
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -252,7 +276,10 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
-  - 🇸🇨 塞舌尔 (Seychelles) 09 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 11 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 12 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -357,7 +384,10 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
-  - 🇸🇨 塞舌尔 (Seychelles) 09 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 11 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 12 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -380,7 +410,10 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
-  - 🇸🇨 塞舌尔 (Seychelles) 09 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 11 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 12 ⚠TLS
 rule-providers:
   private:
     type: http

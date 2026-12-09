@@ -82,7 +82,7 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇨🇦 加拿大 (Canada) 01 ⚡42.8M
+- name: 🇨🇦 加拿大 (Canada) 01
   server: 192.99.151.230
   port: 8388
   udp: true
@@ -90,12 +90,12 @@ proxies:
   cipher: aes-256-gcm
   password: itzvpn@321
 - name: 🇨🇦 加拿大 (Canada) 02
-  server: 51.222.136.236
-  port: 8882
+  server: 134.195.198.163
+  port: 443
   udp: true
   type: ss
-  cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
+  cipher: chacha20-ietf-poly1305
+  password: PmCqK98WqhSC
 - name: 🇨🇦 加拿大 (Canada) 03
   server: 134.195.196.211
   port: 18000
@@ -105,6 +105,14 @@ proxies:
   alterId: 0
   cipher: auto
 - name: 🇨🇦 加拿大 (Canada) 04
+  server: 23.162.200.198
+  port: 18000
+  udp: true
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+- name: 🇨🇦 加拿大 (Canada) 05
   server: 66.70.179.198
   port: 2053
   udp: true
@@ -115,23 +123,8 @@ proxies:
     public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
     short-id: d9706edfd06bbdd1
   servername: www.google.com
-  client-fingerprint: edge
-- name: 🇨🇦 加拿大 (Canada) 05
-  server: 134.195.198.163
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: PmCqK98WqhSC
+  client-fingerprint: ''
 - name: 🇨🇦 加拿大 (Canada) 06
-  server: 23.162.200.198
-  port: 18000
-  udp: true
-  type: vmess
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-- name: 🇨🇦 加拿大 (Canada) 07
   server: 209.200.246.148
   port: 443
   udp: true
@@ -143,7 +136,14 @@ proxies:
     public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
     short-id: f98843107912e782
   servername: www.cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: firefox
+- name: 🇨🇦 加拿大 (Canada) 07
+  server: 51.222.136.236
+  port: 8882
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: kDWvXYZoTBcGkC4
 - name: 🇨🇦 加拿大 (Canada) 08
   server: 51.79.64.198
   port: 8119
@@ -151,103 +151,7 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: cdBIDV42DCwnfIN
-- name: 🇨🇦 加拿大 (Canada) 09 ⚠TLS
-  server: 66.70.179.198
-  port: 8446
-  udp: true
-  type: hysteria2
-  password: capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: B50trH7TnbvvBsqf
-- name: 🇨🇦 加拿大 (Canada) 10 ⚠TLS
-  server: 66.163.113.9
-  port: 443
-  udp: true
-  type: vless
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-  tls: true
-  servername: kuruish.org
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: 🇨🇦 加拿大 (Canada) 11
-  server: 103.106.229.177
-  port: 21001
-  udp: true
-  type: vless
-  uuid: 67952583-8572-42e1-943d-0602794f885b
-  tls: true
-  reality-opts:
-    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
-    short-id: a51c3ccb2320024a
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇨🇦 加拿大 (Canada) 12
-  server: 103.106.229.177
-  port: 21002
-  udp: true
-  type: vless
-  uuid: 67952583-8572-42e1-943d-0602794f885b
-  tls: true
-  reality-opts:
-    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
-    short-id: d9a6b52e98121db2
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇨🇦 加拿大 (Canada) 13
-  server: 103.106.229.177
-  port: 21003
-  udp: true
-  type: vless
-  uuid: 67952583-8572-42e1-943d-0602794f885b
-  tls: true
-  reality-opts:
-    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
-    short-id: f3602a3a1cf928b7
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇨🇦 加拿大 (Canada) 14
-  server: 103.106.229.177
-  port: 21004
-  udp: true
-  type: vless
-  uuid: 67952583-8572-42e1-943d-0602794f885b
-  tls: true
-  reality-opts:
-    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
-    short-id: 4e0418d648f86141
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇨🇦 加拿大 (Canada) 15
-  server: 51.222.12.127
-  port: 445
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: zDNVedRFPQexG9v
-- name: 🇨🇦 加拿大 (Canada) 16
-  server: 51.222.141.125
-  port: 445
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: zDNVedRFPQexG9v
-- name: 🇨🇦 加拿大 (Canada) 17
-  server: 51.79.85.185
-  port: 8118
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: cdBIDV42DCwnfIN
-- name: 🇨🇦 加拿大 (Canada) 18
-  server: 51.222.155.113
-  port: 5601
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: Y6R9pAtvxxzmGC
-- name: 🇨🇦 加拿大 (Canada) 19
+- name: 🇨🇦 加拿大 (Canada) 09
   server: 158.51.123.34
   port: 443
   udp: true
@@ -263,27 +167,102 @@ proxies:
     path: /linkvws
     headers:
       Host: avgobeat.org
-- name: 🇨🇦 加拿大 (Canada) 20
-  server: 192.9.250.241
+- name: 🇨🇦 加拿大 (Canada) 10 ⚠TLS
+  server: 66.70.179.198
+  port: 8446
+  udp: true
+  type: hysteria2
+  password: capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: B50trH7TnbvvBsqf
+- name: 🇨🇦 加拿大 (Canada) 11 ⚠TLS
+  server: 66.163.113.9
   port: 443
   udp: true
-  type: vmess
-  uuid: ee716238-0808-4db5-a6be-145dab475114
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
   tls: true
-  servername: avgobeat.org
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /linkvws
-- name: 🇨🇦 加拿大 (Canada) 21
-  server: 51.222.155.32
-  port: 5003
+  servername: kuruish.org
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: 🇨🇦 加拿大 (Canada) 12
+  server: 51.222.12.127
+  port: 445
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: g5MeD6Ft3CWlJId
+  password: zDNVedRFPQexG9v
+- name: 🇨🇦 加拿大 (Canada) 13
+  server: 51.222.141.125
+  port: 445
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: zDNVedRFPQexG9v
+- name: 🇨🇦 加拿大 (Canada) 14
+  server: 103.106.229.177
+  port: 21001
+  udp: true
+  type: vless
+  uuid: 67952583-8572-42e1-943d-0602794f885b
+  tls: true
+  reality-opts:
+    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
+    short-id: a51c3ccb2320024a
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇨🇦 加拿大 (Canada) 15
+  server: 103.106.229.177
+  port: 21003
+  udp: true
+  type: vless
+  uuid: 67952583-8572-42e1-943d-0602794f885b
+  tls: true
+  reality-opts:
+    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
+    short-id: f3602a3a1cf928b7
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇨🇦 加拿大 (Canada) 16
+  server: 103.106.229.177
+  port: 21002
+  udp: true
+  type: vless
+  uuid: 67952583-8572-42e1-943d-0602794f885b
+  tls: true
+  reality-opts:
+    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
+    short-id: d9a6b52e98121db2
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🇨🇦 加拿大 (Canada) 17
+  server: 103.106.229.177
+  port: 21004
+  udp: true
+  type: vless
+  uuid: 67952583-8572-42e1-943d-0602794f885b
+  tls: true
+  reality-opts:
+    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
+    short-id: 4e0418d648f86141
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🇨🇦 加拿大 (Canada) 18
+  server: 51.222.155.113
+  port: 5601
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: Y6R9pAtvxxzmGC
+- name: 🇨🇦 加拿大 (Canada) 19
+  server: 51.79.49.116
+  port: 8882
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: kDWvXYZoTBcGkC4
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -332,7 +311,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇨🇦 加拿大 (Canada) 01 ⚡42.8M
+  - 🇨🇦 加拿大 (Canada) 01
   - 🇨🇦 加拿大 (Canada) 02
   - 🇨🇦 加拿大 (Canada) 03
   - 🇨🇦 加拿大 (Canada) 04
@@ -340,9 +319,9 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 06
   - 🇨🇦 加拿大 (Canada) 07
   - 🇨🇦 加拿大 (Canada) 08
-  - 🇨🇦 加拿大 (Canada) 09 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 09
   - 🇨🇦 加拿大 (Canada) 10 ⚠TLS
-  - 🇨🇦 加拿大 (Canada) 11
+  - 🇨🇦 加拿大 (Canada) 11 ⚠TLS
   - 🇨🇦 加拿大 (Canada) 12
   - 🇨🇦 加拿大 (Canada) 13
   - 🇨🇦 加拿大 (Canada) 14
@@ -351,8 +330,6 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 17
   - 🇨🇦 加拿大 (Canada) 18
   - 🇨🇦 加拿大 (Canada) 19
-  - 🇨🇦 加拿大 (Canada) 20
-  - 🇨🇦 加拿大 (Canada) 21
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -449,7 +426,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇨🇦 加拿大 (Canada) 01 ⚡42.8M
+  - 🇨🇦 加拿大 (Canada) 01
   - 🇨🇦 加拿大 (Canada) 02
   - 🇨🇦 加拿大 (Canada) 03
   - 🇨🇦 加拿大 (Canada) 04
@@ -457,9 +434,9 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 06
   - 🇨🇦 加拿大 (Canada) 07
   - 🇨🇦 加拿大 (Canada) 08
-  - 🇨🇦 加拿大 (Canada) 09 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 09
   - 🇨🇦 加拿大 (Canada) 10 ⚠TLS
-  - 🇨🇦 加拿大 (Canada) 11
+  - 🇨🇦 加拿大 (Canada) 11 ⚠TLS
   - 🇨🇦 加拿大 (Canada) 12
   - 🇨🇦 加拿大 (Canada) 13
   - 🇨🇦 加拿大 (Canada) 14
@@ -468,8 +445,6 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 17
   - 🇨🇦 加拿大 (Canada) 18
   - 🇨🇦 加拿大 (Canada) 19
-  - 🇨🇦 加拿大 (Canada) 20
-  - 🇨🇦 加拿大 (Canada) 21
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -484,7 +459,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇨🇦 加拿大 (Canada) 01 ⚡42.8M
+  - 🇨🇦 加拿大 (Canada) 01
   - 🇨🇦 加拿大 (Canada) 02
   - 🇨🇦 加拿大 (Canada) 03
   - 🇨🇦 加拿大 (Canada) 04
@@ -492,9 +467,9 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 06
   - 🇨🇦 加拿大 (Canada) 07
   - 🇨🇦 加拿大 (Canada) 08
-  - 🇨🇦 加拿大 (Canada) 09 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 09
   - 🇨🇦 加拿大 (Canada) 10 ⚠TLS
-  - 🇨🇦 加拿大 (Canada) 11
+  - 🇨🇦 加拿大 (Canada) 11 ⚠TLS
   - 🇨🇦 加拿大 (Canada) 12
   - 🇨🇦 加拿大 (Canada) 13
   - 🇨🇦 加拿大 (Canada) 14
@@ -503,8 +478,6 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 17
   - 🇨🇦 加拿大 (Canada) 18
   - 🇨🇦 加拿大 (Canada) 19
-  - 🇨🇦 加拿大 (Canada) 20
-  - 🇨🇦 加拿大 (Canada) 21
 rule-providers:
   private:
     type: http

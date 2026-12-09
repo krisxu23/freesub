@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 104.19.229.21
+  server: 104.16.7.70
   port: 2095
   udp: true
   type: vless
@@ -94,7 +94,7 @@ proxies:
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 104.16.62.25
+  server: render.com
   port: 2095
   udp: true
   type: vless
@@ -105,7 +105,7 @@ proxies:
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 03
-  server: 104.16.7.70
+  server: 104.18.139.67
   port: 2095
   udp: true
   type: vless
@@ -127,7 +127,7 @@ proxies:
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 05
-  server: 216.24.57.1
+  server: 104.19.229.21
   port: 2095
   udp: true
   type: vless
@@ -138,7 +138,7 @@ proxies:
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 06
-  server: render.com
+  server: 104.16.62.25
   port: 2095
   udp: true
   type: vless
@@ -164,6 +164,17 @@ proxies:
     headers:
       Host: ''
 - name: 🇪🇪 爱沙尼亚 (Estonia) 08
+  server: 216.24.57.1
+  port: 2095
+  udp: true
+  type: vless
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  network: httpupgrade
+  httpupgrade-opts:
+    path: /
+    headers:
+      Host: xn--alspeedtest.net.onlinewebsite24.ir
+- name: 🇪🇪 爱沙尼亚 (Estonia) 09
   server: 84.75.64.201
   port: 443
   udp: true
@@ -176,28 +187,7 @@ proxies:
     short-id: 83ccdf1a74af46f1
   servername: 6afe6ft.ee1.hopnode.icu
   client-fingerprint: firefox
-- name: 🇪🇪 爱沙尼亚 (Estonia) 09
-  server: 104.18.139.67
-  port: 2095
-  udp: true
-  type: vless
-  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-  network: httpupgrade
-  httpupgrade-opts:
-    path: /
-    headers:
-      Host: xn--alspeedtest.net.onlinewebsite24.ir
 - name: 🇪🇪 爱沙尼亚 (Estonia) 10
-  server: 196.198.111.198
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-- name: 🇪🇪 爱沙尼亚 (Estonia) 11
   server: 196.198.111.197
   port: 8443
   udp: true
@@ -207,17 +197,8 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-- name: 🇪🇪 爱沙尼亚 (Estonia) 12
-  server: 196.198.111.205
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-- name: 🇪🇪 爱沙尼亚 (Estonia) 13
+  client-fingerprint: firefox
+- name: 🇪🇪 爱沙尼亚 (Estonia) 11
   server: 199.19.77.29
   port: 443
   udp: true
@@ -230,6 +211,39 @@ proxies:
     short-id: 83ccdf1a74af46f1
   servername: 6afe6ft.ee1.hopnode.icu
   client-fingerprint: firefox
+- name: 🇪🇪 爱沙尼亚 (Estonia) 12
+  server: 196.198.111.205
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 13
+  server: 196.198.111.198
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: edge
+- name: 🇪🇪 爱沙尼亚 (Estonia) 14 ⚠TLS
+  server: 196.198.111.206
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: true
+  client-fingerprint: edge
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -291,6 +305,7 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 11
   - 🇪🇪 爱沙尼亚 (Estonia) 12
   - 🇪🇪 爱沙尼亚 (Estonia) 13
+  - 🇪🇪 爱沙尼亚 (Estonia) 14 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -400,6 +415,7 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 11
   - 🇪🇪 爱沙尼亚 (Estonia) 12
   - 🇪🇪 爱沙尼亚 (Estonia) 13
+  - 🇪🇪 爱沙尼亚 (Estonia) 14 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -427,6 +443,7 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 11
   - 🇪🇪 爱沙尼亚 (Estonia) 12
   - 🇪🇪 爱沙尼亚 (Estonia) 13
+  - 🇪🇪 爱沙尼亚 (Estonia) 14 ⚠TLS
 rule-providers:
   private:
     type: http
