@@ -312,26 +312,6 @@
       "tls": {
         "enabled": true,
         "server_name": "store-s73x.sagereef.org",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "mobile.api.Event"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇷🇸 塞尔维亚 (Serbia) 02",
-      "server": "store-s73x.sagereef.org",
-      "server_port": 443,
-      "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
-      "tls": {
-        "enabled": true,
-        "server_name": "store-s73x.sagereef.org",
         "insecure": false
       },
       "transport": {
@@ -341,13 +321,33 @@
     },
     {
       "type": "vless",
-      "tag": "🇷🇸 塞尔维亚 (Serbia) 03",
+      "tag": "🇷🇸 塞尔维亚 (Serbia) 02",
       "server": "static-7wpa.sagereef.org",
       "server_port": 443,
       "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
       "tls": {
         "enabled": true,
         "server_name": "static-7wpa.sagereef.org",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "mobile.api.Event"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇷🇸 塞尔维亚 (Serbia) 03",
+      "server": "store-s73x.sagereef.org",
+      "server_port": 443,
+      "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
+      "tls": {
+        "enabled": true,
+        "server_name": "store-s73x.sagereef.org",
         "insecure": false,
         "utls": {
           "enabled": true,

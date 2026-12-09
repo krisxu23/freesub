@@ -83,6 +83,12 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
+  server: 188.132.174.237
+  port: 55164
+  udp: true
+  type: vless
+  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+- name: 🇹🇷 土耳其 (Turkey) 02
   server: 144.31.130.96
   port: 443
   udp: true
@@ -94,8 +100,8 @@ proxies:
     public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   server: 38.17.64.132
   port: 443
   udp: true
@@ -108,7 +114,7 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   server: 38.17.64.196
   port: 443
   udp: true
@@ -121,12 +127,6 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04
-  server: 188.132.174.237
-  port: 55164
-  udp: true
-  type: vless
-  uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
 - name: 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   server: 6eceedt.tr2.safetunn.shop
   port: 443
@@ -141,35 +141,13 @@ proxies:
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 06
-  server: 78.135.73.190
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18
-  tls: true
-  servername: direct-turkey.gamecenter-apple.info
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /2PDrNF7CCXQrRUSXflJ1Mw3l
-    headers:
-      Host: direct-turkey.gamecenter-apple.info
-- name: 🇹🇷 土耳其 (Turkey) 07
-  server: 107.161.174.215
-  port: 2089
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-- name: 🇹🇷 土耳其 (Turkey) 08
   server: tr.subscriptionservice.ir
   port: 2089
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-- name: 🇹🇷 土耳其 (Turkey) 09
+- name: 🇹🇷 土耳其 (Turkey) 07
   server: direct-turkey.gamecenter-apple.info
   port: 443
   udp: true
@@ -184,6 +162,28 @@ proxies:
     path: /2PDrNF7CCXQrRUSXflJ1Mw3l
     headers:
       Host: direct-turkey.gamecenter-apple.info
+- name: 🇹🇷 土耳其 (Turkey) 08
+  server: 78.135.73.190
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4f0a9990-90f4-44a4-ba9c-ea0ebc0a9e18
+  tls: true
+  servername: direct-turkey.gamecenter-apple.info
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /2PDrNF7CCXQrRUSXflJ1Mw3l
+    headers:
+      Host: direct-turkey.gamecenter-apple.info
+- name: 🇹🇷 土耳其 (Turkey) 09
+  server: 107.161.174.215
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -236,9 +236,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
@@ -343,8 +343,8 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 家宽节点-自动选择
 - timeout: 5000
@@ -360,8 +360,8 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -372,9 +372,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
@@ -395,9 +395,9 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07

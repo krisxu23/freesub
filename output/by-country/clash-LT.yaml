@@ -83,18 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇹 立陶宛 (Lithuania) 01
-  server: bdc5a0t.lt3.h1clayd.click
-  port: 443
-  udp: true
-  type: vless
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-  tls: true
-  reality-opts:
-    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
-    short-id: 0b7a02ad3ef5b4e3
-  servername: bdc5a0t.lt3.h1clayd.click
-  client-fingerprint: chrome
-- name: 🇱🇹 立陶宛 (Lithuania) 02
   server: bdc5a0t.lt1.h1clayd.click
   port: 443
   udp: true
@@ -105,7 +93,19 @@ proxies:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
   servername: bdc5a0t.lt1.h1clayd.click
-  client-fingerprint: chrome
+  client-fingerprint: firefox
+- name: 🇱🇹 立陶宛 (Lithuania) 02
+  server: bdc5a0t.lt4.h1clayd.click
+  port: 443
+  udp: true
+  type: vless
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+  tls: true
+  reality-opts:
+    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
+    short-id: 0b7a02ad3ef5b4e3
+  servername: bdc5a0t.lt4.h1clayd.click
+  client-fingerprint: firefox
 - name: 🇱🇹 立陶宛 (Lithuania) 03
   server: 45.15.179.54
   port: 443
@@ -119,7 +119,7 @@ proxies:
   servername: bdc5a0t.lt4.h1clayd.click
   client-fingerprint: chrome
 - name: 🇱🇹 立陶宛 (Lithuania) 04
-  server: bdc5a0t.lt4.h1clayd.click
+  server: bdc5a0t.lt3.h1clayd.click
   port: 443
   udp: true
   type: vless
@@ -128,8 +128,8 @@ proxies:
   reality-opts:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
-  servername: bdc5a0t.lt4.h1clayd.click
-  client-fingerprint: firefox
+  servername: bdc5a0t.lt3.h1clayd.click
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先

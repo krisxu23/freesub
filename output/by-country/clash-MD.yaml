@@ -95,6 +95,14 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: mobile.api.Event
+- name: 🇲🇩 摩尔多瓦 (Moldova) 02 ⚠TLS
+  server: 194.180.174.129
+  port: 8477
+  udp: true
+  type: hysteria2
+  password: ref633dCCNY_fb78e1c4:fb78e1c4-4d3d-4750-b73a-3c125511e1c8
+  sni: svoboda17.bystriynet.online
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -144,6 +152,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇲🇩 摩尔多瓦 (Moldova) 01
+  - 🇲🇩 摩尔多瓦 (Moldova) 02 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -241,6 +250,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇲🇩 摩尔多瓦 (Moldova) 01
+  - 🇲🇩 摩尔多瓦 (Moldova) 02 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -256,6 +266,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇲🇩 摩尔多瓦 (Moldova) 01
+  - 🇲🇩 摩尔多瓦 (Moldova) 02 ⚠TLS
 rule-providers:
   private:
     type: http
