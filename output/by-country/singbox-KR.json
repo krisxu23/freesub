@@ -336,8 +336,23 @@
       "security": "auto"
     },
     {
-      "type": "hysteria2",
+      "type": "vmess",
       "tag": "🇰🇷 韩国 (South Korea) 02",
+      "server": "132.145.80.230",
+      "server_port": 80,
+      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+      "security": "auto",
+      "transport": {
+        "type": "ws",
+        "path": "/cctv13.m3u8",
+        "headers": {
+          "Host": "none"
+        }
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇰🇷 韩国 (South Korea) 03",
       "server": "193.122.106.29",
       "server_port": 20000,
       "password": "C0DD7bgChaltqnh/T2az6ijM",
@@ -353,7 +368,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇰🇷 韩国 (South Korea) 03",
+      "tag": "🇰🇷 韩国 (South Korea) 04",
       "server": "203.227.191.97",
       "server_port": 443,
       "uuid": "a816c16c-e49c-4504-b57c-8b984ba79c65",
@@ -363,7 +378,7 @@
         "server_name": "www.apple.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "safari"
         },
         "reality": {
           "enabled": true,
@@ -374,17 +389,18 @@
     },
     {
       "type": "vless",
-      "tag": "🇰🇷 韩国 (South Korea) 04",
+      "tag": "🇰🇷 韩国 (South Korea) 05",
       "server": "152.69.226.63",
       "server_port": 25555,
       "uuid": "27c5483f-17f4-48ae-9a04-def53d88440d",
       "transport": {
-        "type": "ws"
+        "type": "ws",
+        "path": "/"
       }
     },
     {
       "type": "vless",
-      "tag": "🇰🇷 韩国 (South Korea) 05",
+      "tag": "🇰🇷 韩国 (South Korea) 06",
       "server": "151.245.106.49",
       "server_port": 2053,
       "uuid": "97b915bb-f536-4565-8044-8c11b6cf8fd7",
@@ -404,7 +420,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇰🇷 韩国 (South Korea) 06",
+      "tag": "🇰🇷 韩国 (South Korea) 07",
       "server": "cf.nyanya.moe",
       "server_port": 443,
       "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
@@ -426,21 +442,6 @@
       }
     },
     {
-      "type": "vmess",
-      "tag": "🇰🇷 韩国 (South Korea) 07",
-      "server": "161.118.136.62",
-      "server_port": 23620,
-      "uuid": "6843fee4-fb63-4e90-bda9-039e68aa0c43",
-      "security": "auto",
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "161.118.136.62"
-        }
-      }
-    },
-    {
       "type": "hysteria2",
       "tag": "🇰🇷 韩国 (South Korea) 08 ⚠TLS",
       "server": "132.226.226.189",
@@ -448,7 +449,7 @@
       "password": "1671a252e2a97dc2bda4e515475931da",
       "tls": {
         "enabled": true,
-        "server_name": "www.bing.com",
+        "server_name": "www.bing.com,kr",
         "insecure": true
       }
     },
@@ -460,7 +461,7 @@
       "password": "maintell",
       "tls": {
         "enabled": true,
-        "server_name": "bing.comsocks5://152.70.237.238:3128",
+        "server_name": "off",
         "insecure": true
       }
     },
