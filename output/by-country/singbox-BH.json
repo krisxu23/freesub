@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇦🇶 AQ 01"
+        "🇧🇭 BH 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇦🇶 AQ 01"
+        "🇧🇭 BH 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇦🇶 AQ 01",
+        "🇧🇭 BH 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,32 +285,19 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇦🇶 AQ 01"
+        "🇧🇭 BH 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vless",
-      "tag": "🇦🇶 AQ 01",
-      "server": "2.27.26.145",
-      "server_port": 443,
-      "uuid": "2b884bbc-5674-4360-a782-62189b5ec314",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "aq-1.global-cdn.org",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "HKkU-5UanGjWdmX8E-EGulXMk1BnidkFsVveyyOlTg8",
-          "short_id": "90f9d05bf95cb335"
-        }
-      }
+      "type": "shadowsocks",
+      "tag": "🇧🇭 BH 01",
+      "server": "16.192.160.83",
+      "server_port": 21655,
+      "method": "2022-blake3-aes-256-gcm",
+      "password": "xsJ1P6STGKfIMQeEYxV7nz/89/4UARIulGK8gpJ5OnU=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw="
     }
   ],
   "route": {

@@ -83,19 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇫🇮 芬兰 (Finland) 01
-  server: 144.31.119.0
-  port: 443
-  udp: true
-  type: vless
-  uuid: 5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: cJxVAXEwGJq2WGMgSYzVXxBtHO6iPvl9fAfTP2869Sg
-    short-id: 29455a3a790acbd0
-  servername: 3mcfn.67resserv67.info
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 02
   server: 85.192.48.101
   port: 443
   udp: true
@@ -107,6 +94,19 @@ proxies:
     public-key: LsesLwq7kI3X91a5oygEXLOyWQwEDSSHltrCppMWCH4
     short-id: c47eebaddf019503
   servername: fin1.nfnpx.online
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 02
+  server: 144.31.119.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: 5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: cJxVAXEwGJq2WGMgSYzVXxBtHO6iPvl9fAfTP2869Sg
+    short-id: 29455a3a790acbd0
+  servername: 3mcfn.67resserv67.info
   client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 03
   server: 95.216.27.15
@@ -121,14 +121,32 @@ proxies:
   servername: www.google.com
   client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 04
-  server: 31.76.21.209
-  port: 443
+  server: 196.196.204.138
+  port: 25353
   udp: true
-  type: hysteria2
-  password: KeEPe6sQMHPMhcquOfu2x0nDArSinU2N
-  sni: pine60.gazette.help
-  skip-cert-verify: false
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 05
+  server: 153.56.228.250
+  port: 25353
+  udp: true
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: safari
+- name: 🇫🇮 芬兰 (Finland) 06
   server: fin1.nfnpx.online
   port: 443
   udp: true
@@ -141,20 +159,20 @@ proxies:
     short-id: c47eebaddf019503
   servername: fin1.nfnpx.online
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 06
-  server: 193.35.17.223
-  port: 22444
+- name: 🇫🇮 芬兰 (Finland) 07
+  server: 196.196.204.164
+  port: 25353
   udp: true
   type: vless
-  uuid: 763619a3-16b7-4ef2-8e14-c083e77570a7
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: T1BWBw3lq9G1LiQ7eQSPfdNQic7bUMEbdFNJBewAwB8
-    short-id: 6ad3c0f1e9b2478a
-  servername: fontanka.ru
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 07
+- name: 🇫🇮 芬兰 (Finland) 08
   server: 151.245.139.15
   port: 2053
   udp: true
@@ -169,7 +187,7 @@ proxies:
     path: /e836aaccf195
     headers:
       Host: d-fi3.mixerobxod.site
-- name: 🇫🇮 芬兰 (Finland) 08
+- name: 🇫🇮 芬兰 (Finland) 09
   server: d-fi3.mixerobxod.site
   port: 2053
   udp: true
@@ -184,7 +202,41 @@ proxies:
     path: /e836aaccf195
     headers:
       Host: d-fi3.mixerobxod.site
-- name: 🇫🇮 芬兰 (Finland) 09
+- name: 🇫🇮 芬兰 (Finland) 10
+  server: 31.76.21.209
+  port: 443
+  udp: true
+  type: hysteria2
+  password: KeEPe6sQMHPMhcquOfu2x0nDArSinU2N
+  sni: pine60.gazette.help
+  skip-cert-verify: false
+- name: 🇫🇮 芬兰 (Finland) 11
+  server: 196.196.204.165
+  port: 25353
+  udp: true
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 12
+  server: storage-finland.peregrine-sub.net
+  port: 25353
+  udp: true
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 13
   server: 77.83.247.149
   port: 443
   udp: true
@@ -196,20 +248,14 @@ proxies:
     public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
     short-id: 1b430b2d
   servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 10
-  server: 201.24.125.191
-  port: 25570
+  client-fingerprint: random
+- name: 🇫🇮 芬兰 (Finland) 14
+  server: leviko-fi9955.shopingggg.ir
+  port: 40647
   udp: true
-  type: vless
-  uuid: 740b9c33-3f1a-4269-bd09-a9fa7e4a80c1
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-    short-id: 43dcff53849b81e6
-  servername: kookas.fi
-  client-fingerprint: firefox
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -268,6 +314,10 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
   - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
+  - 🇫🇮 芬兰 (Finland) 12
+  - 🇫🇮 芬兰 (Finland) 13
+  - 🇫🇮 芬兰 (Finland) 14
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -374,6 +424,10 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
   - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
+  - 🇫🇮 芬兰 (Finland) 12
+  - 🇫🇮 芬兰 (Finland) 13
+  - 🇫🇮 芬兰 (Finland) 14
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -398,6 +452,10 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
   - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
+  - 🇫🇮 芬兰 (Finland) 12
+  - 🇫🇮 芬兰 (Finland) 13
+  - 🇫🇮 芬兰 (Finland) 14
 rule-providers:
   private:
     type: http
