@@ -205,8 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01",
-        "🇬🇷 希腊 (Greece) 02"
+        "🇧🇭 BH 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,8 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01",
-        "🇬🇷 希腊 (Greece) 02"
+        "🇧🇭 BH 01"
       ]
     },
     {
@@ -279,8 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01",
-        "🇬🇷 希腊 (Greece) 02",
+        "🇧🇭 BH 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -288,53 +285,19 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01",
-        "🇬🇷 希腊 (Greece) 02"
+        "🇧🇭 BH 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vless",
-      "tag": "🇬🇷 希腊 (Greece) 01",
-      "server": "85.90.197.220",
-      "server_port": 443,
-      "uuid": "8f704ed6-9a1a-4d04-94dd-1bff501716de",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "ios"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4",
-          "short_id": "94acb54627612d43"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇬🇷 希腊 (Greece) 02",
-      "server": "95.81.123.150",
-      "server_port": 8443,
-      "uuid": "3f053e97-3329-459c-bf20-d8c74ca7d03a",
-      "tls": {
-        "enabled": true,
-        "server_name": "make-academy.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "oRgfT_i7AzI-jnMtdxD1rUTQPTYZYQT2azgGN4xyMWs",
-          "short_id": "11fabcaec9235f38"
-        }
-      }
+      "type": "shadowsocks",
+      "tag": "🇧🇭 BH 01",
+      "server": "credit.last-man-app.tokenized.name",
+      "server_port": 21655,
+      "method": "2022-blake3-aes-256-gcm",
+      "password": "xsJ1P6STGKfIMQeEYxV7nz/89/4UARIulGK8gpJ5OnU=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw="
     }
   ],
   "route": {
