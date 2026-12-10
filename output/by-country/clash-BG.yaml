@@ -96,6 +96,19 @@ proxies:
   servername: betmenvpn.store
   client-fingerprint: random
 - name: 🇧🇬 保加利亚 (Bulgaria) 02
+  server: leviko-bg7273.shopingggg.ir
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6589c320-db68-43cd-a273-b46299bab355
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+    short-id: 77bb0d07bddbc832
+  servername: gateway.icloud.com
+  client-fingerprint: chrome
+- name: 🇧🇬 保加利亚 (Bulgaria) 03
   server: 170.168.43.28
   port: 443
   udp: true
@@ -158,6 +171,7 @@ proxy-groups:
   proxies: &id002
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
+  - 🇧🇬 保加利亚 (Bulgaria) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,6 +270,7 @@ proxy-groups:
   proxies:
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
+  - 🇧🇬 保加利亚 (Bulgaria) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -272,6 +287,7 @@ proxy-groups:
   proxies:
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
+  - 🇧🇬 保加利亚 (Bulgaria) 03
 rule-providers:
   private:
     type: http
