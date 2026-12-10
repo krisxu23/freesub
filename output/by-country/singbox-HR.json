@@ -208,7 +208,8 @@
         "🇭🇷 克罗地亚 (Croatia) 01",
         "🇭🇷 克罗地亚 (Croatia) 02",
         "🇭🇷 克罗地亚 (Croatia) 03",
-        "🇭🇷 克罗地亚 (Croatia) 04"
+        "🇭🇷 克罗地亚 (Croatia) 04",
+        "🇭🇷 克罗地亚 (Croatia) 05"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -221,7 +222,8 @@
         "🇭🇷 克罗地亚 (Croatia) 01",
         "🇭🇷 克罗地亚 (Croatia) 02",
         "🇭🇷 克罗地亚 (Croatia) 03",
-        "🇭🇷 克罗地亚 (Croatia) 04"
+        "🇭🇷 克罗地亚 (Croatia) 04",
+        "🇭🇷 克罗地亚 (Croatia) 05"
       ]
     },
     {
@@ -287,6 +289,7 @@
         "🇭🇷 克罗地亚 (Croatia) 02",
         "🇭🇷 克罗地亚 (Croatia) 03",
         "🇭🇷 克罗地亚 (Croatia) 04",
+        "🇭🇷 克罗地亚 (Croatia) 05",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -297,7 +300,8 @@
         "🇭🇷 克罗地亚 (Croatia) 01",
         "🇭🇷 克罗地亚 (Croatia) 02",
         "🇭🇷 克罗地亚 (Croatia) 03",
-        "🇭🇷 克罗地亚 (Croatia) 04"
+        "🇭🇷 克罗地亚 (Croatia) 04",
+        "🇭🇷 克罗地亚 (Croatia) 05"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -332,9 +336,12 @@
         "enabled": true,
         "server_name": "pages-q2dd.sagereef.org",
         "insecure": false,
+        "alpn": [
+          "h2"
+        ],
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         }
       },
       "transport": {
@@ -345,6 +352,25 @@
     {
       "type": "vless",
       "tag": "🇭🇷 克罗地亚 (Croatia) 03",
+      "server": "shop-2pbd.sagereef.org",
+      "server_port": 443,
+      "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
+      "tls": {
+        "enabled": true,
+        "server_name": "shop-2pbd.sagereef.org",
+        "insecure": false,
+        "alpn": [
+          "h2"
+        ]
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "mobile.api.Event"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇭🇷 克罗地亚 (Croatia) 04",
       "server": "45.95.169.31",
       "server_port": 443,
       "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
@@ -367,21 +393,25 @@
     },
     {
       "type": "vless",
-      "tag": "🇭🇷 克罗地亚 (Croatia) 04",
-      "server": "shop-2pbd.sagereef.org",
+      "tag": "🇭🇷 克罗地亚 (Croatia) 05",
+      "server": "ctsg.cfyx.aliyun.20237737.xyz",
       "server_port": 443,
-      "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337",
+      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
       "tls": {
         "enabled": true,
-        "server_name": "shop-2pbd.sagereef.org",
+        "server_name": "edgetunnel.bursaonline.eu.org",
         "insecure": false,
-        "alpn": [
-          "h2"
-        ]
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
       },
       "transport": {
-        "type": "grpc",
-        "service_name": "mobile.api.Event"
+        "type": "ws",
+        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWg1XUVZcAlMGAxtdQwZbVkcDVwMSEgEWQVoQWRsPDAYeRA==",
+        "headers": {
+          "Host": "edgetunnel.bursaonline.eu.org"
+        }
       }
     }
   ],
