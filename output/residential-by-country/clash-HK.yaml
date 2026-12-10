@@ -82,7 +82,21 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇭🇰 中国香港 (Hong Kong) 01 (家宽·GPT⁺+Claude) ⚠TLS
+- name: 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Gemini+Claude)
+  server: 103.247.28.203
+  port: 443
+  udp: true
+  type: vless
+  uuid: 64726966-0000-4000-8000-740000000000
+  tls: true
+  servername: parsa-panel-dy55x.railway1385-2a46.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /fp=chrome
+    headers:
+      Host: parsa-panel-dy55x.railway1385-2a46.workers.dev
+- name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT⁺+Claude) ⚡2.6M ⚠TLS
   server: 5641sdds.df6h451rh.xin
   port: 443
   udp: true
@@ -90,7 +104,7 @@ proxies:
   password: 0324fbc29561
   sni: images.ctfassets.net
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽) ⚠TLS
+- name: 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
   server: ibsdsf.df6h451rh.xin
   port: 443
   udp: true
@@ -149,8 +163,9 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·GPT⁺+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Gemini+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT⁺+Claude) ⚡2.6M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -250,8 +265,9 @@ proxy-groups:
   name: 香港
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg
   proxies:
-  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·GPT⁺+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Gemini+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT⁺+Claude) ⚡2.6M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
   - 香港-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -266,8 +282,9 @@ proxy-groups:
   hidden: true
   name: 香港-自动选择
   proxies:
-  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·GPT⁺+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Gemini+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT⁺+Claude) ⚡2.6M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,8 +293,9 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·GPT⁺+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Gemini+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT⁺+Claude) ⚡2.6M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -292,8 +310,9 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·GPT⁺+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 01 (家宽·Gemini+Claude)
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·GPT⁺+Claude) ⚡2.6M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 03 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
 rule-providers:
   private:
     type: http

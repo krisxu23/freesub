@@ -205,7 +205,9 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
+        "🇨🇳 CN 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +217,9 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
+        "🇨🇳 CN 03"
       ]
     },
     {
@@ -278,6 +282,8 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
+        "🇨🇳 CN 03",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +291,9 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇳 CN 01"
+        "🇨🇳 CN 01",
+        "🇨🇳 CN 02",
+        "🇨🇳 CN 03"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -300,6 +308,48 @@
       "security": "auto",
       "transport": {
         "type": "ws"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇳 CN 02",
+      "server": "104.21.75.4",
+      "server_port": 443,
+      "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
+      "tls": {
+        "enabled": true,
+        "server_name": "rezblheru5ds.8cznx9eeukls.workers.dev",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/3491f38fc8f6/loc-0",
+        "headers": {
+          "Host": "rezblheru5ds.8cznx9eeukls.workers.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇳 CN 03",
+      "server": "172.67.209.246",
+      "server_port": 443,
+      "uuid": "50414e45-4c5f-5a45-5553-3491f38fc8f6",
+      "tls": {
+        "enabled": true,
+        "server_name": "rezblheru5ds.8cznx9eeukls.workers.dev",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/3491f38fc8f6/loc-0",
+        "headers": {
+          "Host": "rezblheru5ds.8cznx9eeukls.workers.dev"
+        }
       }
     }
   ],

@@ -82,14 +82,14 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS
-  server: 47.250.84.25
-  port: 443
+- name: 🇲🇾 马来西亚 (Malaysia) 01
+  server: 47.250.135.244
+  port: 10000
   udp: true
-  type: trojan
-  password: 5931134d1cde66bf83a54acdfebe7ab2
-  sni: 47.250.84.25
-  skip-cert-verify: true
+  type: vmess
+  uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
+  alterId: 0
+  cipher: auto
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -138,7 +138,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS
+  - 🇲🇾 马来西亚 (Malaysia) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -235,7 +235,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS
+  - 🇲🇾 马来西亚 (Malaysia) 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -250,7 +250,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS
+  - 🇲🇾 马来西亚 (Malaysia) 01
 rule-providers:
   private:
     type: http
