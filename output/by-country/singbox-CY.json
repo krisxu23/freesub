@@ -205,8 +205,10 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01",
-        "🇬🇷 希腊 (Greece) 02"
+        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 03",
+        "🇨🇾 塞浦路斯 (Cyprus) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,8 +218,10 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01",
-        "🇬🇷 希腊 (Greece) 02"
+        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 03",
+        "🇨🇾 塞浦路斯 (Cyprus) 04"
       ]
     },
     {
@@ -279,8 +283,10 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01",
-        "🇬🇷 希腊 (Greece) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 03",
+        "🇨🇾 塞浦路斯 (Cyprus) 04",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -288,8 +294,10 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01",
-        "🇬🇷 希腊 (Greece) 02"
+        "🇨🇾 塞浦路斯 (Cyprus) 01",
+        "🇨🇾 塞浦路斯 (Cyprus) 02",
+        "🇨🇾 塞浦路斯 (Cyprus) 03",
+        "🇨🇾 塞浦路斯 (Cyprus) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -297,43 +305,85 @@
     },
     {
       "type": "vless",
-      "tag": "🇬🇷 希腊 (Greece) 01",
-      "server": "85.90.197.220",
-      "server_port": 443,
-      "uuid": "8f704ed6-9a1a-4d04-94dd-1bff501716de",
+      "tag": "🇨🇾 塞浦路斯 (Cyprus) 01",
+      "server": "132.243.242.40",
+      "server_port": 9543,
+      "uuid": "3d8554fe-5048-49cb-851c-b5f7074dd83b",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "www.cloudflare.com",
+        "server_name": "storage.yandexcloud.net",
         "utls": {
           "enabled": true,
-          "fingerprint": "random"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
-          "public_key": "biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4",
-          "short_id": "94acb54627612d43"
+          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+          "short_id": "123abcdf"
         }
       }
     },
     {
       "type": "vless",
-      "tag": "🇬🇷 希腊 (Greece) 02",
-      "server": "85.90.197.220",
-      "server_port": 443,
-      "uuid": "8f704ed6-9a1a-4d04-94dd-1bff501716de",
+      "tag": "🇨🇾 塞浦路斯 (Cyprus) 02",
+      "server": "132.243.242.115",
+      "server_port": 9543,
+      "uuid": "3d8554fe-5048-49cb-851c-b5f7074dd83b",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "www.cloudflare.com",
+        "server_name": "storage.yandexcloud.net",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
-          "public_key": "biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4",
-          "short_id": "94acb54627612d43"
+          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+          "short_id": "123abcdf"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇾 塞浦路斯 (Cyprus) 03",
+      "server": "132.243.242.246",
+      "server_port": 9543,
+      "uuid": "3d8554fe-5048-49cb-851c-b5f7074dd83b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "storage.yandexcloud.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+          "short_id": "123abcdf"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇾 塞浦路斯 (Cyprus) 04",
+      "server": "132.243.242.244",
+      "server_port": 9543,
+      "uuid": "3d8554fe-5048-49cb-851c-b5f7074dd83b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "storage.yandexcloud.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+          "short_id": "123abcdf"
         }
       }
     }

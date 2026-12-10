@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇦🇱 AL 01"
+        "🇨🇿 捷克 (Czech) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇦🇱 AL 01"
+        "🇨🇿 捷克 (Czech) 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇦🇱 AL 01",
+        "🇨🇿 捷克 (Czech) 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,19 +285,32 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇦🇱 AL 01"
+        "🇨🇿 捷克 (Czech) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇦🇱 AL 01",
-      "server": "credit.last-man-app.tokenized.name",
-      "server_port": 21654,
-      "method": "2022-blake3-aes-256-gcm",
-      "password": "2J1VsfKbO9YmQm+SsP7e3kaz40BkfYPa9RDbvaMM8Tw=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw="
+      "type": "vless",
+      "tag": "🇨🇿 捷克 (Czech) 01",
+      "server": "195.133.93.179",
+      "server_port": 9543,
+      "uuid": "3d8554fe-5048-49cb-851c-b5f7074dd83b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "storage.yandexcloud.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+          "short_id": "123abcdf"
+        }
+      }
     }
   ],
   "route": {
