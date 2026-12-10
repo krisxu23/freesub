@@ -82,9 +82,9 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡3.5M
-  server: yg1.ygkkk.dpdns.org
-  port: 443
+- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.5M
+  server: 162.159.197.1
+  port: 8443
   udp: true
   type: vless
   uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
@@ -98,20 +98,20 @@ proxies:
     headers:
       Host: edgetunnel.bursaonline.eu.org
 - name: 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
-  server: chatgpt.com
+  server: 199.181.197.99
   port: 443
   udp: true
   type: vless
-  uuid: 64726966-0000-4000-8000-740000000000
+  uuid: 70756c73-0000-4000-8000-650000000000
   tls: true
-  servername: parsa-panel-dy55x.railway1385-2a46.workers.dev
+  servername: parsa-panel-u48we.wotic15356.workers.dev
   skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /drift
+    path: /
     headers:
-      Host: parsa-panel-dy55x.railway1385-2a46.workers.dev
+      Host: parsa-panel-u48we.wotic15356.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -163,7 +163,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡3.5M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.5M
   - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -264,7 +264,7 @@ proxy-groups:
   name: 美国
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡3.5M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.5M
   - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
   - 美国-自动选择
 - timeout: 5000
@@ -280,7 +280,7 @@ proxy-groups:
   hidden: true
   name: 美国-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡3.5M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.5M
   - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -290,7 +290,7 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡3.5M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.5M
   - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
   - 家宽节点-自动选择
 - timeout: 5000
@@ -306,7 +306,7 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡3.5M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡5.5M
   - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
 rule-providers:
   private:

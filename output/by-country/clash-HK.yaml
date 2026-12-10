@@ -83,20 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01
-  server: 213.176.92.148
-  port: 40647
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-- name: 🇭🇰 中国香港 (Hong Kong) 02
-  server: 47.242.116.137
-  port: 10612
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: DdJqjGAQ8QZzgSOn4rU/KG3zsNm+SVrDE3wMWxVlHt8=
-- name: 🇭🇰 中国香港 (Hong Kong) 03
   server: 154.64.249.76
   port: 443
   udp: true
@@ -107,32 +93,14 @@ proxies:
   servername: liangyan.top
   skip-cert-verify: false
   client-fingerprint: firefox
-- name: 🇭🇰 中国香港 (Hong Kong) 04
-  server: 8.217.1.203
-  port: 8443
+- name: 🇭🇰 中国香港 (Hong Kong) 02
+  server: 213.176.92.148
+  port: 40647
   udp: true
-  type: vless
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: 0bf55f64
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 05
-  server: hk01.nube.mirrorspeed.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: bc4f0c67-f53b-579f-b555-43fdcc192f00
-  tls: true
-  reality-opts:
-    public-key: Oq1HPX278bBu6j5AQIcWnz8HH5K1Nb4xievD9pauGzI
-    short-id: 644b6810b537edec
-  servername: hk01.nube.mirrorspeed.com
-  client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 06
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+- name: 🇭🇰 中国香港 (Hong Kong) 03
   server: 156.226.168.221
   port: 35193
   udp: true
@@ -145,7 +113,19 @@ proxies:
     short-id: e8daed2d
   servername: www.apple.com
   client-fingerprint: random
-- name: 🇭🇰 中国香港 (Hong Kong) 07
+- name: 🇭🇰 中国香港 (Hong Kong) 04
+  server: hk01.nube.mirrorspeed.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: bc4f0c67-f53b-579f-b555-43fdcc192f00
+  tls: true
+  reality-opts:
+    public-key: Oq1HPX278bBu6j5AQIcWnz8HH5K1Nb4xievD9pauGzI
+    short-id: 644b6810b537edec
+  servername: hk01.nube.mirrorspeed.com
+  client-fingerprint: chrome
+- name: 🇭🇰 中国香港 (Hong Kong) 05
   server: hk3n.wxgqlfx.vip
   port: 35193
   udp: true
@@ -157,23 +137,64 @@ proxies:
     public-key: d_pn_DMaIxhCkNh80h0Mc7nP94hrlN--I8liOIREDxE
     short-id: e8daed2d
   servername: www.apple.com
+  client-fingerprint: firefox
+- name: 🇭🇰 中国香港 (Hong Kong) 06
+  server: 216.236.51.62
+  port: 1891
+  udp: true
+  type: vless
+  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
+  tls: true
+  servername: senflarelink-node-ze0qm5.pages.dev
+  skip-cert-verify: false
   client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 08
-  server: 188.114.98.198
+  network: ws
+  ws-opts:
+    path: /flow=
+    headers:
+      Host: senflarelink-node-ze0qm5.pages.dev
+- name: 🇭🇰 中国香港 (Hong Kong) 07 ⚠TLS
+  server: 91.199.84.134
   port: 443
   udp: true
   type: vless
-  uuid: d394eddd-cbc3-4576-8f75-b40bde92d08e
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
   tls: true
-  servername: guduz-tmvr.fggf2026.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /stream/DEVCOP/b40bde92d08e/loc-0?ed=2048
-    headers:
-      Host: guduz-tmvr.fggf2026.workers.dev
+  servername: speedtest.net
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 08 ⚠TLS
+  server: 202.146.222.29
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https%253a%252f%252ft.me%252fwangcai2%25d1%2580%25d2%25b9%25d2%25af
+  skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 09 ⚠TLS
+  server: 202.146.222.89
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https%253a%252f%252ft.me%252fclashv8%25f0%259f%2587%25a8%25f0%259f%2587%25b3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 10 ⚠TLS
+  server: 202.146.222.174
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: t.me
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 11 ⚠TLS
+  server: 202.146.222.54
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-hk-004.fastervpn.world
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 12 ⚠TLS
   server: 152.32.254.68
   port: 5010
   udp: true
@@ -183,32 +204,8 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
-- name: 🇭🇰 中国香港 (Hong Kong) 10 ⚠TLS
-  server: 202.146.222.89
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 202.146.222.89
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 11 ⚠TLS
-  server: 202.146.222.174
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 'off'
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 12 ⚠TLS
-  server: 202.146.222.29
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%3a%2f%2ft.me%2fwangcai2%ef%a3%bf%c3%bc%c3%a1%ef%a3%bf%c3%bc%c3%a1
-  skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 13 ⚠TLS
-  server: 202.146.222.54
+  server: vpn-hk-004.fastervpn.world
   port: 443
   udp: true
   type: hysteria2
@@ -224,6 +221,7 @@ proxies:
   tls: true
   servername: senflarelink-node-ze0qm5.pages.dev
   skip-cert-verify: true
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /flow=
@@ -238,7 +236,6 @@ proxies:
   tls: true
   servername: senflarelink-node-ze0qm5.pages.dev
   skip-cert-verify: true
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /flow=
@@ -298,8 +295,8 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 04
   - 🇭🇰 中国香港 (Hong Kong) 05
   - 🇭🇰 中国香港 (Hong Kong) 06
-  - 🇭🇰 中国香港 (Hong Kong) 07
-  - 🇭🇰 中国香港 (Hong Kong) 08
+  - 🇭🇰 中国香港 (Hong Kong) 07 ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 08 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 09 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 10 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 11 ⚠TLS
@@ -409,8 +406,8 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 04
   - 🇭🇰 中国香港 (Hong Kong) 05
   - 🇭🇰 中国香港 (Hong Kong) 06
-  - 🇭🇰 中国香港 (Hong Kong) 07
-  - 🇭🇰 中国香港 (Hong Kong) 08
+  - 🇭🇰 中国香港 (Hong Kong) 07 ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 08 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 09 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 10 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 11 ⚠TLS
@@ -438,8 +435,8 @@ proxy-groups:
   - 🇭🇰 中国香港 (Hong Kong) 04
   - 🇭🇰 中国香港 (Hong Kong) 05
   - 🇭🇰 中国香港 (Hong Kong) 06
-  - 🇭🇰 中国香港 (Hong Kong) 07
-  - 🇭🇰 中国香港 (Hong Kong) 08
+  - 🇭🇰 中国香港 (Hong Kong) 07 ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 08 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 09 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 10 ⚠TLS
   - 🇭🇰 中国香港 (Hong Kong) 11 ⚠TLS
