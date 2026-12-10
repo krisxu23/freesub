@@ -83,21 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇻 拉脱维亚 (Latvia) 01
-  server: 91.108.189.10
-  port: 443
-  udp: true
-  type: vless
-  uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
-  tls: true
-  reality-opts:
-    public-key: Der0ecA0XVxBF6ZDWRaH2piMh2cuCsDN1zqzr5HDB1M
-    short-id: cf24c8ef2fb0a005
-  servername: 91-108-189-10.sslip.io
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-- name: 🇱🇻 拉脱维亚 (Latvia) 02
   server: 195.123.213.28
   port: 443
   udp: true
@@ -109,7 +94,22 @@ proxies:
     public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
     short-id: 5c256336e3b673fa
   servername: www.cloudflare.com
-  client-fingerprint: edge
+  client-fingerprint: ios
+- name: 🇱🇻 拉脱维亚 (Latvia) 02
+  server: 91.108.189.10
+  port: 443
+  udp: true
+  type: vless
+  uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
+  tls: true
+  reality-opts:
+    public-key: Der0ecA0XVxBF6ZDWRaH2piMh2cuCsDN1zqzr5HDB1M
+    short-id: cf24c8ef2fb0a005
+  servername: 91-108-189-10.sslip.io
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
 - name: 🇱🇻 拉脱维亚 (Latvia) 03
   server: 104.165.205.42
   port: 8443
@@ -119,14 +119,6 @@ proxies:
   sni: speedtestmark.com
   skip-cert-verify: false
 - name: 🇱🇻 拉脱维亚 (Latvia) 04
-  server: 185.236.22.181
-  port: 443
-  udp: true
-  type: hysteria2
-  password: f0c92f6b-7531-4d30-9af5-a663a4936ee9
-  sni: media.embrofree.org
-  skip-cert-verify: false
-- name: 🇱🇻 拉脱维亚 (Latvia) 05
   server: 45.38.143.210
   port: 30584
   udp: true
@@ -190,7 +182,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,7 +282,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -310,7 +300,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05
 rule-providers:
   private:
     type: http

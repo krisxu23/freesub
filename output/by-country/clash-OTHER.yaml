@@ -83,80 +83,73 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🌐 其他地区 (Other) 01
-  server: 57.129.132.223
-  port: 80
-  udp: true
-  type: vmess
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: google.com
-- name: 🌐 其他地区 (Other) 02
-  server: 57.129.132.223
-  port: 80
-  udp: true
-  type: vmess
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: google.com
-- name: 🌐 其他地区 (Other) 03
-  server: 152.228.162.19
+  server: 38.107.232.36
   port: 80
   udp: true
   type: vless
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
   network: ws
   ws-opts:
     path: /vless/
     headers:
-      Host: ov-france1.09vpn.com
+      Host: 3h-unitedstates1.09vpn.com
+- name: 🌐 其他地区 (Other) 02
+  server: 57.129.132.223
+  port: 80
+  udp: true
+  type: vless
+  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: google.com
+- name: 🌐 其他地区 (Other) 03
+  server: 57.129.132.223
+  port: 80
+  udp: true
+  type: vless
+  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: google.com
 - name: 🌐 其他地区 (Other) 04
-  server: 104.164.82.74
-  port: 443
+  server: 57.129.132.223
+  port: 80
   udp: true
   type: vless
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-  servername: mother-earth.fyi
-  client-fingerprint: chrome
+  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: google.com
 - name: 🌐 其他地区 (Other) 05
-  server: 104.164.82.74
-  port: 443
+  server: 57.129.132.223
+  port: 80
   udp: true
   type: vless
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-  servername: mother-earth.fyi
-  client-fingerprint: chrome
+  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: google.com
 - name: 🌐 其他地区 (Other) 06
-  server: 104.164.82.74
-  port: 443
+  server: 57.129.132.223
+  port: 80
   udp: true
   type: vless
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-  servername: mother-earth.fyi
-  client-fingerprint: chrome
+  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: google.com
 - name: 🌐 其他地区 (Other) 07
-  server: 9.247.23.209
+  server: 163.245.42.56
   port: 443
   udp: true
   type: vless
@@ -168,6 +161,17 @@ proxies:
   servername: mother-earth.fyi
   client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 08
+  server: 163.172.214.188
+  port: 80
+  udp: true
+  type: vless
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
+- name: 🌐 其他地区 (Other) 09
   server: 163.245.42.56
   port: 443
   udp: true
@@ -179,20 +183,8 @@ proxies:
     public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
   servername: mother-earth.fyi
   client-fingerprint: chrome
-- name: 🌐 其他地区 (Other) 09
-  server: edge.bookmai.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-  servername: mother-earth.fyi
-  client-fingerprint: edge
 - name: 🌐 其他地区 (Other) 10
-  server: 9.247.23.209
+  server: 163.245.42.56
   port: 443
   udp: true
   type: vless
@@ -204,7 +196,7 @@ proxies:
   servername: mother-earth.fyi
   client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 11
-  server: 163.245.42.56
+  server: 51.255.37.164
   port: 443
   udp: true
   type: vless
@@ -216,7 +208,7 @@ proxies:
   servername: mother-earth.fyi
   client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 12
-  server: 163.245.42.56
+  server: 51.255.37.164
   port: 443
   udp: true
   type: vless
@@ -228,7 +220,7 @@ proxies:
   servername: mother-earth.fyi
   client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 13
-  server: 9.247.23.209
+  server: 51.255.37.164
   port: 443
   udp: true
   type: vless
@@ -240,29 +232,31 @@ proxies:
   servername: mother-earth.fyi
   client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 14
-  server: 152.228.162.19
-  port: 80
+  server: 104.164.82.74
+  port: 443
   udp: true
   type: vless
-  uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: ov-france1.09vpn.com
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+  servername: mother-earth.fyi
+  client-fingerprint: firefox
 - name: 🌐 其他地区 (Other) 15
-  server: ov-france1.09vpn.com
-  port: 80
+  server: 104.164.82.74
+  port: 443
   udp: true
   type: vless
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: join---i10vpn---join---i10vpn---join---i10vpn---join---i10vpn
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+  servername: mother-earth.fyi
+  client-fingerprint: firefox
 - name: 🌐 其他地区 (Other) 16
-  server: 51.255.37.164
+  server: 104.164.82.74
   port: 443
   udp: true
   type: vless
@@ -274,7 +268,7 @@ proxies:
   servername: mother-earth.fyi
   client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 17
-  server: 51.255.37.164
+  server: 9.247.23.209
   port: 443
   udp: true
   type: vless
@@ -286,7 +280,7 @@ proxies:
   servername: mother-earth.fyi
   client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 18
-  server: 51.255.37.164
+  server: 9.247.23.209
   port: 443
   udp: true
   type: vless
@@ -298,20 +292,23 @@ proxies:
   servername: mother-earth.fyi
   client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 19
-  server: 57.129.41.216
-  port: 80
+  server: 9.247.23.209
+  port: 443
   udp: true
   type: vless
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  network: ws
-  ws-opts:
-    path: /vless/
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+  servername: mother-earth.fyi
+  client-fingerprint: chrome
 - name: 🌐 其他地区 (Other) 20
   server: 57.129.41.216
   port: 80
   udp: true
   type: vless
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   ws-opts:
     path: /vless/
@@ -320,7 +317,7 @@ proxies:
   port: 80
   udp: true
   type: vless
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   ws-opts:
     path: /vless/
@@ -329,11 +326,256 @@ proxies:
   port: 80
   udp: true
   type: vless
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   ws-opts:
     path: /vless/
 - name: 🌐 其他地区 (Other) 23
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 🌐 其他地区 (Other) 24
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 🌐 其他地区 (Other) 25
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 🌐 其他地区 (Other) 26
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 27
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 28
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 29
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 30
+  server: edge.bookmai.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+  servername: mother-earth.fyi
+  client-fingerprint: safari
+- name: 🌐 其他地区 (Other) 31
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 3cfa0d9b-6279-4b73-8533-09ad84e49c80
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 32
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 3cfa0d9b-6279-4b73-8533-09ad84e49c80
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 33
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 3cfa0d9b-6279-4b73-8533-09ad84e49c80
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 34
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 3cfa0d9b-6279-4b73-8533-09ad84e49c80
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 35
+  server: pl.galacticworld.online
+  port: 443
+  udp: true
+  type: vless
+  uuid: ecc0e60a-f2cc-4266-8353-b228df89730a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: GBO_paFyK9FihgPMH8r_vHa4IKMkSGfvAQ2fhPK_1H4
+  servername: pl.galacticworld.online
+  client-fingerprint: qq
+- name: 🌐 其他地区 (Other) 36
+  server: ov-germany1.09vpn.com
+  port: 80
+  udp: true
+  type: vless
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 🌐 其他地区 (Other) 37
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 38
+  server: 57.129.41.216
+  port: 80
+  udp: true
+  type: vless
+  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🌐 其他地区 (Other) 39
+  server: ov-germany1.09vpn.com
+  port: 80
+  udp: true
+  type: vless
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-germany1.09vpn.com
+- name: 🌐 其他地区 (Other) 40
+  server: 212.17.225.65
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: KASPzF7HJ8RvVh__wZLlxOTjBAe0hht2T1Tof-Ib3Bw
+    short-id: 7a0120ca0e48b68d
+  servername: ger10.starmy.store
+  client-fingerprint: random
+- name: 🌐 其他地区 (Other) 41
+  server: 212.17.225.65
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: KASPzF7HJ8RvVh__wZLlxOTjBAe0hht2T1Tof-Ib3Bw
+    short-id: 7a0120ca0e48b68d
+  servername: ger10.starmy.store
+  client-fingerprint: random
+- name: 🌐 其他地区 (Other) 42
+  server: 212.17.225.65
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: KASPzF7HJ8RvVh__wZLlxOTjBAe0hht2T1Tof-Ib3Bw
+    short-id: 7a0120ca0e48b68d
+  servername: ger10.starmy.store
+  client-fingerprint: random
+- name: 🌐 其他地区 (Other) 43
+  server: 146.103.43.91
+  port: 9543
+  udp: true
+  type: vless
+  uuid: 3d8554fe-5048-49cb-851c-b5f7074dd83b
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
+    short-id: 123abcdf
+  servername: storage.yandexcloud.net
+  client-fingerprint: firefox
+- name: 🌐 其他地区 (Other) 44
+  server: nl3.nfnpx.online
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
+    short-id: 76fcb5564b425e62
+  servername: nl3.nfnpx.online
+  client-fingerprint: edge
+- name: 🌐 其他地区 (Other) 45
+  server: ov-france1.09vpn.com
+  port: 80
+  udp: true
+  type: vless
+  uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-france1.09vpn.com
+- name: 🌐 其他地区 (Other) 46
   server: 195.216.168.101
   port: 9543
   udp: true
@@ -346,149 +588,101 @@ proxies:
     short-id: 123abcdf
   servername: storage.yandexcloud.net
   client-fingerprint: chrome
-- name: 🌐 其他地区 (Other) 24
-  server: 57.129.132.223
-  port: 80
+- name: 🌐 其他地区 (Other) 47
+  server: 194.147.88.91
+  port: 20116
   udp: true
   type: vless
-  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
-  network: ws
-  ws-opts:
-    path: /vless/
-- name: 🌐 其他地区 (Other) 25
-  server: 57.129.132.223
-  port: 80
-  udp: true
-  type: vless
-  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
-  network: ws
-  ws-opts:
-    path: /vless/
-- name: 🌐 其他地区 (Other) 26
-  server: 57.129.132.223
-  port: 80
-  udp: true
-  type: vless
-  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
-  network: ws
-  ws-opts:
-    path: /vless/
-- name: 🌐 其他地区 (Other) 27
-  server: baza221.wba-pn.ru
+  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
+    short-id: c8ac2d3510a3907b
+  servername: betmenvpn.store
+  client-fingerprint: chrome
+- name: 🌐 其他地区 (Other) 48
+  server: 172.64.229.21
   port: 443
   udp: true
-  type: vless
-  uuid: 62713f49-9138-410b-b249-7a53c843c5d2
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
   tls: true
-  servername: baza221.wba-pn.ru
+  servername: vmess.lbw666.dpdns.org
   skip-cert-verify: false
-  client-fingerprint: random
   network: ws
   ws-opts:
-    path: /
-- name: 🌐 其他地区 (Other) 28
-  server: 85.90.197.220
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 49
+  server: 172.64.229.21
   port: 443
   udp: true
-  type: vless
-  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
-  flow: xtls-rprx-vision
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
   tls: true
-  reality-opts:
-    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-    short-id: 94acb54627612d43
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🌐 其他地区 (Other) 29
-  server: 85.90.197.220
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 50
+  server: 172.64.229.21
   port: 443
   udp: true
-  type: vless
-  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
-  flow: xtls-rprx-vision
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
   tls: true
-  reality-opts:
-    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-    short-id: 94acb54627612d43
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🌐 其他地区 (Other) 30
-  server: 85.90.197.220
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 51
+  server: 172.64.229.21
   port: 443
   udp: true
-  type: vless
-  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
-  flow: xtls-rprx-vision
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
   tls: true
-  reality-opts:
-    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-    short-id: 94acb54627612d43
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🌐 其他地区 (Other) 31
-  server: 3h-kazakhstan1.09vpn.com
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
   network: ws
   ws-opts:
-    path: /vmess/
-- name: 🌐 其他地区 (Other) 32
-  server: 3h-kazakhstan1.09vpn.com
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /vmess/
-- name: 🌐 其他地区 (Other) 33
-  server: 3h-kazakhstan1.09vpn.com
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /vmess/
-- name: 🌐 其他地区 (Other) 34
-  server: 3h-kazakhstan1.09vpn.com
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /vmess/
-- name: 🌐 其他地区 (Other) 35
-  server: 3h-kazakhstan1.09vpn.com
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /vmess/
-- name: 🌐 其他地区 (Other) 36
-  server: 8.220.83.236
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 52
+  server: 172.64.229.21
   port: 443
   udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-- name: 🌐 其他地区 (Other) 37
-  server: 172.66.0.1
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 53
+  server: 188.114.97.6
   port: 443
   udp: true
   type: vless
@@ -496,12 +690,287 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
+- name: 🌐 其他地区 (Other) 54
+  server: 212.192.3.222
+  port: 9543
+  udp: true
+  type: vless
+  uuid: 54b7761a-113d-4f4c-8552-95cf3e314f15
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
+    short-id: 123abcdf
+  servername: storage.yandexcloud.net
+  client-fingerprint: firefox
+- name: 🌐 其他地区 (Other) 55
+  server: 104.24.0.1
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 56
+  server: 104.24.0.1
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 57
+  server: 104.24.0.1
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 58
+  server: 162.159.140.245
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🌐 其他地区 (Other) 59
+  server: 45.129.242.56
+  port: 443
+  udp: true
+  type: vless
+  uuid: ebdfaf99-41d8-4e48-8196-d54510ffb556
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: YURKlEQ3rap4KOXXGsVFZyYev2oDU2gCEbNTXPdKWRY
+    short-id: abcdef
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🌐 其他地区 (Other) 60
+  server: 45.129.242.56
+  port: 443
+  udp: true
+  type: vless
+  uuid: ebdfaf99-41d8-4e48-8196-d54510ffb556
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: YURKlEQ3rap4KOXXGsVFZyYev2oDU2gCEbNTXPdKWRY
+    short-id: abcdef
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🌐 其他地区 (Other) 61
+  server: 45.129.242.56
+  port: 443
+  udp: true
+  type: vless
+  uuid: ebdfaf99-41d8-4e48-8196-d54510ffb556
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: YURKlEQ3rap4KOXXGsVFZyYev2oDU2gCEbNTXPdKWRY
+    short-id: abcdef
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🌐 其他地区 (Other) 62
+  server: 172.66.203.67
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 63
+  server: 172.66.203.67
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 64
+  server: 172.66.203.67
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 65
+  server: 172.66.203.67
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 66
+  server: 172.66.203.67
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 67
+  server: 172.66.203.67
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 68
+  server: 172.66.203.67
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 69
+  server: 104.17.0.1
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 70
+  server: 172.67.187.145
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 71
+  server: 172.67.187.145
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🌐 其他地区 (Other) 72
+  server: 172.67.187.145
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -587,6 +1056,41 @@ proxy-groups:
   - 🌐 其他地区 (Other) 35
   - 🌐 其他地区 (Other) 36
   - 🌐 其他地区 (Other) 37
+  - 🌐 其他地区 (Other) 38
+  - 🌐 其他地区 (Other) 39
+  - 🌐 其他地区 (Other) 40
+  - 🌐 其他地区 (Other) 41
+  - 🌐 其他地区 (Other) 42
+  - 🌐 其他地区 (Other) 43
+  - 🌐 其他地区 (Other) 44
+  - 🌐 其他地区 (Other) 45
+  - 🌐 其他地区 (Other) 46
+  - 🌐 其他地区 (Other) 47
+  - 🌐 其他地区 (Other) 48
+  - 🌐 其他地区 (Other) 49
+  - 🌐 其他地区 (Other) 50
+  - 🌐 其他地区 (Other) 51
+  - 🌐 其他地区 (Other) 52
+  - 🌐 其他地区 (Other) 53
+  - 🌐 其他地区 (Other) 54
+  - 🌐 其他地区 (Other) 55
+  - 🌐 其他地区 (Other) 56
+  - 🌐 其他地区 (Other) 57
+  - 🌐 其他地区 (Other) 58
+  - 🌐 其他地区 (Other) 59
+  - 🌐 其他地区 (Other) 60
+  - 🌐 其他地区 (Other) 61
+  - 🌐 其他地区 (Other) 62
+  - 🌐 其他地区 (Other) 63
+  - 🌐 其他地区 (Other) 64
+  - 🌐 其他地区 (Other) 65
+  - 🌐 其他地区 (Other) 66
+  - 🌐 其他地区 (Other) 67
+  - 🌐 其他地区 (Other) 68
+  - 🌐 其他地区 (Other) 69
+  - 🌐 其他地区 (Other) 70
+  - 🌐 其他地区 (Other) 71
+  - 🌐 其他地区 (Other) 72
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -720,6 +1224,41 @@ proxy-groups:
   - 🌐 其他地区 (Other) 35
   - 🌐 其他地区 (Other) 36
   - 🌐 其他地区 (Other) 37
+  - 🌐 其他地区 (Other) 38
+  - 🌐 其他地区 (Other) 39
+  - 🌐 其他地区 (Other) 40
+  - 🌐 其他地区 (Other) 41
+  - 🌐 其他地区 (Other) 42
+  - 🌐 其他地区 (Other) 43
+  - 🌐 其他地区 (Other) 44
+  - 🌐 其他地区 (Other) 45
+  - 🌐 其他地区 (Other) 46
+  - 🌐 其他地区 (Other) 47
+  - 🌐 其他地区 (Other) 48
+  - 🌐 其他地区 (Other) 49
+  - 🌐 其他地区 (Other) 50
+  - 🌐 其他地区 (Other) 51
+  - 🌐 其他地区 (Other) 52
+  - 🌐 其他地区 (Other) 53
+  - 🌐 其他地区 (Other) 54
+  - 🌐 其他地区 (Other) 55
+  - 🌐 其他地区 (Other) 56
+  - 🌐 其他地区 (Other) 57
+  - 🌐 其他地区 (Other) 58
+  - 🌐 其他地区 (Other) 59
+  - 🌐 其他地区 (Other) 60
+  - 🌐 其他地区 (Other) 61
+  - 🌐 其他地区 (Other) 62
+  - 🌐 其他地区 (Other) 63
+  - 🌐 其他地区 (Other) 64
+  - 🌐 其他地区 (Other) 65
+  - 🌐 其他地区 (Other) 66
+  - 🌐 其他地区 (Other) 67
+  - 🌐 其他地区 (Other) 68
+  - 🌐 其他地区 (Other) 69
+  - 🌐 其他地区 (Other) 70
+  - 🌐 其他地区 (Other) 71
+  - 🌐 其他地区 (Other) 72
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -771,6 +1310,41 @@ proxy-groups:
   - 🌐 其他地区 (Other) 35
   - 🌐 其他地区 (Other) 36
   - 🌐 其他地区 (Other) 37
+  - 🌐 其他地区 (Other) 38
+  - 🌐 其他地区 (Other) 39
+  - 🌐 其他地区 (Other) 40
+  - 🌐 其他地区 (Other) 41
+  - 🌐 其他地区 (Other) 42
+  - 🌐 其他地区 (Other) 43
+  - 🌐 其他地区 (Other) 44
+  - 🌐 其他地区 (Other) 45
+  - 🌐 其他地区 (Other) 46
+  - 🌐 其他地区 (Other) 47
+  - 🌐 其他地区 (Other) 48
+  - 🌐 其他地区 (Other) 49
+  - 🌐 其他地区 (Other) 50
+  - 🌐 其他地区 (Other) 51
+  - 🌐 其他地区 (Other) 52
+  - 🌐 其他地区 (Other) 53
+  - 🌐 其他地区 (Other) 54
+  - 🌐 其他地区 (Other) 55
+  - 🌐 其他地区 (Other) 56
+  - 🌐 其他地区 (Other) 57
+  - 🌐 其他地区 (Other) 58
+  - 🌐 其他地区 (Other) 59
+  - 🌐 其他地区 (Other) 60
+  - 🌐 其他地区 (Other) 61
+  - 🌐 其他地区 (Other) 62
+  - 🌐 其他地区 (Other) 63
+  - 🌐 其他地区 (Other) 64
+  - 🌐 其他地区 (Other) 65
+  - 🌐 其他地区 (Other) 66
+  - 🌐 其他地区 (Other) 67
+  - 🌐 其他地区 (Other) 68
+  - 🌐 其他地区 (Other) 69
+  - 🌐 其他地区 (Other) 70
+  - 🌐 其他地区 (Other) 71
+  - 🌐 其他地区 (Other) 72
 rule-providers:
   private:
     type: http

@@ -96,7 +96,7 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: firefox
 - name: 🇷🇴 罗马尼亚 (Romania) 02
-  server: buch-3.turbo-tunnel.com
+  server: 72.5.43.195
   port: 443
   udp: true
   type: hysteria2
@@ -110,21 +110,21 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f
-- name: 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
-  server: 185.156.44.99
-  port: 443
-  udp: true
-  type: hysteria2
-  password: gf1:gfhysteria2024
-  sni: google.com
-  skip-cert-verify: true
-- name: 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
-  server: 72.5.43.195
+- name: 🇷🇴 罗马尼亚 (Romania) 04
+  server: buch-3.turbo-tunnel.com
   port: 443
   udp: true
   type: hysteria2
   password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
   sni: buch-3.turbo-tunnel.com
+  skip-cert-verify: false
+- name: 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
+  server: 185.156.44.99
+  port: 443
+  udp: true
+  type: hysteria2
+  password: gf1:gfhysteria2024
+  sni: css.rbxcdn.com
   skip-cert-verify: true
 - name: 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
   server: 185.156.44.99
@@ -132,7 +132,7 @@ proxies:
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: whatsapp.com
+  sni: vk.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -185,7 +185,7 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
   - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
 - timeout: 5000
@@ -287,7 +287,7 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
   - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
   - 其他节点-自动选择
@@ -307,7 +307,7 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
   - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
 rule-providers:
