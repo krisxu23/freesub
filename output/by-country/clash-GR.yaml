@@ -94,6 +94,19 @@ proxies:
     public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
     short-id: 94acb54627612d43
   servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇬🇷 希腊 (Greece) 02
+  server: 85.90.197.220
+  port: 443
+  udp: true
+  type: vless
+  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
+    short-id: 94acb54627612d43
+  servername: www.cloudflare.com
   client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -144,6 +157,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇬🇷 希腊 (Greece) 01
+  - 🇬🇷 希腊 (Greece) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -241,6 +255,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇬🇷 希腊 (Greece) 01
+  - 🇬🇷 希腊 (Greece) 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -256,6 +271,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇬🇷 希腊 (Greece) 01
+  - 🇬🇷 希腊 (Greece) 02
 rule-providers:
   private:
     type: http

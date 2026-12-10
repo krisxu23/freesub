@@ -83,37 +83,25 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01
-  server: 187.55.160.228
-  port: 443
-  udp: true
-  type: vless
-  uuid: c02437b5-e6cb-4359-8b0d-0ab6d2c49edf
-  tls: true
-  servername: dune-vale.cdn.cachefleet.com
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: yjeyys0xs3d98qcd
-- name: 🇷🇺 俄罗斯 (Russia) 02
-  server: 130.49.189.158
-  port: 43558
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: PL4ahSoLNqrJ8mQZ1uKFLG8o8W4TcYDUIW0gldp9Grs=
-- name: 🇷🇺 俄罗斯 (Russia) 03
   server: 222.167.237.236
   port: 443
   udp: true
   type: vless
-  uuid: c8e7e1f9-64b3-41bf-a3f8-43bf297137b5
+  uuid: ec1df061-d747-4624-9bc6-439ddc5fa945
   tls: true
   servername: tansy-crest.cdn.cachefleet.com
   skip-cert-verify: false
   network: grpc
   grpc-opts:
     grpc-service-name: 3fa1cdac1830d911
-- name: 🇷🇺 俄罗斯 (Russia) 04
+- name: 🇷🇺 俄罗斯 (Russia) 02
+  server: 130.49.189.158
+  port: 43558
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: 0SxLXFtomY9ypO4o8rrNWEpNSZEFzsMnfhBETUd3oOw=
+- name: 🇷🇺 俄罗斯 (Russia) 03
   server: xinnusvpn.duckdns.org
   port: 8443
   udp: true
@@ -122,11 +110,13 @@ proxies:
   tls: true
   servername: xinnusvpn.duckdns.org
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: random
   network: ws
   ws-opts:
     path: /wsnl
-- name: 🇷🇺 俄罗斯 (Russia) 05
+    headers:
+      Host: xinnusvpn.duckdns.org
+- name: 🇷🇺 俄罗斯 (Russia) 04
   server: 95.129.234.108
   port: 8443
   udp: true
@@ -139,6 +129,14 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 01ef4cdceb3b3439
+- name: 🇷🇺 俄罗斯 (Russia) 05
+  server: 103.88.243.142
+  port: 11592
+  udp: true
+  type: hysteria2
+  password: 41edb44c8e
+  sni: srv-17e124.21freedom.net
+  skip-cert-verify: false
 - name: 🇷🇺 俄罗斯 (Russia) 06
   server: 3ac64dg.msk5.hopnode.icu
   port: 443
@@ -182,14 +180,6 @@ proxies:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgtUUFhcAFEHBxtdQwZbVkcDVwMSEgEWQVoQWRsPCQcZDU4=
     headers:
       Host: edgetunnel.bursaonline.eu.org
-- name: 🇷🇺 俄罗斯 (Russia) 09 ⚠TLS
-  server: 103.88.243.142
-  port: 11592
-  udp: true
-  type: hysteria2
-  password: 41edb44c8e
-  sni: 103.88.243.142
-  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -246,7 +236,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 06
   - 🇷🇺 俄罗斯 (Russia) 07
   - 🇷🇺 俄罗斯 (Russia) 08
-  - 🇷🇺 俄罗斯 (Russia) 09 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -351,7 +340,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 06
   - 🇷🇺 俄罗斯 (Russia) 07
   - 🇷🇺 俄罗斯 (Russia) 08
-  - 🇷🇺 俄罗斯 (Russia) 09 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -374,7 +362,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 06
   - 🇷🇺 俄罗斯 (Russia) 07
   - 🇷🇺 俄罗斯 (Russia) 08
-  - 🇷🇺 俄罗斯 (Russia) 09 ⚠TLS
 rule-providers:
   private:
     type: http

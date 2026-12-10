@@ -94,9 +94,9 @@ proxies:
     public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
     short-id: 9169314a19131b2f
   servername: by1.nfnpx.online
-  client-fingerprint: chrome
+  client-fingerprint: random
 - name: 🇧🇾 白俄罗斯 (Belarus) 02
-  server: 144.31.131.7
+  server: 144.31.131.15
   port: 443
   udp: true
   type: vless
@@ -108,6 +108,19 @@ proxies:
     short-id: 9169314a19131b2f
   servername: by1.nfnpx.online
   client-fingerprint: firefox
+- name: 🇧🇾 白俄罗斯 (Belarus) 03
+  server: 144.31.131.7
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
+    short-id: 9169314a19131b2f
+  servername: by1.nfnpx.online
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -158,6 +171,7 @@ proxy-groups:
   proxies: &id002
   - 🇧🇾 白俄罗斯 (Belarus) 01
   - 🇧🇾 白俄罗斯 (Belarus) 02
+  - 🇧🇾 白俄罗斯 (Belarus) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,6 +270,7 @@ proxy-groups:
   proxies:
   - 🇧🇾 白俄罗斯 (Belarus) 01
   - 🇧🇾 白俄罗斯 (Belarus) 02
+  - 🇧🇾 白俄罗斯 (Belarus) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -272,6 +287,7 @@ proxy-groups:
   proxies:
   - 🇧🇾 白俄罗斯 (Belarus) 01
   - 🇧🇾 白俄罗斯 (Belarus) 02
+  - 🇧🇾 白俄罗斯 (Belarus) 03
 rule-providers:
   private:
     type: http
