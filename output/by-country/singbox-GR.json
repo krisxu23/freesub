@@ -205,7 +205,8 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01"
+        "🇬🇷 希腊 (Greece) 01",
+        "🇬🇷 希腊 (Greece) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,8 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01"
+        "🇬🇷 希腊 (Greece) 01",
+        "🇬🇷 希腊 (Greece) 02"
       ]
     },
     {
@@ -278,6 +280,7 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇬🇷 希腊 (Greece) 01",
+        "🇬🇷 希腊 (Greece) 02",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +288,8 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇬🇷 希腊 (Greece) 01"
+        "🇬🇷 希腊 (Greece) 01",
+        "🇬🇷 希腊 (Greece) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -304,6 +308,27 @@
         "utls": {
           "enabled": true,
           "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4",
+          "short_id": "94acb54627612d43"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇬🇷 希腊 (Greece) 02",
+      "server": "85.90.197.220",
+      "server_port": 443,
+      "uuid": "8f704ed6-9a1a-4d04-94dd-1bff501716de",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
