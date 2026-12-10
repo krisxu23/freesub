@@ -82,20 +82,21 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇧🇭 BH 01
-  server: credit.last-man-app.tokenized.name
-  port: 21655
+- name: 🇺🇸 美国 (United States) 01 (家宽·GPT+Gemini)
+  server: skk.moe
+  port: 443
   udp: true
-  type: ss
-  cipher: 2022-blake3-aes-256-gcm
-  password: xsJ1P6STGKfIMQeEYxV7nz/89/4UARIulGK8gpJ5OnU=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw=
-- name: 🇧🇭 BH 02
-  server: 16.192.160.83
-  port: 21655
-  udp: true
-  type: ss
-  cipher: 2022-blake3-aes-256-gcm
-  password: xsJ1P6STGKfIMQeEYxV7nz/89/4UARIulGK8gpJ5OnU=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw=
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPURISQF4WHRcKQkpBVlNAXBEDFglUDlUQWg9VRlNVWxZUVVRPDAhWW0VTAEAETlNXDFVCAAdaWgBSUAdSAVRDAFYFV1VaBUNIVA0FCEoaU0xPWEoYXl9ZFAYUUV0FA0xUGQdBW1tVSgxAQx5OVgtEHA9EXkcWDwMCCQEaRA==
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -123,8 +124,10 @@ proxy-groups:
   - AdBlock
   - 漏网之鱼
   - 直连
-  - 其他节点
-  - 其他节点-自动选择
+  - 美国
+  - 美国-自动选择
+  - 家宽节点
+  - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -133,7 +136,8 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
-  - 其他节点
+  - 美国
+  - 家宽节点
   - 手动选择
   - 自动选择
 - timeout: 5000
@@ -144,8 +148,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇧🇭 BH 01
-  - 🇧🇭 BH 02
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT+Gemini)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -170,7 +173,8 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
-  - 其他节点
+  - 美国
+  - 家宽节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -179,7 +183,7 @@ proxy-groups:
   name: AI
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/OpenAI.svg
   proxies: *id003
-  default-selected: 默认代理
+  default-selected: 美国
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -199,7 +203,8 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
-  - 其他节点
+  - 美国
+  - 家宽节点
   - 直连
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -222,7 +227,8 @@ proxy-groups:
   proxies:
   - 默认代理
   - 直连
-  - 其他节点
+  - 美国
+  - 家宽节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -239,12 +245,11 @@ proxy-groups:
   max-failed-times: 3
   empty-fallback: REJECT
   type: select
-  name: 其他节点
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
+  name: 美国
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
-  - 🇧🇭 BH 01
-  - 🇧🇭 BH 02
-  - 其他节点-自动选择
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT+Gemini)
+  - 美国-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,10 +261,33 @@ proxy-groups:
   exclude-type: DIRECT
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
   hidden: true
-  name: 其他节点-自动选择
+  name: 美国-自动选择
   proxies:
-  - 🇧🇭 BH 01
-  - 🇧🇭 BH 02
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT+Gemini)
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: select
+  name: 家宽节点
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
+  proxies:
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT+Gemini)
+  - 家宽节点-自动选择
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: url-test
+  interval: 600
+  lazy: true
+  tolerance: 50
+  exclude-type: DIRECT
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
+  hidden: true
+  name: 家宽节点-自动选择
+  proxies:
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT+Gemini)
 rule-providers:
   private:
     type: http

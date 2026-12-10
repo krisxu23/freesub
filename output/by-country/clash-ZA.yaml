@@ -96,20 +96,35 @@ proxies:
   grpc-opts:
     grpc-service-name: c8x3crmft37rre36
 - name: 🇿🇦 南非 (South Africa) 02
-  server: 102.133.165.160
-  port: 16233
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: Xsy8Ox4yOV3xLlpxtjzs3X
-- name: 🇿🇦 南非 (South Africa) 03
   server: 102.37.156.224
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: aduB9HGxQHjA2SBMRjkHX6
+- name: 🇿🇦 南非 (South Africa) 03
+  server: 102.133.165.160
+  port: 16233
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: Xsy8Ox4yOV3xLlpxtjzs3X
 - name: 🇿🇦 南非 (South Africa) 04
+  server: 185.12.127.228
+  port: 13443
+  udp: true
+  type: vless
+  uuid: ea3c32ff-8f23-4cde-b6ff-beed320fba82
+  tls: true
+  reality-opts:
+    public-key: 2zSEmBB_OPLYs7s-c28sEjx7mjEZLqxKDGFhPK9RvG8
+    short-id: e427eae4
+  servername: press.stonebridge-atelier.vip
+  client-fingerprint: ios
+  network: grpc
+  grpc-opts:
+    grpc-service-name: cas-za
+- name: 🇿🇦 南非 (South Africa) 05
   server: 185.12.127.228
   port: 13443
   udp: true
@@ -176,6 +191,7 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 02
   - 🇿🇦 南非 (South Africa) 03
   - 🇿🇦 南非 (South Africa) 04
+  - 🇿🇦 南非 (South Africa) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,6 +292,7 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 02
   - 🇿🇦 南非 (South Africa) 03
   - 🇿🇦 南非 (South Africa) 04
+  - 🇿🇦 南非 (South Africa) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -294,6 +311,7 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 02
   - 🇿🇦 南非 (South Africa) 03
   - 🇿🇦 南非 (South Africa) 04
+  - 🇿🇦 南非 (South Africa) 05
 rule-providers:
   private:
     type: http

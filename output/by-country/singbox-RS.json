@@ -312,7 +312,14 @@
       "tls": {
         "enabled": true,
         "server_name": "store-s73x.sagereef.org",
-        "insecure": false
+        "insecure": false,
+        "alpn": [
+          "h2"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
       },
       "transport": {
         "type": "grpc",
@@ -328,7 +335,14 @@
       "tls": {
         "enabled": true,
         "server_name": "static-7wpa.sagereef.org",
-        "insecure": false
+        "insecure": false,
+        "alpn": [
+          "h2"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
       },
       "transport": {
         "type": "grpc",
@@ -344,11 +358,7 @@
       "tls": {
         "enabled": true,
         "server_name": "static-7wpa.sagereef.org",
-        "insecure": false,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
+        "insecure": false
       },
       "transport": {
         "type": "grpc",
@@ -364,7 +374,11 @@
       "tls": {
         "enabled": true,
         "server_name": "store-s73x.sagereef.org",
-        "insecure": false
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
       },
       "transport": {
         "type": "grpc",
