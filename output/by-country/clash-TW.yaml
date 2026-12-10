@@ -82,13 +82,44 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
+- name: 🇹🇼 中国台湾 (Taiwan) 01
+  server: 85.237.207.141
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4d945644-69ab-47e0-98b3-d43a6313135d
+  tls: true
+  servername: mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vl/SaXqikbSPA3ImtmZKAFin?ed=2560fp=chrome
+    headers:
+      Host: mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV
+- name: 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   server: 103.115.109.49
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https://t.me/WangCai2
+  sni: https%3a
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
+  server: 160.187.100.109
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: 160.187.100.109
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
+  server: vpn-tw-002.fastervpn.world
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: 'off'
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -138,7 +169,10 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 01
+  - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -235,7 +269,10 @@ proxy-groups:
   name: 台湾
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Taiwan.svg
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 01
+  - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 台湾-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -250,7 +287,10 @@ proxy-groups:
   hidden: true
   name: 台湾-自动选择
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 01
+  - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
 rule-providers:
   private:
     type: http

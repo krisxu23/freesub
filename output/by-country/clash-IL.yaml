@@ -94,20 +94,7 @@ proxies:
     public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
     short-id: a3a578ab
   servername: www.apple.com
-  client-fingerprint: firefox
-- name: 🇮🇱 以色列 (Israel) 02
-  server: 170.168.12.18
-  port: 8443
-  udp: true
-  type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 6KaiI5it7aCo_e2Be495vchptwRKXsRy9FnNr8uRlAg
-    short-id: 583da7ff2ec7efa9
-  servername: betmenvpn.store
-  client-fingerprint: firefox
+  client-fingerprint: random
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -157,7 +144,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇮🇱 以色列 (Israel) 01
-  - 🇮🇱 以色列 (Israel) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -255,7 +241,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇮🇱 以色列 (Israel) 01
-  - 🇮🇱 以色列 (Israel) 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -271,7 +256,6 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇮🇱 以色列 (Israel) 01
-  - 🇮🇱 以色列 (Israel) 02
 rule-providers:
   private:
     type: http
