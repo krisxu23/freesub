@@ -98,14 +98,6 @@ proxies:
   grpc-opts:
     grpc-service-name: grpc
 - name: 🇱🇻 拉脱维亚 (Latvia) 02
-  server: 104.165.205.42
-  port: 8443
-  udp: true
-  type: hysteria2
-  password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
-  sni: speedtestmark.com
-  skip-cert-verify: false
-- name: 🇱🇻 拉脱维亚 (Latvia) 03
   server: 195.123.213.28
   port: 443
   udp: true
@@ -117,8 +109,8 @@ proxies:
     public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
     short-id: 5c256336e3b673fa
   servername: www.cloudflare.com
-  client-fingerprint: edge
-- name: 🇱🇻 拉脱维亚 (Latvia) 04
+  client-fingerprint: firefox
+- name: 🇱🇻 拉脱维亚 (Latvia) 03
   server: 185.236.22.181
   port: 443
   udp: true
@@ -126,18 +118,14 @@ proxies:
   password: f0c92f6b-7531-4d30-9af5-a663a4936ee9
   sni: media.embrofree.org
   skip-cert-verify: false
-- name: 🇱🇻 拉脱维亚 (Latvia) 05
-  server: 45.38.143.210
-  port: 30584
+- name: 🇱🇻 拉脱维亚 (Latvia) 04
+  server: 104.165.205.42
+  port: 8443
   udp: true
-  type: vless
-  uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
-  tls: true
-  reality-opts:
-    public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
-    short-id: 67ece882d65d0f1a
-  servername: m.vk.com
-  client-fingerprint: firefox
+  type: hysteria2
+  password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
+  sni: speedtestmark.com
+  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -190,7 +178,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,7 +278,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -310,7 +296,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05
 rule-providers:
   private:
     type: http

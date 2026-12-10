@@ -207,7 +207,8 @@
       "outbounds": [
         "🇿🇦 南非 (South Africa) 01",
         "🇿🇦 南非 (South Africa) 02",
-        "🇿🇦 南非 (South Africa) 03"
+        "🇿🇦 南非 (South Africa) 03",
+        "🇿🇦 南非 (South Africa) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -219,7 +220,8 @@
       "outbounds": [
         "🇿🇦 南非 (South Africa) 01",
         "🇿🇦 南非 (South Africa) 02",
-        "🇿🇦 南非 (South Africa) 03"
+        "🇿🇦 南非 (South Africa) 03",
+        "🇿🇦 南非 (South Africa) 04"
       ]
     },
     {
@@ -284,6 +286,7 @@
         "🇿🇦 南非 (South Africa) 01",
         "🇿🇦 南非 (South Africa) 02",
         "🇿🇦 南非 (South Africa) 03",
+        "🇿🇦 南非 (South Africa) 04",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -293,19 +296,32 @@
       "outbounds": [
         "🇿🇦 南非 (South Africa) 01",
         "🇿🇦 南非 (South Africa) 02",
-        "🇿🇦 南非 (South Africa) 03"
+        "🇿🇦 南非 (South Africa) 03",
+        "🇿🇦 南非 (South Africa) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "🇿🇦 南非 (South Africa) 01",
-      "server": "102.37.156.224",
+      "server": "187.55.160.251",
       "server_port": 443,
-      "method": "chacha20-ietf-poly1305",
-      "password": "aduB9HGxQHjA2SBMRjkHX6"
+      "uuid": "69177c5d-f933-483e-adae-9f5b42af7e99",
+      "tls": {
+        "enabled": true,
+        "server_name": "quartz-nook.cdn.cachefleet.com",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "c8x3crmft37rre36"
+      }
     },
     {
       "type": "shadowsocks",
@@ -316,8 +332,16 @@
       "password": "Xsy8Ox4yOV3xLlpxtjzs3X"
     },
     {
-      "type": "vless",
+      "type": "shadowsocks",
       "tag": "🇿🇦 南非 (South Africa) 03",
+      "server": "102.37.156.224",
+      "server_port": 443,
+      "method": "chacha20-ietf-poly1305",
+      "password": "aduB9HGxQHjA2SBMRjkHX6"
+    },
+    {
+      "type": "vless",
+      "tag": "🇿🇦 南非 (South Africa) 04",
       "server": "185.12.127.228",
       "server_port": 13443,
       "uuid": "ea3c32ff-8f23-4cde-b6ff-beed320fba82",
