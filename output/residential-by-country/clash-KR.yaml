@@ -82,15 +82,7 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚡4.9M ⚠TLS
-  server: ddrr2.tube-cat.com
-  port: 25476
-  udp: true
-  type: trojan
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: r.KR3.cat.bilibili.com
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+- name: 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Gemini)
   server: cdn.204910.best
   port: 443
   udp: true
@@ -105,6 +97,14 @@ proxies:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgFXUlRUA1cHAxtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==
     headers:
       Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺) ⚡4.9M ⚠TLS
+  server: ddrr2.tube-cat.com
+  port: 25476
+  udp: true
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: r.KR3.cat.bilibili.com
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -156,8 +156,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚡4.9M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺) ⚡4.9M ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,8 +257,8 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚡4.9M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺) ⚡4.9M ⚠TLS
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -273,8 +273,8 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚡4.9M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺) ⚡4.9M ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -283,8 +283,8 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚡4.9M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺) ⚡4.9M ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -299,8 +299,8 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚡4.9M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺) ⚡4.9M ⚠TLS
 rule-providers:
   private:
     type: http

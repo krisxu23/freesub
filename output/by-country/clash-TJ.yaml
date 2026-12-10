@@ -89,6 +89,13 @@ proxies:
   type: ss
   cipher: 2022-blake3-aes-256-gcm
   password: sQZmP/odcgBN4wWgtUaKZ/aLjyRx4SarOFWNIRk7yhU=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw=
+- name: 🇹🇯 TJ 02
+  server: credit.last-man-app.tokenized.name
+  port: 21656
+  udp: true
+  type: ss
+  cipher: 2022-blake3-aes-256-gcm
+  password: sQZmP/odcgBN4wWgtUaKZ/aLjyRx4SarOFWNIRk7yhU=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw=
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -138,6 +145,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇹🇯 TJ 01
+  - 🇹🇯 TJ 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -235,6 +243,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇹🇯 TJ 01
+  - 🇹🇯 TJ 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -250,6 +259,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇹🇯 TJ 01
+  - 🇹🇯 TJ 02
 rule-providers:
   private:
     type: http
