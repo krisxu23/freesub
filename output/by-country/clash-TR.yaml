@@ -94,7 +94,7 @@ proxies:
     public-key: dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
-  client-fingerprint: random
+  client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   server: 188.132.174.106
   port: 443
@@ -109,19 +109,6 @@ proxies:
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  server: 38.17.64.196
-  port: 443
-  udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   server: 38.17.64.132
   port: 443
   udp: true
@@ -134,14 +121,19 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 05
-  server: tr.subscriptionservice.ir
-  port: 2089
+- name: 🇹🇷 土耳其 (Turkey) 04
+  server: b2f3fet.tr2.safetunn.shop
+  port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
-- name: 🇹🇷 土耳其 (Turkey) 06 (移动家宽)
+  type: vless
+  uuid: d3f69409-2298-4d9f-adf1-c90812f0bffa
+  tls: true
+  reality-opts:
+    public-key: Vd3pjsGzKIyVcVp6wsY2L_Un1se_paWfSk_v6DQTIHE
+    short-id: 246659a22149b0bf
+  servername: b2f3fet.tr2.safetunn.shop
+  client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   server: 84.75.64.207
   port: 443
   udp: true
@@ -154,18 +146,26 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 07
-  server: b2f3fet.tr2.safetunn.shop
+- name: 🇹🇷 土耳其 (Turkey) 06 (移动家宽)
+  server: 38.17.64.196
   port: 443
   udp: true
   type: vless
-  uuid: d3f69409-2298-4d9f-adf1-c90812f0bffa
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: Vd3pjsGzKIyVcVp6wsY2L_Un1se_paWfSk_v6DQTIHE
-    short-id: 246659a22149b0bf
-  servername: b2f3fet.tr2.safetunn.shop
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 07
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -220,8 +220,8 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 06 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
@@ -325,7 +325,7 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 06 (移动家宽)
   - 家宽节点-自动选择
 - timeout: 5000
@@ -343,7 +343,7 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 06 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -356,8 +356,8 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 06 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 07
   - 其他节点-自动选择
@@ -377,8 +377,8 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 01
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 06 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 07
 rule-providers:
