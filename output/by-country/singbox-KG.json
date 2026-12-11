@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇰🇬 KG 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇰🇬 KG 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01",
+        "🇰🇬 KG 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,22 +285,33 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇰🇬 KG 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vmess",
-      "tag": "🇨🇱 智利 (Chile) 01",
-      "server": "170.239.86.176",
-      "server_port": 40708,
-      "uuid": "53005ac8-eed1-4e32-8183-7152e099877a",
-      "security": "auto",
+      "type": "vless",
+      "tag": "🇰🇬 KG 01",
+      "server": "www.mfyx.cn",
+      "server_port": 443,
+      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
+      "tls": {
+        "enabled": true,
+        "server_name": "edgetunnel.bursaonline.eu.org",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
       "transport": {
         "type": "ws",
-        "path": "/arki"
+        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgxVV1ZTAlcGChtdQwZbVkcDVwMSEgEWQVoQWRsPCQMUDU4=",
+        "headers": {
+          "Host": "edgetunnel.bursaonline.eu.org"
+        }
       }
     }
   ],

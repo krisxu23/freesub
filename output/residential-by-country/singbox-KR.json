@@ -196,8 +196,8 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
-        "🇺🇸 美国",
         "🏠 家宽节点",
+        "🌐 其他节点",
         "♻️ 自动选择",
         "👆 手动选择"
       ]
@@ -206,7 +206,8 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡8.5M"
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺)",
+        "🇰🇷 韩国 (South Korea) 02 (家宽) ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,7 +217,8 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡8.5M"
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺)",
+        "🇰🇷 韩国 (South Korea) 02 (家宽) ⚠TLS"
       ]
     },
     {
@@ -226,10 +228,10 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇺🇸 美国",
-        "🏠 家宽节点"
+        "🏠 家宽节点",
+        "🌐 其他节点"
       ],
-      "default": "🇺🇸 美国"
+      "default": "🚀 默认代理"
     },
     {
       "type": "selector",
@@ -238,8 +240,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇺🇸 美国",
-        "🏠 家宽节点"
+        "🏠 家宽节点",
+        "🌐 其他节点"
       ]
     },
     {
@@ -249,8 +251,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇺🇸 美国",
-        "🏠 家宽节点"
+        "🏠 家宽节点",
+        "🌐 其他节点"
       ]
     },
     {
@@ -260,8 +262,8 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇺🇸 美国",
         "🏠 家宽节点",
+        "🌐 其他节点",
         "🎯 全球直连"
       ]
     },
@@ -271,8 +273,8 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
-        "🇺🇸 美国",
-        "🏠 家宽节点"
+        "🏠 家宽节点",
+        "🌐 其他节点"
       ]
     },
     {
@@ -281,27 +283,10 @@
     },
     {
       "type": "selector",
-      "tag": "🇺🇸 美国",
-      "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡8.5M",
-        "🇺🇸 美国-自动选择"
-      ]
-    },
-    {
-      "type": "urltest",
-      "tag": "🇺🇸 美国-自动选择",
-      "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡8.5M"
-      ],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "10m",
-      "tolerance": 50
-    },
-    {
-      "type": "selector",
       "tag": "🏠 家宽节点",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡8.5M",
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺)",
+        "🇰🇷 韩国 (South Korea) 02 (家宽) ⚠TLS",
         "🏠 家宽节点-自动选择"
       ]
     },
@@ -309,7 +294,28 @@
       "type": "urltest",
       "tag": "🏠 家宽节点-自动选择",
       "outbounds": [
-        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡8.5M"
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺)",
+        "🇰🇷 韩国 (South Korea) 02 (家宽) ⚠TLS"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🌐 其他节点",
+      "outbounds": [
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺)",
+        "🇰🇷 韩国 (South Korea) 02 (家宽) ⚠TLS",
+        "🌐 其他节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🌐 其他节点-自动选择",
+      "outbounds": [
+        "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺)",
+        "🇰🇷 韩国 (South Korea) 02 (家宽) ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -317,8 +323,8 @@
     },
     {
       "type": "vless",
-      "tag": "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡8.5M",
-      "server": "store.ubi.com",
+      "tag": "🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺)",
+      "server": "saas.sin.fan",
       "server_port": 443,
       "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
       "tls": {
@@ -332,10 +338,22 @@
       },
       "transport": {
         "type": "ws",
-        "path": "/video/SRdGShNQEwoPURISQF4WHRcKQkpBVlNAXBEDFglUDlUQWg9VRlNVWxZUVVRPDAhWW0VTAEAETlNXDFVCAAdaWgBSUAdSAVRDAFYFV1VaBUNIVA0FCEoaU0xPWEoYXl9ZFAYUUV0FA0xUGQdBW1tVSgxAQx5OVgtEHA9EXkcWDwMCCQEaRA==",
+        "path": "/video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgpVVVZdA1ICBRtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==",
         "headers": {
           "Host": "edgetunnel.bursaonline.eu.org"
         }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇰🇷 韩国 (South Korea) 02 (家宽) ⚠TLS",
+      "server": "ddrr2.tube-cat.com",
+      "server_port": 25476,
+      "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246",
+      "tls": {
+        "enabled": true,
+        "server_name": "r.KR3.cat.bilibili.com",
+        "insecure": true
       }
     }
   ],
