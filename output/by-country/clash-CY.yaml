@@ -83,32 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇾 塞浦路斯 (Cyprus) 01
-  server: 132.243.242.115
-  port: 9543
-  udp: true
-  type: vless
-  uuid: 3d8554fe-5048-49cb-851c-b5f7074dd83b
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: firefox
-- name: 🇨🇾 塞浦路斯 (Cyprus) 02
-  server: 132.243.242.244
-  port: 9543
-  udp: true
-  type: vless
-  uuid: 3d8554fe-5048-49cb-851c-b5f7074dd83b
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: 123abcdf
-  servername: storage.yandexcloud.net
-  client-fingerprint: firefox
-- name: 🇨🇾 塞浦路斯 (Cyprus) 03
   server: 132.243.242.40
   port: 9543
   udp: true
@@ -121,8 +95,8 @@ proxies:
     short-id: 123abcdf
   servername: storage.yandexcloud.net
   client-fingerprint: firefox
-- name: 🇨🇾 塞浦路斯 (Cyprus) 04
-  server: vde.b.qaz.it.com
+- name: 🇨🇾 塞浦路斯 (Cyprus) 02
+  server: 132.243.242.97
   port: 9543
   udp: true
   type: vless
@@ -184,8 +158,6 @@ proxy-groups:
   proxies: &id002
   - 🇨🇾 塞浦路斯 (Cyprus) 01
   - 🇨🇾 塞浦路斯 (Cyprus) 02
-  - 🇨🇾 塞浦路斯 (Cyprus) 03
-  - 🇨🇾 塞浦路斯 (Cyprus) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -284,8 +256,6 @@ proxy-groups:
   proxies:
   - 🇨🇾 塞浦路斯 (Cyprus) 01
   - 🇨🇾 塞浦路斯 (Cyprus) 02
-  - 🇨🇾 塞浦路斯 (Cyprus) 03
-  - 🇨🇾 塞浦路斯 (Cyprus) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -302,8 +272,6 @@ proxy-groups:
   proxies:
   - 🇨🇾 塞浦路斯 (Cyprus) 01
   - 🇨🇾 塞浦路斯 (Cyprus) 02
-  - 🇨🇾 塞浦路斯 (Cyprus) 03
-  - 🇨🇾 塞浦路斯 (Cyprus) 04
 rule-providers:
   private:
     type: http
