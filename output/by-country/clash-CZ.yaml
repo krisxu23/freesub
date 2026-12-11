@@ -83,18 +83,20 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01
-  server: 95.182.87.188
-  port: 8443
+  server: 162.159.152.4
+  port: 443
   udp: true
   type: vless
-  uuid: d639b803-3748-4883-824f-a9816fa082db
-  flow: xtls-rprx-vision
+  uuid: f2a73750-3087-48ff-a763-1348c15dce68
   tls: true
-  reality-opts:
-    public-key: okbRy4yKxfETTJy2lbf2XWZOd7pT0a68D2IpgdpbOSU
-    short-id: 9c6e9c8b
-  servername: learn.microsoft.com
-  client-fingerprint: firefox
+  servername: rayan-007.maxima.dpdns.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: rayan-007.maxima.dpdns.org
 - name: 🇨🇿 捷克 (Czech) 02
   server: 195.133.93.179
   port: 9543

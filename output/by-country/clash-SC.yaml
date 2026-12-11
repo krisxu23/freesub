@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01
+  server: 201.4.100.9
+  port: 443
+  udp: true
+  type: vless
+  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: D2vgGR7KojsxONEWfX5P-zLnM_wNuYx0eeI5s3wjcHA
+    short-id: 29ec2393169cc890
+  servername: betmenvpn.store
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 02
   server: 45.145.56.45
   port: 443
   udp: true
@@ -95,31 +108,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: ''
-- name: 🇸🇨 塞舌尔 (Seychelles) 02
-  server: 201.4.100.9
-  port: 443
-  udp: true
-  type: vless
-  uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: D2vgGR7KojsxONEWfX5P-zLnM_wNuYx0eeI5s3wjcHA
-    short-id: 29ec2393169cc890
-  servername: betmenvpn.store
-  client-fingerprint: random
 - name: 🇸🇨 塞舌尔 (Seychelles) 03
-  server: 31.77.138.59
-  port: 443
-  udp: true
-  type: trojan
-  password: wmE07TDrSE4z1-c6weJurQP827HLp6wQ
-  sni: fl.global-cdn.org
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ajv
-- name: 🇸🇨 塞舌尔 (Seychelles) 04
   server: leviko-de0840.shopingggg.ir
   port: 443
   udp: true
@@ -132,7 +121,46 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: ''
+- name: 🇸🇨 塞舌尔 (Seychelles) 04
+  server: 31.77.138.59
+  port: 443
+  udp: true
+  type: trojan
+  password: wmE07TDrSE4z1-c6weJurQP827HLp6wQ
+  sni: fl.global-cdn.org
+  skip-cert-verify: false
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ajv
 - name: 🇸🇨 塞舌尔 (Seychelles) 05
+  server: 196.196.149.4
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  tls: true
+  reality-opts:
+    public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
+    short-id: 5bdc33e6167b1475
+  servername: ec5a2bg.es2.hopnode.icu
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: fbff9296e4c2
+- name: 🇸🇨 塞舌尔 (Seychelles) 06
+  server: 196.242.3.52
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
+  client-fingerprint: chrome
+- name: 🇸🇨 塞舌尔 (Seychelles) 07
   server: ec5a2bg.es2.hopnode.icu
   port: 443
   udp: true
@@ -147,7 +175,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: fbff9296e4c2
-- name: 🇸🇨 塞舌尔 (Seychelles) 06
+- name: 🇸🇨 塞舌尔 (Seychelles) 08
   server: 199.19.77.70
   port: 443
   udp: true
@@ -159,16 +187,16 @@ proxies:
     public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
     short-id: 495b02e4ce9bacd3
   servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 07
-  server: t21.emnode.top
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 09
+  server: 156.226.174.41
   port: 8773
   udp: true
   type: trojan
   password: afb659e0-ffab-471e-b682-696f8c5b3c47
   sni: t21.emnode.top
   skip-cert-verify: false
-- name: 🇸🇨 塞舌尔 (Seychelles) 08
+- name: 🇸🇨 塞舌尔 (Seychelles) 10
   server: da1c91t.es2.hopnode.icu
   port: 443
   udp: true
@@ -181,48 +209,14 @@ proxies:
     short-id: 495b02e4ce9bacd3
   servername: da1c91t.es2.hopnode.icu
   client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 09
-  server: 196.196.149.4
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 10
-  server: 156.226.174.41
-  port: 3232
-  udp: true
-  type: trojan
-  password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t29.emnode.top
-  skip-cert-verify: false
 - name: 🇸🇨 塞舌尔 (Seychelles) 11
-  server: t29.emnode.top
-  port: 3232
+  server: t21.emnode.top
+  port: 8773
   udp: true
   type: trojan
   password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t29.emnode.top
+  sni: t21.emnode.top
   skip-cert-verify: false
-- name: 🇸🇨 塞舌尔 (Seychelles) 12
-  server: 196.242.3.52
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -282,7 +276,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 09
   - 🇸🇨 塞舌尔 (Seychelles) 10
   - 🇸🇨 塞舌尔 (Seychelles) 11
-  - 🇸🇨 塞舌尔 (Seychelles) 12
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -390,7 +383,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 09
   - 🇸🇨 塞舌尔 (Seychelles) 10
   - 🇸🇨 塞舌尔 (Seychelles) 11
-  - 🇸🇨 塞舌尔 (Seychelles) 12
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -416,7 +408,6 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 09
   - 🇸🇨 塞舌尔 (Seychelles) 10
   - 🇸🇨 塞舌尔 (Seychelles) 11
-  - 🇸🇨 塞舌尔 (Seychelles) 12
 rule-providers:
   private:
     type: http

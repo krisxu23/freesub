@@ -83,42 +83,42 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇭 瑞士 (Switzerland) 01
-  server: leviko-ch4663.shopingggg.ir
+  server: 23.166.88.189
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇭 瑞士 (Switzerland) 02
-  server: 79.127.184.75
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇨🇭 瑞士 (Switzerland) 03
-  server: 79.127.184.104
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇨🇭 瑞士 (Switzerland) 04
   server: 208.69.78.133
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: ncIkubmoDGslAA
-- name: 🇨🇭 瑞士 (Switzerland) 05
+- name: 🇨🇭 瑞士 (Switzerland) 03
+  server: 79.127.184.75
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇨🇭 瑞士 (Switzerland) 04
   server: 23.166.88.127
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇨🇭 瑞士 (Switzerland) 05
+  server: leviko-ch4663.shopingggg.ir
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇭 瑞士 (Switzerland) 06
-  server: 23.166.88.189
+  server: 79.127.184.104
   port: 19999
   udp: true
   type: ss
@@ -142,7 +142,7 @@ proxies:
     public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
     short-id: e5bf7369f94cab43
   servername: www.apple.com
-  client-fingerprint: edge
+  client-fingerprint: ios
 - name: 🇨🇭 瑞士 (Switzerland) 09
   server: 45.90.59.15
   port: 443
@@ -155,8 +155,23 @@ proxies:
     public-key: P7S4UPFlQbmiBr4txyy8NZIMTrmO3UdxyH16WBU-YzY
     short-id: 19253fae84102271
   servername: www.cloudflare.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇨🇭 瑞士 (Switzerland) 10
+  server: 153.56.229.45
+  port: 443
+  udp: true
+  type: vless
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  reality-opts:
+    public-key: 4-wFukWF_9gseyS__CzzRXpnMDXFQUVUGoMVzipFQjk
+    short-id: 382b3627f689eb99
+  servername: fcbda2g.ch1.h1clayd.click
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: e5095a920705
+- name: 🇨🇭 瑞士 (Switzerland) 11
   server: 185.223.57.105
   port: 443
   udp: true
@@ -171,43 +186,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: a27238d690f1
-- name: 🇨🇭 瑞士 (Switzerland) 11
-  server: 153.56.229.45
-  port: 443
-  udp: true
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
-    short-id: 8e80a263986b5eac
-  servername: db66aft.ch1.h1clayd.click
-  client-fingerprint: firefox
 - name: 🇨🇭 瑞士 (Switzerland) 12
-  server: db66aft.ch1.h1clayd.click
-  port: 443
-  udp: true
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
-    short-id: 8e80a263986b5eac
-  servername: db66aft.ch1.h1clayd.click
-  client-fingerprint: chrome
-- name: 🇨🇭 瑞士 (Switzerland) 13
-  server: cloud.somoni-network.work
-  port: 443
-  udp: true
-  type: vless
-  uuid: 851608cf-695a-000a-856c-9459172a3798
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: F50kBpSzEPB_qLPOTgh2DJqy0fsG1ELdC2Sz13eH5x4
-  servername: cloud.somoni-network.work
-  client-fingerprint: firefox
-- name: 🇨🇭 瑞士 (Switzerland) 14
   server: 84.75.64.48
   port: 443
   udp: true
@@ -218,6 +197,30 @@ proxies:
     public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
     short-id: 8e80a263986b5eac
   servername: db66aft.ch1.h1clayd.click
+  client-fingerprint: firefox
+- name: 🇨🇭 瑞士 (Switzerland) 13
+  server: db66aft.ch1.h1clayd.click
+  port: 443
+  udp: true
+  type: vless
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  reality-opts:
+    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
+    short-id: 8e80a263986b5eac
+  servername: db66aft.ch1.h1clayd.click
+  client-fingerprint: firefox
+- name: 🇨🇭 瑞士 (Switzerland) 14
+  server: cloud.somoni-network.work
+  port: 443
+  udp: true
+  type: vless
+  uuid: 851608cf-695a-000a-856c-9459172a3798
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: F50kBpSzEPB_qLPOTgh2DJqy0fsG1ELdC2Sz13eH5x4
+  servername: cloud.somoni-network.work
   client-fingerprint: firefox
 - name: 🇨🇭 瑞士 (Switzerland) 15
   server: fcbda2g.ch1.h1clayd.click
