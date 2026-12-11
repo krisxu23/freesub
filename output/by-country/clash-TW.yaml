@@ -83,14 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
-  server: 103.115.109.49
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%3a
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   server: 160.187.100.109
   port: 443
   udp: true
@@ -98,13 +90,21 @@ proxies:
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   sni: vpn-tw-002.fastervpn.world
   skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
+  server: 103.115.109.49
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https://t.me/WangCai2🇨🇳
+  skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   server: vpn-tw-002.fastervpn.world
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 'off'
+  sni: www.bing.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
