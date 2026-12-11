@@ -82,14 +82,28 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇸🇬 新加坡 (Singapore) 01 (家宽)
-  server: 195.133.135.238
-  port: 10086
+- name: 🇱🇰 斯里兰卡 (Sri Lanka) 01
+  server: 170.114.46.6
+  port: 80
   udp: true
-  type: vmess
-  uuid: b831381d-6324-4d53-ad4f-8cda48b30811
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 674a9b19-5c04-4041-a453-135d41eb8aae
+  network: ws
+  ws-opts:
+    path: /@Mr_crazy_Heart_Hacker
+    headers:
+      Host: lk-free.crazyhearthacker.store
+- name: 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  server: support.zoom.us
+  port: 80
+  udp: true
+  type: vless
+  uuid: 674a9b19-5c04-4041-a453-135d41eb8aae
+  network: ws
+  ws-opts:
+    path: /@Mr_crazy_Heart_Hacker
+    headers:
+      Host: lk-free.crazyhearthacker.store
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -117,10 +131,8 @@ proxy-groups:
   - AdBlock
   - 漏网之鱼
   - 直连
-  - 新加坡
-  - 新加坡-自动选择
-  - 家宽节点
-  - 家宽节点-自动选择
+  - 其他节点
+  - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -129,8 +141,7 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
-  - 新加坡
-  - 家宽节点
+  - 其他节点
   - 手动选择
   - 自动选择
 - timeout: 5000
@@ -141,7 +152,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇸🇬 新加坡 (Singapore) 01 (家宽)
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 01
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -166,8 +178,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
-  - 新加坡
-  - 家宽节点
+  - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -196,8 +207,7 @@ proxy-groups:
   - 默认代理
   - 手动选择
   - 自动选择
-  - 新加坡
-  - 家宽节点
+  - 其他节点
   - 直连
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -220,8 +230,7 @@ proxy-groups:
   proxies:
   - 默认代理
   - 直连
-  - 新加坡
-  - 家宽节点
+  - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -238,11 +247,12 @@ proxy-groups:
   max-failed-times: 3
   empty-fallback: REJECT
   type: select
-  name: 新加坡
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Singapore.svg
+  name: 其他节点
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇸🇬 新加坡 (Singapore) 01 (家宽)
-  - 新加坡-自动选择
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 01
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -254,33 +264,10 @@ proxy-groups:
   exclude-type: DIRECT
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
   hidden: true
-  name: 新加坡-自动选择
+  name: 其他节点-自动选择
   proxies:
-  - 🇸🇬 新加坡 (Singapore) 01 (家宽)
-- timeout: 5000
-  url: https://www.apple.com/library/test/success.html
-  max-failed-times: 3
-  empty-fallback: REJECT
-  type: select
-  name: 家宽节点
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
-  proxies:
-  - 🇸🇬 新加坡 (Singapore) 01 (家宽)
-  - 家宽节点-自动选择
-- timeout: 5000
-  url: https://www.apple.com/library/test/success.html
-  max-failed-times: 3
-  empty-fallback: REJECT
-  type: url-test
-  interval: 600
-  lazy: true
-  tolerance: 50
-  exclude-type: DIRECT
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
-  hidden: true
-  name: 家宽节点-自动选择
-  proxies:
-  - 🇸🇬 新加坡 (Singapore) 01 (家宽)
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 01
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 02
 rule-providers:
   private:
     type: http

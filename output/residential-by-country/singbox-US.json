@@ -196,7 +196,7 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
-        "🇸🇬 新加坡",
+        "🇺🇸 美国",
         "🏠 家宽节点",
         "♻️ 自动选择",
         "👆 手动选择"
@@ -206,7 +206,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇸🇬 新加坡 (Singapore) 01 (家宽)"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡4.8M"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -216,7 +216,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇸🇬 新加坡 (Singapore) 01 (家宽)"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡4.8M"
       ]
     },
     {
@@ -226,10 +226,10 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇸🇬 新加坡",
+        "🇺🇸 美国",
         "🏠 家宽节点"
       ],
-      "default": "🚀 默认代理"
+      "default": "🇺🇸 美国"
     },
     {
       "type": "selector",
@@ -238,7 +238,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇸🇬 新加坡",
+        "🇺🇸 美国",
         "🏠 家宽节点"
       ]
     },
@@ -249,7 +249,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇸🇬 新加坡",
+        "🇺🇸 美国",
         "🏠 家宽节点"
       ]
     },
@@ -260,7 +260,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
-        "🇸🇬 新加坡",
+        "🇺🇸 美国",
         "🏠 家宽节点",
         "🎯 全球直连"
       ]
@@ -271,7 +271,7 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
-        "🇸🇬 新加坡",
+        "🇺🇸 美国",
         "🏠 家宽节点"
       ]
     },
@@ -281,17 +281,17 @@
     },
     {
       "type": "selector",
-      "tag": "🇸🇬 新加坡",
+      "tag": "🇺🇸 美国",
       "outbounds": [
-        "🇸🇬 新加坡 (Singapore) 01 (家宽)",
-        "🇸🇬 新加坡-自动选择"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡4.8M",
+        "🇺🇸 美国-自动选择"
       ]
     },
     {
       "type": "urltest",
-      "tag": "🇸🇬 新加坡-自动选择",
+      "tag": "🇺🇸 美国-自动选择",
       "outbounds": [
-        "🇸🇬 新加坡 (Singapore) 01 (家宽)"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡4.8M"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -301,7 +301,7 @@
       "type": "selector",
       "tag": "🏠 家宽节点",
       "outbounds": [
-        "🇸🇬 新加坡 (Singapore) 01 (家宽)",
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡4.8M",
         "🏠 家宽节点-自动选择"
       ]
     },
@@ -309,19 +309,34 @@
       "type": "urltest",
       "tag": "🏠 家宽节点-自动选择",
       "outbounds": [
-        "🇸🇬 新加坡 (Singapore) 01 (家宽)"
+        "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡4.8M"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vmess",
-      "tag": "🇸🇬 新加坡 (Singapore) 01 (家宽)",
-      "server": "195.133.135.238",
-      "server_port": 10086,
-      "uuid": "b831381d-6324-4d53-ad4f-8cda48b30811",
-      "security": "auto"
+      "type": "vless",
+      "tag": "🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡4.8M",
+      "server": "serviceshub.samsclub.com",
+      "server_port": 443,
+      "uuid": "2523c510-9ff0-415b-9582-93949bfae7e3",
+      "tls": {
+        "enabled": true,
+        "server_name": "edgetunnel.bursaonline.eu.org",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/video/SRdGShNQEwoPURISQF4WHRcKQkpBVlNAXBEDFglUDlUQWg9VRlNVWxZUVVRPDAhWW0VTAEAETlNXDFVCAAdaWgBSUAdSAVRDAFYFV1VaBUNIVA0FCEoaU0xPWEoYXl9ZFAYUUV0FA0xUGQdBW1tVSgxAQx5OVgtEHA9EXkcWDwMCCQEaRA==",
+        "headers": {
+          "Host": "edgetunnel.bursaonline.eu.org"
+        }
+      }
     }
   ],
   "route": {
