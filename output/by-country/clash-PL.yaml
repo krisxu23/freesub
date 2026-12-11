@@ -94,6 +94,19 @@ proxies:
   skip-cert-verify: false
   client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 02
+  server: 144.31.171.20
+  port: 443
+  udp: true
+  type: vless
+  uuid: 743064d5-f1d6-4c04-bc2d-280eb047a750
+  tls: true
+  servername: pl2.omgcloud.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: 🇵🇱 波兰 (Poland) 03
   server: 45.198.0.190
   port: 2224
   udp: true
@@ -106,7 +119,7 @@ proxies:
     short-id: cd
   servername: www.nvidia.com
   client-fingerprint: randomized
-- name: 🇵🇱 波兰 (Poland) 03
+- name: 🇵🇱 波兰 (Poland) 04
   server: 45.198.0.190
   port: 8443
   udp: true
@@ -119,19 +132,33 @@ proxies:
     short-id: cd
   servername: www.nvidia.com
   client-fingerprint: randomized
-- name: 🇵🇱 波兰 (Poland) 04
-  server: 144.31.171.20
+- name: 🇵🇱 波兰 (Poland) 05
+  server: 144.31.171.1
   port: 443
   udp: true
   type: vless
-  uuid: 743064d5-f1d6-4c04-bc2d-280eb047a750
+  uuid: c23c9520-ae93-4380-8328-921fd7bedc5f
   tls: true
   servername: pl2.omgcloud.ru
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: ''
-- name: 🇵🇱 波兰 (Poland) 05
+- name: 🇵🇱 波兰 (Poland) 06
+  server: 84.75.64.106
+  port: 443
+  udp: true
+  type: vless
+  uuid: 743aa979-b073-4884-a4fb-a67ad7683d25
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: zb7e7wBLOKv3Ow-N1KB15TKVTB886ZPsigbK-25h0TA
+    short-id: ade1cf236f098397
+  servername: 6a64d6t.pl5.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 07
   server: 82.118.22.161
   port: 443
   udp: true
@@ -143,47 +170,8 @@ proxies:
     public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
     short-id: fa3ea655619a3e78
   servername: www.cloudflare.com
-  client-fingerprint: safari
-- name: 🇵🇱 波兰 (Poland) 06
-  server: 103.112.70.144
-  port: 32812
-  udp: true
-  type: vless
-  uuid: 77fe9ae4-4f51-407e-bfe5-26ea32988f98
-  tls: true
-  reality-opts:
-    public-key: rQ9qSUUEQCECErU7IKTfEg_EQ1ZSyQUoSxiOLACaJ0E
-    short-id: d43a51d6b0196f97
-  servername: pl2.jetstoreapp.ru
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 9d0812dacc59
-- name: 🇵🇱 波兰 (Poland) 07
-  server: 144.31.171.12
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9c26c094-b48e-4be7-9c91-f960daace09a
-  tls: true
-  servername: pl2.omgcloud.ru
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
+  client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 08
-  server: 144.31.171.1
-  port: 443
-  udp: true
-  type: vless
-  uuid: aa3a0bcb-41e9-42cf-b083-b1fce7fc950f
-  tls: true
-  servername: pl2.omgcloud.ru
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
-- name: 🇵🇱 波兰 (Poland) 09
   server: 195.206.235.114
   port: 443
   udp: true
@@ -194,11 +182,47 @@ proxies:
     public-key: ZT7jFrVK18lKfTYBoht7frfoK66Uqbt1Venu9wgLn1w
     short-id: 5cbfeb6eeec6c9d0
   servername: 85d9e9g.pl17.hopnode.icu
-  client-fingerprint: ''
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: df97e0be0d84
+- name: 🇵🇱 波兰 (Poland) 09
+  server: 217.11.164.195
+  port: 443
+  udp: true
+  type: vless
+  uuid: 743aa979-b073-4884-a4fb-a67ad7683d25
+  tls: true
+  reality-opts:
+    public-key: rUieohAZhBAPoON4i4OIOZiJexdEZfQEIaq5uDc7nH0
+    short-id: fc88b09e96dd89ad
+  servername: 8cb1f8g.pl5.hopnode.icu
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: b5211231c2f7
 - name: 🇵🇱 波兰 (Poland) 10
+  server: 144.31.171.12
+  port: 443
+  udp: true
+  type: vless
+  uuid: 9c26c094-b48e-4be7-9c91-f960daace09a
+  tls: true
+  servername: pl2.omgcloud.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: 🇵🇱 波兰 (Poland) 11
+  server: 151.115.101.142
+  port: 443
+  udp: true
+  type: trojan
+  password: PogNeek8Yh2tkoL-SPqroS86LVUMRXj3
+  sni: static.24ip.me
+  skip-cert-verify: false
+- name: 🇵🇱 波兰 (Poland) 12
   server: 45.92.143.22
   port: 443
   udp: true
@@ -209,16 +233,8 @@ proxies:
     public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
     short-id: 1463e3da6fb051f8
   servername: 95e489t.pl17.hopnode.icu
-  client-fingerprint: random
-- name: 🇵🇱 波兰 (Poland) 11
-  server: 151.115.101.142
-  port: 443
-  udp: true
-  type: trojan
-  password: PogNeek8Yh2tkoL-SPqroS86LVUMRXj3
-  sni: static.24ip.me
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 12
+  client-fingerprint: chrome
+- name: 🇵🇱 波兰 (Poland) 13
   server: 150.251.113.34
   port: 443
   udp: true
@@ -230,13 +246,26 @@ proxies:
     public-key: 8yMLSTbkpJFfbgTjNzotzz7U8OT6AERrclgKdKrXXW8
     short-id: 150a627d15154cf2
   servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇵🇱 波兰 (Poland) 14
+  server: 82.118.22.161
+  port: 443
+  udp: true
+  type: vless
+  uuid: 05488656-d4bf-4634-8b2e-e4ff5a56c7e2
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
+    short-id: fa3ea655619a3e78
+  servername: www.cloudflare.com
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 13 ⚠TLS
+- name: 🇵🇱 波兰 (Poland) 15 ⚠TLS
   server: 151.115.101.137
   port: 443
   udp: true
   type: trojan
-  password: 2wVh7zEyoTHQ6VXyzWq_2spKGsGaXhKh
+  password: BYJqNZa-zcV4DwuboogRHBc2RknDEKHV
   sni: 151.115.101.137
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
@@ -299,7 +328,9 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 10
   - 🇵🇱 波兰 (Poland) 11
   - 🇵🇱 波兰 (Poland) 12
-  - 🇵🇱 波兰 (Poland) 13 ⚠TLS
+  - 🇵🇱 波兰 (Poland) 13
+  - 🇵🇱 波兰 (Poland) 14
+  - 🇵🇱 波兰 (Poland) 15 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -408,7 +439,9 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 10
   - 🇵🇱 波兰 (Poland) 11
   - 🇵🇱 波兰 (Poland) 12
-  - 🇵🇱 波兰 (Poland) 13 ⚠TLS
+  - 🇵🇱 波兰 (Poland) 13
+  - 🇵🇱 波兰 (Poland) 14
+  - 🇵🇱 波兰 (Poland) 15 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -435,7 +468,9 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 10
   - 🇵🇱 波兰 (Poland) 11
   - 🇵🇱 波兰 (Poland) 12
-  - 🇵🇱 波兰 (Poland) 13 ⚠TLS
+  - 🇵🇱 波兰 (Poland) 13
+  - 🇵🇱 波兰 (Poland) 14
+  - 🇵🇱 波兰 (Poland) 15 ⚠TLS
 rule-providers:
   private:
     type: http
