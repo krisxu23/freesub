@@ -205,7 +205,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇨🇿 捷克 (Czech) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +215,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇨🇿 捷克 (Czech) 01"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01",
+        "🇨🇿 捷克 (Czech) 01",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,22 +285,31 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇨🇱 智利 (Chile) 01"
+        "🇨🇿 捷克 (Czech) 01"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vmess",
-      "tag": "🇨🇱 智利 (Chile) 01",
-      "server": "170.239.86.176",
-      "server_port": 40708,
-      "uuid": "53005ac8-eed1-4e32-8183-7152e099877a",
-      "security": "auto",
-      "transport": {
-        "type": "ws",
-        "path": "/arki"
+      "type": "vless",
+      "tag": "🇨🇿 捷克 (Czech) 01",
+      "server": "95.182.87.188",
+      "server_port": 8443,
+      "uuid": "d639b803-3748-4883-824f-a9816fa082db",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "learn.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "okbRy4yKxfETTJy2lbf2XWZOd7pT0a68D2IpgdpbOSU",
+          "short_id": "9c6e9c8b"
+        }
       }
     }
   ],

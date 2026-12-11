@@ -205,9 +205,10 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇮🇱 以色列 (Israel) 01 ⚡73.8M",
+        "🇮🇱 以色列 (Israel) 01",
         "🇮🇱 以色列 (Israel) 02",
-        "🇮🇱 以色列 (Israel) 03 ⚠TLS"
+        "🇮🇱 以色列 (Israel) 03",
+        "🇮🇱 以色列 (Israel) 04 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -217,9 +218,10 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇮🇱 以色列 (Israel) 01 ⚡73.8M",
+        "🇮🇱 以色列 (Israel) 01",
         "🇮🇱 以色列 (Israel) 02",
-        "🇮🇱 以色列 (Israel) 03 ⚠TLS"
+        "🇮🇱 以色列 (Israel) 03",
+        "🇮🇱 以色列 (Israel) 04 ⚠TLS"
       ]
     },
     {
@@ -281,9 +283,10 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇮🇱 以色列 (Israel) 01 ⚡73.8M",
+        "🇮🇱 以色列 (Israel) 01",
         "🇮🇱 以色列 (Israel) 02",
-        "🇮🇱 以色列 (Israel) 03 ⚠TLS",
+        "🇮🇱 以色列 (Israel) 03",
+        "🇮🇱 以色列 (Israel) 04 ⚠TLS",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -291,9 +294,10 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇮🇱 以色列 (Israel) 01 ⚡73.8M",
+        "🇮🇱 以色列 (Israel) 01",
         "🇮🇱 以色列 (Israel) 02",
-        "🇮🇱 以色列 (Israel) 03 ⚠TLS"
+        "🇮🇱 以色列 (Israel) 03",
+        "🇮🇱 以色列 (Israel) 04 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -301,7 +305,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇮🇱 以色列 (Israel) 01 ⚡73.8M",
+      "tag": "🇮🇱 以色列 (Israel) 01",
       "server": "185.95.231.156",
       "server_port": 443,
       "uuid": "1f8cf47a-b66a-4916-979f-26edfcf44eea",
@@ -311,7 +315,7 @@
         "server_name": "www.apple.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "random"
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
@@ -332,7 +336,7 @@
         "server_name": "betmenvpn.store",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
@@ -342,8 +346,28 @@
       }
     },
     {
+      "type": "vmess",
+      "tag": "🇮🇱 以色列 (Israel) 03",
+      "server": "cf.877774.xyz",
+      "server_port": 443,
+      "uuid": "60518fc8-889b-4ef0-8b09-63004f8b2964",
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "sap-il.086571.xyz",
+        "insecure": false
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vmess-argo",
+        "headers": {
+          "Host": "sap-il.086571.xyz"
+        }
+      }
+    },
+    {
       "type": "hysteria2",
-      "tag": "🇮🇱 以色列 (Israel) 03 ⚠TLS",
+      "tag": "🇮🇱 以色列 (Israel) 04 ⚠TLS",
       "server": "129.159.156.109",
       "server_port": 50160,
       "password": "f25f19f29ce3fb53a35bf1b35b452a43",

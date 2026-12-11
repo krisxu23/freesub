@@ -92,6 +92,7 @@ proxies:
   tls: true
   servername: 31tawwo0.virtual-network.lol
   skip-cert-verify: false
+  client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 02
   server: 45.198.0.190
   port: 2224
@@ -106,19 +107,6 @@ proxies:
   servername: www.nvidia.com
   client-fingerprint: randomized
 - name: 🇵🇱 波兰 (Poland) 03
-  server: 144.31.171.12
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9c26c094-b48e-4be7-9c91-f960daace09a
-  tls: true
-  servername: pl2.omgcloud.ru
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
-- name: 🇵🇱 波兰 (Poland) 04
   server: 45.198.0.190
   port: 8443
   udp: true
@@ -131,20 +119,19 @@ proxies:
     short-id: cd
   servername: www.nvidia.com
   client-fingerprint: randomized
-- name: 🇵🇱 波兰 (Poland) 05
-  server: 144.31.171.20
+- name: 🇵🇱 波兰 (Poland) 04
+  server: 144.31.171.1
   port: 443
   udp: true
   type: vless
-  uuid: 743064d5-f1d6-4c04-bc2d-280eb047a750
+  uuid: aa3a0bcb-41e9-42cf-b083-b1fce7fc950f
   tls: true
   servername: pl2.omgcloud.ru
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: ''
-- name: 🇵🇱 波兰 (Poland) 06
+- name: 🇵🇱 波兰 (Poland) 05
   server: 84.75.64.153
   port: 443
   udp: true
@@ -156,7 +143,7 @@ proxies:
     short-id: 3931b14844ada3ca
   servername: 619d4dt.pl12.safetunn.shop
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 07
+- name: 🇵🇱 波兰 (Poland) 06
   server: 619d4dt.pl12.safetunn.shop
   port: 443
   udp: true
@@ -168,20 +155,19 @@ proxies:
     short-id: 3931b14844ada3ca
   servername: 619d4dt.pl12.safetunn.shop
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 08
-  server: 144.31.4.91
+- name: 🇵🇱 波兰 (Poland) 07
+  server: 144.31.171.12
   port: 443
   udp: true
   type: vless
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  flow: xtls-rprx-vision
+  uuid: 9c26c094-b48e-4be7-9c91-f960daace09a
   tls: true
-  reality-opts:
-    public-key: LsesLwq7kI3X91a5oygEXLOyWQwEDSSHltrCppMWCH4
-    short-id: c47eebaddf019503
-  servername: pl2.nfnpx.online
-  client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 09
+  servername: pl2.omgcloud.ru
+  skip-cert-verify: false
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: 🇵🇱 波兰 (Poland) 08
   server: 82.118.22.161
   port: 443
   udp: true
@@ -193,34 +179,44 @@ proxies:
     public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
     short-id: fa3ea655619a3e78
   servername: www.cloudflare.com
-  client-fingerprint: ios
-- name: 🇵🇱 波兰 (Poland) 10
-  server: 144.31.171.1
+  client-fingerprint: chrome
+- name: 🇵🇱 波兰 (Poland) 09
+  server: 144.31.171.20
   port: 443
   udp: true
   type: vless
-  uuid: aa3a0bcb-41e9-42cf-b083-b1fce7fc950f
+  uuid: 743064d5-f1d6-4c04-bc2d-280eb047a750
   tls: true
   servername: pl2.omgcloud.ru
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: ''
-- name: 🇵🇱 波兰 (Poland) 11
-  server: media-pl2.starmy.store
+- name: 🇵🇱 波兰 (Poland) 10
+  server: pl3.nihaoschool.space
   port: 443
   udp: true
-  type: vless
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: LsesLwq7kI3X91a5oygEXLOyWQwEDSSHltrCppMWCH4
-    short-id: c47eebaddf019503
-  servername: pl2.nfnpx.online
-  client-fingerprint: firefox
+  type: hysteria2
+  password: 0456b119-77f5-4262-9220-a4ce928de66a
+  sni: pl3.nihaoschool.space
+  skip-cert-verify: false
+- name: 🇵🇱 波兰 (Poland) 11
+  server: 151.115.101.137
+  port: 443
+  udp: true
+  type: trojan
+  password: 2wVh7zEyoTHQ6VXyzWq_2spKGsGaXhKh
+  sni: static.24ip.me
+  skip-cert-verify: false
 - name: 🇵🇱 波兰 (Poland) 12
+  server: 151.115.101.142
+  port: 443
+  udp: true
+  type: trojan
+  password: PogNeek8Yh2tkoL-SPqroS86LVUMRXj3
+  sni: static.24ip.me
+  skip-cert-verify: false
+- name: 🇵🇱 波兰 (Poland) 13
   server: 195.206.235.114
   port: 443
   udp: true
@@ -235,15 +231,19 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: df97e0be0d84
-- name: 🇵🇱 波兰 (Poland) 13
-  server: pl3.nihaoschool.space
+- name: 🇵🇱 波兰 (Poland) 14
+  server: 45.92.143.22
   port: 443
   udp: true
-  type: hysteria2
-  password: 0456b119-77f5-4262-9220-a4ce928de66a
-  sni: pl3.nihaoschool.space
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 14
+  type: vless
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  reality-opts:
+    public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
+    short-id: 1463e3da6fb051f8
+  servername: 95e489t.pl17.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 15
   server: 150.251.113.34
   port: 443
   udp: true
@@ -256,34 +256,6 @@ proxies:
     short-id: 150a627d15154cf2
   servername: www.cloudflare.com
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 15
-  server: 151.115.101.137
-  port: 443
-  udp: true
-  type: trojan
-  password: 2wVh7zEyoTHQ6VXyzWq_2spKGsGaXhKh
-  sni: static.24ip.me
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 16
-  server: 151.115.101.142
-  port: 443
-  udp: true
-  type: trojan
-  password: PogNeek8Yh2tkoL-SPqroS86LVUMRXj3
-  sni: static.24ip.me
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 17
-  server: 45.92.143.22
-  port: 443
-  udp: true
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
-    short-id: 1463e3da6fb051f8
-  servername: 95e489t.pl17.hopnode.icu
-  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -347,8 +319,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 13
   - 🇵🇱 波兰 (Poland) 14
   - 🇵🇱 波兰 (Poland) 15
-  - 🇵🇱 波兰 (Poland) 16
-  - 🇵🇱 波兰 (Poland) 17
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -460,8 +430,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 13
   - 🇵🇱 波兰 (Poland) 14
   - 🇵🇱 波兰 (Poland) 15
-  - 🇵🇱 波兰 (Poland) 16
-  - 🇵🇱 波兰 (Poland) 17
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -491,8 +459,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 13
   - 🇵🇱 波兰 (Poland) 14
   - 🇵🇱 波兰 (Poland) 15
-  - 🇵🇱 波兰 (Poland) 16
-  - 🇵🇱 波兰 (Poland) 17
 rule-providers:
   private:
     type: http
