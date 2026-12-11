@@ -208,8 +208,7 @@
         "🇷🇺 俄罗斯 (Russia) 01",
         "🇷🇺 俄罗斯 (Russia) 02",
         "🇷🇺 俄罗斯 (Russia) 03",
-        "🇷🇺 俄罗斯 (Russia) 04",
-        "🇷🇺 俄罗斯 (Russia) 05 ⚠TLS"
+        "🇷🇺 俄罗斯 (Russia) 04 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -222,8 +221,7 @@
         "🇷🇺 俄罗斯 (Russia) 01",
         "🇷🇺 俄罗斯 (Russia) 02",
         "🇷🇺 俄罗斯 (Russia) 03",
-        "🇷🇺 俄罗斯 (Russia) 04",
-        "🇷🇺 俄罗斯 (Russia) 05 ⚠TLS"
+        "🇷🇺 俄罗斯 (Russia) 04 ⚠TLS"
       ]
     },
     {
@@ -288,8 +286,7 @@
         "🇷🇺 俄罗斯 (Russia) 01",
         "🇷🇺 俄罗斯 (Russia) 02",
         "🇷🇺 俄罗斯 (Russia) 03",
-        "🇷🇺 俄罗斯 (Russia) 04",
-        "🇷🇺 俄罗斯 (Russia) 05 ⚠TLS",
+        "🇷🇺 俄罗斯 (Russia) 04 ⚠TLS",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -300,8 +297,7 @@
         "🇷🇺 俄罗斯 (Russia) 01",
         "🇷🇺 俄罗斯 (Russia) 02",
         "🇷🇺 俄罗斯 (Russia) 03",
-        "🇷🇺 俄罗斯 (Russia) 04",
-        "🇷🇺 俄罗斯 (Russia) 05 ⚠TLS"
+        "🇷🇺 俄罗斯 (Russia) 04 ⚠TLS"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -310,24 +306,25 @@
     {
       "type": "vless",
       "tag": "🇷🇺 俄罗斯 (Russia) 01",
-      "server": "xinnusvpn.duckdns.org",
-      "server_port": 8443,
-      "uuid": "c90395e6-2140-47ad-a54d-9b166729d3ef",
+      "server": "130.49.189.27",
+      "server_port": 443,
+      "uuid": "c45deb3c-18a7-4fbd-849c-525503c0e2a0",
       "tls": {
         "enabled": true,
-        "server_name": "xinnusvpn.duckdns.org",
-        "insecure": false,
+        "server_name": "dji.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "ios"
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Wg8Ur2Q8sjjosmEtEMCU1ZActDRqmFn9VBz15uSoNz0",
+          "short_id": "09487e55"
         }
       },
       "transport": {
-        "type": "ws",
-        "path": "/wsnl",
-        "headers": {
-          "Host": "xinnusvpn.duckdns.org"
-        }
+        "type": "grpc",
+        "service_name": "grpc"
       }
     },
     {
@@ -341,7 +338,7 @@
         "server_name": "3ac64dg.msk5.hopnode.icu",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": ""
         },
         "reality": {
           "enabled": true,
@@ -376,38 +373,14 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "🇷🇺 俄罗斯 (Russia) 04",
-      "server": "130.49.189.27",
-      "server_port": 443,
-      "uuid": "c45deb3c-18a7-4fbd-849c-525503c0e2a0",
-      "tls": {
-        "enabled": true,
-        "server_name": "dji.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "Wg8Ur2Q8sjjosmEtEMCU1ZActDRqmFn9VBz15uSoNz0",
-          "short_id": "09487e55"
-        }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "grpc"
-      }
-    },
-    {
       "type": "hysteria2",
-      "tag": "🇷🇺 俄罗斯 (Russia) 05 ⚠TLS",
+      "tag": "🇷🇺 俄罗斯 (Russia) 04 ⚠TLS",
       "server": "103.88.243.142",
       "server_port": 11592,
       "password": "41edb44c8e",
       "tls": {
         "enabled": true,
-        "server_name": "103.88.243.142",
+        "server_name": "srv-17e124",
         "insecure": true
       }
     }
