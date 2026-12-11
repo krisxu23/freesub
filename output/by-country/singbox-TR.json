@@ -207,8 +207,8 @@
       "tag": "♻️ 自动选择",
       "outbounds": [
         "🇹🇷 土耳其 (Turkey) 01 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 02 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 03",
+        "🇹🇷 土耳其 (Turkey) 02",
+        "🇹🇷 土耳其 (Turkey) 03 (移动家宽)",
         "🇹🇷 土耳其 (Turkey) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
@@ -220,8 +220,8 @@
       "tag": "👆 手动选择",
       "outbounds": [
         "🇹🇷 土耳其 (Turkey) 01 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 02 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 03",
+        "🇹🇷 土耳其 (Turkey) 02",
+        "🇹🇷 土耳其 (Turkey) 03 (移动家宽)",
         "🇹🇷 土耳其 (Turkey) 04"
       ]
     },
@@ -290,7 +290,7 @@
       "tag": "🏠 家宽节点",
       "outbounds": [
         "🇹🇷 土耳其 (Turkey) 01 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 02 (移动家宽)",
+        "🇹🇷 土耳其 (Turkey) 03 (移动家宽)",
         "🏠 家宽节点-自动选择"
       ]
     },
@@ -299,7 +299,7 @@
       "tag": "🏠 家宽节点-自动选择",
       "outbounds": [
         "🇹🇷 土耳其 (Turkey) 01 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 02 (移动家宽)"
+        "🇹🇷 土耳其 (Turkey) 03 (移动家宽)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -310,8 +310,8 @@
       "tag": "🌐 其他节点",
       "outbounds": [
         "🇹🇷 土耳其 (Turkey) 01 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 02 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 03",
+        "🇹🇷 土耳其 (Turkey) 02",
+        "🇹🇷 土耳其 (Turkey) 03 (移动家宽)",
         "🇹🇷 土耳其 (Turkey) 04",
         "🌐 其他节点-自动选择"
       ]
@@ -321,8 +321,8 @@
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
         "🇹🇷 土耳其 (Turkey) 01 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 02 (移动家宽)",
-        "🇹🇷 土耳其 (Turkey) 03",
+        "🇹🇷 土耳其 (Turkey) 02",
+        "🇹🇷 土耳其 (Turkey) 03 (移动家宽)",
         "🇹🇷 土耳其 (Turkey) 04"
       ],
       "url": "https://www.gstatic.com/generate_204",
@@ -332,27 +332,6 @@
     {
       "type": "vless",
       "tag": "🇹🇷 土耳其 (Turkey) 01 (移动家宽)",
-      "server": "38.17.64.196",
-      "server_port": 443,
-      "uuid": "45e66283-51ea-4184-8104-bef27b73b989",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "6eceedt.tr2.safetunn.shop",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY",
-          "short_id": "35743ad235e9b7aa"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇹🇷 土耳其 (Turkey) 02 (移动家宽)",
       "server": "188.132.174.106",
       "server_port": 443,
       "uuid": "45e66283-51ea-4184-8104-bef27b73b989",
@@ -373,16 +352,37 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇹🇷 土耳其 (Turkey) 03",
-      "server": "tr.subscriptionservice.ir",
+      "tag": "🇹🇷 土耳其 (Turkey) 02",
+      "server": "45.92.219.110",
       "server_port": 2089,
       "method": "chacha20-ietf-poly1305",
       "password": "T199MCnogZBKi0QJdcSgUnoL3U9wl7t1"
     },
     {
+      "type": "vless",
+      "tag": "🇹🇷 土耳其 (Turkey) 03 (移动家宽)",
+      "server": "6eceedt.tr2.safetunn.shop",
+      "server_port": 443,
+      "uuid": "45e66283-51ea-4184-8104-bef27b73b989",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "6eceedt.tr2.safetunn.shop",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY",
+          "short_id": "35743ad235e9b7aa"
+        }
+      }
+    },
+    {
       "type": "shadowsocks",
       "tag": "🇹🇷 土耳其 (Turkey) 04",
-      "server": "45.92.219.110",
+      "server": "tr.subscriptionservice.ir",
       "server_port": 2089,
       "method": "chacha20-ietf-poly1305",
       "password": "T199MCnogZBKi0QJdcSgUnoL3U9wl7t1"
