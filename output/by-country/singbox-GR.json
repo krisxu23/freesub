@@ -205,7 +205,8 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇵🇪 秘鲁 (Peru) 01"
+        "🇬🇷 希腊 (Greece) 01",
+        "🇬🇷 希腊 (Greece) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,8 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇵🇪 秘鲁 (Peru) 01"
+        "🇬🇷 希腊 (Greece) 01",
+        "🇬🇷 希腊 (Greece) 02"
       ]
     },
     {
@@ -277,7 +279,8 @@
       "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇵🇪 秘鲁 (Peru) 01",
+        "🇬🇷 希腊 (Greece) 01",
+        "🇬🇷 希腊 (Greece) 02",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,7 +288,8 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇵🇪 秘鲁 (Peru) 01"
+        "🇬🇷 希腊 (Greece) 01",
+        "🇬🇷 希腊 (Greece) 02"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -293,22 +297,43 @@
     },
     {
       "type": "vless",
-      "tag": "🇵🇪 秘鲁 (Peru) 01",
-      "server": "134.185.81.5",
-      "server_port": 47881,
-      "uuid": "59b203b2-b1bc-4e9c-a9e5-ccb8f691bf72",
+      "tag": "🇬🇷 希腊 (Greece) 01",
+      "server": "85.90.197.220",
+      "server_port": 443,
+      "uuid": "8f704ed6-9a1a-4d04-94dd-1bff501716de",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "www.tesla.com",
+        "server_name": "www.cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "random"
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
-          "public_key": "6XmXX1QXGodmtqU37Zx9CDHnCnPtonRdq8ieLmt__g4",
-          "short_id": "38d72071"
+          "public_key": "biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4",
+          "short_id": "94acb54627612d43"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇬🇷 希腊 (Greece) 02",
+      "server": "85.90.197.220",
+      "server_port": 443,
+      "uuid": "8f704ed6-9a1a-4d04-94dd-1bff501716de",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4",
+          "short_id": "94acb54627612d43"
         }
       }
     }
