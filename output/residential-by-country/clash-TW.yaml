@@ -82,7 +82,20 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡6.0M
+- name: 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡7.8M
+  server: 154.9.247.40
+  port: 443
+  udp: true
+  type: vless
+  uuid: 3963f2bd-4aea-4461-b8e5-d485c76de9ce
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 5m097eI1NG5Dp1moupuIcsLaBKUJt9EQfk_nW0Qn51I
+    short-id: 67e88077ab331caa
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺) ⚡6.3M
   server: 203.74.127.194
   port: 20005
   udp: true
@@ -90,37 +103,29 @@ proxies:
   password: aa2a99aedbb0487a
   sni: it194.pacemakere.com
   skip-cert-verify: false
-- name: 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺+Gemini) ⚡5.0M ⚠TLS
+- name: 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚡5.2M ⚠TLS
   server: er8u54dh.df6h451rh.xin
   port: 443
   udp: true
   type: anytls
   password: 2902c46c8493
-  sni: er8u54dh.df6h451rh.xin
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚠TLS
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 0324fbc29561
   sni: px.ads.linkedin.com
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺) ⚠TLS
-  server: a54ge.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 0324fbc29561
-  sni: docs.microsoft.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺) ⚠TLS
   server: rtifgjdr.df6h451rh.xin
   port: 443
   udp: true
   type: anytls
   password: 2902c46c8493
   sni: rtifgjdr.df6h451rh.xin
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺) ⚠TLS
+  server: a54ge.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 0324fbc29561
+  sni: docs.microsoft.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -173,9 +178,9 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡6.0M
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺+Gemini) ⚡5.0M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡7.8M
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺) ⚡6.3M
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚡5.2M ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺) ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺) ⚠TLS
 - timeout: 5000
@@ -277,9 +282,9 @@ proxy-groups:
   name: 台湾
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Taiwan.svg
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡6.0M
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺+Gemini) ⚡5.0M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡7.8M
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺) ⚡6.3M
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚡5.2M ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺) ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺) ⚠TLS
   - 台湾-自动选择
@@ -296,9 +301,9 @@ proxy-groups:
   hidden: true
   name: 台湾-自动选择
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡6.0M
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺+Gemini) ⚡5.0M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡7.8M
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺) ⚡6.3M
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚡5.2M ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺) ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺) ⚠TLS
 - timeout: 5000
@@ -309,9 +314,9 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡6.0M
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺+Gemini) ⚡5.0M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡7.8M
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺) ⚡6.3M
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚡5.2M ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺) ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺) ⚠TLS
   - 家宽节点-自动选择
@@ -328,9 +333,9 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡6.0M
-  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺+Gemini) ⚡5.0M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 01 (家宽·GPT⁺) ⚡7.8M
+  - 🇹🇼 中国台湾 (Taiwan) 02 (家宽·GPT⁺) ⚡6.3M
+  - 🇹🇼 中国台湾 (Taiwan) 03 (家宽·GPT⁺) ⚡5.2M ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 (家宽·GPT⁺) ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 (家宽·GPT⁺) ⚠TLS
 rule-providers:

@@ -82,16 +82,118 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇧🇭 BH 01
-  server: credit.last-man-app.tokenized.name
-  port: 31505
+- name: 🇧🇪 比利时 (Belgium) 01
+  server: 172.67.134.136
+  port: 443
   udp: true
-  type: hysteria2
-  password: 3ixaw517cxml1y9v
-  sni: credit.last-man-app.tokenized.name
+  type: vless
+  uuid: fa45096d-bed0-ad80-c773-23c300000003
+  tls: true
+  servername: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
   skip-cert-verify: false
-  obfs: salamander
-  obfs-password: loh0px1tcorccj9r
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
+- name: 🇧🇪 比利时 (Belgium) 02
+  server: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
+  port: 2086
+  udp: true
+  type: vless
+  uuid: 73796e63-0000-4000-8000-000000000007
+  network: ws
+  ws-opts:
+    path: /sync
+    headers:
+      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
+- name: 🇧🇪 比利时 (Belgium) 03
+  server: 172.67.209.13
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa45096d-bed0-ad80-c773-23c30000001b
+  tls: true
+  servername: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /sync
+    headers:
+      Host: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
+- name: 🇧🇪 比利时 (Belgium) 04
+  server: 104.21.64.198
+  port: 2095
+  udp: true
+  type: vless
+  uuid: 73796e63-0000-4000-8000-000000000008
+  network: ws
+  ws-opts:
+    path: /sync
+    headers:
+      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
+- name: 🇧🇪 比利时 (Belgium) 05
+  server: 104.21.64.198
+  port: 2086
+  udp: true
+  type: vless
+  uuid: 73796e63-0000-4000-8000-000000000007
+  network: ws
+  ws-opts:
+    path: /sync
+    headers:
+      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
+- name: 🇧🇪 比利时 (Belgium) 06
+  server: 109.69.218.197
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+  tls: true
+  servername: fern-quarry.cdn.cachefleet.com
+  skip-cert-verify: false
+  client-fingerprint: edge
+  network: grpc
+  grpc-opts:
+    grpc-service-name: a66a7ab7623a8868
+- name: 🇧🇪 比利时 (Belgium) 07
+  server: 172.67.155.136
+  port: 2095
+  udp: true
+  type: vless
+  uuid: 73796e63-0000-4000-8000-000000000008
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
+- name: 🇧🇪 比利时 (Belgium) 08
+  server: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
+  port: 2095
+  udp: true
+  type: vless
+  uuid: 73796e63-0000-4000-8000-000000000008
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
+- name: 🇧🇪 比利时 (Belgium) 09
+  server: 152.53.255.10
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa45096d-bed0-ad80-c773-23c30000001b
+  tls: true
+  servername: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /sync
+    headers:
+      Host: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -140,7 +242,15 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇧🇭 BH 01
+  - 🇧🇪 比利时 (Belgium) 01
+  - 🇧🇪 比利时 (Belgium) 02
+  - 🇧🇪 比利时 (Belgium) 03
+  - 🇧🇪 比利时 (Belgium) 04
+  - 🇧🇪 比利时 (Belgium) 05
+  - 🇧🇪 比利时 (Belgium) 06
+  - 🇧🇪 比利时 (Belgium) 07
+  - 🇧🇪 比利时 (Belgium) 08
+  - 🇧🇪 比利时 (Belgium) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -237,7 +347,15 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇧🇭 BH 01
+  - 🇧🇪 比利时 (Belgium) 01
+  - 🇧🇪 比利时 (Belgium) 02
+  - 🇧🇪 比利时 (Belgium) 03
+  - 🇧🇪 比利时 (Belgium) 04
+  - 🇧🇪 比利时 (Belgium) 05
+  - 🇧🇪 比利时 (Belgium) 06
+  - 🇧🇪 比利时 (Belgium) 07
+  - 🇧🇪 比利时 (Belgium) 08
+  - 🇧🇪 比利时 (Belgium) 09
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -252,7 +370,15 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇧🇭 BH 01
+  - 🇧🇪 比利时 (Belgium) 01
+  - 🇧🇪 比利时 (Belgium) 02
+  - 🇧🇪 比利时 (Belgium) 03
+  - 🇧🇪 比利时 (Belgium) 04
+  - 🇧🇪 比利时 (Belgium) 05
+  - 🇧🇪 比利时 (Belgium) 06
+  - 🇧🇪 比利时 (Belgium) 07
+  - 🇧🇪 比利时 (Belgium) 08
+  - 🇧🇪 比利时 (Belgium) 09
 rule-providers:
   private:
     type: http

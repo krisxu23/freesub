@@ -83,6 +83,18 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇿🇦 南非 (South Africa) 01
+  server: 187.55.160.179
+  port: 443
+  udp: true
+  type: vless
+  uuid: 35f3139f-2921-4cf3-8f8d-eee004cbfb94
+  tls: true
+  servername: alder-fen.cdn.cachefleet.com
+  skip-cert-verify: false
+  network: grpc
+  grpc-opts:
+    grpc-service-name: lqf494l6wg00q71y
+- name: 🇿🇦 南非 (South Africa) 02
   server: 187.55.160.3
   port: 443
   udp: true
@@ -95,13 +107,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: lqf494l6wg00q71y
-- name: 🇿🇦 南非 (South Africa) 02
-  server: 102.37.156.224
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: aduB9HGxQHjA2SBMRjkHX6
 - name: 🇿🇦 南非 (South Africa) 03
   server: 102.133.165.160
   port: 16233
@@ -109,6 +114,13 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: Xsy8Ox4yOV3xLlpxtjzs3X
+- name: 🇿🇦 南非 (South Africa) 04
+  server: 102.37.156.224
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: aduB9HGxQHjA2SBMRjkHX6
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -160,6 +172,7 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
   - 🇿🇦 南非 (South Africa) 03
+  - 🇿🇦 南非 (South Africa) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -259,6 +272,7 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
   - 🇿🇦 南非 (South Africa) 03
+  - 🇿🇦 南非 (South Africa) 04
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -276,6 +290,7 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 01
   - 🇿🇦 南非 (South Africa) 02
   - 🇿🇦 南非 (South Africa) 03
+  - 🇿🇦 南非 (South Africa) 04
 rule-providers:
   private:
     type: http

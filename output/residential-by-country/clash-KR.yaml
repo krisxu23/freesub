@@ -82,15 +82,22 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡4.8M ⚠TLS
-  server: ddrr2.tube-cat.com
-  port: 25476
+- name: 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡1.1M
+  server: saas.sin.fan
+  port: 443
   udp: true
-  type: trojan
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: r.KR3.cat.bilibili.com
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgtXXlJTAlcGAhtdQwZbVkcDVwMSEgEWQVoQWRsPCQEeC04=
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 02 (家宽·GPT+Gemini)
   server: cdn.204910.best
   port: 443
   udp: true
@@ -105,6 +112,29 @@ proxies:
     path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgFXUlRUA1cHAxtdQwZbVkcDVwMSEgEWQVoQWRsPAQsYRA==
     headers:
       Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺)
+  server: www.mfyx.cn
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
+  tls: true
+  servername: edgetunnel.bursaonline.eu.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWgpWVVhWB1IKBxtdQwZbVkcDVwMSEgEWQVoQWRsPCQYYDU4=
+    headers:
+      Host: edgetunnel.bursaonline.eu.org
+- name: 🇰🇷 韩国 (South Korea) 04 (家宽·GPT⁺+Gemini) ⚡5.5M ⚠TLS
+  server: ddrr2.tube-cat.com
+  port: 25476
+  udp: true
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: r.KR3.cat.bilibili.com
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -156,8 +186,10 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡4.8M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡1.1M
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺)
+  - 🇰🇷 韩国 (South Korea) 04 (家宽·GPT⁺+Gemini) ⚡5.5M ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,8 +289,10 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡4.8M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡1.1M
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺)
+  - 🇰🇷 韩国 (South Korea) 04 (家宽·GPT⁺+Gemini) ⚡5.5M ⚠TLS
   - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -273,8 +307,10 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡4.8M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡1.1M
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺)
+  - 🇰🇷 韩国 (South Korea) 04 (家宽·GPT⁺+Gemini) ⚡5.5M ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -283,8 +319,10 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡4.8M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡1.1M
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺)
+  - 🇰🇷 韩国 (South Korea) 04 (家宽·GPT⁺+Gemini) ⚡5.5M ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -299,8 +337,10 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡4.8M ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT⁺+Gemini)
+  - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺+Gemini) ⚡1.1M
+  - 🇰🇷 韩国 (South Korea) 02 (家宽·GPT+Gemini)
+  - 🇰🇷 韩国 (South Korea) 03 (家宽·GPT⁺)
+  - 🇰🇷 韩国 (South Korea) 04 (家宽·GPT⁺+Gemini) ⚡5.5M ⚠TLS
 rule-providers:
   private:
     type: http

@@ -83,26 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇷 巴西 (Brazil) 01
-  server: 137.131.177.121
-  port: 20000
-  udp: true
-  type: hysteria2
-  password: z/yIxn3sBV03PkAxbnX8rg==
-  sni: hy2-br.whuiy.xyz
-  skip-cert-verify: false
-  obfs: salamander
-  obfs-password: z/yIxn3sBV03PkAxbnX8rg==
-- name: 🇧🇷 巴西 (Brazil) 02
-  server: 150.230.229.100
-  port: 20000
-  udp: true
-  type: hysteria2
-  password: CyG0RFxMjzs41uQD4OLuHQ==
-  sni: hy2-br2.whuiy.xyz
-  skip-cert-verify: false
-  obfs: salamander
-  obfs-password: CyG0RFxMjzs41uQD4OLuHQ==
-- name: 🇧🇷 巴西 (Brazil) 03
   server: 150.230.229.100
   port: 20000
   udp: true
@@ -113,7 +93,7 @@ proxies:
   obfs: salamander
   obfs-password: CyG0RFxMjzs41uQD4OLuHQ==
   ports: 20000-30000
-- name: 🇧🇷 巴西 (Brazil) 04
+- name: 🇧🇷 巴西 (Brazil) 02
   server: 103.14.27.207
   port: 1270
   udp: true
@@ -124,7 +104,17 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇧🇷 巴西 (Brazil) 05
+- name: 🇧🇷 巴西 (Brazil) 03
+  server: 137.131.177.121
+  port: 20000
+  udp: true
+  type: hysteria2
+  password: z/yIxn3sBV03PkAxbnX8rg==
+  sni: hy2-br.whuiy.xyz
+  skip-cert-verify: false
+  obfs: salamander
+  obfs-password: z/yIxn3sBV03PkAxbnX8rg==
+- name: 🇧🇷 巴西 (Brazil) 04
   server: 103.88.232.55
   port: 1270
   udp: true
@@ -187,7 +177,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
-  - 🇧🇷 巴西 (Brazil) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,7 +277,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
-  - 🇧🇷 巴西 (Brazil) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -307,7 +295,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
-  - 🇧🇷 巴西 (Brazil) 05
 rule-providers:
   private:
     type: http
