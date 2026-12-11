@@ -96,6 +96,26 @@ proxies:
   grpc-opts:
     grpc-service-name: 3fa1cdac1830d911
 - name: 🇷🇺 俄罗斯 (Russia) 02
+  server: 103.88.243.142
+  port: 11592
+  udp: true
+  type: hysteria2
+  password: 41edb44c8e
+  sni: srv-17e124.21freedom.net
+  skip-cert-verify: false
+- name: 🇷🇺 俄罗斯 (Russia) 03
+  server: xinnusvpn.duckdns.org
+  port: 8443
+  udp: true
+  type: vless
+  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
+  tls: true
+  servername: xinnusvpn.duckdns.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /wsnl
+- name: 🇷🇺 俄罗斯 (Russia) 04
   server: 9a7c6ct.msk5.hopnode.icu
   port: 443
   udp: true
@@ -108,7 +128,7 @@ proxies:
     short-id: 2c88f347d4db6b6c
   servername: 9a7c6ct.msk5.hopnode.icu
   client-fingerprint: ''
-- name: 🇷🇺 俄罗斯 (Russia) 03
+- name: 🇷🇺 俄罗斯 (Russia) 05
   server: 3ac64dg.msk5.hopnode.icu
   port: 443
   udp: true
@@ -119,33 +139,10 @@ proxies:
     public-key: 4nhF89BIEKCqs1qhHMVjYYh-cxtyd1_OlSQ43szlLn0
     short-id: 36042356472229fd
   servername: 3ac64dg.msk5.hopnode.icu
-  client-fingerprint: ''
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: df15f9ab7ee1
-- name: 🇷🇺 俄罗斯 (Russia) 04
-  server: cmcc.vvvv.ee
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2523c510-9ff0-415b-9582-93949bfae7e3
-  tls: true
-  servername: edgetunnel.bursaonline.eu.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /video/SRdGShNQEwoPShUSQA8YE0ARSEtbWV9IGwkbQkkMRE1HRwRAQUJdQQcXCxJbSQhEHA9cXkYWQ1hYXRAXG0VJWghUXlFWBVUEBxtdQwZbVkcDVwMSEgEWQVoQWRsPCQAVDU4=
-    headers:
-      Host: edgetunnel.bursaonline.eu.org
-- name: 🇷🇺 俄罗斯 (Russia) 05 ⚠TLS
-  server: 103.88.243.142
-  port: 11592
-  udp: true
-  type: hysteria2
-  password: 41edb44c8e
-  sni: srv-17e124
-  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -198,7 +195,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
-  - 🇷🇺 俄罗斯 (Russia) 05 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -299,7 +296,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
-  - 🇷🇺 俄罗斯 (Russia) 05 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 05
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -318,7 +315,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
-  - 🇷🇺 俄罗斯 (Russia) 05 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 05
 rule-providers:
   private:
     type: http
