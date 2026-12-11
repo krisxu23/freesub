@@ -218,7 +218,8 @@
         "🇫🇮 芬兰 (Finland) 11",
         "🇫🇮 芬兰 (Finland) 12",
         "🇫🇮 芬兰 (Finland) 13",
-        "🇫🇮 芬兰 (Finland) 14"
+        "🇫🇮 芬兰 (Finland) 14",
+        "🇫🇮 芬兰 (Finland) 15"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -241,7 +242,8 @@
         "🇫🇮 芬兰 (Finland) 11",
         "🇫🇮 芬兰 (Finland) 12",
         "🇫🇮 芬兰 (Finland) 13",
-        "🇫🇮 芬兰 (Finland) 14"
+        "🇫🇮 芬兰 (Finland) 14",
+        "🇫🇮 芬兰 (Finland) 15"
       ]
     },
     {
@@ -317,6 +319,7 @@
         "🇫🇮 芬兰 (Finland) 12",
         "🇫🇮 芬兰 (Finland) 13",
         "🇫🇮 芬兰 (Finland) 14",
+        "🇫🇮 芬兰 (Finland) 15",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -337,15 +340,24 @@
         "🇫🇮 芬兰 (Finland) 11",
         "🇫🇮 芬兰 (Finland) 12",
         "🇫🇮 芬兰 (Finland) 13",
-        "🇫🇮 芬兰 (Finland) 14"
+        "🇫🇮 芬兰 (Finland) 14",
+        "🇫🇮 芬兰 (Finland) 15"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "vless",
+      "type": "shadowsocks",
       "tag": "🇫🇮 芬兰 (Finland) 01",
+      "server": "213.176.92.148",
+      "server_port": 40647,
+      "method": "aes-256-gcm",
+      "password": "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY="
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇮 芬兰 (Finland) 02",
       "server": "31.76.103.217",
       "server_port": 443,
       "uuid": "b61a0448-98a3-4244-8aa3-d96fc6f44901",
@@ -366,7 +378,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇫🇮 芬兰 (Finland) 02",
+      "tag": "🇫🇮 芬兰 (Finland) 03",
       "server": "144.31.119.0",
       "server_port": 443,
       "uuid": "5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92",
@@ -383,18 +395,6 @@
           "public_key": "cJxVAXEwGJq2WGMgSYzVXxBtHO6iPvl9fAfTP2869Sg",
           "short_id": "29455a3a790acbd0"
         }
-      }
-    },
-    {
-      "type": "hysteria2",
-      "tag": "🇫🇮 芬兰 (Finland) 03",
-      "server": "31.76.21.209",
-      "server_port": 443,
-      "password": "KeEPe6sQMHPMhcquOfu2x0nDArSinU2N",
-      "tls": {
-        "enabled": true,
-        "server_name": "pine60.gazette.help",
-        "insecure": false
       }
     },
     {
@@ -419,70 +419,40 @@
       }
     },
     {
-      "type": "vless",
+      "type": "hysteria2",
       "tag": "🇫🇮 芬兰 (Finland) 05",
-      "server": "45.15.165.61",
+      "server": "31.76.21.209",
       "server_port": 443,
-      "uuid": "fab71197-5598-4a76-bbae-2fa987aee399",
-      "flow": "xtls-rprx-vision",
+      "password": "KeEPe6sQMHPMhcquOfu2x0nDArSinU2N",
       "tls": {
         "enabled": true,
-        "server_name": "fi.nepulsed.org",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0",
-          "short_id": "2d68a3ea032368b8"
-        }
+        "server_name": "pine60.gazette.help",
+        "insecure": false
       }
     },
     {
       "type": "vless",
       "tag": "🇫🇮 芬兰 (Finland) 06",
-      "server": "77.83.247.149",
-      "server_port": 443,
-      "uuid": "22ddd10f-c3c9-5f31-a315-1b8928b4a38c",
-      "flow": "xtls-rprx-vision",
+      "server": "95.216.27.15",
+      "server_port": 2054,
+      "uuid": "68015e8f-7a89-458d-88e0-fb31d607c3e0",
       "tls": {
         "enabled": true,
-        "server_name": "www.cloudflare.com",
+        "server_name": "www.google.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
-          "public_key": "RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA",
-          "short_id": "1b430b2d"
+          "public_key": "Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM",
+          "short_id": "abc0f18b2c98bc7e"
         }
       }
     },
     {
       "type": "vless",
       "tag": "🇫🇮 芬兰 (Finland) 07",
-      "server": "84.75.64.57",
-      "server_port": 443,
-      "uuid": "bb64b41e-e4f8-4ebd-a83d-310fb5543068",
-      "tls": {
-        "enabled": true,
-        "server_name": "6ae0866f.fi23.hopnode.icu",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "DdqsZ4b8RxJZDLRrHM6tk5uWTGgUzJ7FvutGA-aUFgc",
-          "short_id": "235fd2228a7b1a19"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇫🇮 芬兰 (Finland) 08",
       "server": "fin1.nfnpx.online",
       "server_port": 443,
       "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
@@ -503,69 +473,27 @@
     },
     {
       "type": "vless",
+      "tag": "🇫🇮 芬兰 (Finland) 08",
+      "server": "84.75.64.57",
+      "server_port": 443,
+      "uuid": "bb64b41e-e4f8-4ebd-a83d-310fb5543068",
+      "tls": {
+        "enabled": true,
+        "server_name": "6ae0866f.fi23.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "DdqsZ4b8RxJZDLRrHM6tk5uWTGgUzJ7FvutGA-aUFgc",
+          "short_id": "235fd2228a7b1a19"
+        }
+      }
+    },
+    {
+      "type": "vless",
       "tag": "🇫🇮 芬兰 (Finland) 09",
-      "server": "193.35.17.223",
-      "server_port": 22444,
-      "uuid": "763619a3-16b7-4ef2-8e14-c083e77570a7",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "fontanka.ru",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "T1BWBw3lq9G1LiQ7eQSPfdNQic7bUMEbdFNJBewAwB8",
-          "short_id": "6ad3c0f1e9b2478a"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇫🇮 芬兰 (Finland) 10",
-      "server": "95.216.27.15",
-      "server_port": 2054,
-      "uuid": "68015e8f-7a89-458d-88e0-fb31d607c3e0",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.google.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM",
-          "short_id": "abc0f18b2c98bc7e"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇫🇮 芬兰 (Finland) 11",
-      "server": "201.24.125.191",
-      "server_port": 25570,
-      "uuid": "740b9c33-3f1a-4269-bd09-a9fa7e4a80c1",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "kookas.fi",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA",
-          "short_id": "43dcff53849b81e6"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇫🇮 芬兰 (Finland) 12",
       "server": "3mcfn.67resserv67.info",
       "server_port": 443,
       "uuid": "5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92",
@@ -586,7 +514,7 @@
     },
     {
       "type": "vless",
-      "tag": "🇫🇮 芬兰 (Finland) 13",
+      "tag": "🇫🇮 芬兰 (Finland) 10",
       "server": "6ae0866f.fi23.hopnode.icu",
       "server_port": 443,
       "uuid": "bb64b41e-e4f8-4ebd-a83d-310fb5543068",
@@ -605,23 +533,77 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "🇫🇮 芬兰 (Finland) 14",
-      "server": "217.198.13.11",
+      "type": "shadowsocks",
+      "tag": "🇫🇮 芬兰 (Finland) 11",
+      "server": "leviko-fi9955.shopingggg.ir",
+      "server_port": 40647,
+      "method": "aes-256-gcm",
+      "password": "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY="
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇫🇮 芬兰 (Finland) 12",
+      "server": "fi2.nihaoschool.space",
       "server_port": 443,
-      "uuid": "3e58f3a5-aac5-44a9-8187-ef13de47d5e7",
+      "password": "0456b119-77f5-4262-9220-a4ce928de66a",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi2.nihaoschool.space",
+        "insecure": false,
+        "alpn": [
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇮 芬兰 (Finland) 13",
+      "server": "77.83.247.149",
+      "server_port": 443,
+      "uuid": "22ddd10f-c3c9-5f31-a315-1b8928b4a38c",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "grove212.h2corp.org",
+        "server_name": "www.cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
-          "public_key": "vCP068rnDYxTCHtDvCKIvRU62ROjg0Z_bxg9gFBObQc",
-          "short_id": "08c179436d2a95fc"
+          "public_key": "RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA",
+          "short_id": "1b430b2d"
+        }
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "🇫🇮 芬兰 (Finland) 14",
+      "server": "144.31.153.236",
+      "server_port": 443,
+      "password": "0456b119-77f5-4262-9220-a4ce928de66a",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi1.nihaoschool.space",
+        "insecure": false
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇮 芬兰 (Finland) 15",
+      "server": "ser4.plasmoon.ir",
+      "server_port": 2070,
+      "uuid": "01af98a1-d636-45ef-91f7-379392b89d82",
+      "tls": {
+        "enabled": true,
+        "server_name": "tun2.plasmoon.ir",
+        "insecure": false,
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
         }
       }
     }
