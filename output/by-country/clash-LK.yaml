@@ -83,7 +83,29 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇰 斯里兰卡 (Sri Lanka) 01
+  server: 170.114.45.6
+  port: 80
+  udp: true
+  type: vless
+  uuid: 674a9b19-5c04-4041-a453-135d41eb8aae
+  network: ws
+  ws-opts:
+    path: /@Mr_crazy_Heart_Hacker
+    headers:
+      Host: lk-free.crazyhearthacker.store
+- name: 🇱🇰 斯里兰卡 (Sri Lanka) 02
   server: 170.114.46.6
+  port: 80
+  udp: true
+  type: vless
+  uuid: 674a9b19-5c04-4041-a453-135d41eb8aae
+  network: ws
+  ws-opts:
+    path: /@Mr_crazy_Heart_Hacker
+    headers:
+      Host: lk-free.crazyhearthacker.store
+- name: 🇱🇰 斯里兰卡 (Sri Lanka) 03
+  server: support.zoom.us
   port: 80
   udp: true
   type: vless
@@ -142,6 +164,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇱🇰 斯里兰卡 (Sri Lanka) 01
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -239,6 +263,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇱🇰 斯里兰卡 (Sri Lanka) 01
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 03
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -254,6 +280,8 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇱🇰 斯里兰卡 (Sri Lanka) 01
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 02
+  - 🇱🇰 斯里兰卡 (Sri Lanka) 03
 rule-providers:
   private:
     type: http

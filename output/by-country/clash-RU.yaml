@@ -83,25 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01
-  server: 130.49.189.158
-  port: 43558
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: dTCiTFnz/P5Md2FSaBBQGhO5BUxzxfEK15KRrR5d1Ck=
-- name: 🇷🇺 俄罗斯 (Russia) 02
-  server: xinnusvpn.duckdns.org
-  port: 8443
-  udp: true
-  type: vless
-  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
-  tls: true
-  servername: xinnusvpn.duckdns.org
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /wsnl
-- name: 🇷🇺 俄罗斯 (Russia) 03
   server: 3ac64dg.msk5.hopnode.icu
   port: 443
   udp: true
@@ -112,11 +93,11 @@ proxies:
     public-key: 4nhF89BIEKCqs1qhHMVjYYh-cxtyd1_OlSQ43szlLn0
     short-id: 36042356472229fd
   servername: 3ac64dg.msk5.hopnode.icu
-  client-fingerprint: ''
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: df15f9ab7ee1
-- name: 🇷🇺 俄罗斯 (Russia) 04
+- name: 🇷🇺 俄罗斯 (Russia) 02
   server: 9a7c6ct.msk5.hopnode.icu
   port: 443
   udp: true
@@ -128,14 +109,14 @@ proxies:
     public-key: lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4
     short-id: 2c88f347d4db6b6c
   servername: 9a7c6ct.msk5.hopnode.icu
-  client-fingerprint: chrome
-- name: 🇷🇺 俄罗斯 (Russia) 05 ⚠TLS
+  client-fingerprint: ''
+- name: 🇷🇺 俄罗斯 (Russia) 03 ⚠TLS
   server: 103.88.243.142
   port: 11592
   udp: true
   type: hysteria2
   password: 41edb44c8e
-  sni: 103.88.243.142
+  sni: srv-17e124
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -187,9 +168,7 @@ proxy-groups:
   proxies: &id002
   - 🇷🇺 俄罗斯 (Russia) 01
   - 🇷🇺 俄罗斯 (Russia) 02
-  - 🇷🇺 俄罗斯 (Russia) 03
-  - 🇷🇺 俄罗斯 (Russia) 04
-  - 🇷🇺 俄罗斯 (Russia) 05 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 03 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,9 +267,7 @@ proxy-groups:
   proxies:
   - 🇷🇺 俄罗斯 (Russia) 01
   - 🇷🇺 俄罗斯 (Russia) 02
-  - 🇷🇺 俄罗斯 (Russia) 03
-  - 🇷🇺 俄罗斯 (Russia) 04
-  - 🇷🇺 俄罗斯 (Russia) 05 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 03 ⚠TLS
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -307,9 +284,7 @@ proxy-groups:
   proxies:
   - 🇷🇺 俄罗斯 (Russia) 01
   - 🇷🇺 俄罗斯 (Russia) 02
-  - 🇷🇺 俄罗斯 (Russia) 03
-  - 🇷🇺 俄罗斯 (Russia) 04
-  - 🇷🇺 俄罗斯 (Russia) 05 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 03 ⚠TLS
 rule-providers:
   private:
     type: http
