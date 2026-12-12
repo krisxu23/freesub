@@ -3042,31 +3042,14 @@ def export_all(unique_nodes, residential, non_residential):
         if os.path.exists(p):
             os.remove(p)
 
-    # 2.5) Mihomo (>=1.19.34) 专用链式家宽订阅 (按国家分类前置 → VPN Gate / 家宽落地)
+    # 2.5) Mihomo (>=1.19.34) 专用链式家宽订阅 (全量按国家分类前置 → VPN Gate / 家宽落地)
     front_candidates = [
         n for n in non_residential
         if n.get("outbound") and n["outbound"].get("type") != "openvpn"
-        and n.get("udp_ok") and not n.get("is_warp")
     ]
-    front_has_udp = len(front_candidates) > 0
-    if not front_candidates:
-        front_candidates = [
-            n for n in non_residential
-            if n.get("outbound") and n["outbound"].get("type") != "openvpn"
-        ]
-    # 均衡选取各地区前排高速节点作为前置 (总量上限 80，保持配置轻量)
-    front_selected, per_cc_front = [], {}
-    for n in front_candidates:
-        cc = n.get("country") or "OTHER"
-        if per_cc_front.get(cc, 0) >= 12:
-            continue
-        per_cc_front[cc] = per_cc_front.get(cc, 0) + 1
-        front_selected.append(n)
-        if len(front_selected) >= 80:
-            break
-
     front_proxies = []
-    for idx, item in enumerate(front_selected, start=1):
+    udp_front_names = []
+    for idx, item in enumerate(front_candidates, start=1):
         ob = item.get("outbound")
         if not ob:
             continue
@@ -3075,6 +3058,8 @@ def export_all(unique_nodes, residential, non_residential):
             cp = outbound_to_clash(ob, fname)
             if cp:
                 front_proxies.append(cp)
+                if item.get("udp_ok") and not item.get("is_warp"):
+                    udp_front_names.append(fname)
         except Exception as e:
             skipped.append(f"front/{ob.get('type')}: {type(e).__name__}: {e}")
 
@@ -3085,10 +3070,11 @@ def export_all(unique_nodes, residential, non_residential):
         if not ob:
             continue
         if ob.get("type") == "openvpn":
-            # 若无 UDP 通的前置节点，剔除 UDP OpenVPN 避免链式黑洞
-            if not front_has_udp and ob.get("proto") == "udp":
-                continue
-            if front_proxies:
+            if ob.get("proto") == "udp":
+                if not udp_front_names:
+                    continue
+                ob["dialer_proxy"] = "前置-UDP专线"
+            elif front_proxies:
                 ob["dialer_proxy"] = "前置"
             alive_vg_keys.append(f"{ob.get('server')}:{ob.get('server_port')}:{ob.get('proto')}")
         lname = make_node_name(item, idx, force_residential=True)
@@ -3107,7 +3093,9 @@ def export_all(unique_nodes, residential, non_residential):
 
     mihomo_res_path = os.path.join(OUTPUT_DIR, "residential-mihomo.yaml")
     if landing_proxies:
-        export_residential_mihomo_yaml(front_proxies, landing_proxies, mihomo_res_path)
+        export_residential_mihomo_yaml(
+            front_proxies, landing_proxies, mihomo_res_path, udp_front_names=udp_front_names
+        )
     elif os.path.exists(mihomo_res_path):
         os.remove(mihomo_res_path)
 
@@ -3343,7 +3331,7 @@ def build_clash_config(clash_proxies: list) -> dict:
         region_select_names.append(rname)
         region_groups.append({
             **group_base, "type": "select", "name": rname,
-            "icon": f"{icon_base}{icon_file}", "proxies": r_nodes + [auto_name],
+            "icon": f"{icon_base}{icon_file}", "proxies": [auto_name] + r_nodes,
         })
         region_groups.append({
             **url_test_base, "name": auto_name, "proxies": r_nodes,
@@ -3354,13 +3342,13 @@ def build_clash_config(clash_proxies: list) -> dict:
     _add_region("家宽节点", "Home.svg", home_names)
     _add_region("其他节点", "WorldMap.svg", other_names)
 
-    base_group_names = ["手动选择", "自动选择"]
+    base_group_names = ["自动选择", "手动选择"]
     svc_candidates = ["默认代理"] + base_group_names + region_select_names
     ai_default = "美国" if "美国" in region_select_names else "默认代理"
 
     functional_groups = [
         {**group_base, "type": "select", "name": "默认代理", "icon": f"{icon_base}Proxy.svg",
-         "proxies": region_select_names + base_group_names},
+         "proxies": ["自动选择"] + region_select_names + ["手动选择"]},
         {**group_base, "type": "select", "name": "手动选择", "icon": f"{icon_base}Static.svg",
          "proxies": all_names},
         {**url_test_base, "name": "自动选择", "proxies": all_names, "hidden": True},
@@ -3428,10 +3416,13 @@ def _bucket_proxies_by_country(names: list) -> list[tuple[str, list[str]]]:
     return ordered
 
 
-def build_residential_mihomo_config(front_proxies: list, landing_proxies: list) -> dict:
+def build_residential_mihomo_config(
+    front_proxies: list, landing_proxies: list, udp_front_names: list | None = None
+) -> dict:
     """生成 Mihomo (>=1.19.34) 专用链式家宽配置:
-    - 前置: freesub 筛选的普通节点，按国家分 select + url-test 自动优选
-    - 落地: VPN Gate OpenVPN (dialer-proxy: 前置) + 原生家宽，支持自动换班与手动钉死
+    - 前置: freesub 全部普通节点，按国家分 select + url-test 自动优选 (另配 UDP 专线供 UDP OpenVPN)
+    - 落地: VPN Gate OpenVPN (dialer-proxy: 前置 / 前置-UDP专线) + 原生家宽，支持自动换班与手动钉死
+    - 业务分组: 默认代理及各业务组同时包含家宽落地与全部普通前置国家组
     - DNS: 强制经 #家宽落地 远程 DoH 解析，防止前置或本地 DNS 泄漏
     """
     icon_base = "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/"
@@ -3449,7 +3440,7 @@ def build_residential_mihomo_config(front_proxies: list, landing_proxies: list) 
         "max-failed-times": 3,
         "empty-fallback": "REJECT",
     }
-    url_test_base = {
+    landing_url_test_base = {
         **group_base,
         "type": "url-test",
         "interval": 180,
@@ -3458,41 +3449,84 @@ def build_residential_mihomo_config(front_proxies: list, landing_proxies: list) 
         "exclude-type": "DIRECT",
         "icon": f"{icon_base}Auto.svg",
     }
+    front_url_test_base = {
+        **group_base,
+        "type": "url-test",
+        "interval": 600,
+        "lazy": True,
+        "tolerance": 50,
+        "exclude-type": "DIRECT",
+        "icon": f"{icon_base}Auto.svg",
+    }
+    front_lb_base = {
+        **group_base,
+        "type": "load-balance",
+        "strategy": "consistent-hashing",
+        "interval": 600,
+        "lazy": True,
+        "exclude-type": "DIRECT",
+        "icon": f"{icon_base}Auto.svg",
+    }
 
-    # --- 1. 前置组 (按国家分手动 + 自动优选) ---
+    # --- 1. 前置组 (按国家分: 自动优选 + 负载均衡置前, 具体节点顺位在后) ---
     front_names = [p["name"] for p in front_proxies]
     front_groups = []
     front_region_selects = []
+    front_entry_groups = []
     if front_names:
         for rname, r_nodes in _bucket_proxies_by_country(front_names):
             sel_name = f"前置-{rname}"
             auto_name = f"前置-{rname}-自动"
+            lb_name = f"前置-{rname}-均衡"
             front_region_selects.append(sel_name)
             front_groups.append({
                 **group_base, "type": "select", "name": sel_name,
-                "proxies": [auto_name] + r_nodes,
+                "proxies": [auto_name, lb_name] + r_nodes,
             })
             front_groups.append({
-                **url_test_base, "name": auto_name, "proxies": r_nodes, "hidden": True,
+                **front_url_test_base, "name": auto_name, "proxies": r_nodes, "hidden": True,
+            })
+            front_groups.append({
+                **front_lb_base, "name": lb_name, "proxies": r_nodes, "hidden": True,
             })
         front_groups.append({
-            **url_test_base, "name": "前置-自动优选", "proxies": front_names, "hidden": True,
+            **front_url_test_base, "name": "前置-自动优选", "proxies": front_names, "hidden": True,
+        })
+        front_groups.append({
+            **front_lb_base, "name": "前置-负载均衡", "proxies": front_names, "hidden": True,
         })
         front_groups.append({
             **group_base, "type": "select", "name": "前置-手动全选", "proxies": front_names,
         })
+        root_members = ["前置-自动优选", "前置-负载均衡"] + front_region_selects + ["前置-手动全选"]
+        if udp_front_names:
+            front_groups.append({
+                **group_base, "type": "select", "name": "前置-UDP专线",
+                "proxies": ["前置-UDP-自动", "前置-UDP-均衡"] + list(udp_front_names),
+            })
+            front_groups.append({
+                **front_url_test_base, "name": "前置-UDP-自动",
+                "proxies": list(udp_front_names), "hidden": True,
+            })
+            front_groups.append({
+                **front_lb_base, "name": "前置-UDP-均衡",
+                "proxies": list(udp_front_names), "hidden": True,
+            })
+            root_members.append("前置-UDP专线")
         front_root = {
             **group_base, "type": "select", "name": "前置",
             "icon": f"{icon_base}Proxy.svg",
-            "proxies": ["前置-自动优选"] + front_region_selects + ["前置-手动全选"],
+            "proxies": root_members,
         }
+        front_entry_groups = ["前置", "前置-自动优选", "前置-负载均衡"] + front_region_selects + ["前置-手动全选"]
     else:
         front_root = {
             **group_base, "type": "select", "name": "前置",
             "icon": f"{icon_base}Proxy.svg", "proxies": ["DIRECT"],
         }
+        front_entry_groups = ["前置"]
 
-    # --- 2. 落地组 (单节点在前供手动钉死，同区自动在后供日常自动换班) ---
+    # --- 2. 落地组 (自动优选置首，具体单节点顺位在后便于手动钉死) ---
     landing_names = [p["name"] for p in landing_proxies] or ["DIRECT"]
     landing_groups = []
     landing_region_selects = []
@@ -3504,25 +3538,26 @@ def build_residential_mihomo_config(front_proxies: list, landing_proxies: list) 
             landing_groups.append({
                 **group_base, "type": "select", "name": sel_name,
                 "icon": f"{icon_base}Home.svg",
-                "proxies": r_nodes + [auto_name],
+                "proxies": [auto_name] + r_nodes,
             })
             landing_groups.append({
-                **url_test_base, "name": auto_name, "proxies": r_nodes, "hidden": True,
+                **landing_url_test_base, "name": auto_name, "proxies": r_nodes, "hidden": True,
             })
     landing_auto = {
-        **url_test_base, "name": "落地-自动换班", "proxies": landing_names, "hidden": True,
+        **landing_url_test_base, "name": "落地-自动换班", "proxies": landing_names, "hidden": True,
     }
     landing_root = {
         **group_base, "type": "select", "name": "家宽落地",
         "icon": f"{icon_base}Home.svg",
-        "proxies": landing_region_selects + ["落地-自动换班"],
+        "proxies": ["落地-自动换班"] + landing_region_selects,
     }
 
-    svc_candidates = ["默认代理", "家宽落地"] + landing_region_selects + ["前置"]
+    default_members = ["家宽落地"] + landing_region_selects + front_entry_groups
+    svc_candidates = ["默认代理", "家宽落地"] + landing_region_selects + front_entry_groups
     ai_default = "落地-美国" if "落地-美国" in landing_region_selects else "家宽落地"
     functional_groups = [
         {**group_base, "type": "select", "name": "默认代理", "icon": f"{icon_base}Proxy.svg",
-         "proxies": ["家宽落地"] + landing_region_selects + ["前置"]},
+         "proxies": default_members},
         landing_root,
         landing_auto,
         front_root,
@@ -3537,7 +3572,7 @@ def build_residential_mihomo_config(front_proxies: list, landing_proxies: list) 
         {**group_base, "type": "select", "name": "AdBlock", "icon": f"{icon_base}AdBlock.svg",
          "proxies": ["REJECT", "REJECT-DROP", "PASS"]},
         {**group_base, "type": "select", "name": "漏网之鱼", "icon": f"{icon_base}Stack.svg",
-         "proxies": ["默认代理", "直连"] + landing_region_selects},
+         "proxies": ["默认代理", "直连"] + landing_region_selects + front_entry_groups},
     ]
     direct_group = {
         **group_base, "type": "select", "name": "直连",
@@ -3555,8 +3590,10 @@ def build_residential_mihomo_config(front_proxies: list, landing_proxies: list) 
     )
 
 
-def export_residential_mihomo_yaml(front_proxies: list, landing_proxies: list, filepath: str):
-    config = build_residential_mihomo_config(front_proxies, landing_proxies)
+def export_residential_mihomo_yaml(
+    front_proxies: list, landing_proxies: list, filepath: str, udp_front_names: list | None = None
+):
+    config = build_residential_mihomo_config(front_proxies, landing_proxies, udp_front_names=udp_front_names)
     with open(filepath, "w", encoding="utf-8") as f:
         yaml.dump(config, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
 

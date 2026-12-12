@@ -279,30 +279,44 @@ def run_test():
             FAIL.append("[DNS-CACHE] 失败负缓存或 PORT_KNOCK_TIMEOUT=1.8 校验失败")
         vg_uri = vgs.make_vpngate_uri(parsed_ovpn, country_hint="JP")
         vg_ob = mv.parse_node_uri(vg_uri)[0]
-        vg_ob_export = dict(vg_ob, dialer_proxy="前置")
+        vg_ob_export = dict(vg_ob, dialer_proxy="前置-UDP专线")
         vg_clash = mv.outbound_to_clash(vg_ob_export, "🇯🇵 日本 01 (家宽)")
         vg_v2 = mv.outbound_to_v2ray_link(vg_ob, "🇯🇵 日本 01 (家宽)")
-        if vg_v2 != "" or not vg_clash or vg_clash.get("dialer-proxy") != "前置" or vg_clash.get("data-ciphers") != ["AES-128-CBC"]:
+        if vg_v2 != "" or not vg_clash or vg_clash.get("dialer-proxy") != "前置-UDP专线" or vg_clash.get("data-ciphers") != ["AES-128-CBC"]:
             FAIL.append(f"[VPNGATE-EXPORT] OpenVPN 转换异常: v2={vg_v2!r}, clash={vg_clash}")
         else:
             front_list = [
                 {"name": "前置 | 🇭🇰 中国香港 01", "type": "ss", "server": "1.1.1.1", "port": 443, "cipher": "aes-256-gcm", "password": "pw", "udp": True},
                 {"name": "前置 | 🇯🇵 日本 01", "type": "trojan", "server": "2.2.2.2", "port": 443, "password": "pw", "sni": "2.2.2.2", "udp": True},
             ]
-            mh_cfg = mv.build_residential_mihomo_config(front_list, [vg_clash])
+            mh_cfg = mv.build_residential_mihomo_config(
+                front_list, [vg_clash], udp_front_names=["前置 | 🇭🇰 中国香港 01"]
+            )
             mh_groups = {g["name"]: g for g in mh_cfg.get("proxy-groups", [])}
             front_members = mh_groups.get("前置", {}).get("proxies", [])
+            default_members = mh_groups.get("默认代理", {}).get("proxies", [])
+            ai_members = mh_groups.get("AI", {}).get("proxies", [])
             dns_ns = mh_cfg.get("dns", {}).get("nameserver", [])
             if (
-                "前置-香港" not in front_members
+                front_members[:2] != ["前置-自动优选", "前置-负载均衡"]
+                or "前置-香港" not in front_members
                 or "前置-日本" not in front_members
-                or "前置-自动优选" not in front_members
-                or "落地-日本" not in mh_groups
+                or "前置-UDP专线" not in front_members
+                or mh_groups.get("前置-日本", {}).get("proxies", [])[:2] != ["前置-日本-自动", "前置-日本-均衡"]
+                or mh_groups.get("前置-UDP专线", {}).get("proxies", [])[:2] != ["前置-UDP-自动", "前置-UDP-均衡"]
+                or mh_groups.get("前置-负载均衡", {}).get("type") != "load-balance"
+                or mh_groups.get("家宽落地", {}).get("proxies", [None])[0] != "落地-自动换班"
+                or mh_groups.get("落地-日本", {}).get("proxies", [None])[0] != "落地-日本-自动"
+                or clash_groups.get("香港", {}).get("proxies", [None])[0] != "香港-自动选择"
+                or "前置-负载均衡" not in default_members
+                or "前置-日本" not in default_members
+                or "前置-香港" not in ai_members
+                or "落地-日本" not in default_members
                 or not any("#家宽落地" in ns for ns in dns_ns)
             ):
-                FAIL.append(f"[RES-MIHOMO] 链式家宽分组或 DNS 异常: front={front_members}, dns={dns_ns}")
+                FAIL.append(f"[RES-MIHOMO] 链式家宽分组或 DNS 异常: front={front_members}, default={default_members}, dns={dns_ns}")
             else:
-                print(f"  ✅ VPN Gate 消毒 + UDP 预检放行 + 链式家宽分层分组正常 (front={front_members})")
+                print(f"  ✅ VPN Gate 消毒 + UDP 预检放行 + 链式家宽与默认/业务分组正常 (front={front_members})")
 
     # P0/P1/P2 回归: 反雪崩收缩保护 + 日期URL + Gemini正则 + 安全策略 + 综合评分 + 命名标签
     from datetime import datetime as _dt, timezone as _tz
