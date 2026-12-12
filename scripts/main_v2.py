@@ -3910,11 +3910,13 @@ def main():
         except Exception:
             pass
 
-    tier_live, tier_hot, tier_rest = [], [], []
+    tier_live, tier_vpngate, tier_hot, tier_rest = [], [], [], []
     for it in candidates:
         k = key_by_raw.get(it[0])
         if k in prev_alive_keys:
             tier_live.append(it)
+        elif it[4] == "openvpn":
+            tier_vpngate.append(it)
         elif len(DEDUP_MAP.get(k, ())) >= 2:
             tier_hot.append(it)
         else:
@@ -3923,8 +3925,8 @@ def main():
     if len(tier_rest) > 1:
         shift = (datetime.now(timezone.utc).hour * 5000) % len(tier_rest)
         tier_rest = tier_rest[shift:] + tier_rest[:shift]
-    candidates = tier_live + tier_hot + tier_rest
-    print(f"[*] 探测队列编排: 上轮活池 {len(tier_live)} → 多源热门 {len(tier_hot)} → 轮转增量 {len(tier_rest)}")
+    candidates = tier_live + tier_vpngate + tier_hot + tier_rest
+    print(f"[*] 探测队列编排: 上轮活池 {len(tier_live)} → VPN Gate {len(tier_vpngate)} → 多源热门 {len(tier_hot)} → 轮转增量 {len(tier_rest)}")
 
     # 3. 端口预检
     candidates = prefilter_candidates(candidates)

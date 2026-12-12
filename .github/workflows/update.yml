@@ -59,7 +59,12 @@ jobs:
             echo "没有节点变动与内容更新。"
           else
             git commit -m "Auto Update: $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
-            git push
+            git fetch origin main
+            git rebase -X theirs origin/main || {
+              git rebase --abort || true
+              git pull --no-rebase -X ours origin main
+            }
+            git push origin main
           fi
 
       - name: Purge jsDelivr CDN (post-push)
