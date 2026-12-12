@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""单元自测: 全协议解析器 + sing-box check 配置合法性 + 分类逻辑"""
+"""单元自测: 全协议解析器 + Mihomo -t 配置合法性 + VPN Gate 安全消毒 + 链式家宽分类"""
 import os, sys, json
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import main_v2 as mv
+import vpngate_source as vgs
 
 BASEDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_sb_name = "sing-box.exe" if os.name == "nt" else "sing-box"
-SB = os.path.join(BASEDIR, "runtime", _sb_name)  # 与 main_v2 运行时同一内核
-if not os.path.exists(SB):
-    SB = os.path.join(BASEDIR, ".sb-probe", _sb_name)
+_mh_name = "mihomo.exe" if os.name == "nt" else "mihomo"
+MH = os.path.join(BASEDIR, "runtime", _mh_name)  # 与 main_v2 运行时同一内核
 
 # ══════════ 测试样本 (覆盖用户全部协议) ══════════
 SAMPLES = {
@@ -102,31 +101,32 @@ def run_test():
 
     print()
     print("=" * 70)
-    print(f"阶段2: sing-box check 配置合法性 ({len(outbounds)} 个 outbound)")
+    print(f"阶段2: Mihomo -t 配置合法性 ({len(outbounds)} 个 outbound)")
     print("=" * 70)
-    import subprocess, tempfile
-    if not os.path.exists(SB):
-        print(f"  ⚠️ 未找到 {SB}，跳过 sing-box check (可在有内核环境下运行)")
+    import subprocess, tempfile, shutil, yaml as _yaml_chk
+    if not os.path.exists(MH):
+        print(f"  ⚠️ 未找到 {MH}，跳过 mihomo -t (可在有内核环境下运行)")
     else:
         for name, ob in outbounds.items():
             cfg = mv.build_test_config(ob, 53000 + (hash(name) % 500))
+            if not cfg:
+                FAIL.append(f"[CONFIG-NONE] {name}: build_test_config 返回空")
+                continue
+            home_dir = tempfile.mkdtemp(prefix="mh_test_")
+            path = os.path.join(home_dir, "config.yaml")
             try:
-                with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
-                    json.dump(cfg, f)
-                    path = f.name
-                r = subprocess.run([SB, "check", "-c", path], capture_output=True, text=True, timeout=15)
+                with open(path, "w", encoding="utf-8") as f:
+                    _yaml_chk.safe_dump(cfg, f, allow_unicode=True, sort_keys=False)
+                r = subprocess.run([MH, "-d", home_dir, "-t", "-f", path], capture_output=True, text=True, timeout=15)
                 if r.returncode == 0:
-                    print(f"  ✅ {name}: check PASS")
+                    print(f"  ✅ {name}: mihomo -t PASS")
                 else:
                     err = (r.stderr or r.stdout or "").strip().splitlines()
-                    err_short = err[-1][:100] if err else "?"
+                    err_short = err[-1][:120] if err else "?"
                     FAIL.append(f"[CHECK-FAIL] {name}: {err_short}")
-                    print(f"  ❌ {name}: check FAIL → {err_short}")
+                    print(f"  ❌ {name}: mihomo -t FAIL → {err_short}")
             finally:
-                try:
-                    os.remove(path)
-                except Exception:
-                    pass
+                shutil.rmtree(home_dir, ignore_errors=True)
 
     print()
     print("=" * 70)
@@ -199,10 +199,10 @@ def run_test():
         print(f"  ✅ 完整去重指纹区分传输参数 ({fp1} != {fp2}, == {fp3})")
 
     batch_cfg = mv.build_batch_test_config([(outbounds["vless_ws_tls"], 53101), (outbounds["trojan"], 53102)])
-    if len(batch_cfg["inbounds"]) != 2 or len(batch_cfg["route"]["rules"]) != 2:
-        FAIL.append("[BATCH] build_batch_test_config 入站或路由规则数量错误")
+    if len(batch_cfg.get("listeners", [])) != 2 or len(batch_cfg.get("proxies", [])) != 2:
+        FAIL.append("[BATCH] build_batch_test_config listeners 或 proxies 数量错误")
     else:
-        print("  ✅ 批量探测配置结构正确 (2 inbounds / 2 rules)")
+        print("  ✅ Mihomo 批量探测配置结构正确 (2 listeners / 2 proxies)")
 
     sample_name = mv.make_node_name({"country": "US", "net_type": "datacenter", "confidence": 90, "fraud_score": 0}, 1)
     if "xiaohe" in sample_name or not sample_name.endswith("01"):
@@ -248,33 +248,56 @@ def run_test():
     else:
         print(f"  ✅ Clash (MyClash) 动态分组与回退正常: {list(clash_groups.keys())}")
 
-    # sing-box 1.14 导出回归: 动态地区分组 + AI 默认优先美国 + 无悬空 tag 引用
-    sb_cfg = mv.build_singbox_config([
-        {"tag": "🇭🇰 中国香港 01", "type": "shadowsocks", "server": "1.1.1.1", "server_port": 443, "method": "aes-256-gcm", "password": "pw"},
-        {"tag": "🇺🇸 美国 01 (家宽)", "type": "direct"},
+    # Mihomo 链式家宽专线回归: 按国家分类前置 + VPN Gate dialer-proxy + #家宽落地 DNS + mihomo -t
+    import base64 as _b64_vg
+    malicious_ovpn = "\n".join([
+        "client",
+        "proto udp",
+        "remote 203.0.113.50 1194",
+        "cipher AES-128-CBC",
+        "auth SHA1",
+        "script-security 2",
+        "up /tmp/pwn.sh",
+        "<ca>",
+        "-----BEGIN CERTIFICATE-----",
+        "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA",
+        "-----END CERTIFICATE-----",
+        "</ca>",
     ])
-    sb_outbounds = {o["tag"]: o for o in sb_cfg.get("outbounds", [])}
-    sb_ai_group = sb_outbounds.get("🤖 AI", {})
-    sb_ai = sb_ai_group.get("outbounds", [])
-    dangling = []
-    for o in sb_cfg.get("outbounds", []):
-        if o.get("type") in ("selector", "urltest"):
-            for ref in o.get("outbounds", []):
-                if ref not in sb_outbounds:
-                    dangling.append((o.get("tag"), ref))
-    if (
-        "🇭🇰 香港" not in sb_outbounds
-        or "🇺🇸 美国" not in sb_outbounds
-        or "🏠 家宽节点" not in sb_outbounds
-        or not sb_ai
-        or sb_ai_group.get("default") != "🇺🇸 美国"
-        or dangling
-        or "http_clients" not in sb_cfg
-        or "dns" not in sb_cfg
-    ):
-        FAIL.append(f"[EXPORT-SB] sing-box 1.14 配置异常: dangling={dangling}, ai={sb_ai}")
+    parsed_ovpn = vgs.parse_ovpn_safe(_b64_vg.b64encode(malicious_ovpn.encode()).decode())
+    if not parsed_ovpn or parsed_ovpn["proto"] != "udp" or parsed_ovpn["cipher"] != "AES-128-CBC":
+        FAIL.append(f"[VPNGATE-PARSE] parse_ovpn_safe 失败: {parsed_ovpn}")
+    elif "up" in parsed_ovpn or "script-security" in str(parsed_ovpn):
+        FAIL.append("[VPNGATE-SEC] 危险 OpenVPN 指令未被剥离")
+    elif not mv.knock_port("203.0.113.50", 1194, "openvpn", transport_proto="udp"):
+        FAIL.append("[VPNGATE-KNOCK] UDP OpenVPN 预检未放行")
     else:
-        print(f"  ✅ sing-box 1.14 动态分组与引用完整性正常 (outbounds={len(sb_outbounds)})")
+        vg_uri = vgs.make_vpngate_uri(parsed_ovpn, country_hint="JP")
+        vg_ob = mv.parse_node_uri(vg_uri)[0]
+        vg_ob_export = dict(vg_ob, dialer_proxy="前置")
+        vg_clash = mv.outbound_to_clash(vg_ob_export, "🇯🇵 日本 01 (家宽)")
+        vg_v2 = mv.outbound_to_v2ray_link(vg_ob, "🇯🇵 日本 01 (家宽)")
+        if vg_v2 != "" or not vg_clash or vg_clash.get("dialer-proxy") != "前置" or vg_clash.get("data-ciphers") != ["AES-128-CBC"]:
+            FAIL.append(f"[VPNGATE-EXPORT] OpenVPN 转换异常: v2={vg_v2!r}, clash={vg_clash}")
+        else:
+            front_list = [
+                {"name": "前置 | 🇭🇰 中国香港 01", "type": "ss", "server": "1.1.1.1", "port": 443, "cipher": "aes-256-gcm", "password": "pw", "udp": True},
+                {"name": "前置 | 🇯🇵 日本 01", "type": "trojan", "server": "2.2.2.2", "port": 443, "password": "pw", "sni": "2.2.2.2", "udp": True},
+            ]
+            mh_cfg = mv.build_residential_mihomo_config(front_list, [vg_clash])
+            mh_groups = {g["name"]: g for g in mh_cfg.get("proxy-groups", [])}
+            front_members = mh_groups.get("前置", {}).get("proxies", [])
+            dns_ns = mh_cfg.get("dns", {}).get("nameserver", [])
+            if (
+                "前置-香港" not in front_members
+                or "前置-日本" not in front_members
+                or "前置-自动优选" not in front_members
+                or "落地-日本" not in mh_groups
+                or not any("#家宽落地" in ns for ns in dns_ns)
+            ):
+                FAIL.append(f"[RES-MIHOMO] 链式家宽分组或 DNS 异常: front={front_members}, dns={dns_ns}")
+            else:
+                print(f"  ✅ VPN Gate 消毒 + UDP 预检放行 + 链式家宽分层分组正常 (front={front_members})")
 
     # P0/P1/P2 回归: 反雪崩收缩保护 + 日期URL + Gemini正则 + 安全策略 + 综合评分 + 命名标签
     from datetime import datetime as _dt, timezone as _tz
@@ -309,12 +332,26 @@ def run_test():
                 vf.write(_b64.b64encode(b"ss://YWVzLTI1Ni1nY206cHc=@1.1.1.1:443#TW").decode())
             with open(os.path.join(td, "clash.yaml"), "w", encoding="utf-8") as cf:
                 _yaml.safe_dump(clash_cfg, cf, allow_unicode=True)
-            with open(os.path.join(td, "singbox.json"), "w", encoding="utf-8") as sf:
-                json.dump(sb_cfg, sf, ensure_ascii=False)
+            with open(os.path.join(td, "residential-mihomo.yaml"), "w", encoding="utf-8") as mf:
+                _yaml.safe_dump(mh_cfg, mf, allow_unicode=True)
             v_errs = mv.verify_output_artifacts(td)
         if v_errs:
             FAIL.append(f"[P0-VERIFY] 产物门禁校验失败: {v_errs}")
         else:
+            if os.path.exists(MH):
+                import subprocess, tempfile, shutil
+                home_dir = tempfile.mkdtemp(prefix="mh_res_")
+                p = os.path.join(home_dir, "res.yaml")
+                try:
+                    with open(p, "w", encoding="utf-8") as rf:
+                        _yaml.safe_dump(mh_cfg, rf, allow_unicode=True, sort_keys=False)
+                    r = subprocess.run([MH, "-d", home_dir, "-t", "-f", p], capture_output=True, text=True, timeout=15)
+                    if r.returncode != 0:
+                        FAIL.append(f"[RES-MIHOMO-CHECK] mihomo -t 失败: {r.stdout} {r.stderr}")
+                    else:
+                        print("  ✅ residential-mihomo.yaml 通过真实 mihomo -t 校验")
+                finally:
+                    shutil.rmtree(home_dir, ignore_errors=True)
             print(f"  ✅ P0/P1/P2 回归及产物门禁正常 (score={s_good}>{s_bad}, name={spd_name})")
 
     print()

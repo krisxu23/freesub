@@ -28,7 +28,7 @@ jobs:
         run: |
           pip install -r scripts/requirements.txt
 
-      - name: Run Real-Prober and Classifier (sing-box v1.14 全协议)
+      - name: Run Real-Prober and Classifier (Mihomo v1.19.34 全协议 + VPN Gate)
         run: |
           python scripts/main_v2.py
         env:
@@ -68,7 +68,7 @@ jobs:
           REPO="${GITHUB_REPOSITORY}"
           p() { curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/$1" || true; }
           p README.md
-          for f in v2ray.txt clash.yaml singbox.json residential.txt residential-clash.yaml residential-singbox.json; do
+          for f in v2ray.txt clash.yaml residential.txt residential-clash.yaml residential-mihomo.yaml; do
             p "output/$f"
           done
           find output/residential-by-country output/by-country -type f 2>/dev/null | while read -r f; do

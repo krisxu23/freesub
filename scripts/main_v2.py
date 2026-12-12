@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-免费节点自动测活订阅池 v2 — 全协议 · 高精度 · 低误杀
-====================================================
+免费节点自动测活订阅池 v2 — 全协议 · Mihomo 内核 · VPN Gate 链式家宽
+======================================================================
 
 架构（三阶段流水线）:
   1. 抓取订阅源 → 解析全部协议 URI 为统一节点对象
-     (vless/vmess/trojan/ss/hysteria2/tuic/anytls + reality + 全部传输层)
-  2. 真实测活（sing-box v1.14 内核，逐节点 SOCKS 入站 + 节点出站）:
-     - 阶段A 端口预检: TCP/QUIC 直连握手, 快速丢弃死端口 (削减 90% 无效工作)
+     (vless/vmess/trojan/ss/hysteria2/tuic/anytls + VPN Gate OpenVPN)
+  2. 真实测活（Mihomo v1.19.34 内核，listeners 多 SOCKS 入站 + 节点出站）:
+     - 阶段A 端口预检: TCP/QUIC/UDP-OpenVPN 预检, 快速丢弃死端口
      - 阶段B 真实探测: 多 URL 探测 (gstatic 204 / cloudflare trace) 
        + 经代理取真实出口 IP (api.ip.sb/geoip → 一次拿 country+asn+isp)
        + Cloudflare 限时下载测速 → 断流节点识别 (吞吐量不足)
@@ -17,13 +17,14 @@
      - 国家: 出口 IP ip-api.com 批量(45req/min 免费) → MaxMind GeoLite2 兜底
      - 属性: hosting=true/CDN网段/IDC ASN → 机房 | mobile=true → 移动
             | 运营商白名单+rDNS → 家宽
-     - 去重: 出口IP+端口 唯一化, 家宽区严格防同IP刷屏
+     - 导出: Mihomo YAML (含按国家前置→VPN Gate 链式家宽 residential-mihomo.yaml) + 标准 Base64 订阅
 """
 
 import os
 import re
 import io
 import sys
+import gzip
 import json
 import time
 import uuid
@@ -33,8 +34,8 @@ import socket
 import struct
 import hashlib
 import zipfile
-import tarfile
 import platform
+import tempfile
 import threading
 import subprocess
 import ipaddress
@@ -50,6 +51,8 @@ try:
 except ImportError as e:
     print(f"[!] 缺少依赖: {e} — 请先 pip install -r requirements.txt")
     sys.exit(1)
+
+import vpngate_source as vgs
 
 # ══════════════════════════════════════════════════════════════════
 # 配置
@@ -90,11 +93,13 @@ OUTPUT_DIR = "output"
 COUNTRY_DIR = os.path.join(OUTPUT_DIR, "by-country")
 RESIDENTIAL_COUNTRY_DIR = os.path.join(OUTPUT_DIR, "residential-by-country")
 
-SINGBOX_VERSION = "v1.14.0"
+MIHOMO_VERSION = "v1.19.34"
 WORKDIR = os.path.dirname(os.path.abspath(__file__))          # scripts/
 BASEDIR = os.path.dirname(WORKDIR)                              # repo root
 RUNTIME_DIR = os.path.join(BASEDIR, "runtime")                  # kernels & db
-SINGBOX_BIN = os.path.join(RUNTIME_DIR, "sing-box")
+MIHOMO_BIN = os.path.join(RUNTIME_DIR, "mihomo")
+VPNGATE_STATE_PATH = os.path.join(OUTPUT_DIR, "vpngate_state.json")
+FREESUB_ENABLE_VPNGATE = os.environ.get("FREESUB_ENABLE_VPNGATE", "1") != "0"
 
 # --- 测活阈值 (毫秒/秒) ---
 # ★ 分层超时: 首击宽 (12s 容慢节点), 重试窄 (4s 快速放弃死节点)
@@ -544,31 +549,28 @@ def download_file(url: str, dest: str, timeout: int = 300, retries: int = 3):
 
 
 def setup_environment():
-    print("[*] 准备 sing-box 内核与 GeoLite2 离线数据库 ...")
+    print("[*] 准备 Mihomo 内核与 GeoLite2 离线数据库 ...")
     os.makedirs(RUNTIME_DIR, exist_ok=True)
 
-    # --- sing-box ---
-    exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
+    # --- Mihomo (>= 1.19.34, 原生支持 openvpn + listeners + dialer-proxy) ---
+    exe = MIHOMO_BIN + (".exe" if os.name == "nt" else "")
     if not os.path.exists(exe) or os.path.getsize(exe) < 1024:
         system = "windows" if os.name == "nt" else "linux"
-        ext = "zip" if system == "windows" else "tar.gz"
-        url = (f"https://github.com/SagerNet/sing-box/releases/download/"
-               f"{SINGBOX_VERSION}/sing-box-{SINGBOX_VERSION.lstrip('v')}-{system}-amd64.{ext}")
-        archive = os.path.join(RUNTIME_DIR, f"sing-box.{ext}")
+        ext = "zip" if system == "windows" else "gz"
+        url = (f"https://github.com/MetaCubeX/mihomo/releases/download/"
+               f"{MIHOMO_VERSION}/mihomo-{system}-amd64-{MIHOMO_VERSION}.{ext}")
+        archive = os.path.join(RUNTIME_DIR, f"mihomo.{ext}")
         download_file(url, archive)
         if system == "windows":
             with zipfile.ZipFile(archive) as z:
                 for name in z.namelist():
-                    if name.endswith("sing-box.exe"):
+                    if name.endswith(".exe"):
                         with z.open(name) as src, open(exe, "wb") as dst:
                             shutil.copyfileobj(src, dst)
+                        break
         else:
-            with tarfile.open(archive) as t:
-                for m in t.getmembers():
-                    if m.name.endswith("sing-box"):
-                        f = t.extractfile(m)
-                        with open(exe, "wb") as dst:
-                            shutil.copyfileobj(f, dst)
+            with gzip.open(archive, "rb") as src, open(exe, "wb") as dst:
+                shutil.copyfileobj(src, dst)
         os.chmod(exe, 0o755)
         try:
             os.remove(archive)
@@ -576,11 +578,11 @@ def setup_environment():
             pass
     # 校验内核可运行
     try:
-        ver = subprocess.run([exe, "version"], capture_output=True, text=True, timeout=20)
+        ver = subprocess.run([exe, "-v"], capture_output=True, text=True, timeout=20)
         first = (ver.stdout or "").splitlines()[0] if ver.stdout else "?"
-        print(f"[+] sing-box 内核就绪: {first.strip()}")
+        print(f"[+] Mihomo 内核就绪: {first.strip()}")
     except Exception as e:
-        print(f"[!] sing-box 内核无法运行: {e}")
+        print(f"[!] Mihomo 内核无法运行: {e}")
         raise
 
     # --- GeoLite2 数据库 ---
@@ -974,6 +976,7 @@ PARSERS = {
     "tuic://": parse_tuic,
     "anytls://": parse_anytls,
     "ssh://": parse_ssh,
+    "vpngate://": vgs.parse_vpngate_uri,
 }
 
 # 排除明显加密残缺/占位节点
@@ -1094,6 +1097,36 @@ def fetch_raw_nodes() -> list:
                 print(f"[+] {url} → {len(got)} 节点")
             nodes.update(got)
 
+    if FREESUB_ENABLE_VPNGATE:
+        t_vg = time.time()
+        try:
+            vg_uris, vg_src = vgs.fetch_vpngate_uris(
+                session=get_direct_session(),
+                state_path=VPNGATE_STATE_PATH,
+            )
+            nodes.update(vg_uris)
+            health_records.append({
+                "url": "vpngate://api/iphone",
+                "resolved_url": vg_src,
+                "ok": len(vg_uris) > 0,
+                "status_code": 200 if vg_uris else None,
+                "raw_count": len(vg_uris),
+                "error": None if vg_uris else "empty vpngate list",
+                "elapsed_ms": round((time.time() - t_vg) * 1000),
+            })
+            print(f"[+] VPN Gate ({vg_src}) → {len(vg_uris)} 个去重志愿节点")
+        except Exception as e:
+            health_records.append({
+                "url": "vpngate://api/iphone",
+                "resolved_url": "none",
+                "ok": False,
+                "status_code": None,
+                "raw_count": 0,
+                "error": str(e)[:70],
+                "elapsed_ms": round((time.time() - t_vg) * 1000),
+            })
+            print(f"[!] VPN Gate 拉取失败: {e}")
+
     try:
         ensure_directories()
         health_payload = {
@@ -1156,12 +1189,12 @@ def resolve_host(host: str) -> str:
         return ""
 
 
-def knock_port(server: str, port: int, protocol_type: str) -> bool:
-    """TCP 直连预检 (DoH 解析防本地 DNS 污染); QUIC 类直接放行阶段B
+def knock_port(server: str, port: int, protocol_type: str, transport_proto: str = "") -> bool:
+    """TCP 直连预检 (DoH 解析防本地 DNS 污染); QUIC 与 UDP OpenVPN 直接放行阶段B
     注: 预检失败不淘汰 (本地大陆视角的假死 ≠ 节点死亡), 只影响排序;
-        生死由阶段B sing-box 全流程测活裁决 (Actions 海外视角)"""
-    if protocol_type in ("hysteria2", "tuic"):
-        # QUIC 无法轻量预检 UDP 端口连通性, 且本地 UDP 常被 QoS → 放行交阶段B
+        生死由阶段B Mihomo 全流程测活裁决 (Actions 海外视角)"""
+    if protocol_type in ("hysteria2", "tuic") or (protocol_type == "openvpn" and transport_proto == "udp"):
+        # QUIC / UDP OpenVPN 无法轻量预检 UDP 端口连通性, 且本地 UDP 常被 QoS → 放行交阶段B
         return True
     try:
         ip = resolve_host(server)
@@ -1174,14 +1207,15 @@ def knock_port(server: str, port: int, protocol_type: str) -> bool:
 
 
 def prefilter_candidates(candidates: list) -> list:
-    """端口预检: CI 海外环境下直接淘汰 TCP 预检失败的死节点 (hy2/tuic 已放行);
+    """端口预检: CI 海外环境下直接淘汰 TCP 预检失败的死节点 (hy2/tuic/UDP-OpenVPN 已放行);
     本地开发机仍保留低优先级待测以防 GFW 视角误杀"""
     print(f"[*] 端口预检 (TCP {PORT_KNOCK_TIMEOUT}s): {len(candidates)} 候选 ...")
     passed, deferred = [], []
 
     def _knock(item):
         raw, outbound, server, port, proto = item
-        return knock_port(server, port, proto)
+        t_proto = str((outbound or {}).get("proto") or "").lower()
+        return knock_port(server, port, proto, transport_proto=t_proto)
 
     with ThreadPoolExecutor(max_workers=96) as ex:
         for item, ok in zip(candidates, ex.map(_knock, candidates)):
@@ -1206,7 +1240,7 @@ def _alloc_socks_port() -> int:
 
 
 def _resolve_front_proxy():
-    """读取 FRONT_PROXY 环境变量，返回 (front_outbound, front_str) 或 (None, '')"""
+    """读取 FRONT_PROXY 环境变量，返回 (front_clash_proxy, front_str) 或 (None, '')"""
     front = os.environ.get("FRONT_PROXY", "").strip()
     if not front:
         return None, ""
@@ -1214,94 +1248,92 @@ def _resolve_front_proxy():
     if not m:
         return None, ""
     scheme, fhost, fport = m.groups()
-    ftype = "socks" if scheme.startswith("socks5") else "http"
+    ftype = "socks5" if scheme.startswith("socks5") else "http"
     front_out = {
-        "type": ftype, "tag": "front-proxy",
-        "server": fhost, "server_port": int(fport),
+        "name": "front-proxy",
+        "type": ftype,
+        "server": fhost,
+        "port": int(fport),
+        "udp": (ftype == "socks5"),
     }
-    if ftype == "socks":
-        front_out["version"] = "5"
     return front_out, front
 
 
-def build_test_config(outbound: dict, socks_port: int, chain_relay: dict = None) -> dict:
-    node = dict(outbound)
-    node["tag"] = "node"
-
-    outbounds = [node, {"type": "direct", "tag": "direct"}, {"type": "block", "tag": "block"}]
-
-    if chain_relay:
-        relay = dict(chain_relay)
-        relay["tag"] = "chain-relay"
-        relay.pop("detour", None)
-        outbounds.append(relay)
-        node["detour"] = "chain-relay"
-
-    if not chain_relay:
-        front_out, front_str = _resolve_front_proxy()
-        if front_out:
-            outbounds.append(front_out)
-            node["detour"] = "front-proxy"
-            print_once("_FRONT_ENABLED", f"[*] 前置代理已启用: {front_str} (模拟 CI 海外视角)")
-
-    config = {
-        "log": {"level": "warn"},
-        "inbounds": [{
-            "type": "socks",
-            "tag": "socks-in",
-            "listen": "127.0.0.1",
-            "listen_port": socks_port,
-            "sniff": False,
-        }],
-        "outbounds": outbounds,
-        "route": {"rules": [], "final": "node"},
+def _mihomo_test_scaffold(listeners: list, proxies: list) -> dict:
+    return {
+        "mixed-port": 0,
+        "allow-lan": False,
+        "mode": "rule",
+        "log-level": "silent",
+        "ipv6": True,
+        "geodata-mode": False,
+        "geo-auto-update": False,
+        "profile": {"store-selected": False, "store-fake-ip": False},
+        "listeners": listeners,
+        "proxies": proxies,
+        "rules": ["MATCH,DIRECT"],
     }
-    return config
+
+
+def _resolve_test_relay(chain_relay: dict = None) -> tuple[dict | None, str | None]:
+    if chain_relay:
+        relay_proxy = outbound_to_clash(chain_relay, "chain-relay")
+        if relay_proxy:
+            relay_proxy.pop("dialer-proxy", None)
+            return relay_proxy, "chain-relay"
+        return None, None
+    front_out, front_str = _resolve_front_proxy()
+    if front_out:
+        print_once("_FRONT_ENABLED", f"[*] 前置代理已启用: {front_str} (模拟 CI 海外视角)")
+        return front_out, "front-proxy"
+    return None, None
+
+
+def build_test_config(outbound: dict, socks_port: int, chain_relay: dict = None) -> dict | None:
+    """构建单节点 Mihomo 测活 YAML 字典; 不支持转换的协议返回 None"""
+    node_proxy = outbound_to_clash(outbound, "node")
+    if not node_proxy:
+        return None
+    proxies = [node_proxy]
+    relay_proxy, relay_name = _resolve_test_relay(chain_relay)
+    if relay_proxy and relay_name:
+        proxies.append(relay_proxy)
+        node_proxy["dialer-proxy"] = relay_name
+    listeners = [{
+        "name": "socks-in",
+        "type": "socks",
+        "listen": "127.0.0.1",
+        "port": socks_port,
+        "proxy": "node",
+    }]
+    return _mihomo_test_scaffold(listeners, proxies)
 
 
 def build_batch_test_config(outbounds_with_ports: list, chain_relay: dict = None) -> dict:
-    """构建单 sing-box 多入站多出站批量探测配置: [(outbound, socks_port), ...]"""
-    outbounds = [{"type": "direct", "tag": "direct"}, {"type": "block", "tag": "block"}]
-    inbounds = []
-    rules = []
-
-    detour_tag = None
-    if chain_relay:
-        relay = dict(chain_relay)
-        relay["tag"] = "chain-relay"
-        relay.pop("detour", None)
-        outbounds.append(relay)
-        detour_tag = "chain-relay"
-    else:
-        front_out, front_str = _resolve_front_proxy()
-        if front_out:
-            outbounds.append(front_out)
-            detour_tag = "front-proxy"
-            print_once("_FRONT_ENABLED", f"[*] 前置代理已启用: {front_str} (模拟 CI 海外视角)")
+    """构建单 Mihomo 多 listener 多出站批量探测配置: [(outbound, socks_port), ...]"""
+    proxies = []
+    listeners = []
+    relay_proxy, relay_name = _resolve_test_relay(chain_relay)
+    if relay_proxy:
+        proxies.append(relay_proxy)
 
     for idx, (ob, socks_port) in enumerate(outbounds_with_ports):
-        in_tag = f"socks-in-{idx}"
         out_tag = f"node-{idx}"
-        node = dict(ob)
-        node["tag"] = out_tag
-        if detour_tag:
-            node["detour"] = detour_tag
-        outbounds.append(node)
-        inbounds.append({
+        node_proxy = outbound_to_clash(ob, out_tag)
+        if not node_proxy:
+            continue
+        if relay_name:
+            node_proxy["dialer-proxy"] = relay_name
+        proxies.append(node_proxy)
+        listeners.append({
+            "name": f"socks-in-{idx}",
             "type": "socks",
-            "tag": in_tag,
             "listen": "127.0.0.1",
-            "listen_port": socks_port,
-            "sniff": False,
+            "port": socks_port,
+            "proxy": out_tag,
         })
-        rules.append({"inbound": [in_tag], "outbound": out_tag})
 
-    return {
-        "log": {"level": "warn"},
-        "inbounds": inbounds,
-        "outbounds": outbounds,
-        "route": {"rules": rules, "final": "block"},
-    }
+    return _mihomo_test_scaffold(listeners, proxies)
 
 
 _PRINTED_ONCE = set()
@@ -1548,55 +1580,75 @@ def _wait_ports_ready(proc, ports: list, timeout: float = 6.0) -> bool:
     return len(pending) == 0
 
 
+def _mihomo_exe() -> str:
+    return MIHOMO_BIN + (".exe" if os.name == "nt" else "")
+
+
+def _check_mihomo_cfg(exe: str, cfg_path: str, home_dir: str, timeout: int = 15) -> bool:
+    try:
+        chk = subprocess.run(
+            [exe, "-d", home_dir, "-t", "-f", cfg_path],
+            capture_output=True, text=True, timeout=timeout,
+            creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
+        )
+        return chk.returncode == 0
+    except Exception:
+        return False
+
+
+def _start_mihomo(exe: str, cfg_path: str, home_dir: str):
+    return subprocess.Popen(
+        [exe, "-d", home_dir, "-f", cfg_path],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
+    )
+
+
+def _stop_mihomo(proc, home_dir: str = None):
+    if proc and proc.poll() is None:
+        proc.kill()
+        try:
+            proc.wait(timeout=3)
+        except Exception:
+            pass
+    if home_dir:
+        shutil.rmtree(home_dir, ignore_errors=True)
+
+
 def test_single_node(item, keep_alive_check=True, chain_relay: dict = None):
-    """单节点独立 sing-box 测活 (用于单测、异常回退与链式复测)"""
+    """单节点独立 Mihomo 测活 (用于单测、异常回退与链式复测)"""
     raw, outbound, server, port, proto = item
     socks_port = _alloc_socks_port()
-    task_id = uuid.uuid4().hex[:10]
-    cfg_path = os.path.join(RUNTIME_DIR, f"sb_{task_id}.json")
-
     config = build_test_config(outbound, socks_port, chain_relay=chain_relay)
-    with open(cfg_path, "w", encoding="utf-8") as f:
-        json.dump(config, f)
+    if not config:
+        return None
 
-    exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
-    try:
-        chk = subprocess.run([exe, "check", "-c", cfg_path],
-                             capture_output=True, text=True, timeout=15,
-                             creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0))
-        if chk.returncode != 0:
-            return None
-    except Exception:
-        pass
+    os.makedirs(RUNTIME_DIR, exist_ok=True)
+    home_dir = tempfile.mkdtemp(prefix="mh_one_", dir=RUNTIME_DIR)
+    cfg_path = os.path.join(home_dir, "config.yaml")
+    with open(cfg_path, "w", encoding="utf-8") as f:
+        yaml.safe_dump(config, f, allow_unicode=True, sort_keys=False)
+
+    exe = _mihomo_exe()
+    if not _check_mihomo_cfg(exe, cfg_path, home_dir, timeout=15):
+        shutil.rmtree(home_dir, ignore_errors=True)
+        return None
 
     proc = None
     try:
-        proc = subprocess.Popen(
-            [exe, "run", "-c", cfg_path],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
-        )
-        if not _wait_ports_ready(proc, [socks_port], timeout=6.0):
+        proc = _start_mihomo(exe, cfg_path, home_dir)
+        ready_timeout = 12.0 if proto == "openvpn" else 6.0
+        if not _wait_ports_ready(proc, [socks_port], timeout=ready_timeout):
             return None
         return _probe_via_socks(item, socks_port)
     except Exception:
         return None
     finally:
-        if proc and proc.poll() is None:
-            proc.kill()
-            try:
-                proc.wait(timeout=3)
-            except Exception:
-                pass
-        try:
-            if os.path.exists(cfg_path):
-                os.remove(cfg_path)
-        except OSError:
-            pass
+        _stop_mihomo(proc, home_dir)
 
 
 def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
-    """批量常驻单 sing-box 进程并发探测一组节点; 若整批 schema check 失败则自动回退单节点"""
+    """批量常驻单 Mihomo 进程并发探测一组节点; 若整批校验/启动失败则自动回退单节点"""
     if not items:
         return []
     if len(items) == 1:
@@ -1604,31 +1656,20 @@ def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
         return [r] if r else []
 
     ports = [_alloc_socks_port() for _ in items]
-    task_id = uuid.uuid4().hex[:10]
-    cfg_path = os.path.join(RUNTIME_DIR, f"sb_batch_{task_id}.json")
     outbounds_with_ports = [(it[1], p) for it, p in zip(items, ports)]
     config = build_batch_test_config(outbounds_with_ports, chain_relay=chain_relay)
+    if not config.get("listeners"):
+        return []
+
+    os.makedirs(RUNTIME_DIR, exist_ok=True)
+    home_dir = tempfile.mkdtemp(prefix="mh_bat_", dir=RUNTIME_DIR)
+    cfg_path = os.path.join(home_dir, "config.yaml")
     with open(cfg_path, "w", encoding="utf-8") as f:
-        json.dump(config, f)
+        yaml.safe_dump(config, f, allow_unicode=True, sort_keys=False)
 
-    exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
-    batch_check_ok = True
-    try:
-        chk = subprocess.run([exe, "check", "-c", cfg_path],
-                             capture_output=True, text=True, timeout=20,
-                             creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0))
-        if chk.returncode != 0:
-            batch_check_ok = False
-    except Exception:
-        batch_check_ok = False
-
-    if not batch_check_ok:
-        try:
-            if os.path.exists(cfg_path):
-                os.remove(cfg_path)
-        except OSError:
-            pass
-        # 批内存在 schema 错误节点 → 仅对该小批回退单节点并发检测，不连累好节点
+    exe = _mihomo_exe()
+    if not _check_mihomo_cfg(exe, cfg_path, home_dir, timeout=20):
+        shutil.rmtree(home_dir, ignore_errors=True)
         results = []
         with ThreadPoolExecutor(max_workers=min(8, len(items))) as sub_ex:
             for r in sub_ex.map(lambda it: test_single_node(it, chain_relay=chain_relay), items):
@@ -1636,30 +1677,24 @@ def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
                     results.append(r)
         return results
 
+    active_ports = [ls["port"] for ls in config["listeners"]]
+    port_to_item = {ls["port"]: it for ls, it in zip(config["listeners"], [it for it in items if outbound_to_clash(it[1], "x")])}
     proc = None
-    results = []
     try:
-        proc = subprocess.Popen(
-            [exe, "run", "-c", cfg_path],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
-        )
-        if not _wait_ports_ready(proc, ports, timeout=8.0):
-            # 进程未就绪 → 回退单节点
-            raise RuntimeError("batch sing-box ports not ready")
-        with ThreadPoolExecutor(max_workers=len(items)) as sub_ex:
-            for r in sub_ex.map(lambda pair: _probe_via_socks(pair[0], pair[1]), zip(items, ports)):
+        proc = _start_mihomo(exe, cfg_path, home_dir)
+        if not _wait_ports_ready(proc, active_ports, timeout=10.0):
+            raise RuntimeError("batch mihomo ports not ready")
+        results = []
+        pairs = [(port_to_item[p], p) for p in active_ports if p in port_to_item]
+        with ThreadPoolExecutor(max_workers=len(pairs)) as sub_ex:
+            for r in sub_ex.map(lambda pair: _probe_via_socks(pair[0], pair[1]), pairs):
                 if r:
                     results.append(r)
         return results
     except Exception:
-        if proc and proc.poll() is None:
-            proc.kill()
-            try:
-                proc.wait(timeout=3)
-            except Exception:
-                pass
+        _stop_mihomo(proc, home_dir)
         proc = None
+        home_dir = None
         results = []
         with ThreadPoolExecutor(max_workers=min(8, len(items))) as sub_ex:
             for r in sub_ex.map(lambda it: test_single_node(it, chain_relay=chain_relay), items):
@@ -1667,23 +1702,13 @@ def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
                     results.append(r)
         return results
     finally:
-        if proc and proc.poll() is None:
-            proc.kill()
-            try:
-                proc.wait(timeout=3)
-            except Exception:
-                pass
-        try:
-            if os.path.exists(cfg_path):
-                os.remove(cfg_path)
-        except OSError:
-            pass
+        _stop_mihomo(proc, home_dir)
 
 
 def run_liveness_test(candidates: list, deadline_ts: float = None) -> list:
     batches = [candidates[i:i + BATCH_PROBES_SIZE] for i in range(0, len(candidates), BATCH_PROBES_SIZE)]
     batch_workers = max(1, MAX_WORKERS_TEST // BATCH_PROBES_SIZE)
-    print(f"[*] sing-box 批量常驻真实测活: {len(candidates)} 节点 ({len(batches)} 批, 每批≤{BATCH_PROBES_SIZE}, 并发批={batch_workers}) ...")
+    print(f"[*] Mihomo 批量常驻真实测活: {len(candidates)} 节点 ({len(batches)} 批, 每批≤{BATCH_PROBES_SIZE}, 并发批={batch_workers}) ...")
     results = []
     done_count = 0
     next_print = 80
@@ -1775,6 +1800,8 @@ def chain_retest(test_results: list) -> list:
     relays = []
     seen_relay_asn = set()
     for r in alive_sorted:
+        if r.get("proto") == "openvpn":
+            continue
         if (r["server"].lower(), r["port"], r["proto"]) in res_candidates:
             continue
         relay_asn = r.get("exit_asn_online") or r["proto"]
@@ -1785,10 +1812,11 @@ def chain_retest(test_results: list) -> list:
             p = parse_node_uri(r["raw"])
             if p:
                 relay_out = p[0]
-        if not relay_out:
+        if not relay_out or not outbound_to_clash(relay_out, "relay-check"):
             continue
         relay_out = dict(relay_out)
         relay_out.pop("detour", None)
+        relay_out.pop("dialer-proxy", None)
         relays.append((r, relay_out))
         seen_relay_asn.add(relay_asn)
         if len(relays) >= 3:
@@ -1804,9 +1832,10 @@ def chain_retest(test_results: list) -> list:
     # 逐个 relay 并发复测未通过的家宽候选，任一 relay 通过即算过关
     pending_keys = list(res_candidates.keys())
     passed_keys = set()
-    for _, relay_out in relays:
+    for relay_meta, relay_out in relays:
         if not pending_keys:
             break
+        relay_udp = bool(relay_meta.get("udp_ok"))
         items_to_test = []
         key_for_raw = {}
         for k in pending_keys:
@@ -1814,10 +1843,13 @@ def chain_retest(test_results: list) -> list:
             ob = r.get("outbound") or (parse_node_uri(r["raw"]) or [None])[0]
             if not ob:
                 continue
+            # UDP OpenVPN 节点必须经过支持 UDP 的前置 relay 测试，避免非 UDP relay 误杀
+            if r.get("proto") == "openvpn" and ob.get("proto") == "udp" and not relay_udp:
+                continue
             items_to_test.append((r["raw"], ob, r["server"], r["port"], r["proto"]))
             key_for_raw[r["raw"]] = k
         if not items_to_test:
-            break
+            continue
 
         batches = [items_to_test[i:i + BATCH_PROBES_SIZE] for i in range(0, len(items_to_test), BATCH_PROBES_SIZE)]
         with ThreadPoolExecutor(max_workers=min(3, len(batches))) as ex:
@@ -2193,14 +2225,41 @@ def outbound_to_clash(node: dict, name: str) -> dict:
         tls = node.get("tls") or {}
         proxy["sni"] = tls.get("server_name") or server
         proxy["skip-cert-verify"] = bool(tls.get("insecure"))
+    elif t == "openvpn":
+        ovpn_proto = str(node.get("proto") or "tcp").lower()
+        cipher = node.get("cipher") or "AES-128-CBC"
+        ca = (node.get("ca") or "").strip()
+        if not ca:
+            return None
+        proxy["type"] = "openvpn"
+        proxy["proto"] = ovpn_proto
+        proxy["udp"] = (ovpn_proto == "udp")
+        proxy["username"] = "vpn"
+        proxy["password"] = "vpn"
+        proxy["cipher"] = cipher
+        # 必须仅列出节点自身声明的 cipher: Mihomo 会优先选用 data-ciphers 首项，
+        # 若把 GCM 排在 CBC 节点前会导致握手成功但数据全黑洞超时
+        proxy["data-ciphers"] = [cipher]
+        proxy["data-ciphers-fallback"] = cipher
+        proxy["auth"] = node.get("auth") or "SHA1"
+        proxy["comp-lzo"] = "no"
+        proxy["ca"] = ca + "\n"
+        if node.get("cert"):
+            proxy["cert"] = node["cert"].strip() + "\n"
+        if node.get("key"):
+            proxy["key"] = node["key"].strip() + "\n"
     else:
         return None
+    if node.get("dialer_proxy"):
+        proxy["dialer-proxy"] = node["dialer_proxy"]
     return proxy
 
 
 def outbound_to_v2ray_link(node: dict, name: str) -> str:
-    """sing-box outbound → v2rayN 兼容 URI"""
+    """内部节点对象 → v2rayN 兼容 Base64 URI (OpenVPN 不支持标准 URI，直接跳过)"""
     t = node.get("type")
+    if t == "openvpn":
+        return ""
     # 端口跳跃节点 (hy2 mport): 无 server_port 时取 server_ports 首区间起始端口
     if "server_port" in node:
         port = node["server_port"]
@@ -2363,12 +2422,6 @@ def outbound_to_v2ray_link(node: dict, name: str) -> str:
     return ""
 
 
-def outbound_to_singbox(node: dict, name: str) -> dict:
-    n = dict(node)
-    n["tag"] = name
-    return n
-
-
 # ═══════════════════════════════════════════N═══════════════════════
 # 分类 + 导出
 # ═══════════════════════════════════════════N═══════════════════════
@@ -2524,6 +2577,9 @@ def classify_and_export(test_results: list):
             "isp": r.get("exit_isp_online") or (rec.get("isp") if rec else ""),
             "latency_ms": r["latency_ms"],
             "speed_bps": r["speed_bps"],
+            "udp_ok": bool(r.get("udp_ok")),
+            "dns_ok": bool(r.get("dns_ok")),
+            "is_warp": bool(r.get("is_warp")),
             "mitm_risk": r["mitm_risk"],
             "is_stalled": r["is_stalled"],
         })
@@ -2669,9 +2725,10 @@ def classify_and_export(test_results: list):
     weak_dropped = 0
     for n in unique_nodes:
         parsed = parse_node_uri(n["raw"])
-        if parsed:
-            ob = parsed[0]
+        ob = parsed[0] if parsed else (dict(n["outbound"]) if isinstance(n.get("outbound"), dict) else None)
+        if ob:
             ob.pop("detour", None)
+            ob.pop("dialer_proxy", None)
             n["outbound"] = ob
             sec_ok, insecure_tls, sec_reason = assess_node_security(ob, n.get("proto", ""))
             if not sec_ok:
@@ -2776,7 +2833,7 @@ def probe_top_nodes_speed(residential_nodes: list, non_residential_nodes: list):
             break
     if not candidates:
         return
-    exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
+    exe = _mihomo_exe()
     if not os.path.exists(exe):
         return
     print(f"[*] 精选节点轻量吞吐测速 (≤{SPEED_PROBE_BYTES // 1000}KB / {SPEED_PROBE_TIMEOUT:.0f}s): {len(candidates)} 个 ...")
@@ -2784,18 +2841,20 @@ def probe_top_nodes_speed(residential_nodes: list, non_residential_nodes: list):
     for i in range(0, len(candidates), batch_size):
         batch = candidates[i:i + batch_size]
         ports = [_alloc_socks_port() for _ in batch]
-        cfg_path = os.path.join(RUNTIME_DIR, f"sb_spd_{uuid.uuid4().hex[:8]}.json")
         cfg = build_batch_test_config([(n["outbound"], p) for n, p in zip(batch, ports)])
+        if not cfg.get("listeners"):
+            continue
+        active_ports = [ls["port"] for ls in cfg["listeners"]]
+        home_dir = tempfile.mkdtemp(prefix="mh_spd_", dir=RUNTIME_DIR)
+        cfg_path = os.path.join(home_dir, "config.yaml")
         with open(cfg_path, "w", encoding="utf-8") as f:
-            json.dump(cfg, f)
+            yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False)
         proc = None
         try:
-            proc = subprocess.Popen(
-                [exe, "run", "-c", cfg_path],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
-            )
-            if not _wait_ports_ready(proc, ports, timeout=6.0):
+            if not _check_mihomo_cfg(exe, cfg_path, home_dir, timeout=15):
+                continue
+            proc = _start_mihomo(exe, cfg_path, home_dir)
+            if not _wait_ports_ready(proc, active_ports, timeout=8.0):
                 continue
 
             def _speed_one(pair):
@@ -2822,22 +2881,13 @@ def probe_top_nodes_speed(residential_nodes: list, non_residential_nodes: list):
                     if (got_bytes / dt) < SPEED_MIN_BYTES_PER_S:
                         node["speed_stalled"] = True
 
-            with ThreadPoolExecutor(max_workers=min(8, len(batch))) as ex:
-                list(ex.map(_speed_one, zip(batch, ports)))
+            pairs = [(n, p) for n, p in zip(batch, ports) if p in set(active_ports)]
+            with ThreadPoolExecutor(max_workers=min(8, len(pairs))) as ex:
+                list(ex.map(_speed_one, pairs))
         except Exception:
             pass
         finally:
-            if proc and proc.poll() is None:
-                proc.kill()
-                try:
-                    proc.wait(timeout=3)
-                except Exception:
-                    pass
-            try:
-                if os.path.exists(cfg_path):
-                    os.remove(cfg_path)
-            except OSError:
-                pass
+            _stop_mihomo(proc, home_dir)
     measured = [n for n in candidates if n.get("speed_mbps")]
     if measured:
         avg_mbps = sum(n["speed_mbps"] for n in measured) / len(measured)
@@ -2849,24 +2899,26 @@ def probe_residential_ai_unlock(residential_nodes: list):
     targets = [n for n in residential_nodes if n.get("outbound")][:16]
     if not targets:
         return
-    exe = SINGBOX_BIN + (".exe" if os.name == "nt" else "")
+    exe = _mihomo_exe()
     if not os.path.exists(exe):
         return
     print(f"[*] 精选家宽 AI 解锁探测 (ChatGPT / Gemini / Claude): {len(targets)} 个节点 ...")
     ports = [_alloc_socks_port() for _ in targets]
-    cfg_path = os.path.join(RUNTIME_DIR, f"sb_ai_{uuid.uuid4().hex[:8]}.json")
     cfg = build_batch_test_config([(n["outbound"], p) for n, p in zip(targets, ports)])
+    if not cfg.get("listeners"):
+        return
+    active_ports = [ls["port"] for ls in cfg["listeners"]]
+    home_dir = tempfile.mkdtemp(prefix="mh_ai_", dir=RUNTIME_DIR)
+    cfg_path = os.path.join(home_dir, "config.yaml")
     with open(cfg_path, "w", encoding="utf-8") as f:
-        json.dump(cfg, f)
+        yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False)
 
     proc = None
     try:
-        proc = subprocess.Popen(
-            [exe, "run", "-c", cfg_path],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0),
-        )
-        if not _wait_ports_ready(proc, ports, timeout=6.0):
+        if not _check_mihomo_cfg(exe, cfg_path, home_dir, timeout=15):
+            return
+        proc = _start_mihomo(exe, cfg_path, home_dir)
+        if not _wait_ports_ready(proc, active_ports, timeout=8.0):
             return
 
         def _check_one(pair):
@@ -2925,24 +2977,15 @@ def probe_residential_ai_unlock(residential_nodes: list):
                 pass
             node["ai_tags"] = tags
 
-        with ThreadPoolExecutor(max_workers=min(8, len(targets))) as ex:
-            list(ex.map(_check_one, zip(targets, ports)))
+        pairs = [(n, p) for n, p in zip(targets, ports) if p in set(active_ports)]
+        with ThreadPoolExecutor(max_workers=min(8, len(pairs))) as ex:
+            list(ex.map(_check_one, pairs))
         unlocked = sum(1 for n in targets if n.get("ai_tags"))
         print(f"[+] AI 解锁探测完成: {unlocked}/{len(targets)} 个家宽支持 GPT/Gemini/Claude")
     except Exception:
         pass
     finally:
-        if proc and proc.poll() is None:
-            proc.kill()
-            try:
-                proc.wait(timeout=3)
-            except Exception:
-                pass
-        try:
-            if os.path.exists(cfg_path):
-                os.remove(cfg_path)
-        except OSError:
-            pass
+        _stop_mihomo(proc, home_dir)
 
 
 def make_node_name(item, idx, force_residential=False):
@@ -2969,15 +3012,16 @@ def export_all(unique_nodes, residential, non_residential):
 
     skipped = []
 
-    def build_group(nodes_list, force_res=False):
-        links, proxies, sb_nodes = [], [], []
+    def build_group(nodes_list, force_res=False, include_openvpn=False):
+        links, proxies = [], []
         for idx, item in enumerate(nodes_list, start=1):
             name = make_node_name(item, idx, force_res)
-            ob = item["outbound"]
+            ob = item.get("outbound")
             if not ob:
                 continue
-            # 单节点转换失败必须隔离: 历史上一个 hy2 端口跳跃节点 KeyError
-            # 就让整个 workflow 失败跳过 commit, 订阅 15 天没更新。
+            if not include_openvpn and ob.get("type") == "openvpn":
+                continue
+            # 单节点转换失败必须隔离
             try:
                 lk = outbound_to_v2ray_link(ob, name)
                 if lk:
@@ -2985,30 +3029,95 @@ def export_all(unique_nodes, residential, non_residential):
                 cp = outbound_to_clash(ob, name)
                 if cp:
                     proxies.append(cp)
-                sb_nodes.append(outbound_to_singbox(ob, name))
             except Exception as e:
                 skipped.append(f"{item.get('proto')}/{ob.get('type')}: {type(e).__name__}: {e}")
-        return links, proxies, sb_nodes
+        return links, proxies
 
-    # 1) 全量
-    all_links, all_proxies, all_sb = build_group(unique_nodes)
+    # 1) 全量 (常规协议，兼容普通 Clash 与 Base64 客户端)
+    all_links, all_proxies = build_group(unique_nodes, include_openvpn=False)
     with open(os.path.join(OUTPUT_DIR, "v2ray.txt"), "w", encoding="utf-8") as f:
         f.write(base64.b64encode("\n".join(all_links).encode()).decode())
     export_clash_yaml(all_proxies, os.path.join(OUTPUT_DIR, "clash.yaml"))
-    export_singbox_json(all_sb, os.path.join(OUTPUT_DIR, "singbox.json"))
 
-    # 2) 家宽总订阅
-    res_links, res_proxies, res_sb = build_group(residential, force_res=True)
+    # 2) 家宽总订阅 (常规协议)
+    res_links, res_proxies = build_group(residential, force_res=True, include_openvpn=False)
     with open(os.path.join(OUTPUT_DIR, "residential.txt"), "w", encoding="utf-8") as f:
         f.write(base64.b64encode("\n".join(res_links).encode()).decode())
     if res_proxies:
         export_clash_yaml(res_proxies, os.path.join(OUTPUT_DIR, "residential-clash.yaml"))
-        export_singbox_json(res_sb, os.path.join(OUTPUT_DIR, "residential-singbox.json"))
     else:
-        for fn in ("residential-clash.yaml", "residential-singbox.json"):
-            p = os.path.join(OUTPUT_DIR, fn)
-            if os.path.exists(p):
-                os.remove(p)
+        p = os.path.join(OUTPUT_DIR, "residential-clash.yaml")
+        if os.path.exists(p):
+            os.remove(p)
+
+    # 2.5) Mihomo (>=1.19.34) 专用链式家宽订阅 (按国家分类前置 → VPN Gate / 家宽落地)
+    front_candidates = [
+        n for n in non_residential
+        if n.get("outbound") and n["outbound"].get("type") != "openvpn"
+        and n.get("udp_ok") and not n.get("is_warp")
+    ]
+    front_has_udp = len(front_candidates) > 0
+    if not front_candidates:
+        front_candidates = [
+            n for n in non_residential
+            if n.get("outbound") and n["outbound"].get("type") != "openvpn"
+        ]
+    # 均衡选取各地区前排高速节点作为前置 (总量上限 80，保持配置轻量)
+    front_selected, per_cc_front = [], {}
+    for n in front_candidates:
+        cc = n.get("country") or "OTHER"
+        if per_cc_front.get(cc, 0) >= 12:
+            continue
+        per_cc_front[cc] = per_cc_front.get(cc, 0) + 1
+        front_selected.append(n)
+        if len(front_selected) >= 80:
+            break
+
+    front_proxies = []
+    for idx, item in enumerate(front_selected, start=1):
+        ob = item.get("outbound")
+        if not ob:
+            continue
+        fname = f"前置 | {make_node_name(item, idx, False)}"
+        try:
+            cp = outbound_to_clash(ob, fname)
+            if cp:
+                front_proxies.append(cp)
+        except Exception as e:
+            skipped.append(f"front/{ob.get('type')}: {type(e).__name__}: {e}")
+
+    landing_proxies = []
+    alive_vg_keys = []
+    for idx, item in enumerate(residential, start=1):
+        ob = dict(item.get("outbound") or {})
+        if not ob:
+            continue
+        if ob.get("type") == "openvpn":
+            # 若无 UDP 通的前置节点，剔除 UDP OpenVPN 避免链式黑洞
+            if not front_has_udp and ob.get("proto") == "udp":
+                continue
+            if front_proxies:
+                ob["dialer_proxy"] = "前置"
+            alive_vg_keys.append(f"{ob.get('server')}:{ob.get('server_port')}:{ob.get('proto')}")
+        lname = make_node_name(item, idx, force_residential=True)
+        try:
+            cp = outbound_to_clash(ob, lname)
+            if cp:
+                landing_proxies.append(cp)
+        except Exception as e:
+            skipped.append(f"landing/{ob.get('type')}: {type(e).__name__}: {e}")
+
+    if alive_vg_keys:
+        try:
+            vgs.update_vpngate_state(VPNGATE_STATE_PATH, alive_vg_keys)
+        except Exception as e:
+            print(f"[!] 更新 vpngate_state.json 失败: {e}")
+
+    mihomo_res_path = os.path.join(OUTPUT_DIR, "residential-mihomo.yaml")
+    if landing_proxies:
+        export_residential_mihomo_yaml(front_proxies, landing_proxies, mihomo_res_path)
+    elif os.path.exists(mihomo_res_path):
+        os.remove(mihomo_res_path)
 
     # 3) 按国家 - 普通区
     shutil.rmtree(COUNTRY_DIR, ignore_errors=True)
@@ -3017,24 +3126,24 @@ def export_all(unique_nodes, residential, non_residential):
     for n in non_residential:
         by_cc.setdefault(n["country"], []).append(n)
     for cc, lst in by_cc.items():
-        l, p, s = build_group(lst)
+        l, p = build_group(lst, include_openvpn=False)
         with open(os.path.join(COUNTRY_DIR, f"{cc}.txt"), "w", encoding="utf-8") as f:
             f.write(base64.b64encode("\n".join(l).encode()).decode())
         export_clash_yaml(p, os.path.join(COUNTRY_DIR, f"clash-{cc}.yaml"))
-        export_singbox_json(s, os.path.join(COUNTRY_DIR, f"singbox-{cc}.json"))
 
-    # 4) 按国家 - 家宽区
+    # 4) 按国家 - 家宽区 (常规协议; VPN Gate OpenVPN 已收录于 residential-mihomo.yaml)
     shutil.rmtree(RESIDENTIAL_COUNTRY_DIR, ignore_errors=True)
     os.makedirs(RESIDENTIAL_COUNTRY_DIR, exist_ok=True)
     res_by_cc = {}
     for n in residential:
+        if (n.get("outbound") or {}).get("type") == "openvpn":
+            continue
         res_by_cc.setdefault(n["country"], []).append(n)
     for cc, lst in res_by_cc.items():
-        l, p, s = build_group(lst, force_res=True)
+        l, p = build_group(lst, force_res=True, include_openvpn=False)
         with open(os.path.join(RESIDENTIAL_COUNTRY_DIR, f"{cc}.txt"), "w", encoding="utf-8") as f:
             f.write(base64.b64encode("\n".join(l).encode()).decode())
         export_clash_yaml(p, os.path.join(RESIDENTIAL_COUNTRY_DIR, f"clash-{cc}.yaml"))
-        export_singbox_json(s, os.path.join(RESIDENTIAL_COUNTRY_DIR, f"singbox-{cc}.json"))
 
     if skipped:
         uniq_skip = sorted(set(skipped))
@@ -3042,8 +3151,8 @@ def export_all(unique_nodes, residential, non_residential):
         for s in uniq_skip[:5]:
             print(f"    - {s}")
 
-    print(f"[*] 导出完毕: 全量 {len(all_links)} | 家宽 {len(res_links)}")
-    return len(all_links), len(res_links)
+    print(f"[*] 导出完毕: 全量 {len(all_links)} | 常规家宽 {len(res_links)} | Mihomo家宽落地 {len(landing_proxies)} (前置 {len(front_proxies)})")
+    return len(all_links), len(landing_proxies)
 
 
 _REGION_DEFS = [
@@ -3074,6 +3183,133 @@ def _group_names_by_region(names: list) -> tuple:
     return buckets, home_names, other_names
 
 
+def _clash_rule_providers() -> dict:
+    rule_base = "https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/"
+
+    def _rp_domain(subpath):
+        return {"type": "http", "format": "mrs", "interval": 86400, "behavior": "domain",
+                "url": f"{rule_base}{subpath}", "path": f"./ruleset/{os.path.basename(subpath)}",
+                "path-in-bundle": f"geo/{subpath}"}
+
+    def _rp_ip(subpath):
+        return {"type": "http", "format": "mrs", "interval": 86400, "behavior": "ipcidr",
+                "url": f"{rule_base}{subpath}", "path": f"./ruleset/{os.path.basename(subpath)}",
+                "path-in-bundle": f"geo/{subpath}"}
+
+    return {
+        "private": _rp_domain("geosite/private.mrs"),
+        "private_ip": _rp_ip("geoip/private.mrs"),
+        "games_cn": _rp_domain("geosite/category-games@cn.mrs"),
+        "games_download_cn": _rp_domain("geosite/category-game-platforms-download@cn.mrs"),
+        "synology": _rp_domain("geosite/synology.mrs"),
+        "nvidia_cn": _rp_domain("geosite/nvidia@cn.mrs"),
+        "apple_cn": _rp_domain("geosite/apple@cn.mrs"),
+        "microsoft_cn": _rp_domain("geosite/microsoft@cn.mrs"),
+        "geolocation-cn": _rp_domain("geosite/geolocation-cn.mrs"),
+        "cn_ip": _rp_ip("geoip/cn.mrs"),
+        "geolocation-!cn": _rp_domain("geosite/geolocation-!cn.mrs"),
+        "fakeip_filter": _rp_domain("geosite/fakeip-filter.mrs"),
+        "cn": _rp_domain("geosite/cn.mrs"),
+        "douyin": _rp_domain("geosite/douyin.mrs"),
+        "google": _rp_domain("geosite/google.mrs"),
+        "google_ip": _rp_ip("geoip/google.mrs"),
+        "ai": _rp_domain("geosite/category-ai-!cn.mrs"),
+        "telegram": _rp_domain("geosite/telegram.mrs"),
+        "telegram_ip": _rp_ip("geoip/telegram.mrs"),
+        "steam": _rp_domain("geosite/steam.mrs"),
+        "steam_ip": _rp_ip("geoip/steam.mrs"),
+        "category-ads": _rp_domain("geosite/category-ads.mrs"),
+    }
+
+
+def _clash_assemble_config(proxies: list, proxy_groups: list, dns_exit_group: str = "默认代理") -> dict:
+    china_dns = ["223.5.5.5#DIRECT", "119.29.29.29#DIRECT"]
+    foreign_dns = [f"1.1.1.1#{dns_exit_group}", f"https://dns.google/dns-query#{dns_exit_group}"]
+    default_dns = ["114.114.114.114#DIRECT", "tls://223.5.5.5#DIRECT", "https://1.12.12.12/dns-query#DIRECT"]
+    proxy_server_dns = ["114.114.114.114#DIRECT", "tls://223.5.5.5#DIRECT", "https://doh.pub/dns-query#DIRECT"]
+
+    return {
+        "mixed-port": 7890,
+        "allow-lan": True,
+        "ipv6": True,
+        "mode": "rule",
+        "log-level": "info",
+        "bind-address": "*",
+        "unified-delay": True,
+        "tcp-concurrent": True,
+        "keep-alive-interval": 60,
+        "find-process-mode": "strict",
+        "external-controller": "127.0.0.1:9090",
+        "external-ui": "ui",
+        "external-ui-url": "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip",
+        "profile": {"store-selected": True, "store-fake-ip": True},
+        "ntp": {"enable": True, "write-to-system": False, "server": "ntp.aliyun.com", "port": 123, "interval": 360},
+        "tun": {
+            "enable": True, "stack": "mixed", "auto-route": True, "strict-route": True,
+            "auto-redirect": True, "auto-detect-interface": True,
+            "dns-hijack": ["any:53", "tcp://any:53"],
+        },
+        "dns": {
+            "enable": True, "ipv6": True, "use-hosts": True, "cache-algorithm": "arc",
+            "use-system-hosts": True, "enhanced-mode": "fake-ip",
+            "fake-ip-range": "198.18.0.1/15", "fake-ip-range6": "2001:2::1/48",
+            "fake-ip-filter": ["rule-set:private", "rule-set:fakeip_filter", "rule-set:cn"],
+            "default-nameserver": default_dns,
+            "proxy-server-nameserver": proxy_server_dns,
+            "nameserver": foreign_dns,
+            "nameserver-policy": {
+                "*": "system",
+                "rule-set:private": "system",
+                "rule-set:douyin": ["180.184.1.1#DIRECT", "180.184.2.2#DIRECT"],
+                "rule-set:cn": china_dns,
+            },
+            "direct-nameserver": china_dns,
+            "direct-nameserver-follow-policy": True,
+        },
+        "hosts": {
+            "doh.pub": ["1.12.12.12", "120.53.53.53"],
+            "dns.google": ["8.8.8.8", "8.8.4.4"],
+            "services.googleapis.cn": "services.googleapis.com",
+            "+.mcdn.bilivideo.com": ["0.0.0.0"],
+            "+.mcdn.bilivideo.cn": ["0.0.0.0"],
+            "+.edge.mountaintoys.cn": ["0.0.0.0"],
+            "+.h2.smtcdns.net": ["0.0.0.0"],
+        },
+        "proxies": proxies,
+        "proxy-groups": proxy_groups,
+        "rule-providers": _clash_rule_providers(),
+        "rules": [
+            "RULE-SET,category-ads,AdBlock",
+            "RULE-SET,private,DIRECT",
+            "RULE-SET,private_ip,DIRECT,no-resolve",
+            "RULE-SET,geolocation-cn,直连",
+            "RULE-SET,games_cn,直连",
+            "RULE-SET,games_download_cn,直连",
+            "RULE-SET,synology,直连",
+            "RULE-SET,nvidia_cn,直连",
+            "RULE-SET,apple_cn,直连",
+            "RULE-SET,microsoft_cn,直连",
+            "DOMAIN,fsend.cn,直连",
+            "DOMAIN,international-gfe.download.nvidia.com,直连",
+            "DOMAIN-SUFFIX,ctaiot.com,直连",
+            "RULE-SET,ai,AI",
+            "DOMAIN,cdn.usefathom.com,AI",
+            "DOMAIN-SUFFIX,intercom.io,AI",
+            "DOMAIN-SUFFIX,intercomcdn.com,AI",
+            "RULE-SET,google,Google",
+            "RULE-SET,telegram,Telegram",
+            "RULE-SET,steam,Steam",
+            "RULE-SET,geolocation-!cn,默认代理",
+            "RULE-SET,cn_ip,直连",
+            "RULE-SET,private_ip,DIRECT",
+            "RULE-SET,google_ip,Google",
+            "RULE-SET,telegram_ip,Telegram",
+            "RULE-SET,steam_ip,Steam",
+            "MATCH,漏网之鱼",
+        ],
+    }
+
+
 def build_clash_config(clash_proxies: list) -> dict:
     """按 AIsouler/MyClash 精简版 Script.js 规范生成完整 Mihomo (Clash.Meta) 配置"""
     names = [p["name"] for p in clash_proxies]
@@ -3081,8 +3317,6 @@ def build_clash_config(clash_proxies: list) -> dict:
     buckets, home_names, other_names = _group_names_by_region(names)
 
     icon_base = "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/"
-    rule_base = "https://fastly.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/"
-
     direct_proxies = [
         {"name": "🇨🇳 直连 | 双栈", "type": "direct"},
         {"name": "🇨🇳 直连 | IPv4优先", "type": "direct", "ip-version": "ipv4-prefer"},
@@ -3159,127 +3393,11 @@ def build_clash_config(clash_proxies: list) -> dict:
         **group_base, "type": "select", "name": "GLOBAL", "icon": f"{icon_base}Global.svg",
         "proxies": [g["name"] for g in functional_groups] + [direct_group["name"]] + [g["name"] for g in region_groups],
     }
-
-    def _rp_domain(subpath):
-        return {"type": "http", "format": "mrs", "interval": 86400, "behavior": "domain",
-                "url": f"{rule_base}{subpath}", "path": f"./ruleset/{os.path.basename(subpath)}",
-                "path-in-bundle": f"geo/{subpath}"}
-
-    def _rp_ip(subpath):
-        return {"type": "http", "format": "mrs", "interval": 86400, "behavior": "ipcidr",
-                "url": f"{rule_base}{subpath}", "path": f"./ruleset/{os.path.basename(subpath)}",
-                "path-in-bundle": f"geo/{subpath}"}
-
-    rule_providers = {
-        "private": _rp_domain("geosite/private.mrs"),
-        "private_ip": _rp_ip("geoip/private.mrs"),
-        "games_cn": _rp_domain("geosite/category-games@cn.mrs"),
-        "games_download_cn": _rp_domain("geosite/category-game-platforms-download@cn.mrs"),
-        "synology": _rp_domain("geosite/synology.mrs"),
-        "nvidia_cn": _rp_domain("geosite/nvidia@cn.mrs"),
-        "apple_cn": _rp_domain("geosite/apple@cn.mrs"),
-        "microsoft_cn": _rp_domain("geosite/microsoft@cn.mrs"),
-        "geolocation-cn": _rp_domain("geosite/geolocation-cn.mrs"),
-        "cn_ip": _rp_ip("geoip/cn.mrs"),
-        "geolocation-!cn": _rp_domain("geosite/geolocation-!cn.mrs"),
-        "fakeip_filter": _rp_domain("geosite/fakeip-filter.mrs"),
-        "cn": _rp_domain("geosite/cn.mrs"),
-        "douyin": _rp_domain("geosite/douyin.mrs"),
-        "google": _rp_domain("geosite/google.mrs"),
-        "google_ip": _rp_ip("geoip/google.mrs"),
-        "ai": _rp_domain("geosite/category-ai-!cn.mrs"),
-        "telegram": _rp_domain("geosite/telegram.mrs"),
-        "telegram_ip": _rp_ip("geoip/telegram.mrs"),
-        "steam": _rp_domain("geosite/steam.mrs"),
-        "steam_ip": _rp_ip("geoip/steam.mrs"),
-        "category-ads": _rp_domain("geosite/category-ads.mrs"),
-    }
-
-    china_dns = ["223.5.5.5#DIRECT", "119.29.29.29#DIRECT"]
-    foreign_dns = ["1.1.1.1#默认代理", "https://dns.google/dns-query#默认代理"]
-    default_dns = ["114.114.114.114#DIRECT", "tls://223.5.5.5#DIRECT", "https://1.12.12.12/dns-query#DIRECT"]
-    proxy_server_dns = ["114.114.114.114#DIRECT", "tls://223.5.5.5#DIRECT", "https://doh.pub/dns-query#DIRECT"]
-
-    return {
-        "mixed-port": 7890,
-        "allow-lan": True,
-        "ipv6": True,
-        "mode": "rule",
-        "log-level": "info",
-        "bind-address": "*",
-        "unified-delay": True,
-        "tcp-concurrent": True,
-        "keep-alive-interval": 60,
-        "find-process-mode": "strict",
-        "external-controller": "127.0.0.1:9090",
-        "external-ui": "ui",
-        "external-ui-url": "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip",
-        "profile": {"store-selected": True, "store-fake-ip": True},
-        "ntp": {"enable": True, "write-to-system": False, "server": "ntp.aliyun.com", "port": 123, "interval": 360},
-        "tun": {
-            "enable": True, "stack": "mixed", "auto-route": True, "strict-route": True,
-            "auto-redirect": True, "auto-detect-interface": True,
-            "dns-hijack": ["any:53", "tcp://any:53"],
-        },
-        "dns": {
-            "enable": True, "ipv6": True, "use-hosts": True, "cache-algorithm": "arc",
-            "use-system-hosts": True, "enhanced-mode": "fake-ip",
-            "fake-ip-range": "198.18.0.1/15", "fake-ip-range6": "2001:2::1/48",
-            "fake-ip-filter": ["rule-set:private", "rule-set:fakeip_filter", "rule-set:cn"],
-            "default-nameserver": default_dns,
-            "proxy-server-nameserver": proxy_server_dns,
-            "nameserver": foreign_dns,
-            "nameserver-policy": {
-                "*": "system",
-                "rule-set:private": "system",
-                "rule-set:douyin": ["180.184.1.1#DIRECT", "180.184.2.2#DIRECT"],
-                "rule-set:cn": china_dns,
-            },
-            "direct-nameserver": china_dns,
-            "direct-nameserver-follow-policy": True,
-        },
-        "hosts": {
-            "doh.pub": ["1.12.12.12", "120.53.53.53"],
-            "dns.google": ["8.8.8.8", "8.8.4.4"],
-            "services.googleapis.cn": "services.googleapis.com",
-            "+.mcdn.bilivideo.com": ["0.0.0.0"],
-            "+.mcdn.bilivideo.cn": ["0.0.0.0"],
-            "+.edge.mountaintoys.cn": ["0.0.0.0"],
-            "+.h2.smtcdns.net": ["0.0.0.0"],
-        },
-        "proxies": clash_proxies + direct_proxies,
-        "proxy-groups": [global_group] + functional_groups + [direct_group] + region_groups,
-        "rule-providers": rule_providers,
-        "rules": [
-            "RULE-SET,category-ads,AdBlock",
-            "RULE-SET,private,DIRECT",
-            "RULE-SET,private_ip,DIRECT,no-resolve",
-            "RULE-SET,geolocation-cn,直连",
-            "RULE-SET,games_cn,直连",
-            "RULE-SET,games_download_cn,直连",
-            "RULE-SET,synology,直连",
-            "RULE-SET,nvidia_cn,直连",
-            "RULE-SET,apple_cn,直连",
-            "RULE-SET,microsoft_cn,直连",
-            "DOMAIN,fsend.cn,直连",
-            "DOMAIN,international-gfe.download.nvidia.com,直连",
-            "DOMAIN-SUFFIX,ctaiot.com,直连",
-            "RULE-SET,ai,AI",
-            "DOMAIN,cdn.usefathom.com,AI",
-            "DOMAIN-SUFFIX,intercom.io,AI",
-            "DOMAIN-SUFFIX,intercomcdn.com,AI",
-            "RULE-SET,google,Google",
-            "RULE-SET,telegram,Telegram",
-            "RULE-SET,steam,Steam",
-            "RULE-SET,geolocation-!cn,默认代理",
-            "RULE-SET,cn_ip,直连",
-            "RULE-SET,private_ip,DIRECT",
-            "RULE-SET,google_ip,Google",
-            "RULE-SET,telegram_ip,Telegram",
-            "RULE-SET,steam_ip,Steam",
-            "MATCH,漏网之鱼",
-        ],
-    }
+    return _clash_assemble_config(
+        proxies=clash_proxies + direct_proxies,
+        proxy_groups=[global_group] + functional_groups + [direct_group] + region_groups,
+        dns_exit_group="默认代理",
+    )
 
 
 def export_clash_yaml(clash_proxies, filepath):
@@ -3288,270 +3406,167 @@ def export_clash_yaml(clash_proxies, filepath):
         yaml.dump(config, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
 
-def build_singbox_config(sb_nodes: list) -> dict:
-    """结合 AIsouler/MyClash 策略组与 yeqiu233/config_template 生成 sing-box 1.14 综合配置"""
-    names = [n["tag"] for n in sb_nodes]
-    all_names = names if names else ["🎯 全球直连"]
-    buckets, home_names, other_names = _group_names_by_region(names)
+_CHAIN_REGION_DEFS = [
+    ("香港", re.compile(r"🇭🇰|香港|(?<![A-Za-z])HKG?(?![A-Za-z])|hong\s*kong", re.I)),
+    ("日本", re.compile(r"🇯🇵|日本|东京|大阪|(?<![A-Za-z])JPN?(?![A-Za-z])|japan", re.I)),
+    ("韩国", re.compile(r"🇰🇷|韩国|首尔|(?<![A-Za-z])KOR?(?![A-Za-z])|\bKR\b|korea", re.I)),
+    ("新加坡", re.compile(r"🇸🇬|新加坡|狮城|(?<![A-Za-z])SGP?(?![A-Za-z])|singapore", re.I)),
+    ("台湾", re.compile(r"🇹🇼|台湾|台北|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan", re.I)),
+    ("美国", re.compile(r"🇺🇸|美国|纽约|洛杉矶|(?<![A-Za-z])USA?(?![A-Za-z])|united\s*states|america", re.I)),
+    ("英国", re.compile(r"🇬🇧|英国|伦敦|(?<![A-Za-z])GBR?(?![A-Za-z])|\bUK\b|united\s*kingdom", re.I)),
+    ("德国", re.compile(r"🇩🇪|德国|法兰克福|(?<![A-Za-z])DEU?(?![A-Za-z])|germany", re.I)),
+]
 
-    region_outbounds = []
-    region_select_tags = []
 
-    def _add_sb_region(rname, flag, r_nodes):
-        if not r_nodes:
-            return
-        sel_tag = f"{flag} {rname}"
-        auto_tag = f"{flag} {rname}-自动选择"
-        region_select_tags.append(sel_tag)
-        region_outbounds.append({
-            "type": "selector",
-            "tag": sel_tag,
-            "outbounds": r_nodes + [auto_tag],
-        })
-        region_outbounds.append({
-            "type": "urltest",
-            "tag": auto_tag,
-            "outbounds": r_nodes,
-            "url": "https://www.gstatic.com/generate_204",
-            "interval": "10m",
-            "tolerance": 50,
-        })
+def _bucket_proxies_by_country(names: list) -> list[tuple[str, list[str]]]:
+    buckets = {rname: [] for rname, _ in _CHAIN_REGION_DEFS}
+    other = []
+    for n in names:
+        hit = False
+        for rname, rx in _CHAIN_REGION_DEFS:
+            if rx.search(n):
+                buckets[rname].append(n)
+                hit = True
+                break
+        if not hit:
+            other.append(n)
+    ordered = [(rname, buckets[rname]) for rname, _ in _CHAIN_REGION_DEFS if buckets[rname]]
+    if other:
+        ordered.append(("其他", other))
+    return ordered
 
-    for rname, flag, _, _ in _REGION_DEFS:
-        _add_sb_region(rname, flag, buckets[rname])
-    _add_sb_region("家宽节点", "🏠", home_names)
-    _add_sb_region("其他节点", "🌐", other_names)
 
-    svc_candidates = ["🚀 默认代理", "👆 手动选择", "♻️ 自动选择"] + region_select_tags
-    ai_default = "🇺🇸 美国" if "🇺🇸 美国" in region_select_tags else "🚀 默认代理"
-
-    core_outbounds = [
-        {
-            "type": "selector",
-            "tag": "🚀 默认代理",
-            "outbounds": region_select_tags + ["♻️ 自动选择", "👆 手动选择"],
-        },
-        {
-            "type": "urltest",
-            "tag": "♻️ 自动选择",
-            "outbounds": all_names,
-            "url": "https://www.gstatic.com/generate_204",
-            "interval": "10m",
-            "tolerance": 50,
-        },
-        {
-            "type": "selector",
-            "tag": "👆 手动选择",
-            "outbounds": all_names,
-        },
-        {
-            "type": "selector",
-            "tag": "🤖 AI",
-            "outbounds": svc_candidates,
-            "default": ai_default,
-        },
-        {
-            "type": "selector",
-            "tag": "🍀 Google",
-            "outbounds": svc_candidates,
-        },
-        {
-            "type": "selector",
-            "tag": "📲 Telegram",
-            "outbounds": svc_candidates,
-        },
-        {
-            "type": "selector",
-            "tag": "🎮 Steam",
-            "outbounds": svc_candidates + ["🎯 全球直连"],
-        },
-        {
-            "type": "selector",
-            "tag": "🐟 漏网之鱼",
-            "outbounds": ["🚀 默认代理", "🎯 全球直连"] + region_select_tags,
-        },
-        {
-            "type": "direct",
-            "tag": "🎯 全球直连",
-        },
+def build_residential_mihomo_config(front_proxies: list, landing_proxies: list) -> dict:
+    """生成 Mihomo (>=1.19.34) 专用链式家宽配置:
+    - 前置: freesub 筛选的普通节点，按国家分 select + url-test 自动优选
+    - 落地: VPN Gate OpenVPN (dialer-proxy: 前置) + 原生家宽，支持自动换班与手动钉死
+    - DNS: 强制经 #家宽落地 远程 DoH 解析，防止前置或本地 DNS 泄漏
+    """
+    icon_base = "https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/"
+    direct_proxies = [
+        {"name": "🇨🇳 直连 | 双栈", "type": "direct"},
+        {"name": "🇨🇳 直连 | IPv4优先", "type": "direct", "ip-version": "ipv4-prefer"},
+        {"name": "🇨🇳 直连 | IPv6优先", "type": "direct", "ip-version": "ipv6-prefer"},
     ]
+    direct_names = [p["name"] for p in direct_proxies]
 
-    srs_base = "https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/"
-
-    def _srs(tag, subpath):
-        return {
-            "tag": tag,
-            "type": "remote",
-            "format": "binary",
-            "url": f"{srs_base}{subpath}",
-            "http_client": "http_direct",
-            "update_interval": "1d",
-        }
-
-    proxy_geosites = [
-        "geosite-chat", "geosite-google", "geosite-telegram",
-        "geosite-steam", "geosite-geolocation-!cn",
-    ]
-
-    return {
-        "log": {"disabled": False, "level": "info", "timestamp": True},
-        "dns": {
-            "servers": [
-                {
-                    "type": "https",
-                    "tag": "dns_direct",
-                    "server": "223.5.5.5",
-                    "tls": {"server_name": "dns.alidns.com"},
-                },
-                {
-                    "type": "https",
-                    "tag": "dns_proxy",
-                    "server": "8.8.8.8",
-                    "tls": {"server_name": "dns.google"},
-                    "detour": "🚀 默认代理",
-                },
-                {"type": "local", "tag": "dns_local"},
-                {
-                    "type": "fakeip",
-                    "tag": "fakeip",
-                    "inet4_range": "198.18.0.0/15",
-                    "inet6_range": "2001:2::/48",
-                },
-            ],
-            "rules": [
-                {"action": "route-options", "remove_client_subnet": True},
-                {"rule_set": ["geosite-private"], "disable_optimistic_cache": True, "action": "route", "server": "dns_local"},
-                {"domain_suffix": ["lan", "home.arpa", "local"], "disable_optimistic_cache": True, "action": "route", "server": "dns_local"},
-                {"clash_mode": "direct", "action": "route", "server": "dns_direct"},
-                {"clash_mode": "global", "rule_set": ["fakeipfilter-!cn"], "action": "route", "server": "dns_proxy"},
-                {"clash_mode": "global", "query_type": ["A", "AAAA"], "rewrite_ttl": 60, "action": "route", "server": "fakeip"},
-                {"clash_mode": "global", "query_type": ["HTTPS", "SVCB"], "action": "predefined", "rcode": "NOERROR"},
-                {"rule_set": ["cn-app-direct"], "action": "route", "server": "dns_direct"},
-                {"rule_set": ["fakeipfilter-!cn"], "action": "route", "server": "dns_proxy"},
-                {"rule_set": proxy_geosites, "query_type": ["A", "AAAA"], "rewrite_ttl": 60, "action": "route", "server": "fakeip"},
-                {"rule_set": proxy_geosites, "query_type": ["HTTPS", "SVCB"], "action": "predefined", "rcode": "NOERROR"},
-                {"rule_set": proxy_geosites, "action": "route", "server": "dns_proxy"},
-                {"rule_set": ["geosite-cn"], "action": "route", "server": "dns_direct"},
-            ],
-            "final": "dns_proxy",
-            "strategy": "prefer_ipv4",
-            "cache_capacity": 8192,
-            "timeout": "5s",
-            "reverse_mapping": True,
-        },
-        "http_clients": [
-            {"tag": "http_direct", "version": 2, "domain_resolver": "dns_direct"},
-            {"tag": "http_proxy", "version": 2, "detour": "🚀 默认代理"},
-        ],
-        "inbounds": [
-            {
-                "tag": "tun-in",
-                "type": "tun",
-                "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
-                "mtu": 1500,
-                "auto_route": True,
-                "strict_route": True,
-                "stack": "mixed",
-            },
-            {
-                "tag": "mixed-in",
-                "type": "mixed",
-                "listen": "127.0.0.1",
-                "listen_port": 7890,
-            },
-        ],
-        "outbounds": core_outbounds + region_outbounds + sb_nodes,
-        "route": {
-            "auto_detect_interface": True,
-            "default_domain_resolver": {"server": "dns_direct", "strategy": "ipv4_only"},
-            "default_http_client": "http_direct",
-            "rules": [
-                {"action": "sniff"},
-                {"protocol": "dns", "action": "hijack-dns"},
-                {"rule_set": ["geosite-private"], "action": "route", "outbound": "🎯 全球直连"},
-                {
-                    "ip_cidr": [
-                        "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
-                        "127.0.0.0/8", "169.254.0.0/16", "fc00::/7", "fe80::/10", "::1/128",
-                    ],
-                    "action": "route",
-                    "outbound": "🎯 全球直连",
-                },
-                {"clash_mode": "direct", "action": "route", "outbound": "🎯 全球直连"},
-                {"clash_mode": "global", "action": "route", "outbound": "🚀 默认代理"},
-                {"rule_set": ["geosite-ads"], "action": "reject"},
-                {"rule_set": ["cn-app-direct"], "action": "route", "outbound": "🎯 全球直连"},
-                {"rule_set": ["geosite-chat"], "action": "route", "outbound": "🤖 AI"},
-                {"rule_set": ["geosite-google", "geoip-google"], "action": "route", "outbound": "🍀 Google"},
-                {"rule_set": ["geosite-telegram", "geoip-telegram"], "action": "route", "outbound": "📲 Telegram"},
-                {"rule_set": ["geosite-steam"], "action": "route", "outbound": "🎮 Steam"},
-                {"rule_set": ["geosite-geolocation-!cn"], "action": "route", "outbound": "🚀 默认代理"},
-                {"rule_set": ["geosite-cn", "geoip-cn"], "action": "route", "outbound": "🎯 全球直连"},
-                {"inbound": ["tun-in", "mixed-in"], "action": "resolve", "strategy": "prefer_ipv4"},
-                {"rule_set": ["geoip-cn"], "action": "route", "outbound": "🎯 全球直连"},
-            ],
-            "rule_set": [
-                _srs("geosite-ads", "geosite/category-ads-all.srs"),
-                _srs("geosite-private", "geosite/private.srs"),
-                _srs("geosite-chat", "geosite/category-ai-!cn.srs"),
-                _srs("geosite-google", "geosite/google.srs"),
-                _srs("geoip-google", "geoip/google.srs"),
-                _srs("geosite-telegram", "geosite/telegram.srs"),
-                _srs("geoip-telegram", "geoip/telegram.srs"),
-                _srs("geosite-steam", "geosite/steam.srs"),
-                _srs("geosite-geolocation-!cn", "geosite/geolocation-!cn.srs"),
-                _srs("geosite-cn", "geosite/cn.srs"),
-                _srs("geoip-cn", "geoip/cn.srs"),
-                {
-                    "type": "inline",
-                    "tag": "cn-app-direct",
-                    "rules": [{
-                        "domain_suffix": [
-                            "qq.com", "weixin.qq.com", "wechat.com", "tencent.com",
-                            "alipay.com", "taobao.com", "tmall.com", "jd.com",
-                            "bilibili.com", "bilivideo.com", "douyin.com", "bytedance.com",
-                            "baidu.com", "zhihu.com", "wps.cn", "feishu.cn", "dingtalk.com",
-                        ],
-                    }],
-                },
-                {
-                    "type": "inline",
-                    "tag": "fakeipfilter-!cn",
-                    "rules": [{
-                        "domain": [
-                            "stun.l.google.com", "stun.cloudflare.com",
-                            "time.google.com", "time.cloudflare.com", "time.windows.com",
-                            "connectivitycheck.gstatic.com", "connectivitycheck.android.com",
-                            "www.msftconnecttest.com", "dns.msftncsi.com",
-                        ],
-                        "domain_suffix": ["pool.ntp.org", "msftconnecttest.com", "msftncsi.com"],
-                    }],
-                },
-            ],
-            "final": "🐟 漏网之鱼",
-        },
-        "experimental": {
-            "clash_api": {
-                "external_controller": "127.0.0.1:9095",
-                "external_ui": "zashboard",
-                "external_ui_download_url": "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip",
-                "external_ui_download_detour": "🚀 默认代理",
-                "default_mode": "rule",
-            },
-            "cache_file": {
-                "enabled": True,
-                "path": "cache.db",
-                "store_fakeip": True,
-                "store_dns": True,
-            },
-        },
+    group_base = {
+        "timeout": 5000,
+        "url": "https://1.1.1.1/cdn-cgi/trace",
+        "expected-status": 200,
+        "max-failed-times": 3,
+        "empty-fallback": "REJECT",
+    }
+    url_test_base = {
+        **group_base,
+        "type": "url-test",
+        "interval": 180,
+        "lazy": False,
+        "tolerance": 80,
+        "exclude-type": "DIRECT",
+        "icon": f"{icon_base}Auto.svg",
     }
 
+    # --- 1. 前置组 (按国家分手动 + 自动优选) ---
+    front_names = [p["name"] for p in front_proxies]
+    front_groups = []
+    front_region_selects = []
+    if front_names:
+        for rname, r_nodes in _bucket_proxies_by_country(front_names):
+            sel_name = f"前置-{rname}"
+            auto_name = f"前置-{rname}-自动"
+            front_region_selects.append(sel_name)
+            front_groups.append({
+                **group_base, "type": "select", "name": sel_name,
+                "proxies": [auto_name] + r_nodes,
+            })
+            front_groups.append({
+                **url_test_base, "name": auto_name, "proxies": r_nodes, "hidden": True,
+            })
+        front_groups.append({
+            **url_test_base, "name": "前置-自动优选", "proxies": front_names, "hidden": True,
+        })
+        front_groups.append({
+            **group_base, "type": "select", "name": "前置-手动全选", "proxies": front_names,
+        })
+        front_root = {
+            **group_base, "type": "select", "name": "前置",
+            "icon": f"{icon_base}Proxy.svg",
+            "proxies": ["前置-自动优选"] + front_region_selects + ["前置-手动全选"],
+        }
+    else:
+        front_root = {
+            **group_base, "type": "select", "name": "前置",
+            "icon": f"{icon_base}Proxy.svg", "proxies": ["DIRECT"],
+        }
 
-def export_singbox_json(sb_nodes, filepath):
-    config = build_singbox_config(sb_nodes)
+    # --- 2. 落地组 (单节点在前供手动钉死，同区自动在后供日常自动换班) ---
+    landing_names = [p["name"] for p in landing_proxies] or ["DIRECT"]
+    landing_groups = []
+    landing_region_selects = []
+    if landing_proxies:
+        for rname, r_nodes in _bucket_proxies_by_country(landing_names):
+            sel_name = f"落地-{rname}"
+            auto_name = f"落地-{rname}-自动"
+            landing_region_selects.append(sel_name)
+            landing_groups.append({
+                **group_base, "type": "select", "name": sel_name,
+                "icon": f"{icon_base}Home.svg",
+                "proxies": r_nodes + [auto_name],
+            })
+            landing_groups.append({
+                **url_test_base, "name": auto_name, "proxies": r_nodes, "hidden": True,
+            })
+    landing_auto = {
+        **url_test_base, "name": "落地-自动换班", "proxies": landing_names, "hidden": True,
+    }
+    landing_root = {
+        **group_base, "type": "select", "name": "家宽落地",
+        "icon": f"{icon_base}Home.svg",
+        "proxies": landing_region_selects + ["落地-自动换班"],
+    }
+
+    svc_candidates = ["默认代理", "家宽落地"] + landing_region_selects + ["前置"]
+    ai_default = "落地-美国" if "落地-美国" in landing_region_selects else "家宽落地"
+    functional_groups = [
+        {**group_base, "type": "select", "name": "默认代理", "icon": f"{icon_base}Proxy.svg",
+         "proxies": ["家宽落地"] + landing_region_selects + ["前置"]},
+        landing_root,
+        landing_auto,
+        front_root,
+        {**group_base, "type": "select", "name": "Google", "icon": f"{icon_base}Google.svg",
+         "proxies": svc_candidates},
+        {**group_base, "type": "select", "name": "AI", "icon": f"{icon_base}OpenAI.svg",
+         "proxies": svc_candidates, "default-selected": ai_default},
+        {**group_base, "type": "select", "name": "Telegram", "icon": f"{icon_base}Telegram.svg",
+         "proxies": svc_candidates},
+        {**group_base, "type": "select", "name": "Steam", "icon": f"{icon_base}Steam.svg",
+         "proxies": svc_candidates + ["直连"]},
+        {**group_base, "type": "select", "name": "AdBlock", "icon": f"{icon_base}AdBlock.svg",
+         "proxies": ["REJECT", "REJECT-DROP", "PASS"]},
+        {**group_base, "type": "select", "name": "漏网之鱼", "icon": f"{icon_base}Stack.svg",
+         "proxies": ["默认代理", "直连"] + landing_region_selects},
+    ]
+    direct_group = {
+        **group_base, "type": "select", "name": "直连",
+        "icon": f"{icon_base}China.svg", "proxies": direct_names,
+    }
+    all_groups = functional_groups + [direct_group] + landing_groups + front_groups
+    global_group = {
+        **group_base, "type": "select", "name": "GLOBAL", "icon": f"{icon_base}Global.svg",
+        "proxies": [g["name"] for g in all_groups],
+    }
+    return _clash_assemble_config(
+        proxies=landing_proxies + front_proxies + direct_proxies,
+        proxy_groups=[global_group] + all_groups,
+        dns_exit_group="家宽落地",
+    )
+
+
+def export_residential_mihomo_yaml(front_proxies: list, landing_proxies: list, filepath: str):
+    config = build_residential_mihomo_config(front_proxies, landing_proxies)
     with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(config, f, indent=2, ensure_ascii=False)
+        yaml.dump(config, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
 
 # ═══════════════════════════════════════════N═══════════════════════
@@ -3612,20 +3627,19 @@ def update_readme(total_count, res_count):
         cnt = res_counts[cc] if sub == "residential-by-country" else normal_counts[cc]
         v2 = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/{cc}.txt) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/{cc}.txt)"
         cl = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/clash-{cc}.yaml) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/clash-{cc}.yaml)"
-        sb = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/singbox-{cc}.json) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/singbox-{cc}.json)"
-        return f"| {flag} {name} | {cnt} | {v2} | {cl} | {sb} |"
+        return f"| {flag} {name} | {cnt} | {v2} | {cl} |"
 
     def render_table(codes, sub):
         if not codes:
-            return "| 暂无可用节点 | 0 | - | - | - |"
-        header = "| 地区/国家 | 节点数 | V2RayN 专属订阅 | Clash 专属订阅 | sing-box 专属订阅 |\n| :--- | :---: | :---: | :---: | :---: |"
+            return "| 暂无可用节点 | 0 | - | - |"
+        header = "| 地区/国家 | 节点数 | Base64 订阅 (V2RayN/小火箭) | Mihomo / Clash 专属订阅 |\n| :--- | :---: | :---: | :---: |"
         return header + "\n" + "\n".join(row_for(cc, sub) for cc in codes)
 
     res_codes = sorted(
         res_counts.keys(),
         key=lambda cc: (POPULAR_RANK.get(cc, 999), -res_counts[cc]),
     )
-    res_table = "\n".join(row_for(cc, "residential-by-country") for cc in res_codes) if res_codes else "| 暂无可用节点 | 0 | - | - | - |"
+    res_table = "\n".join(row_for(cc, "residential-by-country") for cc in res_codes) if res_codes else "| 暂无可用节点 | 0 | - | - |"
 
     popular_codes = [cc for cc in POPULAR_COUNTRIES if cc in normal_counts]
     ap_codes = sorted([cc for cc in normal_counts if cc in ASIA_PACIFIC], key=lambda x: -normal_counts[x])
@@ -3650,11 +3664,11 @@ def update_readme(total_count, res_count):
         sections.append("### 🌐 其他地区 (Other)\n\n" + render_table(other_codes, "by-country"))
     normal_sections = "\n\n".join(sections) if sections else render_table([], "by-country")
 
-    readme = f"""# 🚀 免费节点自动测活订阅池 (含真实家宽/住宅IP甄选)
+    readme = f"""# 🚀 免费节点自动测活订阅池 (Mihomo 内核 · 链式家宽专线)
 
 > 👤 **定制规范命名**: 所有订阅节点均重命名为 `国旗 地区 序号 (家宽)`
-> ⚡ **真实可用保障**: 所有节点由 `sing-box {SINGBOX_VERSION}` 内核建立实际代理隧道, 完成真实 HTTPS 双向传输握手 + 出口 IP 穿透验证 + Cloudflare 限速下载断流检测 + TLS 证书校验 (MITM 劫持识别) + UDP/DNS 连通性探测, 拒绝虚假通畅、断流节点与高危劫持节点。
-> 🛡️ **全协议支持**: VLESS (Reality/Vision) · VMESS · Trojan · Shadowsocks · Hysteria2 · TUIC · AnyTLS
+> ⚡ **真实可用保障**: 所有节点由 `Mihomo {MIHOMO_VERSION}` 内核建立实际代理隧道, 完成真实 HTTPS 双向传输握手 + 出口 IP 穿透验证 + Cloudflare 限速下载断流检测 + TLS 证书校验 (MITM 劫持识别) + UDP/DNS 连通性探测, 拒绝虚假通畅、断流节点与高危劫持节点。
+> 🛡️ **全协议支持**: VLESS (Reality/Vision) · VMESS · Trojan · Shadowsocks · Hysteria2 · TUIC · AnyTLS · VPN Gate OpenVPN (链式专用)
 
 ---
 
@@ -3662,18 +3676,19 @@ def update_readme(total_count, res_count):
 
 | 客户端 / 格式类型 | 节点总数 | 免翻 CDN 订阅直链 (国内直连) | 官方原生 Raw 直链 (开启代理) |
 | :--- | :---: | :--- | :--- |
-| 🚀 **Clash (YAML 格式)** | `{total_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/clash.yaml) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/clash.yaml) |
-| ⚡ **V2RayN (Base64 格式)** | `{total_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/v2ray.txt) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/v2ray.txt) |
-| 📦 **sing-box (JSON 格式)** | `{total_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/singbox.json) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/singbox.json) |
+| 🚀 **Mihomo / Clash (YAML 格式)** | `{total_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/clash.yaml) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/clash.yaml) |
+| ⚡ **Base64 通用格式 (V2RayN / 小火箭)** | `{total_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/v2ray.txt) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/v2ray.txt) |
+| 🏠 **Mihomo 链式家宽专线 (含 VPN Gate, 需 >=1.19.34)** | `{res_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/residential-mihomo.yaml) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/residential-mihomo.yaml) |
 
 ---
 
 ## 🏠 按照家宽分类节点订阅 (住宅 IP 专区)
 
 > 家宽判定六重信号: ① ip-api.com `hosting` 字段 ② `mobile` 移动网络字段 ③ Cloudflare/主流 CDN Anycast 网段比对 ④ MaxMind GeoLite2 ASN 白/黑名单 (覆盖 60+ 国家主流民用运营商) ⑤ rDNS/ISP 名称特征 ⑥ Scamalytics 风控评分复核 (fraud ≥75 降级、≥90 剔除)。排除所有云主机/数据中心/CDN 任播, 保留真实民用宽带与移动网络。
+> 🔗 **链式家宽用法**: 导入上方 `residential-mihomo.yaml`（需 Mihomo >= 1.19.34，如 Clash Verge Rev / FlClash），其中「前置」按国家分好自动/手动组（由本项目高质 UDP 节点充当），VPN Gate 节点自动写入 `dialer-proxy: "前置"` 作为最终落地，DNS 强制从 `#家宽落地` 出口解析。
 
-| 家宽地区 | 节点数 | V2RayN 专属订阅 | Clash 专属订阅 | sing-box 专属订阅 |
-| :--- | :---: | :---: | :---: | :---: |
+| 家宽地区 | 节点数 | Base64 订阅 (V2RayN/小火箭) | Mihomo / Clash 专属订阅 |
+| :--- | :---: | :---: | :---: |
 {res_table}
 
 ---
@@ -3731,12 +3746,11 @@ export default {{
 
 ### 3. 私有订阅链接映射方式
 部署后 Worker 会分配一个专属域名（例如 `my-sub.yourname.workers.dev`），你的客户端可以直接无感订阅：
-* **总 V2RayN 订阅**: `https://你的域名.workers.dev/v2ray.txt`
-* **总 Clash 订阅**: `https://你的域名.workers.dev/clash.yaml`
-* **总 sing-box 订阅**: `https://你的域名.workers.dev/singbox.json`
-* **台湾家宽 V2RayN**: `https://你的域名.workers.dev/residential-by-country/TW.txt`
+* **总 Base64 订阅**: `https://你的域名.workers.dev/v2ray.txt`
+* **总 Mihomo / Clash 订阅**: `https://你的域名.workers.dev/clash.yaml`
+* **Mihomo 链式家宽专线**: `https://你的域名.workers.dev/residential-mihomo.yaml`
+* **台湾家宽 Base64**: `https://你的域名.workers.dev/residential-by-country/TW.txt`
 * **香港家宽 Clash**: `https://你的域名.workers.dev/residential-by-country/clash-HK.yaml`
-* **日本家宽 sing-box**: `https://你的域名.workers.dev/residential-by-country/singbox-JP.json`
 
 ---
 
@@ -3747,9 +3761,9 @@ export default {{
 ---
 
 ## 🛠️ 项目使用说明
-1. **自动更新机制**：GitHub Actions 每 6 小时全自动运行并刷新上述全部订阅与数据。
-2. **测活标准**：节点必须通过 ① 端口预检 ② sing-box 实际隧道 3 个 HTTPS generate_204 探测 ③ 真实出口 IP 穿透获取 ④ Cloudflare 2.5MB 限时下载 (吞吐 ≥ 70KB/s) ⑤ TLS 证书校验非 MITM，并附带 UDP/DNS 转发探测。
-3. **多客户端兼容**：Clash / v2rayN / sing-box 全格式订阅。
+1. **自动更新机制**：GitHub Actions 每小时全自动运行并刷新上述全部订阅与数据。
+2. **测活标准**：节点必须通过 ① 端口预检 ② Mihomo 实际隧道 3 个 HTTPS generate_204 探测 ③ 真实出口 IP 穿透获取 ④ Cloudflare 2.5MB 限时下载 (吞吐 ≥ 70KB/s) ⑤ TLS 证书校验非 MITM，并附带 UDP/DNS 转发探测。
+3. **客户端兼容**：Mihomo YAML（含链式 VPN Gate 专线，需 Mihomo >= 1.19.34）与标准 Base64 订阅（常规协议）。
 """
     with open(os.path.join(BASEDIR, "README.md"), "w", encoding="utf-8") as f:
         f.write(readme)
@@ -3846,37 +3860,16 @@ def verify_output_artifacts(output_dir: str = OUTPUT_DIR) -> list[str]:
             for ref in g.get("proxies", []):
                 if ref not in names:
                     errs.append(f"dangling Clash group ref in {path}: {g.get('name')} -> {ref}")
-
-    def _check_sb_file(path: str):
-        if not os.path.isfile(path):
-            errs.append(f"missing {path}")
-            return
-        try:
-            cfg = json.load(open(path, "r", encoding="utf-8"))
-        except Exception as e:
-            errs.append(f"invalid JSON {path}: {e}")
-            return
-        obs = cfg.get("outbounds") or []
-        tags = {o.get("tag") for o in obs if o.get("tag")}
-        if not tags or "dns" not in cfg or "route" not in cfg:
-            errs.append(f"incomplete sing-box structure in {path}")
-            return
-        for o in obs:
-            for ref in o.get("outbounds", []):
-                if ref not in tags:
-                    errs.append(f"dangling sing-box ref in {path}: {o.get('tag')} -> {ref}")
-            d = o.get("default")
-            if d and d not in tags:
-                errs.append(f"dangling sing-box default in {path}: {o.get('tag')} -> {d}")
+        for p in cfg["proxies"]:
+            dp = p.get("dialer-proxy")
+            if dp and dp not in names:
+                errs.append(f"dangling dialer-proxy ref in {path}: {p.get('name')} -> {dp}")
 
     _check_clash_file(os.path.join(output_dir, "clash.yaml"))
-    _check_sb_file(os.path.join(output_dir, "singbox.json"))
-    res_clash = os.path.join(output_dir, "residential-clash.yaml")
-    res_sb = os.path.join(output_dir, "residential-singbox.json")
-    if os.path.isfile(res_clash):
-        _check_clash_file(res_clash)
-    if os.path.isfile(res_sb):
-        _check_sb_file(res_sb)
+    for opt_name in ("residential-clash.yaml", "residential-mihomo.yaml"):
+        opt_path = os.path.join(output_dir, opt_name)
+        if os.path.isfile(opt_path):
+            _check_clash_file(opt_path)
     return errs
 
 
