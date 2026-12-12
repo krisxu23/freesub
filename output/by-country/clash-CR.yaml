@@ -83,6 +83,21 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇷 CR 01
+  server: 172.67.168.139
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+- name: 🇨🇷 CR 02
   server: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
   port: 443
   udp: true
@@ -146,6 +161,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,6 +259,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -258,6 +275,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
 rule-providers:
   private:
     type: http

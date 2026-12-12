@@ -82,56 +82,21 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇷🇸 塞尔维亚 (Serbia) 01
-  server: 150.40.126.39
+- name: 🇨🇳 CN 01
+  server: 104.21.75.4
   port: 443
   udp: true
   type: vless
-  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
   tls: true
-  servername: store-s73x.sagereef.org
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-- name: 🇷🇸 塞尔维亚 (Serbia) 02
-  server: 150.40.126.36
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
-  tls: true
-  servername: static-7wpa.sagereef.org
+  servername: rezblheru5ds.8cznx9eeukls.workers.dev
   skip-cert-verify: false
   client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-- name: 🇷🇸 塞尔维亚 (Serbia) 03
-  server: static-7wpa.sagereef.org
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
-  tls: true
-  servername: static-7wpa.sagereef.org
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-- name: 🇷🇸 塞尔维亚 (Serbia) 04
-  server: store-s73x.sagereef.org
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
-  tls: true
-  servername: store-s73x.sagereef.org
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
+    headers:
+      Host: rezblheru5ds.8cznx9eeukls.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -180,10 +145,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇷🇸 塞尔维亚 (Serbia) 01
-  - 🇷🇸 塞尔维亚 (Serbia) 02
-  - 🇷🇸 塞尔维亚 (Serbia) 03
-  - 🇷🇸 塞尔维亚 (Serbia) 04
+  - 🇨🇳 CN 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -280,10 +242,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇷🇸 塞尔维亚 (Serbia) 01
-  - 🇷🇸 塞尔维亚 (Serbia) 02
-  - 🇷🇸 塞尔维亚 (Serbia) 03
-  - 🇷🇸 塞尔维亚 (Serbia) 04
+  - 🇨🇳 CN 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -298,10 +257,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇷🇸 塞尔维亚 (Serbia) 01
-  - 🇷🇸 塞尔维亚 (Serbia) 02
-  - 🇷🇸 塞尔维亚 (Serbia) 03
-  - 🇷🇸 塞尔维亚 (Serbia) 04
+  - 🇨🇳 CN 01
 rule-providers:
   private:
     type: http
