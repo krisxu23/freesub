@@ -196,6 +196,7 @@
       "type": "selector",
       "tag": "🚀 默认代理",
       "outbounds": [
+        "🏠 家宽节点",
         "🌐 其他节点",
         "♻️ 自动选择",
         "👆 手动选择"
@@ -205,7 +206,7 @@
       "type": "urltest",
       "tag": "♻️ 自动选择",
       "outbounds": [
-        "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS"
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini+Claude)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
@@ -215,7 +216,7 @@
       "type": "selector",
       "tag": "👆 手动选择",
       "outbounds": [
-        "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS"
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini+Claude)"
       ]
     },
     {
@@ -225,6 +226,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ],
       "default": "🚀 默认代理"
@@ -236,6 +238,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -246,6 +249,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -256,6 +260,7 @@
         "🚀 默认代理",
         "👆 手动选择",
         "♻️ 自动选择",
+        "🏠 家宽节点",
         "🌐 其他节点",
         "🎯 全球直连"
       ]
@@ -266,6 +271,7 @@
       "outbounds": [
         "🚀 默认代理",
         "🎯 全球直连",
+        "🏠 家宽节点",
         "🌐 其他节点"
       ]
     },
@@ -275,9 +281,27 @@
     },
     {
       "type": "selector",
+      "tag": "🏠 家宽节点",
+      "outbounds": [
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini+Claude)",
+        "🏠 家宽节点-自动选择"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🏠 家宽节点-自动选择",
+      "outbounds": [
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini+Claude)"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
       "tag": "🌐 其他节点",
       "outbounds": [
-        "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS",
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini+Claude)",
         "🌐 其他节点-自动选择"
       ]
     },
@@ -285,22 +309,33 @@
       "type": "urltest",
       "tag": "🌐 其他节点-自动选择",
       "outbounds": [
-        "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS"
+        "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini+Claude)"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "10m",
       "tolerance": 50
     },
     {
-      "type": "trojan",
-      "tag": "🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS",
-      "server": "47.250.84.25",
+      "type": "vless",
+      "tag": "🇩🇪 德国 (Germany) 01 (家宽·GPT+Gemini+Claude)",
+      "server": "172.64.88.98",
       "server_port": 443,
-      "password": "5931134d1cde66bf83a54acdfebe7ab2",
+      "uuid": "afa524de-2b93-4be9-b846-6bc88d8a2ce1",
       "tls": {
         "enabled": true,
-        "server_name": "moltbot.doctoroyy.net",
-        "insecure": true
+        "server_name": "1v5Vp5jsQ611A5dsm.PAges.dEV",
+        "insecure": false,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vl/fbo164EXEqNcjQ9WdWcK?ed=2560",
+        "headers": {
+          "Host": "1v5Vp5jsQ611A5dsm.PAges.dEV"
+        }
       }
     }
   ],

@@ -82,8 +82,15 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  server: 188.132.174.106
+- name: 🇹🇷 土耳其 (Turkey) 01
+  server: 45.92.219.110
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
+- name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  server: 38.17.64.196
   port: 443
   udp: true
   type: vless
@@ -95,20 +102,13 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 02
-  server: 45.92.219.110
-  port: 2089
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
 - name: 🇹🇷 土耳其 (Turkey) 03
   server: tr.subscriptionservice.ir
   port: 2089
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
-  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
 - name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   server: 6eceedt.tr2.safetunn.shop
   port: 443
@@ -173,8 +173,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 01
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
 - timeout: 5000
@@ -276,7 +276,7 @@ proxy-groups:
   name: 家宽节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 家宽节点-自动选择
 - timeout: 5000
@@ -292,7 +292,7 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -302,8 +302,8 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 01
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 其他节点-自动选择
@@ -320,8 +320,8 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 01
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
 rule-providers:
