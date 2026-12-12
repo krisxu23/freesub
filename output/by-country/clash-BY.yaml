@@ -82,17 +82,31 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 196.240.181.22
+- name: 🇧🇾 白俄罗斯 (Belarus) 01
+  server: 144.31.131.14
   port: 443
   udp: true
   type: vless
-  uuid: 63752397-93b6-4508-960e-d02af372e220
+  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
-    short-id: e8295d03424ff37a
-  servername: 4d4f0et.ee5.safetunn.shop
+    public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
+    short-id: 9169314a19131b2f
+  servername: by2.nfnpx.online
+  client-fingerprint: firefox
+- name: 🇧🇾 白俄罗斯 (Belarus) 02
+  server: 176.108.255.143
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1oH_VauTGwZz_0J3ccHdhaQGpLkud-V4daxC0KASLD8
+    short-id: 105c8ced5e3ffd65
+  servername: by1.nfnpx.online
   client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -142,7 +156,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇪🇪 爱沙尼亚 (Estonia) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,7 +255,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇪🇪 爱沙尼亚 (Estonia) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -254,7 +270,8 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇪🇪 爱沙尼亚 (Estonia) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 02
 rule-providers:
   private:
     type: http

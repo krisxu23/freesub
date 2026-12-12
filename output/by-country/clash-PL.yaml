@@ -92,57 +92,8 @@ proxies:
   tls: true
   servername: 31tawwo0.virtual-network.lol
   skip-cert-verify: false
+  client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 02
-  server: 144.31.3.65
-  port: 443
-  udp: true
-  type: vless
-  uuid: 377e99dd-f99a-480f-b55d-481d4bc9ee84
-  tls: true
-  servername: omegacalendar.comparecarprices.org
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /media/ws/
-- name: 🇵🇱 波兰 (Poland) 03
-  server: d2dxtqtyqwwoxb.cloudfront.net
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2647a7d7-a909-44b4-a670-684620df1c3a
-  tls: true
-  servername: d2dxtqtyqwwoxb.cloudfront.net
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?Telegram---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24//
-- name: 🇵🇱 波兰 (Poland) 04
-  server: 144.31.1.222
-  port: 443
-  udp: true
-  type: vless
-  uuid: 377e99dd-f99a-480f-b55d-481d4bc9ee84
-  tls: true
-  servername: ledgerorder.comparecarprices.org
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /media/ws/
-- name: 🇵🇱 波兰 (Poland) 05
-  server: 82.118.22.161
-  port: 443
-  udp: true
-  type: vless
-  uuid: 05488656-d4bf-4634-8b2e-e4ff5a56c7e2
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
-    short-id: fa3ea655619a3e78
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 06
   server: 195.206.235.114
   port: 443
   udp: true
@@ -157,8 +108,32 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: df97e0be0d84
-- name: 🇵🇱 波兰 (Poland) 07
-  server: 82.202.136.113
+- name: 🇵🇱 波兰 (Poland) 03
+  server: 144.31.3.65
+  port: 443
+  udp: true
+  type: vless
+  uuid: 377e99dd-f99a-480f-b55d-481d4bc9ee84
+  tls: true
+  servername: omegacalendar.comparecarprices.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /media/ws/
+- name: 🇵🇱 波兰 (Poland) 04
+  server: 144.31.1.222
+  port: 443
+  udp: true
+  type: vless
+  uuid: 377e99dd-f99a-480f-b55d-481d4bc9ee84
+  tls: true
+  servername: ledgerorder.comparecarprices.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /media/ws/
+- name: 🇵🇱 波兰 (Poland) 05
+  server: pl5.starmy.store
   port: 443
   udp: true
   type: vless
@@ -167,10 +142,10 @@ proxies:
   tls: true
   reality-opts:
     public-key: qPOGBkAI43ljz30wiuldy-99drHjAzZRo8ihELJbaU8
-    short-id: ae31864abedb1b6a
+    short-id: 0f8671ebcdfb3d6b
   servername: pl5.starmy.store
   client-fingerprint: edge
-- name: 🇵🇱 波兰 (Poland) 08
+- name: 🇵🇱 波兰 (Poland) 06
   server: 103.112.70.144
   port: 32812
   udp: true
@@ -181,23 +156,37 @@ proxies:
     public-key: rQ9qSUUEQCECErU7IKTfEg_EQ1ZSyQUoSxiOLACaJ0E
     short-id: d43a51d6b0196f97
   servername: pl2.jetstoreapp.ru
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: 9d0812dacc59
-- name: 🇵🇱 波兰 (Poland) 09
-  server: 45.92.143.22
+- name: 🇵🇱 波兰 (Poland) 07
+  server: 82.118.22.161
   port: 443
   udp: true
   type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  uuid: 05488656-d4bf-4634-8b2e-e4ff5a56c7e2
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
-    short-id: 1463e3da6fb051f8
-  servername: 95e489t.pl17.hopnode.icu
+    public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
+    short-id: fa3ea655619a3e78
+  servername: www.cloudflare.com
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 10 ⚠TLS
+- name: 🇵🇱 波兰 (Poland) 08
+  server: 82.118.22.161
+  port: 443
+  udp: true
+  type: vless
+  uuid: 05488656-d4bf-4634-8b2e-e4ff5a56c7e2
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
+    short-id: fa3ea655619a3e78
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇵🇱 波兰 (Poland) 09 ⚠TLS
   server: 151.115.101.137
   port: 443
   udp: true
@@ -261,8 +250,7 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 06
   - 🇵🇱 波兰 (Poland) 07
   - 🇵🇱 波兰 (Poland) 08
-  - 🇵🇱 波兰 (Poland) 09
-  - 🇵🇱 波兰 (Poland) 10 ⚠TLS
+  - 🇵🇱 波兰 (Poland) 09 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -368,8 +356,7 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 06
   - 🇵🇱 波兰 (Poland) 07
   - 🇵🇱 波兰 (Poland) 08
-  - 🇵🇱 波兰 (Poland) 09
-  - 🇵🇱 波兰 (Poland) 10 ⚠TLS
+  - 🇵🇱 波兰 (Poland) 09 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -391,8 +378,7 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 06
   - 🇵🇱 波兰 (Poland) 07
   - 🇵🇱 波兰 (Poland) 08
-  - 🇵🇱 波兰 (Poland) 09
-  - 🇵🇱 波兰 (Poland) 10 ⚠TLS
+  - 🇵🇱 波兰 (Poland) 09 ⚠TLS
 rule-providers:
   private:
     type: http
