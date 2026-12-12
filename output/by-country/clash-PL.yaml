@@ -92,8 +92,21 @@ proxies:
   tls: true
   servername: 31tawwo0.virtual-network.lol
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 02
+  server: pl5.starmy.store
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: qPOGBkAI43ljz30wiuldy-99drHjAzZRo8ihELJbaU8
+    short-id: 0f8671ebcdfb3d6b
+  servername: pl5.starmy.store
+  client-fingerprint: edge
+- name: 🇵🇱 波兰 (Poland) 03
   server: 144.31.3.65
   port: 443
   udp: true
@@ -105,7 +118,7 @@ proxies:
   network: ws
   ws-opts:
     path: /media/ws/
-- name: 🇵🇱 波兰 (Poland) 03
+- name: 🇵🇱 波兰 (Poland) 04
   server: 144.31.1.222
   port: 443
   udp: true
@@ -117,31 +130,21 @@ proxies:
   network: ws
   ws-opts:
     path: /media/ws/
-- name: 🇵🇱 波兰 (Poland) 04
-  server: 144.31.131.14
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
-    short-id: 9169314a19131b2f
-  servername: by2.nfnpx.online
-  client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 05
-  server: 45.92.143.22
+  server: 195.206.235.114
   port: 443
   udp: true
   type: vless
   uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
   tls: true
   reality-opts:
-    public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
-    short-id: 1463e3da6fb051f8
-  servername: 95e489t.pl17.hopnode.icu
+    public-key: ZT7jFrVK18lKfTYBoht7frfoK66Uqbt1Venu9wgLn1w
+    short-id: 5cbfeb6eeec6c9d0
+  servername: 85d9e9g.pl17.hopnode.icu
   client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: df97e0be0d84
 - name: 🇵🇱 波兰 (Poland) 06
   server: 103.112.70.144
   port: 32812
@@ -169,7 +172,7 @@ proxies:
     public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
     short-id: fa3ea655619a3e78
   servername: www.cloudflare.com
-  client-fingerprint: safari
+  client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 08
   server: 150.251.113.34
   port: 443
@@ -189,7 +192,7 @@ proxies:
   udp: true
   type: trojan
   password: bp5vE3EF4eXZAECBsRmtd7rHCR28B0-w
-  sni: static.24ip.me
+  sni: 151.115.101.137
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct

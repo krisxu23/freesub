@@ -83,19 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇿🇦 南非 (South Africa) 01
-  server: 187.55.160.3
-  port: 443
-  udp: true
-  type: vless
-  uuid: beba0174-8eaa-4061-b1db-ef1481a9b296
-  tls: true
-  servername: heron-glade.cdn.cachefleet.com
-  skip-cert-verify: false
-  client-fingerprint: qq
-  network: grpc
-  grpc-opts:
-    grpc-service-name: lqf494l6wg00q71y
-- name: 🇿🇦 南非 (South Africa) 02
   server: 187.55.160.251
   port: 443
   udp: true
@@ -108,6 +95,19 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: c8x3crmft37rre36
+- name: 🇿🇦 南非 (South Africa) 02
+  server: 187.55.160.3
+  port: 443
+  udp: true
+  type: vless
+  uuid: beba0174-8eaa-4061-b1db-ef1481a9b296
+  tls: true
+  servername: heron-glade.cdn.cachefleet.com
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: grpc
+  grpc-opts:
+    grpc-service-name: lqf494l6wg00q71y
 - name: 🇿🇦 南非 (South Africa) 03
   server: 102.37.156.224
   port: 443

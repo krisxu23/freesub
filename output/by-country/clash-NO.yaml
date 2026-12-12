@@ -82,7 +82,7 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇳🇴 挪威 (Norway) 01 ⚠TLS
+- name: 🇳🇴 挪威 (Norway) 01
   server: dgmhuqm87ko3p.cloudfront.net
   port: 443
   udp: true
@@ -90,7 +90,7 @@ proxies:
   uuid: c3a8fe3a-5203-44dd-b301-28815e71dcf6
   tls: true
   servername: dgmhuqm87ko3p.cloudfront.net
-  skip-cert-verify: true
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /
@@ -144,7 +144,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇳🇴 挪威 (Norway) 01 ⚠TLS
+  - 🇳🇴 挪威 (Norway) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -242,7 +242,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇳🇴 挪威 (Norway) 01 ⚠TLS
+  - 🇳🇴 挪威 (Norway) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,7 +256,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇳🇴 挪威 (Norway) 01 ⚠TLS
+  - 🇳🇴 挪威 (Norway) 01
 rule-providers:
   private:
     type: http
