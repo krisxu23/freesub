@@ -82,21 +82,14 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇲🇦 MA 01
-  server: 62.72.166.255
+- name: 🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS
+  server: 47.250.84.25
   port: 443
   udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-548f3d923efa
-  tls: true
-  servername: j8zyajexutxs.gdzliieyu01s.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/548f3d923efa/loc-0
-    headers:
-      Host: j8zyajexutxs.gdzliieyu01s.workers.dev
+  type: trojan
+  password: 5931134d1cde66bf83a54acdfebe7ab2
+  sni: 47.250.84.25
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -145,7 +138,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇲🇦 MA 01
+  - 🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,7 +236,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇲🇦 MA 01
+  - 🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,7 +250,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇲🇦 MA 01
+  - 🇲🇾 马来西亚 (Malaysia) 01 ⚠TLS
 rule-providers:
   private:
     type: http
