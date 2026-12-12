@@ -109,14 +109,6 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: firefox
 - name: 🇱🇻 拉脱维亚 (Latvia) 03
-  server: 104.165.205.42
-  port: 8443
-  udp: true
-  type: hysteria2
-  password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
-  sni: speedtestmark.com
-  skip-cert-verify: false
-- name: 🇱🇻 拉脱维亚 (Latvia) 04
   server: 45.38.143.210
   port: 30584
   udp: true
@@ -127,7 +119,7 @@ proxies:
     public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
     short-id: 67ece882d65d0f1a
   servername: m.vk.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -179,7 +171,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -280,7 +271,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -297,7 +287,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
 rule-providers:
   private:
     type: http

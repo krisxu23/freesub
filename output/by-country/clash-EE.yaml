@@ -82,20 +82,49 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇳🇴 挪威 (Norway) 01
-  server: dgmhuqm87ko3p.cloudfront.net
-  port: 443
+- name: 🇪🇪 爱沙尼亚 (Estonia) 01
+  server: 196.198.111.206
+  port: 8443
   udp: true
   type: vless
-  uuid: c3a8fe3a-5203-44dd-b301-28815e71dcf6
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
   tls: true
-  servername: dgmhuqm87ko3p.cloudfront.net
+  servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: dgmhuqm87ko3p.cloudfront.net
+  client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 02
+  server: 196.198.111.205
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+- name: 🇪🇪 爱沙尼亚 (Estonia) 03
+  server: 196.198.111.197
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: edge
+- name: 🇪🇪 爱沙尼亚 (Estonia) 04
+  server: 196.198.111.198
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -144,7 +173,10 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇳🇴 挪威 (Norway) 01
+  - 🇪🇪 爱沙尼亚 (Estonia) 01
+  - 🇪🇪 爱沙尼亚 (Estonia) 02
+  - 🇪🇪 爱沙尼亚 (Estonia) 03
+  - 🇪🇪 爱沙尼亚 (Estonia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -242,7 +274,10 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇳🇴 挪威 (Norway) 01
+  - 🇪🇪 爱沙尼亚 (Estonia) 01
+  - 🇪🇪 爱沙尼亚 (Estonia) 02
+  - 🇪🇪 爱沙尼亚 (Estonia) 03
+  - 🇪🇪 爱沙尼亚 (Estonia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,7 +291,10 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇳🇴 挪威 (Norway) 01
+  - 🇪🇪 爱沙尼亚 (Estonia) 01
+  - 🇪🇪 爱沙尼亚 (Estonia) 02
+  - 🇪🇪 爱沙尼亚 (Estonia) 03
+  - 🇪🇪 爱沙尼亚 (Estonia) 04
 rule-providers:
   private:
     type: http
