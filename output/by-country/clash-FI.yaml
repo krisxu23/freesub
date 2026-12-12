@@ -101,17 +101,17 @@ proxies:
   servername: www.google.com
   client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 03
-  server: 109.172.54.170
-  port: 8443
+  server: 45.15.165.61
+  port: 443
   udp: true
   type: vless
-  uuid: 9f195b92-1122-51ce-84de-13f339786fed
+  uuid: fab71197-5598-4a76-bbae-2fa987aee399
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: 4ZZ8wkNxaBDq2Y9DhPFg9tK3JUGX4Oo2xZGsMIe-xAc
-    short-id: 36a7c1d53916950c
-  servername: fi.illusion-vpn.ru
+    public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
+    short-id: 2d68a3ea032368b8
+  servername: fi.nepulsed.org
   client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 04
   server: 213.176.92.148
@@ -121,6 +121,19 @@ proxies:
   cipher: aes-256-gcm
   password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
 - name: 🇫🇮 芬兰 (Finland) 05
+  server: leviko-fi6572.shopingggg.ir
+  port: 443
+  udp: true
+  type: vless
+  uuid: fab71197-5598-4a76-bbae-2fa987aee399
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
+    short-id: 2d68a3ea032368b8
+  servername: fi.nepulsed.org
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 06
   server: 77.83.247.149
   port: 443
   udp: true
@@ -132,7 +145,7 @@ proxies:
     public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
     short-id: 1b430b2d
   servername: www.cloudflare.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -186,6 +199,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 03
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
+  - 🇫🇮 芬兰 (Finland) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,6 +302,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 03
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
+  - 🇫🇮 芬兰 (Finland) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -306,6 +321,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 03
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
+  - 🇫🇮 芬兰 (Finland) 06
 rule-providers:
   private:
     type: http

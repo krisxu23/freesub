@@ -92,29 +92,8 @@ proxies:
   tls: true
   servername: 31tawwo0.virtual-network.lol
   skip-cert-verify: false
-  client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 02
-  server: 144.31.131.14
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
-    short-id: 9169314a19131b2f
-  servername: by2.nfnpx.online
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 03
-  server: 151.115.101.137
-  port: 443
-  udp: true
-  type: trojan
-  password: bp5vE3EF4eXZAECBsRmtd7rHCR28B0-w
-  sni: static.24ip.me
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 04
+- name: 🇵🇱 波兰 (Poland) 02
   server: 103.112.70.144
   port: 32812
   udp: true
@@ -129,20 +108,20 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 9d0812dacc59
-- name: 🇵🇱 波兰 (Poland) 05
-  server: 82.118.22.161
+- name: 🇵🇱 波兰 (Poland) 03
+  server: 144.31.131.14
   port: 443
   udp: true
   type: vless
-  uuid: 05488656-d4bf-4634-8b2e-e4ff5a56c7e2
+  uuid: 2c503dae-01ce-138b-9cca-2bfd360d0e5a
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
-    short-id: fa3ea655619a3e78
-  servername: www.cloudflare.com
+    public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
+    short-id: 9169314a19131b2f
+  servername: by2.nfnpx.online
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 06
+- name: 🇵🇱 波兰 (Poland) 04
   server: 82.118.22.161
   port: 443
   udp: true
@@ -155,6 +134,19 @@ proxies:
     short-id: fa3ea655619a3e78
   servername: www.cloudflare.com
   client-fingerprint: random
+- name: 🇵🇱 波兰 (Poland) 05
+  server: 150.251.113.34
+  port: 443
+  udp: true
+  type: vless
+  uuid: d7d724b5-17ce-4f3c-877d-dfbf0f07afa1
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 8yMLSTbkpJFfbgTjNzotzz7U8OT6AERrclgKdKrXXW8
+    short-id: 150a627d15154cf2
+  servername: www.cloudflare.com
+  client-fingerprint: edge
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -208,7 +200,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 03
   - 🇵🇱 波兰 (Poland) 04
   - 🇵🇱 波兰 (Poland) 05
-  - 🇵🇱 波兰 (Poland) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -311,7 +302,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 03
   - 🇵🇱 波兰 (Poland) 04
   - 🇵🇱 波兰 (Poland) 05
-  - 🇵🇱 波兰 (Poland) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -330,7 +320,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 03
   - 🇵🇱 波兰 (Poland) 04
   - 🇵🇱 波兰 (Poland) 05
-  - 🇵🇱 波兰 (Poland) 06
 rule-providers:
   private:
     type: http
