@@ -80,7 +80,7 @@ FREESUB_ENABLE_VPNGATE = os.environ.get("FREESUB_ENABLE_VPNGATE", "1") != "0"
 #   依据 CI 实测: 25 分钟里 ~60% 时间烧在死节点 3×12s 满额重试上
 PROBE_TIMEOUT          = 8       # 活性首击超时 (秒) — 容纳慢启动节点
 PROBE_RETRY_TIMEOUT    = 3       # 活性重试超时 (秒) — 死节点快速放弃
-PORT_KNOCK_TIMEOUT     = 2.5     # 端口预检超时
+PORT_KNOCK_TIMEOUT     = 1.8     # 端口预检超时
 IP_ECHO_TIMEOUT        = 6.0     # 出口 IP 检测超时
 SPEED_TEST_BYTES       = 2_500_000   # 2.5MB 下载测速 (2.5MB 足以算准吞吐且 < 70KB/s 判定线不变)
 SPEED_TEST_BUDGET      = 5.0         # 测速时间预算 (秒) — 2.5MB@70KB/s=36s 必断流, 5s 预算足够判型
@@ -1127,40 +1127,51 @@ def fetch_raw_nodes() -> list:
 # DoH 域名解析 (Cloudflare): 防 DNS 污染 (本地大陆网络); Actions 上顺带跳过其国内 DNS 限制
 _DNS_CACHE = {}
 _DNS_LOCK = threading.Lock()
+_DNS_HOST_LOCKS = {}
 
 
 def resolve_host(host: str) -> str:
-    """线程安全的 DoH 解析 (支持 A/AAAA 与缓存); 失败退回系统 DNS"""
+    """线程安全的 DoH 解析 (支持 A/AAAA、单飞去重与失败负缓存); 失败退回系统 DNS"""
     if not host or is_ip_literal(host):
         return host or ""
     with _DNS_LOCK:
         if host in _DNS_CACHE:
             return _DNS_CACHE[host]
-    # 1) DoH (Cloudflare 1.1.1.1, 走线程隔离 DIRECT_SESSION 可过墙)
-    sess = get_direct_session()
-    for qtype, rtype in (("A", 1), ("AAAA", 28)):
-        try:
-            r = sess.get(
-                f"https://cloudflare-dns.com/dns-query?name={urllib.parse.quote(host)}&type={qtype}",
-                headers={"Accept": "application/dns-json"}, timeout=5)
-            if r.status_code == 200:
-                answers = r.json().get("Answer") or []
-                for a in answers:
-                    if a.get("type") == rtype and a.get("data"):
-                        ip = a["data"].strip()
-                        with _DNS_LOCK:
-                            _DNS_CACHE[host] = ip
-                        return ip
-        except Exception:
-            pass
-    # 2) 系统 DNS 兜底 (同时支持 IPv4 / IPv6)
-    try:
-        ip = socket.getaddrinfo(host, None, socket.AF_UNSPEC, socket.SOCK_STREAM)[0][4][0]
+        host_lock = _DNS_HOST_LOCKS.setdefault(host, threading.Lock())
+
+    with host_lock:
         with _DNS_LOCK:
-            _DNS_CACHE[host] = ip
-        return ip
-    except Exception:
-        return ""
+            if host in _DNS_CACHE:
+                return _DNS_CACHE[host]
+
+        doh_timeout = 2.5 if os.environ.get("GITHUB_ACTIONS", "").lower() == "true" else 5.0
+        # 1) DoH (Cloudflare 1.1.1.1, 走线程隔离 DIRECT_SESSION 可过墙)
+        sess = get_direct_session()
+        for qtype, rtype in (("A", 1), ("AAAA", 28)):
+            try:
+                r = sess.get(
+                    f"https://cloudflare-dns.com/dns-query?name={urllib.parse.quote(host)}&type={qtype}",
+                    headers={"Accept": "application/dns-json"}, timeout=doh_timeout)
+                if r.status_code == 200:
+                    answers = r.json().get("Answer") or []
+                    for a in answers:
+                        if a.get("type") == rtype and a.get("data"):
+                            ip = a["data"].strip()
+                            with _DNS_LOCK:
+                                _DNS_CACHE[host] = ip
+                            return ip
+            except Exception:
+                pass
+        # 2) 系统 DNS 兜底 (同时支持 IPv4 / IPv6)
+        try:
+            ip = socket.getaddrinfo(host, None, socket.AF_UNSPEC, socket.SOCK_STREAM)[0][4][0]
+            with _DNS_LOCK:
+                _DNS_CACHE[host] = ip
+            return ip
+        except Exception:
+            with _DNS_LOCK:
+                _DNS_CACHE[host] = ""
+            return ""
 
 
 def knock_port(server: str, port: int, protocol_type: str, transport_proto: str = "") -> bool:
@@ -1183,7 +1194,7 @@ def knock_port(server: str, port: int, protocol_type: str, transport_proto: str 
 def prefilter_candidates(candidates: list) -> list:
     """端口预检: CI 海外环境下直接淘汰 TCP 预检失败的死节点 (hy2/tuic/UDP-OpenVPN 已放行);
     本地开发机仍保留低优先级待测以防 GFW 视角误杀"""
-    print(f"[*] 端口预检 (TCP {PORT_KNOCK_TIMEOUT}s): {len(candidates)} 候选 ...")
+    print(f"[*] 端口预检 (TCP {PORT_KNOCK_TIMEOUT}s, 512 并发): {len(candidates)} 候选 ...")
     passed, deferred = [], []
 
     def _knock(item):
@@ -1191,9 +1202,16 @@ def prefilter_candidates(candidates: list) -> list:
         t_proto = str((outbound or {}).get("proto") or "").lower()
         return knock_port(server, port, proto, transport_proto=t_proto)
 
-    with ThreadPoolExecutor(max_workers=96) as ex:
-        for item, ok in zip(candidates, ex.map(_knock, candidates)):
-            (passed if ok else deferred).append(item)
+    with ThreadPoolExecutor(max_workers=512) as ex:
+        total = len(candidates)
+        chunk_size = 10000
+        for start in range(0, total, chunk_size):
+            chunk = candidates[start:start + chunk_size]
+            for item, ok in zip(chunk, ex.map(_knock, chunk)):
+                (passed if ok else deferred).append(item)
+            done = min(start + chunk_size, total)
+            if total > chunk_size and done < total:
+                print(f"[*] 端口预检进度: {done}/{total}, 通过 {len(passed)}")
 
     in_ci = os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
     if in_ci:

@@ -272,6 +272,11 @@ def run_test():
     elif not mv.knock_port("203.0.113.50", 1194, "openvpn", transport_proto="udp"):
         FAIL.append("[VPNGATE-KNOCK] UDP OpenVPN 预检未放行")
     else:
+        # 校验 DNS 失败负缓存与 1.8s 预检超时设置
+        with mv._DNS_LOCK:
+            mv._DNS_CACHE["nonexistent.invalid.test"] = ""
+        if mv.resolve_host("nonexistent.invalid.test") != "" or mv.PORT_KNOCK_TIMEOUT != 1.8:
+            FAIL.append("[DNS-CACHE] 失败负缓存或 PORT_KNOCK_TIMEOUT=1.8 校验失败")
         vg_uri = vgs.make_vpngate_uri(parsed_ovpn, country_hint="JP")
         vg_ob = mv.parse_node_uri(vg_uri)[0]
         vg_ob_export = dict(vg_ob, dialer_proxy="前置")
