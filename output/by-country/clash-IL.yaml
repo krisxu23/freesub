@@ -94,7 +94,7 @@ proxies:
     public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
     short-id: a3a578ab
   servername: www.apple.com
-  client-fingerprint: chrome
+  client-fingerprint: random
 - name: 🇮🇱 以色列 (Israel) 02
   server: 170.168.12.18
   port: 8443
@@ -153,9 +153,9 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
+  - 自动选择
   - 其他节点
   - 手动选择
-  - 自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -189,8 +189,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Google.svg
   proxies: &id003
   - 默认代理
-  - 手动选择
   - 自动选择
+  - 手动选择
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -218,8 +218,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Steam.svg
   proxies:
   - 默认代理
-  - 手动选择
   - 自动选择
+  - 手动选择
   - 其他节点
   - 直连
 - timeout: 5000
@@ -263,10 +263,10 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
+  - 其他节点-自动选择
   - 🇮🇱 以色列 (Israel) 01
   - 🇮🇱 以色列 (Israel) 02
   - 🇮🇱 以色列 (Israel) 03 ⚠TLS
-  - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3

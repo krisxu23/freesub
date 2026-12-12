@@ -94,7 +94,7 @@ proxies:
     public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: edge
 - name: 🇷🇴 罗马尼亚 (Romania) 02
   server: 82.152.132.211
   port: 8044
@@ -108,7 +108,7 @@ proxies:
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: whatsapp.com
+  sni: vk.com
   skip-cert-verify: true
 - name: 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
   server: 185.156.44.99
@@ -116,7 +116,7 @@ proxies:
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: 185.156.44.99
+  sni: www.amazon.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -155,9 +155,9 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
+  - 自动选择
   - 其他节点
   - 手动选择
-  - 自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -192,8 +192,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Google.svg
   proxies: &id003
   - 默认代理
-  - 手动选择
   - 自动选择
+  - 手动选择
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -221,8 +221,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Steam.svg
   proxies:
   - 默认代理
-  - 手动选择
   - 自动选择
+  - 手动选择
   - 其他节点
   - 直连
 - timeout: 5000
@@ -266,11 +266,11 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
+  - 其他节点-自动选择
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03 ⚠TLS
   - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
-  - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3

@@ -83,7 +83,22 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇳 CN 01
-  server: 104.21.75.4
+  server: rezblheru5ds.8cznx9eeukls.workers.dev
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
+  tls: true
+  servername: rezblheru5ds.8cznx9eeukls.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
+    headers:
+      Host: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇨🇳 CN 02
+  server: 172.67.209.246
   port: 443
   udp: true
   type: vless
@@ -134,9 +149,9 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
+  - 自动选择
   - 其他节点
   - 手动选择
-  - 自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -146,6 +161,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇳 CN 01
+  - 🇨🇳 CN 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -168,8 +184,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Google.svg
   proxies: &id003
   - 默认代理
-  - 手动选择
   - 自动选择
+  - 手动选择
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -197,8 +213,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Steam.svg
   proxies:
   - 默认代理
-  - 手动选择
   - 自动选择
+  - 手动选择
   - 其他节点
   - 直连
 - timeout: 5000
@@ -242,8 +258,9 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇨🇳 CN 01
   - 其他节点-自动选择
+  - 🇨🇳 CN 01
+  - 🇨🇳 CN 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -258,6 +275,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇳 CN 01
+  - 🇨🇳 CN 02
 rule-providers:
   private:
     type: http

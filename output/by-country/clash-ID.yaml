@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇩 印尼 (Indonesia) 01
-  server: kozel.cc.cd
+  server: 104.21.9.150
   port: 443
   udp: true
   type: vless
@@ -94,7 +94,21 @@ proxies:
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /118.151.222.66=17317
+    path: /118.151.222.66=17317fp=chrome
+    headers:
+      Host: kozel.cc.cd
+- name: 🇮🇩 印尼 (Indonesia) 02
+  server: kozel.cc.cd
+  port: 443
+  udp: true
+  type: vless
+  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
+  tls: true
+  servername: kozel.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /118.151.222.66=17317fp=chromefp=chrome
     headers:
       Host: kozel.cc.cd
 - name: 🇨🇳 直连 | 双栈
@@ -134,9 +148,9 @@ proxy-groups:
   name: 默认代理
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
+  - 自动选择
   - 其他节点
   - 手动选择
-  - 自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -146,6 +160,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇮🇩 印尼 (Indonesia) 01
+  - 🇮🇩 印尼 (Indonesia) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -168,8 +183,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Google.svg
   proxies: &id003
   - 默认代理
-  - 手动选择
   - 自动选择
+  - 手动选择
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -197,8 +212,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Steam.svg
   proxies:
   - 默认代理
-  - 手动选择
   - 自动选择
+  - 手动选择
   - 其他节点
   - 直连
 - timeout: 5000
@@ -242,8 +257,9 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇮🇩 印尼 (Indonesia) 01
   - 其他节点-自动选择
+  - 🇮🇩 印尼 (Indonesia) 01
+  - 🇮🇩 印尼 (Indonesia) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -258,6 +274,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇮🇩 印尼 (Indonesia) 01
+  - 🇮🇩 印尼 (Indonesia) 02
 rule-providers:
   private:
     type: http
