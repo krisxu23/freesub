@@ -83,19 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
-  server: 176.108.255.7
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: if1tUCGOslh60ZU0LF1OxjdcN-PzifjL0AIg2DwA7WQ
-    short-id: c47eebaddf019503
-  servername: kz2.nfnpx.online
-  client-fingerprint: firefox
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   server: 185.224.210.89
   port: 443
   udp: true
@@ -107,8 +94,8 @@ proxies:
     short-id: '31'
   servername: google.com
   client-fingerprint: firefox
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
-  server: 3h-kazakhstan1.09vpn.com
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
+  server: 38.107.234.57
   port: 80
   udp: true
   type: vmess
@@ -119,7 +106,19 @@ proxies:
   ws-opts:
     path: /vmess/
     headers:
-      Host: 3h-kazakhstan1.09vpn.com
+      Host: viber.com
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
+  server: 38.107.234.57
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  tls: true
+  servername: 3h-kazakhstan1.09vpn.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vless/
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
   server: 3h-kazakhstan1.09vpn.com
   port: 8443
@@ -129,25 +128,9 @@ proxies:
   tls: true
   servername: 3h-kazakhstan1.09vpn.com
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /vless/
-    headers:
-      Host: 3h-kazakhstan1.09vpn.com
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 05
-  server: 155.212.142.109
-  port: 2082
-  udp: true
-  type: vless
-  uuid: 2ef5cb1f-1de0-4ac6-b210-c38e1259991c
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 3471N4I9pr6ytD_1MZRUDQ9M7j-41t38pQtdJRRinVg
-    short-id: 0a31895d4eca73e4
-  servername: kz2.corgi-community.com
-  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -200,7 +183,6 @@ proxy-groups:
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -302,7 +284,6 @@ proxy-groups:
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -320,7 +301,6 @@ proxy-groups:
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 05
 rule-providers:
   private:
     type: http
