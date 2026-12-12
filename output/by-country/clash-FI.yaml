@@ -95,25 +95,19 @@ proxies:
   servername: www.google.com
   client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 02
-  server: 65.109.182.74
-  port: 8585
+  server: fin5.starmy.store
+  port: 443
   udp: true
   type: vless
-  uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
-- name: 🇫🇮 芬兰 (Finland) 03
-  server: 193.35.17.223
-  port: 22444
-  udp: true
-  type: vless
-  uuid: 763619a3-16b7-4ef2-8e14-c083e77570a7
+  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: T1BWBw3lq9G1LiQ7eQSPfdNQic7bUMEbdFNJBewAwB8
-    short-id: 6ad3c0f1e9b2478a
-  servername: fontanka.ru
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 04
+    public-key: R71YG8y0w8n6AjvageZ8rALhLsHqYsfWvIWZgjKgGQg
+    short-id: 4ea7e74904da4c0f
+  servername: fin5.starmy.store
+  client-fingerprint: edge
+- name: 🇫🇮 芬兰 (Finland) 03
   server: 45.15.165.61
   port: 443
   udp: true
@@ -126,7 +120,7 @@ proxies:
     short-id: 2d68a3ea032368b8
   servername: fi.nepulsed.org
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 05
+- name: 🇫🇮 芬兰 (Finland) 04
   server: leviko-fi6572.shopingggg.ir
   port: 443
   udp: true
@@ -139,13 +133,45 @@ proxies:
     short-id: 2d68a3ea032368b8
   servername: fi.nepulsed.org
   client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 05
+  server: 65.109.182.74
+  port: 8585
+  udp: true
+  type: vless
+  uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
 - name: 🇫🇮 芬兰 (Finland) 06
+  server: 77.83.247.149
+  port: 443
+  udp: true
+  type: vless
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 07
   server: 213.176.92.148
   port: 40647
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+- name: 🇫🇮 芬兰 (Finland) 08
+  server: 109.172.54.170
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 9f195b92-1122-51ce-84de-13f339786fed
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 4ZZ8wkNxaBDq2Y9DhPFg9tK3JUGX4Oo2xZGsMIe-xAc
+    short-id: 36a7c1d53916950c
+  servername: fi.illusion-vpn.ru
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -200,6 +226,8 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
+  - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -303,6 +331,8 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
+  - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -322,6 +352,8 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
+  - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
 rule-providers:
   private:
     type: http

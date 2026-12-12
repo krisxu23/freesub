@@ -93,24 +93,11 @@ proxies:
     public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
     short-id: 8643513c64b7f35e
   servername: cz2.jetstoreapp.ru
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
 - name: 🇨🇿 捷克 (Czech) 02
-  server: 95.182.87.188
-  port: 8443
-  udp: true
-  type: vless
-  uuid: d639b803-3748-4883-824f-a9816fa082db
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: okbRy4yKxfETTJy2lbf2XWZOd7pT0a68D2IpgdpbOSU
-    short-id: 9c6e9c8b
-  servername: learn.microsoft.com
-  client-fingerprint: firefox
-- name: 🇨🇿 捷克 (Czech) 03
   server: 187.52.45.179
   port: 34812
   udp: true
@@ -175,7 +162,6 @@ proxy-groups:
   proxies: &id002
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -275,7 +261,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,7 +276,6 @@ proxy-groups:
   proxies:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
 rule-providers:
   private:
     type: http
