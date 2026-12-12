@@ -83,26 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
-  server: 45.92.219.110
-  port: 2089
+  server: 155.103.70.195
+  port: 26779
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+  type: vmess
+  uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
+  alterId: 0
+  cipher: auto
 - name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
-  server: 38.17.64.132
-  port: 443
-  udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   server: 38.17.64.196
   port: 443
   udp: true
@@ -115,7 +103,7 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
@@ -127,22 +115,49 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: chrome
-- name: 🇹🇷 土耳其 (Turkey) 05
-  server: 155.103.70.195
-  port: 26779
+  client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  server: 38.17.64.132
+  port: 443
   udp: true
-  type: vmess
-  uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
-  alterId: 0
-  cipher: auto
-- name: 🇹🇷 土耳其 (Turkey) 06
-  server: tr.subscriptionservice.ir
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 05
+  server: 45.92.219.110
   port: 2089
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+- name: 🇹🇷 土耳其 (Turkey) 06
+  server: 104.17.116.71
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-64fa4cf9e334
+  tls: true
+  servername: ztzo10e1uczs.pasargad7.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/64fa4cf9e334/loc-0
+    headers:
+      Host: ztzo10e1uczs.pasargad7.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 07
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: T199MCnogZBKi0QJdcSgUnoL3U9wl7t1
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -200,6 +215,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -334,6 +350,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -353,6 +370,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 rule-providers:
   private:
     type: http
