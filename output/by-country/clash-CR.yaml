@@ -82,21 +82,50 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇴🇲 OM 01
-  server: 62.72.166.255
+- name: 🇨🇷 CR 01
+  server: 172.67.168.139
   port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-548f3d923efa
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
   tls: true
-  servername: j8zyajexutxs.gdzliieyu01s.workers.dev
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
   skip-cert-verify: false
-  client-fingerprint: unsafe
+  client-fingerprint: firefox
   network: ws
   ws-opts:
-    path: /stream/PANEL_ZEUS/548f3d923efa/loc-0
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
     headers:
-      Host: j8zyajexutxs.gdzliieyu01s.workers.dev
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+- name: 🇨🇷 CR 02
+  server: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+- name: 🇨🇷 CR 03
+  server: 104.21.26.207
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -145,7 +174,9 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇴🇲 OM 01
+  - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
+  - 🇨🇷 CR 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,7 +274,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇴🇲 OM 01
+  - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
+  - 🇨🇷 CR 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,7 +290,9 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇴🇲 OM 01
+  - 🇨🇷 CR 01
+  - 🇨🇷 CR 02
+  - 🇨🇷 CR 03
 rule-providers:
   private:
     type: http

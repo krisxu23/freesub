@@ -83,19 +83,23 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇦🇹 奥地利 (Austria) 01
-  server: 152.53.1.57
-  port: 8388
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
-- name: 🇦🇹 奥地利 (Austria) 02
-  server: leviko-at8730.shopingggg.ir
+  server: 82.110.60.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇦🇹 奥地利 (Austria) 02
+  server: leviko-at5939.shopingggg.ir
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇦🇹 奥地利 (Austria) 03
   server: 154.47.19.225
   port: 1270
@@ -108,16 +112,19 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇦🇹 奥地利 (Austria) 04
-  server: leviko-at5939.shopingggg.ir
-  port: 1270
+  server: leviko-at8730.shopingggg.ir
+  port: 19999
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇦🇹 奥地利 (Austria) 05
+  server: 152.53.1.57
+  port: 8388
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -170,6 +177,7 @@ proxy-groups:
   - 🇦🇹 奥地利 (Austria) 02
   - 🇦🇹 奥地利 (Austria) 03
   - 🇦🇹 奥地利 (Austria) 04
+  - 🇦🇹 奥地利 (Austria) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -271,6 +279,7 @@ proxy-groups:
   - 🇦🇹 奥地利 (Austria) 02
   - 🇦🇹 奥地利 (Austria) 03
   - 🇦🇹 奥地利 (Austria) 04
+  - 🇦🇹 奥地利 (Austria) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,6 +297,7 @@ proxy-groups:
   - 🇦🇹 奥地利 (Austria) 02
   - 🇦🇹 奥地利 (Austria) 03
   - 🇦🇹 奥地利 (Austria) 04
+  - 🇦🇹 奥地利 (Austria) 05
 rule-providers:
   private:
     type: http

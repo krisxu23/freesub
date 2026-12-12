@@ -83,14 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇦🇪 阿联酋 (UAE) 01
-  server: 151.241.19.36
+  server: 151.241.19.29
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇪 阿联酋 (UAE) 02
-  server: 151.241.19.29
+  server: 151.241.19.36
   port: 19999
   udp: true
   type: ss
@@ -107,7 +107,7 @@ proxies:
     public-key: QVq6xjHAVdgdRojPFArpW13c1wnAm_GevlFzZPXCuz8
     short-id: f3893dce87b95694
   servername: 31-59-169-173.sslip.io
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
@@ -120,8 +120,6 @@ proxies:
   network: ws
   ws-opts:
     path: /vless
-    headers:
-      Host: 95.174.68.188
 - name: 🇦🇪 阿联酋 (UAE) 05
   server: 103.112.70.144
   port: 38812
@@ -138,7 +136,7 @@ proxies:
   grpc-opts:
     grpc-service-name: 8b42df25bd3a
 - name: 🇦🇪 阿联酋 (UAE) 06
-  server: 84.235.244.108
+  server: uae.unixzone.us
   port: 22573
   udp: true
   type: vless
@@ -149,7 +147,7 @@ proxies:
     headers:
       Host: uae.unixzone.us
 - name: 🇦🇪 阿联酋 (UAE) 07
-  server: uae.unixzone.us
+  server: 84.235.244.108
   port: 22573
   udp: true
   type: vless

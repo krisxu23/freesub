@@ -83,30 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
-  server: 38.107.234.57
-  port: 8443
+  server: 38.180.207.237
+  port: 443
   udp: true
   type: vless
-  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+  flow: xtls-rprx-vision
   tls: true
-  servername: 3h-kazakhstan1.09vpn.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /vless/
+  reality-opts:
+    public-key: dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418
+    short-id: c47eebaddf019503
+  servername: kz2.nfnpx.online
+  client-fingerprint: firefox
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
-  server: 3h-kazakhstan1.09vpn.com
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
-  tls: true
-  servername: 3h-kazakhstan1.09vpn.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /vless/
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
   server: 176.108.255.7
   port: 443
   udp: true
@@ -119,7 +108,7 @@ proxies:
     short-id: c47eebaddf019503
   servername: kz2.nfnpx.online
   client-fingerprint: firefox
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
   server: 185.224.210.89
   port: 443
   udp: true
@@ -131,8 +120,32 @@ proxies:
     short-id: '31'
   servername: google.com
   client-fingerprint: chrome
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 05
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
   server: 38.107.234.57
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  tls: true
+  servername: 3h-kazakhstan1.09vpn.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 05
+  server: 3h-kazakhstan1.09vpn.com
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  tls: true
+  servername: 3h-kazakhstan1.09vpn.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 06
+  server: 3h-kazakhstan1.09vpn.com
   port: 80
   udp: true
   type: vmess
@@ -142,23 +155,8 @@ proxies:
   network: ws
   ws-opts:
     path: /vmess/
-    headers:
-      Host: viber.com
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 06
-  server: 38.180.207.237
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9d4471f8-9fb9-4d96-96d8-7ae5f17d098b
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418
-    short-id: c47eebaddf019503
-  servername: kz2.nfnpx.online
-  client-fingerprint: firefox
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 07
-  server: 3h-kazakhstan1.09vpn.com
+  server: 38.107.234.57
   port: 80
   udp: true
   type: vmess

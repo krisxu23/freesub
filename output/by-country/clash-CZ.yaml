@@ -112,6 +112,19 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
+- name: 🇨🇿 捷克 (Czech) 03
+  server: 95.182.87.188
+  port: 8443
+  udp: true
+  type: vless
+  uuid: d639b803-3748-4883-824f-a9816fa082db
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: okbRy4yKxfETTJy2lbf2XWZOd7pT0a68D2IpgdpbOSU
+    short-id: 9c6e9c8b
+  servername: learn.microsoft.com
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -162,6 +175,7 @@ proxy-groups:
   proxies: &id002
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -261,6 +275,7 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,6 +291,7 @@ proxy-groups:
   proxies:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
+  - 🇨🇿 捷克 (Czech) 03
 rule-providers:
   private:
     type: http
