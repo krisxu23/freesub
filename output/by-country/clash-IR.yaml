@@ -82,17 +82,19 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇨🇱 智利 (Chile) 01
-  server: 170.239.86.176
-  port: 40708
+- name: 🇮🇷 IR 01
+  server: 45.131.41.209
+  port: 443
   udp: true
-  type: vmess
-  uuid: 53005ac8-eed1-4e32-8183-7152e099877a
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /arki?ed=2048
+  type: vless
+  uuid: 188f83ee-2c07-410e-b4fa-186cd4e85c19
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0OWu3q6ENJ_8UHRttMNU_hbpHuo24fFO-RFDGNlBmEE
+    short-id: 468c24cd9125cb78
+  servername: park-notes.online
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -141,7 +143,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇨🇱 智利 (Chile) 01
+  - 🇮🇷 IR 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -239,7 +241,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇨🇱 智利 (Chile) 01
+  - 🇮🇷 IR 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,7 +255,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇨🇱 智利 (Chile) 01
+  - 🇮🇷 IR 01
 rule-providers:
   private:
     type: http
