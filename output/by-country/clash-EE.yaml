@@ -82,36 +82,19 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇨🇳 CN 01
-  server: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇪🇪 爱沙尼亚 (Estonia) 01
+  server: 199.19.77.29
   port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
+  uuid: 0c68b325-5c39-4b0d-b528-cdab82fc767e
+  flow: xtls-rprx-vision
   tls: true
-  servername: rezblheru5ds.8cznx9eeukls.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
-    headers:
-      Host: rezblheru5ds.8cznx9eeukls.workers.dev
-- name: 🇨🇳 CN 02
-  server: 172.67.209.246
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
-  tls: true
-  servername: rezblheru5ds.8cznx9eeukls.workers.dev
-  skip-cert-verify: false
+  reality-opts:
+    public-key: 8qiB_dtt6ydzp1NL6gz5lv5fhqD3ETXara54NDCUsTU
+    short-id: 83ccdf1a74af46f1
+  servername: 6afe6ft.ee1.hopnode.icu
   client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
-    headers:
-      Host: rezblheru5ds.8cznx9eeukls.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -160,8 +143,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
+  - 🇪🇪 爱沙尼亚 (Estonia) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -259,8 +241,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
+  - 🇪🇪 爱沙尼亚 (Estonia) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -274,8 +255,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
+  - 🇪🇪 爱沙尼亚 (Estonia) 01
 rule-providers:
   private:
     type: http

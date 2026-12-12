@@ -83,6 +83,44 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇷 韩国 (South Korea) 01
+  server: 193.122.106.29
+  port: 20000
+  udp: true
+  type: hysteria2
+  password: C0DD7bgChaltqnh/T2az6ijM
+  sni: hy2-kr.whuiy.xyz
+  skip-cert-verify: false
+  obfs: salamander
+  obfs-password: C0DD7bgChaltqnh/T2az6ijM
+- name: 🇰🇷 韩国 (South Korea) 02
+  server: 152.69.226.63
+  port: 25555
+  udp: true
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇰🇷 韩国 (South Korea) 03
+  server: 203.236.144.48
+  port: 8388
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: NekoClaudeKorean2026!
+- name: 🇰🇷 韩国 (South Korea) 10
+  server: 151.245.106.49
+  port: 2053
+  udp: true
+  type: vless
+  uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
+  tls: true
+  reality-opts:
+    public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
+    short-id: c78cf8492031bfb0
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇰🇷 韩国 (South Korea) 16
   server: 203.227.191.97
   port: 443
   udp: true
@@ -94,15 +132,8 @@ proxies:
     public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
     short-id: 48a23b8e56c6a285
   servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇰🇷 韩国 (South Korea) 02
-  server: 203.236.144.48
-  port: 8388
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: NekoClaudeKorean2026!
-- name: 🇰🇷 韩国 (South Korea) 03
+  client-fingerprint: random
+- name: 🇰🇷 韩国 (South Korea) 18
   server: 132.145.80.230
   port: 80
   udp: true
@@ -115,62 +146,23 @@ proxies:
     path: /cctv13.m3u8
     headers:
       Host: 132.145.80.230
-- name: 🇰🇷 韩国 (South Korea) 04
-  server: 193.122.106.29
-  port: 20000
-  udp: true
-  type: hysteria2
-  password: C0DD7bgChaltqnh/T2az6ijM
-  sni: hy2-kr.whuiy.xyz
-  skip-cert-verify: false
-  obfs: salamander
-  obfs-password: C0DD7bgChaltqnh/T2az6ijM
-- name: 🇰🇷 韩国 (South Korea) 05
-  server: 152.69.226.63
-  port: 25555
-  udp: true
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇰🇷 韩国 (South Korea) 06
-  server: 151.245.106.49
-  port: 2053
-  udp: true
-  type: vless
-  uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
-  tls: true
-  reality-opts:
-    public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
-    short-id: c78cf8492031bfb0
-  servername: www.cloudflare.com
-  client-fingerprint: safari
-- name: 🇰🇷 韩国 (South Korea) 22 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 19 ⚠TLS
   server: 132.226.226.189
   port: 50160
   udp: true
   type: hysteria2
   password: 1671a252e2a97dc2bda4e515475931da
-  sni: 132.226.226.189,kr
+  sni: 132.226.226.189
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 23 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 20 ⚠TLS
   server: 152.70.237.123
   port: 2053
   udp: true
   type: hysteria2
   password: maintell
-  sni: 152.70.237.123
+  sni: bing.com
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 24 ⚠TLS
-  server: 152.67.200.82
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: speedtest.tinkoff.ru
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 25 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 21 ⚠TLS
   server: 152.69.231.175
   port: 50160
   udp: true
@@ -178,7 +170,15 @@ proxies:
   password: 1beb216e3f60aea9555dae60d219a5ca
   sni: 152.69.231.175
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 26 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 22 ⚠TLS
+  server: 152.67.200.82
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
+  sni: 152-67-200-82.liao.kdns.fr
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 23 ⚠TLS
   server: 152-69-231-175.liao.kdns.fr
   port: 50160
   udp: true
@@ -237,14 +237,14 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
-  - 🇰🇷 韩国 (South Korea) 04
-  - 🇰🇷 韩国 (South Korea) 05
-  - 🇰🇷 韩国 (South Korea) 06
+  - 🇰🇷 韩国 (South Korea) 10
+  - 🇰🇷 韩国 (South Korea) 16
+  - 🇰🇷 韩国 (South Korea) 18
+  - 🇰🇷 韩国 (South Korea) 19 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 20 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 21 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 22 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 23 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 24 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 25 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 26 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -345,14 +345,14 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
-  - 🇰🇷 韩国 (South Korea) 04
-  - 🇰🇷 韩国 (South Korea) 05
-  - 🇰🇷 韩国 (South Korea) 06
+  - 🇰🇷 韩国 (South Korea) 10
+  - 🇰🇷 韩国 (South Korea) 16
+  - 🇰🇷 韩国 (South Korea) 18
+  - 🇰🇷 韩国 (South Korea) 19 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 20 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 21 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 22 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 23 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 24 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 25 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 26 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -369,14 +369,14 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
-  - 🇰🇷 韩国 (South Korea) 04
-  - 🇰🇷 韩国 (South Korea) 05
-  - 🇰🇷 韩国 (South Korea) 06
+  - 🇰🇷 韩国 (South Korea) 10
+  - 🇰🇷 韩国 (South Korea) 16
+  - 🇰🇷 韩国 (South Korea) 18
+  - 🇰🇷 韩国 (South Korea) 19 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 20 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 21 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 22 ⚠TLS
   - 🇰🇷 韩国 (South Korea) 23 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 24 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 25 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 26 ⚠TLS
 rule-providers:
   private:
     type: http

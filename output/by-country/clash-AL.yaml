@@ -82,35 +82,19 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇮🇩 印尼 (Indonesia) 01
-  server: 104.21.9.150
+- name: 🇦🇱 AL 01
+  server: 151.123.187.113
   port: 443
   udp: true
   type: vless
-  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
+  uuid: 47ae93c8-ad8a-461f-8404-c2f78e07c954
+  flow: xtls-rprx-vision
   tls: true
-  servername: kozel.cc.cd
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /118.151.222.66=17317fp=chrome
-    headers:
-      Host: kozel.cc.cd
-- name: 🇮🇩 印尼 (Indonesia) 02
-  server: kozel.cc.cd
-  port: 443
-  udp: true
-  type: vless
-  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
-  tls: true
-  servername: kozel.cc.cd
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /118.151.222.66=17317fp=chromefp=chrome
-    headers:
-      Host: kozel.cc.cd
+  reality-opts:
+    public-key: hBtRckg7qRD4K9h5kNdEoHv9xASIPWcl_WKRX1cPW2o
+    short-id: 5f596a73dcebca61
+  servername: al.core-metrics.online
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -159,8 +143,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02
+  - 🇦🇱 AL 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -258,8 +241,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02
+  - 🇦🇱 AL 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -273,8 +255,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02
+  - 🇦🇱 AL 01
 rule-providers:
   private:
     type: http

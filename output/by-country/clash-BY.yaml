@@ -82,13 +82,32 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇺🇦 乌克兰 (Ukraine) 01
-  server: 194.38.23.137
-  port: 51348
+- name: 🇧🇾 白俄罗斯 (Belarus) 01
+  server: 144.31.131.14
+  port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e
+  type: vless
+  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
+    short-id: 9169314a19131b2f
+  servername: by2.nfnpx.online
+  client-fingerprint: firefox
+- name: 🇧🇾 白俄罗斯 (Belarus) 02
+  server: 95.174.92.103
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1oH_VauTGwZz_0J3ccHdhaQGpLkud-V4daxC0KASLD8
+    short-id: 105c8ced5e3ffd65
+  servername: by2.nfnpx.online
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -137,7 +156,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇺🇦 乌克兰 (Ukraine) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -235,7 +255,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇺🇦 乌克兰 (Ukraine) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -249,7 +270,8 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇺🇦 乌克兰 (Ukraine) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 01
+  - 🇧🇾 白俄罗斯 (Belarus) 02
 rule-providers:
   private:
     type: http
