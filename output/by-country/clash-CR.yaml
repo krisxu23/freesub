@@ -82,21 +82,21 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇸🇦 沙特 (Saudi Arabia) 01
-  server: 81.208.170.142
-  port: 1500
+- name: 🇨🇷 CR 01
+  server: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  port: 443
   udp: true
   type: vless
-  uuid: sGLzG6kUwBpZd73sW0nq
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
   tls: true
-  reality-opts:
-    public-key: VQxVgczORkbSNdDrkNOYs6zMBINpViztTKDuWCeQsVE
-    short-id: 775eb6408888248e
-  servername: www.ebay.com
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -145,7 +145,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇸🇦 沙特 (Saudi Arabia) 01
+  - 🇨🇷 CR 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -242,7 +242,7 @@ proxy-groups:
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
-  - 🇸🇦 沙特 (Saudi Arabia) 01
+  - 🇨🇷 CR 01
   - 其他节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -257,7 +257,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇸🇦 沙特 (Saudi Arabia) 01
+  - 🇨🇷 CR 01
 rule-providers:
   private:
     type: http
