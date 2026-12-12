@@ -78,10 +78,10 @@ FREESUB_ENABLE_VPNGATE = os.environ.get("FREESUB_ENABLE_VPNGATE", "1") != "0"
 # --- 测活阈值 (毫秒/秒) ---
 # ★ 分层超时: 首击宽 (12s 容慢节点), 重试窄 (4s 快速放弃死节点)
 #   依据 CI 实测: 25 分钟里 ~60% 时间烧在死节点 3×12s 满额重试上
-PROBE_TIMEOUT          = 8       # 活性首击超时 (秒) — 容纳慢启动节点
-PROBE_RETRY_TIMEOUT    = 3       # 活性重试超时 (秒) — 死节点快速放弃
+PROBE_TIMEOUT          = 5.5     # 活性首击超时 (秒) — 容纳慢启动节点
+PROBE_RETRY_TIMEOUT    = 2.5     # 活性重试超时 (秒) — 死节点快速放弃
 PORT_KNOCK_TIMEOUT     = 1.8     # 端口预检超时
-IP_ECHO_TIMEOUT        = 6.0     # 出口 IP 检测超时
+IP_ECHO_TIMEOUT        = 4.0     # 出口 IP 检测超时
 SPEED_TEST_BYTES       = 2_500_000   # 2.5MB 下载测速 (2.5MB 足以算准吞吐且 < 70KB/s 判定线不变)
 SPEED_TEST_BUDGET      = 5.0         # 测速时间预算 (秒) — 2.5MB@70KB/s=36s 必断流, 5s 预算足够判型
 SPEED_MIN_BYTES_PER_S  = 70_000      # 吞吐 < 70KB/s 判定断流/不可用 (标准不变)
@@ -99,8 +99,8 @@ SPEED_TEST_URLS = [               # 测速端点多路 (实测部分节点商屏
     "https://cachefly.cachefly.net/10mb.test",
 ]
 TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"      # warp=on 检测套壳节点
-MAX_WORKERS_TEST    = 96            # 同时 sing-box 实测节点数 (12 并发批 × 8 节点/批)
-BATCH_PROBES_SIZE   = 8             # 单个 sing-box 进程承载的并发探测节点数 (减小批内木桶效应)
+MAX_WORKERS_TEST    = 320           # 同时 Mihomo 实测节点数 (20 并发批 × 16 节点/批)
+BATCH_PROBES_SIZE   = 16            # 单个 Mihomo 进程承载的并发探测节点数
 MAX_WORKERS_FETCH   = 8
 MAX_WORKERS_CLASSIFY = 32
 IP_INTEL_CACHE_TTL  = 86400         # IP 情报本地缓存有效期 (秒)
@@ -1405,17 +1405,19 @@ def check_udp_dns(socks_port: int, timeout: float = 2.5) -> tuple:
                     pass
 
 
-def _probe_via_socks(item, socks_port: int) -> dict:
+def _probe_via_socks(item, socks_port: int, fast_liveness: bool = False) -> dict:
     """对已就绪的本地 SOCKS5 端口执行完整健康度探测 (活性/延迟/出口IP/MITM/WARP/UDP/断流)"""
     raw, outbound, server, port, proto = item
     sess = get_probe_session()
     proxies = {"http": f"socks5h://127.0.0.1:{socks_port}",
                "https": f"socks5h://127.0.0.1:{socks_port}"}
 
-    # --- 1) 活性探测: 全部 HTTPS + 每次独立计时 (避免把前次超时计入延迟) ---
+    # --- 1) 活性探测: 全部 HTTPS + 每次独立计时 (冷门区 fast_liveness 仅单次初筛，避免双超时空等) ---
     alive_hits, latency_ms = 0, 99999
     first_probe_url = None
-    for i, url in enumerate(LIVENESS_URLS):
+    first_probe_empty = False
+    probe_urls = LIVENESS_URLS[:1] if fast_liveness else LIVENESS_URLS
+    for i, url in enumerate(probe_urls):
         timeout = PROBE_TIMEOUT if i == 0 else PROBE_RETRY_TIMEOUT
         t_req = time.time()
         try:
@@ -1424,73 +1426,82 @@ def _probe_via_socks(item, socks_port: int) -> dict:
                 alive_hits += 1
                 latency_ms = int((time.time() - t_req) * 1000)
                 first_probe_url = url
+                first_probe_empty = (len(r.content) == 0)
                 break
         except Exception:
             continue
     if alive_hits == 0:
         return None
 
-    # --- 2) 真实出口 IP (多路冗余) ---
-    exit_ip, exit_country, exit_asn, exit_asn_org, exit_isp = None, None, None, None, None
-    for url in IP_ECHO_URLS:
+    # --- 2+3) 并行探测: 真实出口 IP / MITM 劫持(仅首击未测 gstatic 时补测) / WARP trace / UDP+DNS ---
+    need_mitm_recheck = not (first_probe_url == "https://www.gstatic.com/generate_204" and first_probe_empty)
+
+    def _fetch_exit_ip():
+        s_local = get_probe_session()
+        e_ip = e_cc = e_asn = e_org = e_isp = None
+        for url in IP_ECHO_URLS:
+            try:
+                r = s_local.get(url, proxies=proxies, timeout=IP_ECHO_TIMEOUT)
+                if r.status_code != 200:
+                    continue
+                j = r.json()
+                ip = (j.get("ip") or j.get("query") or j.get("your_ip") or "").strip()
+                if not ip:
+                    continue
+                e_ip = ip
+                if url.startswith("https://api.ip.sb"):
+                    e_cc = j.get("country_code")
+                    e_asn = j.get("asn")
+                    e_org = (j.get("asn_organization") or j.get("organization") or "")
+                    e_isp = (j.get("isp") or j.get("organization") or "")
+                elif url.startswith("https://ipinfo.io"):
+                    e_cc = e_cc or (j.get("country") or "").upper()
+                    org = j.get("org") or ""
+                    if org and not e_asn:
+                        mm = re.match(r"^AS(\d+)\s+(.*)", org)
+                        if mm:
+                            e_asn, e_org = int(mm.group(1)), mm.group(2)
+                    e_isp = e_isp or org
+                elif "ip-api.com" in url:
+                    e_cc = e_cc or (j.get("countryCode") or "").upper()
+                    e_asn = e_asn or j.get("as")
+                    e_org = e_org or j.get("asname") or j.get("org") or ""
+                    e_isp = e_isp or j.get("isp") or j.get("org") or ""
+                break
+            except Exception:
+                continue
+        return e_ip, e_cc, e_asn, e_org, e_isp
+
+    def _check_mitm():
+        if not need_mitm_recheck:
+            return False
+        s_local = get_probe_session()
         try:
-            r = sess.get(url, proxies=proxies, timeout=IP_ECHO_TIMEOUT)
-            if r.status_code != 200:
-                continue
-            j = r.json()
-            ip = (j.get("ip") or j.get("query") or j.get("your_ip") or "").strip()
-            if not ip:
-                continue
-            exit_ip = ip
-            if url.startswith("https://api.ip.sb"):
-                exit_country = j.get("country_code")
-                exit_asn = j.get("asn")
-                exit_asn_org = (j.get("asn_organization") or j.get("organization") or "")
-                exit_isp = (j.get("isp") or j.get("organization") or "")
-            elif url.startswith("https://ipinfo.io"):
-                exit_country = exit_country or (j.get("country") or "").upper()
-                org = j.get("org") or ""
-                if org and not exit_asn:
-                    mm = re.match(r"^AS(\d+)\s+(.*)", org)
-                    if mm:
-                        exit_asn, exit_asn_org = int(mm.group(1)), mm.group(2)
-                exit_isp = exit_isp or org
-            elif "ip-api.com" in url:
-                exit_country = exit_country or (j.get("countryCode") or "").upper()
-                exit_asn = exit_asn or j.get("as")
-                exit_asn_org = exit_asn_org or j.get("asname") or j.get("org") or ""
-                exit_isp = exit_isp or j.get("isp") or j.get("org") or ""
-            break
+            r = s_local.get("https://www.gstatic.com/generate_204", proxies=proxies,
+                            timeout=PROBE_RETRY_TIMEOUT, allow_redirects=False, verify=True)
+            return not (r.status_code in (204, 200) and len(r.content) == 0)
         except Exception:
-            continue
+            return True
 
-    # --- 3) MITM 劫持检测: 必须有明确 HTTPS verify=True 通过且非拦截响应 ---
-    mitm_risk = False
-    try:
-        r = sess.get("https://www.gstatic.com/generate_204", proxies=proxies,
-                     timeout=PROBE_RETRY_TIMEOUT, allow_redirects=False, verify=True)
-        if r.status_code in (204, 200) and len(r.content) == 0:
-            mitm_risk = False
-        else:
-            mitm_risk = True
-    except requests.exceptions.SSLError:
-        mitm_risk = True
-    except Exception:
-        # 仅当首击也是 gstatic HTTPS 且已通过 verify=True 时才不因复检超时误杀
-        if first_probe_url != "https://www.gstatic.com/generate_204":
-            mitm_risk = True
+    def _check_warp():
+        s_local = get_probe_session()
+        try:
+            r = s_local.get(TRACE_URL, proxies=proxies, timeout=PROBE_RETRY_TIMEOUT, verify=True)
+            return r.status_code == 200 and bool(re.search(r"^warp=on", r.text, re.M))
+        except Exception:
+            return False
 
-    # 3b) cloudflare trace: warp=on = 套壳 WARP 节点 (非真实出口, 降权标记)
-    is_warp = False
-    try:
-        r = sess.get(TRACE_URL, proxies=proxies, timeout=PROBE_RETRY_TIMEOUT, verify=True)
-        if r.status_code == 200 and re.search(r"^warp=on", r.text, re.M):
-            is_warp = True
-    except Exception:
-        pass
+    meta_workers = 4 if need_mitm_recheck else 3
+    with ThreadPoolExecutor(max_workers=meta_workers) as meta_ex:
+        fut_ip = meta_ex.submit(_fetch_exit_ip)
+        fut_warp = meta_ex.submit(_check_warp)
+        fut_udp = meta_ex.submit(check_udp_dns, socks_port, 2.5)
+        fut_mitm = meta_ex.submit(_check_mitm) if need_mitm_recheck else None
 
-    # 3c) UDP 转发与远程 DNS 连通性
-    udp_ok, dns_ok = check_udp_dns(socks_port, timeout=2.5)
+        exit_ip, exit_country, exit_asn, exit_asn_org, exit_isp = fut_ip.result()
+        is_warp = fut_warp.result()
+        udp_ok, dns_ok = fut_udp.result()
+        mitm_risk = fut_mitm.result() if fut_mitm else False
 
     # --- 4) 断流检测: TTFB 后开始计传输时间, 且不丢弃中途卡死已收字节 ---
     speed_bps = 0
@@ -1607,7 +1618,7 @@ def _stop_mihomo(proc, home_dir: str = None):
         shutil.rmtree(home_dir, ignore_errors=True)
 
 
-def test_single_node(item, keep_alive_check=True, chain_relay: dict = None):
+def test_single_node(item, keep_alive_check=True, chain_relay: dict = None, fast_liveness: bool = False):
     """单节点独立 Mihomo 测活 (用于单测、异常回退与链式复测)"""
     raw, outbound, server, port, proto = item
     socks_port = _alloc_socks_port()
@@ -1632,19 +1643,19 @@ def test_single_node(item, keep_alive_check=True, chain_relay: dict = None):
         ready_timeout = 12.0 if proto == "openvpn" else 6.0
         if not _wait_ports_ready(proc, [socks_port], timeout=ready_timeout):
             return None
-        return _probe_via_socks(item, socks_port)
+        return _probe_via_socks(item, socks_port, fast_liveness=fast_liveness)
     except Exception:
         return None
     finally:
         _stop_mihomo(proc, home_dir)
 
 
-def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
+def test_batch_nodes(items: list, chain_relay: dict = None, fast_liveness: bool = False) -> list:
     """批量常驻单 Mihomo 进程并发探测一组节点; 若整批校验/启动失败则自动回退单节点"""
     if not items:
         return []
     if len(items) == 1:
-        r = test_single_node(items[0], chain_relay=chain_relay)
+        r = test_single_node(items[0], chain_relay=chain_relay, fast_liveness=fast_liveness)
         return [r] if r else []
 
     ports = [_alloc_socks_port() for _ in items]
@@ -1664,7 +1675,7 @@ def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
         shutil.rmtree(home_dir, ignore_errors=True)
         results = []
         with ThreadPoolExecutor(max_workers=min(8, len(items))) as sub_ex:
-            for r in sub_ex.map(lambda it: test_single_node(it, chain_relay=chain_relay), items):
+            for r in sub_ex.map(lambda it: test_single_node(it, chain_relay=chain_relay, fast_liveness=fast_liveness), items):
                 if r:
                     results.append(r)
         return results
@@ -1679,7 +1690,7 @@ def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
         results = []
         pairs = [(port_to_item[p], p) for p in active_ports if p in port_to_item]
         with ThreadPoolExecutor(max_workers=len(pairs)) as sub_ex:
-            for r in sub_ex.map(lambda pair: _probe_via_socks(pair[0], pair[1]), pairs):
+            for r in sub_ex.map(lambda pair: _probe_via_socks(pair[0], pair[1], fast_liveness=fast_liveness), pairs):
                 if r:
                     results.append(r)
         return results
@@ -1689,7 +1700,7 @@ def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
         home_dir = None
         results = []
         with ThreadPoolExecutor(max_workers=min(8, len(items))) as sub_ex:
-            for r in sub_ex.map(lambda it: test_single_node(it, chain_relay=chain_relay), items):
+            for r in sub_ex.map(lambda it: test_single_node(it, chain_relay=chain_relay, fast_liveness=fast_liveness), items):
                 if r:
                     results.append(r)
         return results
@@ -1697,13 +1708,13 @@ def test_batch_nodes(items: list, chain_relay: dict = None) -> list:
         _stop_mihomo(proc, home_dir)
 
 
-def run_liveness_test(candidates: list, deadline_ts: float = None) -> list:
+def run_liveness_test(candidates: list, deadline_ts: float = None, priority_raws: set = None) -> list:
     batches = [candidates[i:i + BATCH_PROBES_SIZE] for i in range(0, len(candidates), BATCH_PROBES_SIZE)]
     batch_workers = max(1, MAX_WORKERS_TEST // BATCH_PROBES_SIZE)
     print(f"[*] Mihomo 批量常驻真实测活: {len(candidates)} 节点 ({len(batches)} 批, 每批≤{BATCH_PROBES_SIZE}, 并发批={batch_workers}) ...")
     results = []
     done_count = 0
-    next_print = 80
+    next_print = 160
     budget_hit = False
 
     with ThreadPoolExecutor(max_workers=batch_workers) as ex:
@@ -1719,7 +1730,8 @@ def run_liveness_test(candidates: list, deadline_ts: float = None) -> list:
                     b = next(batch_iter)
                 except StopIteration:
                     return False
-                pending[ex.submit(test_batch_nodes, b)] = len(b)
+                batch_fast = bool(priority_raws is not None and not any(it[0] in priority_raws for it in b))
+                pending[ex.submit(test_batch_nodes, b, None, batch_fast)] = len(b)
             return False
 
         budget_hit = _submit_more()
@@ -1733,7 +1745,7 @@ def run_liveness_test(candidates: list, deadline_ts: float = None) -> list:
             if done_count >= next_print or (not pending and done_count == len(candidates)):
                 print(f"[*] 测活进度: {done_count}/{len(candidates)}, 通过 {len(results)}")
                 while next_print <= done_count:
-                    next_print += 80
+                    next_print += 160
             if not budget_hit:
                 budget_hit = _submit_more()
                 if budget_hit:
@@ -3980,15 +3992,16 @@ def main():
     if len(tier_rest) > 1:
         shift = (datetime.now(timezone.utc).hour * 5000) % len(tier_rest)
         tier_rest = tier_rest[shift:] + tier_rest[:shift]
+    priority_raws = {it[0] for it in (tier_live + tier_vpngate + tier_hot)}
     candidates = tier_live + tier_vpngate + tier_hot + tier_rest
     print(f"[*] 探测队列编排: 上轮活池 {len(tier_live)} → VPN Gate {len(tier_vpngate)} → 多源热门 {len(tier_hot)} → 轮转增量 {len(tier_rest)}")
 
     # 3. 端口预检
     candidates = prefilter_candidates(candidates)
 
-    # 4. 真实测活 (只测去重后的代表节点，受软时间预算保护)
+    # 4. 真实测活 (只测去重后的代表节点，受软时间预算保护；高价值池保留双重试，冷门增量单次快筛)
     deadline_ts = t_start + TOTAL_TIME_BUDGET_SEC
-    test_results = run_liveness_test(candidates, deadline_ts=deadline_ts)
+    test_results = run_liveness_test(candidates, deadline_ts=deadline_ts, priority_raws=priority_raws)
 
     # 4.5 ★ 重复节点结果回填: 严格按完整 4 元组 key (含凭据+传输+TLS 指纹) 精确回填
     if DEDUP_MAP:
