@@ -94,28 +94,6 @@ proxies:
   skip-cert-verify: false
   client-fingerprint: edge
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 196.198.111.198
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-  client-fingerprint: edge
-- name: 🇪🇪 爱沙尼亚 (Estonia) 03
-  server: 196.198.111.197
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: 🇪🇪 爱沙尼亚 (Estonia) 04
   server: 196.198.111.205
   port: 8443
   udp: true
@@ -126,30 +104,28 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
   client-fingerprint: chrome
-- name: 🇪🇪 爱沙尼亚 (Estonia) 05
-  server: 196.240.181.22
-  port: 443
+- name: 🇪🇪 爱沙尼亚 (Estonia) 03
+  server: 196.198.111.198
+  port: 8443
   udp: true
   type: vless
-  uuid: 63752397-93b6-4508-960e-d02af372e220
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision-udp443
   tls: true
-  reality-opts:
-    public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
-    short-id: e8295d03424ff37a
-  servername: 4d4f0et.ee5.safetunn.shop
-  client-fingerprint: firefox
-- name: 🇪🇪 爱沙尼亚 (Estonia) 06
-  server: ee-tcp.h1.vpnprime.ru
-  port: 443
-  udp: true
-  type: vless
-  uuid: 63752397-93b6-4508-960e-d02af372e220
-  tls: true
-  reality-opts:
-    public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
-    short-id: e8295d03424ff37a
-  servername: 4d4f0et.ee5.safetunn.shop
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
   client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 04
+  server: 196.198.111.197
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: edge
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -202,8 +178,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05
-  - 🇪🇪 爱沙尼亚 (Estonia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -305,8 +279,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05
-  - 🇪🇪 爱沙尼亚 (Estonia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -324,8 +296,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05
-  - 🇪🇪 爱沙尼亚 (Estonia) 06
 rule-providers:
   private:
     type: http
