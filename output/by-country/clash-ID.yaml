@@ -83,47 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇩 印尼 (Indonesia) 01
-  server: 188.114.97.6
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1246e51a-97cd-4d5c-9842-76dd3420bbe2
-  tls: true
-  servername: investor.fb.com.r3xxe.eu.cc
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /id-tksi
-    headers:
-      Host: investor.fb.com.r3xxe.eu.cc
-- name: 🇮🇩 印尼 (Indonesia) 02
-  server: 188.114.97.6
-  port: 80
-  udp: true
-  type: vless
-  uuid: 33ebe52d-cd35-4d0f-a3e9-14adb7ff1ff4
-  network: ws
-  ws-opts:
-    path: /id-tksi
-    headers:
-      Host: www.genflix.co.id.r3xxe.eu.cc
-- name: 🇮🇩 印尼 (Indonesia) 03
-  server: kozel.cc.cd
-  port: 443
-  udp: true
-  type: vless
-  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
-  tls: true
-  servername: kozel.cc.cd
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /118.151.222.66=17317
-    headers:
-      Host: kozel.cc.cd
-- name: 🇮🇩 印尼 (Indonesia) 04
   server: 104.21.9.150
   port: 443
   udp: true
@@ -136,6 +95,21 @@ proxies:
   network: ws
   ws-opts:
     path: /118.151.222.66=17317fp=chrome
+    headers:
+      Host: kozel.cc.cd
+- name: 🇮🇩 印尼 (Indonesia) 02
+  server: kozel.cc.cd
+  port: 443
+  udp: true
+  type: vless
+  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
+  tls: true
+  servername: kozel.cc.cd
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /118.151.222.66=17317
     headers:
       Host: kozel.cc.cd
 - name: 🇨🇳 直连 | 双栈
@@ -188,8 +162,6 @@ proxy-groups:
   proxies: &id002
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
-  - 🇮🇩 印尼 (Indonesia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -289,8 +261,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
-  - 🇮🇩 印尼 (Indonesia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -306,8 +276,6 @@ proxy-groups:
   proxies:
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
-  - 🇮🇩 印尼 (Indonesia) 04
 rule-providers:
   private:
     type: http
