@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇭 泰国 (Thailand) 01
-  server: 99.86.77.16
+  server: aisplay.ais.co.th
   port: 80
   udp: true
   type: vless
@@ -98,12 +98,12 @@ proxies:
   port: 80
   udp: true
   type: vless
-  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
   network: ws
   ws-opts:
-    path: /zaya
+    path: /put
     headers:
-      Host: d18hybc8il36ui.cloudfront.net
+      Host: ds6fb3q8fg3nh.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 03
   server: aisplay.ais.co.th
   port: 80
@@ -116,28 +116,6 @@ proxies:
     headers:
       Host: dqui7e5fwurxg.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 04
-  server: 13.227.65.121
-  port: 80
-  udp: true
-  type: vless
-  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
-  network: ws
-  ws-opts:
-    path: /zaya
-    headers:
-      Host: d18hybc8il36ui.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 05
-  server: aisplay.ais.co.th
-  port: 80
-  udp: true
-  type: vless
-  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
-  network: ws
-  ws-opts:
-    path: /put
-    headers:
-      Host: ds6fb3q8fg3nh.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 06
   server: aisplay.ais.co.th
   port: 80
   udp: true
@@ -148,6 +126,41 @@ proxies:
     path: /pro
     headers:
       Host: d3ovxdam53bl8f.cloudfront.net
+- name: 🇹🇭 泰国 (Thailand) 05
+  server: 99.86.77.16
+  port: 80
+  udp: true
+  type: vless
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+- name: 🇹🇭 泰国 (Thailand) 06
+  server: 13.227.65.121
+  port: 80
+  udp: true
+  type: vless
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
+- name: 🇹🇭 泰国 (Thailand) 07
+  server: 84.32.108.52
+  port: 443
+  udp: true
+  type: vless
+  uuid: d9326c98-2ac5-001e-bbcb-3b6ee037c69d
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4
+    short-id: 1c5869a95671bcb0
+  servername: nl-ams1.connect.accessboy.com
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -202,6 +215,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 04
   - 🇹🇭 泰国 (Thailand) 05
   - 🇹🇭 泰国 (Thailand) 06
+  - 🇹🇭 泰国 (Thailand) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -305,6 +319,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 04
   - 🇹🇭 泰国 (Thailand) 05
   - 🇹🇭 泰国 (Thailand) 06
+  - 🇹🇭 泰国 (Thailand) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -324,6 +339,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 04
   - 🇹🇭 泰国 (Thailand) 05
   - 🇹🇭 泰国 (Thailand) 06
+  - 🇹🇭 泰国 (Thailand) 07
 rule-providers:
   private:
     type: http

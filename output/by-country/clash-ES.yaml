@@ -83,6 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇸 西班牙 (Spain) 01
+  server: 194.87.23.13
+  port: 8388
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: F5nlhAUViBoxeX43
+- name: 🇪🇸 西班牙 (Spain) 02
   server: 83.147.18.3
   port: 443
   udp: true
@@ -95,7 +102,21 @@ proxies:
     short-id: fd8cf7e1173f0edb
   servername: www.cloudflare.com
   client-fingerprint: random
-- name: 🇪🇸 西班牙 (Spain) 02
+- name: 🇪🇸 西班牙 (Spain) 03
+  server: 108.181.121.170
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: qItG8SueYQcP
+- name: 🇪🇸 西班牙 (Spain) 04
+  server: leviko-es0761.shopingggg.ir
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: qItG8SueYQcP
+- name: 🇪🇸 西班牙 (Spain) 05
   server: 212.227.235.66
   port: 2053
   udp: true
@@ -106,15 +127,8 @@ proxies:
     public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
     short-id: 385366c80310403d
   servername: www.apple.com
-  client-fingerprint: firefox
-- name: 🇪🇸 西班牙 (Spain) 03
-  server: 108.181.121.170
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: qItG8SueYQcP
-- name: 🇪🇸 西班牙 (Spain) 04
+  client-fingerprint: chrome
+- name: 🇪🇸 西班牙 (Spain) 06
   server: 46.28.71.247
   port: 443
   udp: true
@@ -127,27 +141,41 @@ proxies:
     short-id: 0dfc23fe80778c00
   servername: www.cloudflare.com
   client-fingerprint: safari
-- name: 🇪🇸 西班牙 (Spain) 05
+- name: 🇪🇸 西班牙 (Spain) 07
+  server: 46.28.71.247
+  port: 443
+  udp: true
+  type: vless
+  uuid: 12c53e32-e589-47d6-b857-e4132294f767
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
+    short-id: 0dfc23fe80778c00
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇪🇸 西班牙 (Spain) 08
   server: 108.181.121.178
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: WSyL4XTwNsdv
-- name: 🇪🇸 西班牙 (Spain) 06
-  server: leviko-es0761.shopingggg.ir
+- name: 🇪🇸 西班牙 (Spain) 09
+  server: 45.86.229.39
   port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: qItG8SueYQcP
-- name: 🇪🇸 西班牙 (Spain) 07
-  server: 194.87.23.13
-  port: 8388
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: F5nlhAUViBoxeX43
+  type: vless
+  uuid: 92e8d9dc-8e3b-4f81-a278-d18c6bf1b962
+  tls: true
+  servername: app-base-njw3ky.pages.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws?ip=45.86.229.39:443
+    headers:
+      Host: app-base-njw3ky.pages.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -203,6 +231,8 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 05
   - 🇪🇸 西班牙 (Spain) 06
   - 🇪🇸 西班牙 (Spain) 07
+  - 🇪🇸 西班牙 (Spain) 08
+  - 🇪🇸 西班牙 (Spain) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -307,6 +337,8 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 05
   - 🇪🇸 西班牙 (Spain) 06
   - 🇪🇸 西班牙 (Spain) 07
+  - 🇪🇸 西班牙 (Spain) 08
+  - 🇪🇸 西班牙 (Spain) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -327,6 +359,8 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 05
   - 🇪🇸 西班牙 (Spain) 06
   - 🇪🇸 西班牙 (Spain) 07
+  - 🇪🇸 西班牙 (Spain) 08
+  - 🇪🇸 西班牙 (Spain) 09
 rule-providers:
   private:
     type: http

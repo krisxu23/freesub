@@ -83,29 +83,33 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 196.198.111.197
-  port: 8443
+  server: 87.232.116.187
+  port: 443
   udp: true
   type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
+  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
   tls: true
-  servername: 6b128932-v4.cervantes.org.uk
+  servername: cobalt-spark.cdn.cachefleet.com
   skip-cert-verify: false
-  client-fingerprint: edge
+  client-fingerprint: qq
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 67h2o3erm0t9imsj
 - name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 196.198.111.198
-  port: 8443
+  server: 87.232.116.171
+  port: 443
   udp: true
   type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
+  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
   tls: true
-  servername: 6b128932-v4.cervantes.org.uk
+  servername: cobalt-spark.cdn.cachefleet.com
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: qq
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 67h2o3erm0t9imsj
 - name: 🇪🇪 爱沙尼亚 (Estonia) 03
-  server: 196.198.111.206
+  server: 196.198.111.198
   port: 8443
   udp: true
   type: vless
@@ -116,6 +120,28 @@ proxies:
   skip-cert-verify: false
   client-fingerprint: edge
 - name: 🇪🇪 爱沙尼亚 (Estonia) 04
+  server: 196.198.111.206
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 05
+  server: 196.198.111.197
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 06
   server: 196.198.111.205
   port: 8443
   udp: true
@@ -178,6 +204,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -279,6 +307,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -296,6 +326,8 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06
 rule-providers:
   private:
     type: http
