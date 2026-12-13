@@ -83,21 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01
-  server: 70.34.243.176
-  port: 443
-  udp: true
-  type: vless
-  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
-  tls: true
-  servername: vip.freevpn.cloudns.biz
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
-    headers:
-      Host: vip.freevpn.cloudns.biz
-- name: 🇨🇿 捷克 (Czech) 02
   server: 103.200.28.8
   port: 25812
   udp: true
@@ -108,11 +93,11 @@ proxies:
     public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
     short-id: 8643513c64b7f35e
   servername: cz2.jetstoreapp.ru
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
-- name: 🇨🇿 捷克 (Czech) 03
+- name: 🇨🇿 捷克 (Czech) 02
   server: 187.52.45.179
   port: 34812
   udp: true
@@ -123,25 +108,10 @@ proxies:
     public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
     short-id: 8643513c64b7f35e
   servername: cz2.jetstoreapp.ru
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
-- name: 🇨🇿 捷克 (Czech) 04
-  server: 159.195.248.130
-  port: 443
-  udp: true
-  type: vless
-  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
-  tls: true
-  servername: vip.freevpn.cloudns.biz
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
-    headers:
-      Host: vip.freevpn.cloudns.biz
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -192,8 +162,6 @@ proxy-groups:
   proxies: &id002
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
-  - 🇨🇿 捷克 (Czech) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -293,8 +261,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
-  - 🇨🇿 捷克 (Czech) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -310,8 +276,6 @@ proxy-groups:
   proxies:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
-  - 🇨🇿 捷克 (Czech) 04
 rule-providers:
   private:
     type: http
