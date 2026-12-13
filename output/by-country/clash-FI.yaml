@@ -83,12 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇫🇮 芬兰 (Finland) 01
-  server: 65.109.182.74
-  port: 8585
-  udp: true
-  type: vless
-  uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
-- name: 🇫🇮 芬兰 (Finland) 02
   server: 95.216.27.15
   port: 2054
   udp: true
@@ -100,20 +94,7 @@ proxies:
     short-id: abc0f18b2c98bc7e
   servername: www.google.com
   client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 03
-  server: 79.182.72.239
-  port: 25353
-  udp: true
-  type: vless
-  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
-    short-id: 664b92f5168dd1b4
-  servername: storage-finland.peregrine-sub.net
-  client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 04
+- name: 🇫🇮 芬兰 (Finland) 02
   server: 153.56.228.250
   port: 25353
   udp: true
@@ -126,15 +107,8 @@ proxies:
     short-id: 664b92f5168dd1b4
   servername: storage-finland.peregrine-sub.net
   client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 05
-  server: 213.176.92.148
-  port: 40647
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-- name: 🇫🇮 芬兰 (Finland) 06
-  server: 196.196.204.165
+- name: 🇫🇮 芬兰 (Finland) 03
+  server: 196.196.204.164
   port: 25353
   udp: true
   type: vless
@@ -145,8 +119,8 @@ proxies:
     public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
     short-id: 664b92f5168dd1b4
   servername: storage-finland.peregrine-sub.net
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 07
+  client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 04
   server: 196.196.204.138
   port: 25353
   udp: true
@@ -159,8 +133,8 @@ proxies:
     short-id: 664b92f5168dd1b4
   servername: storage-finland.peregrine-sub.net
   client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 08
-  server: 196.196.204.164
+- name: 🇫🇮 芬兰 (Finland) 05
+  server: 196.196.204.165
   port: 25353
   udp: true
   type: vless
@@ -172,7 +146,20 @@ proxies:
     short-id: 664b92f5168dd1b4
   servername: storage-finland.peregrine-sub.net
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 09
+- name: 🇫🇮 芬兰 (Finland) 06
+  server: 79.182.72.239
+  port: 25353
+  udp: true
+  type: vless
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lH7B4gcnVi_gqxrFNDu35miNZ39Q67RppTnHnHJfgUY
+    short-id: 664b92f5168dd1b4
+  servername: storage-finland.peregrine-sub.net
+  client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 07
   server: storage-finland.peregrine-sub.net
   port: 25353
   udp: true
@@ -185,7 +172,7 @@ proxies:
     short-id: 664b92f5168dd1b4
   servername: storage-finland.peregrine-sub.net
   client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 10 ⚠TLS
+- name: 🇫🇮 芬兰 (Finland) 08 ⚠TLS
   server: 95.216.27.15
   port: 8444
   udp: true
@@ -250,9 +237,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
-  - 🇫🇮 芬兰 (Finland) 08
-  - 🇫🇮 芬兰 (Finland) 09
-  - 🇫🇮 芬兰 (Finland) 10 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 08 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -357,9 +342,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
-  - 🇫🇮 芬兰 (Finland) 08
-  - 🇫🇮 芬兰 (Finland) 09
-  - 🇫🇮 芬兰 (Finland) 10 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 08 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -380,9 +363,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
   - 🇫🇮 芬兰 (Finland) 07
-  - 🇫🇮 芬兰 (Finland) 08
-  - 🇫🇮 芬兰 (Finland) 09
-  - 🇫🇮 芬兰 (Finland) 10 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 08 ⚠TLS
 rule-providers:
   private:
     type: http

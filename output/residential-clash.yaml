@@ -82,7 +82,7 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇭🇰 中国香港 (Hong Kong) 04 (家宽·Claude) ⚡6.7M
+- name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude) ⚡6.1M
   server: 112.119.146.104
   port: 443
   udp: true
@@ -93,28 +93,7 @@ proxies:
     public-key: c9DdggKaJGSH7FN3JgGbi9ZvsUqOGGpIr7BhzTWeTCo
   servername: download.windowsupdate.com
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 14 (移动家宽) ⚡6.3M
-  server: 38.17.64.132
-  port: 443
-  udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-- name: 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡3.2M ⚠TLS
-  server: er8u54dh.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 2902c46c8493
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 23 (家宽·Gemini+Claude) ⚠TLS
+- name: 🇭🇰 中国香港 (Hong Kong) 15 (家宽·GPT⁺+Gemini+Claude) ⚡6.1M ⚠TLS
   server: 56481.df6h451rh.xin
   port: 443
   udp: true
@@ -122,7 +101,22 @@ proxies:
   password: 2902c46c8493
   sni: images.ctfassets.net
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 24 (家宽·Gemini+Claude) ⚠TLS
+- name: 🇹🇷 土耳其 (Turkey) 18 (移动家宽)
+  server: 206.1.96.242
+  port: 4050
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: -f7a0Ot25UHgeN1BRFSrgsvDKkwJXYC8
+- name: 🇹🇼 中国台湾 (Taiwan) 19 (家宽·GPT⁺+Gemini) ⚡6.3M ⚠TLS
+  server: rtifgjdr.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 2902c46c8493
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 21 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
   server: 5641sdds.df6h451rh.xin
   port: 443
   udp: true
@@ -130,15 +124,7 @@ proxies:
   password: 0324fbc29561
   sni: images.ctfassets.net
   skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 25 (家宽) ⚡5.8M ⚠TLS
-  server: a54ge.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 0324fbc29561
-  sni: docs.microsoft.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 26 (家宽) ⚡1.0M ⚠TLS
+- name: 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
   udp: true
@@ -146,12 +132,20 @@ proxies:
   password: 0324fbc29561
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 27 (家宽) ⚠TLS
-  server: ibsdsf.df6h451rh.xin
+- name: 🇹🇼 中国台湾 (Taiwan) 23 (家宽·GPT⁺+Gemini) ⚠TLS
+  server: er8u54dh.df6h451rh.xin
   port: 443
   udp: true
   type: anytls
   password: 2902c46c8493
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 24 (家宽) ⚠TLS
+  server: a54ge.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 0324fbc29561
   sni: docs.microsoft.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
@@ -211,14 +205,14 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·Claude) ⚡6.7M
-  - 🇹🇷 土耳其 (Turkey) 14 (移动家宽) ⚡6.3M
-  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡3.2M ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 23 (家宽·Gemini+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 24 (家宽·Gemini+Claude) ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 25 (家宽) ⚡5.8M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 26 (家宽) ⚡1.0M ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 27 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude) ⚡6.1M
+  - 🇭🇰 中国香港 (Hong Kong) 15 (家宽·GPT⁺+Gemini+Claude) ⚡6.1M ⚠TLS
+  - 🇹🇷 土耳其 (Turkey) 18 (移动家宽)
+  - 🇹🇼 中国台湾 (Taiwan) 19 (家宽·GPT⁺+Gemini) ⚡6.3M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 21 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 23 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 24 (家宽) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -325,10 +319,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg
   proxies:
   - 香港-自动选择
-  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·Claude) ⚡6.7M
-  - 🇭🇰 中国香港 (Hong Kong) 23 (家宽·Gemini+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 24 (家宽·Gemini+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 27 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude) ⚡6.1M
+  - 🇭🇰 中国香港 (Hong Kong) 15 (家宽·GPT⁺+Gemini+Claude) ⚡6.1M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 21 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -342,10 +335,9 @@ proxy-groups:
   hidden: true
   name: 香港-自动选择
   proxies:
-  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·Claude) ⚡6.7M
-  - 🇭🇰 中国香港 (Hong Kong) 23 (家宽·Gemini+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 24 (家宽·Gemini+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 27 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude) ⚡6.1M
+  - 🇭🇰 中国香港 (Hong Kong) 15 (家宽·GPT⁺+Gemini+Claude) ⚡6.1M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 21 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -355,9 +347,10 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Taiwan.svg
   proxies:
   - 台湾-自动选择
-  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡3.2M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 25 (家宽) ⚡5.8M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 26 (家宽) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 19 (家宽·GPT⁺+Gemini) ⚡6.3M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 23 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 24 (家宽) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -371,9 +364,10 @@ proxy-groups:
   hidden: true
   name: 台湾-自动选择
   proxies:
-  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡3.2M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 25 (家宽) ⚡5.8M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 26 (家宽) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 19 (家宽·GPT⁺+Gemini) ⚡6.3M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 23 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 24 (家宽) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -383,14 +377,14 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 家宽节点-自动选择
-  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·Claude) ⚡6.7M
-  - 🇹🇷 土耳其 (Turkey) 14 (移动家宽) ⚡6.3M
-  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡3.2M ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 23 (家宽·Gemini+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 24 (家宽·Gemini+Claude) ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 25 (家宽) ⚡5.8M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 26 (家宽) ⚡1.0M ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 27 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude) ⚡6.1M
+  - 🇭🇰 中国香港 (Hong Kong) 15 (家宽·GPT⁺+Gemini+Claude) ⚡6.1M ⚠TLS
+  - 🇹🇷 土耳其 (Turkey) 18 (移动家宽)
+  - 🇹🇼 中国台湾 (Taiwan) 19 (家宽·GPT⁺+Gemini) ⚡6.3M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 21 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 23 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 24 (家宽) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -404,14 +398,14 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇭🇰 中国香港 (Hong Kong) 04 (家宽·Claude) ⚡6.7M
-  - 🇹🇷 土耳其 (Turkey) 14 (移动家宽) ⚡6.3M
-  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡3.2M ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 23 (家宽·Gemini+Claude) ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 24 (家宽·Gemini+Claude) ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 25 (家宽) ⚡5.8M ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 26 (家宽) ⚡1.0M ⚠TLS
-  - 🇭🇰 中国香港 (Hong Kong) 27 (家宽) ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 02 (家宽·Claude) ⚡6.1M
+  - 🇭🇰 中国香港 (Hong Kong) 15 (家宽·GPT⁺+Gemini+Claude) ⚡6.1M ⚠TLS
+  - 🇹🇷 土耳其 (Turkey) 18 (移动家宽)
+  - 🇹🇼 中国台湾 (Taiwan) 19 (家宽·GPT⁺+Gemini) ⚡6.3M ⚠TLS
+  - 🇭🇰 中国香港 (Hong Kong) 21 (家宽·GPT⁺+Gemini+Claude) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 22 (家宽·GPT⁺+Gemini) ⚡1.0M ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 23 (家宽·GPT⁺+Gemini) ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 24 (家宽) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -421,7 +415,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇹🇷 土耳其 (Turkey) 14 (移动家宽) ⚡6.3M
+  - 🇹🇷 土耳其 (Turkey) 18 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -435,7 +429,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇹🇷 土耳其 (Turkey) 14 (移动家宽) ⚡6.3M
+  - 🇹🇷 土耳其 (Turkey) 18 (移动家宽)
 rule-providers:
   private:
     type: http
