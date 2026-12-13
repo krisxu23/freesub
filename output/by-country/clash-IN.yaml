@@ -83,6 +83,18 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇳 印度 (India) 01
+  server: 178.212.35.198
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
+  tls: true
+  reality-opts:
+    public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+    short-id: 6bdc8320
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇮🇳 印度 (India) 02
   server: 194.61.31.126
   port: 2053
   udp: true
@@ -93,19 +105,7 @@ proxies:
     public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
     short-id: 83877c9bc8b1934e
   servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇮🇳 印度 (India) 02
-  server: in.smrtai.top
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-  tls: true
-  reality-opts:
-    public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-    short-id: 6bdc8320
-  servername: www.cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: firefox
 - name: 🇮🇳 印度 (India) 03
   server: 152.67.8.205
   port: 80
@@ -118,9 +118,9 @@ proxies:
   ws-opts:
     path: /
     headers:
-      Host: 152.67.8.205
+      Host: 🇮🇳in-152.67.8.205-0179 | 0.1mb
 - name: 🇮🇳 印度 (India) 04
-  server: 178.212.35.198
+  server: in.smrtai.top
   port: 443
   udp: true
   type: vless
@@ -151,6 +151,7 @@ proxies:
   tls: true
   servername: xray-dmr3b3hy-calm-maple-7.cloady.io
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /0175469f14317d82
@@ -168,20 +169,6 @@ proxies:
   network: ws
   ws-opts:
     path: /0175469f14317d82
-- name: 🇮🇳 印度 (India) 08
-  server: 13.140.253.35
-  port: 443
-  udp: true
-  type: vless
-  uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
-  tls: true
-  servername: xray-dmr3b3hy-calm-maple-7.cloady.io
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /0175469f14317d82
-    headers:
-      Host: xray-dmr3b3hy-calm-maple-7.cloady.io
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -237,7 +224,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 05
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
-  - 🇮🇳 印度 (India) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -342,7 +328,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 05
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
-  - 🇮🇳 印度 (India) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -363,7 +348,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 05
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
-  - 🇮🇳 印度 (India) 08
 rule-providers:
   private:
     type: http
