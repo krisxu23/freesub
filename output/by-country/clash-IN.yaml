@@ -93,7 +93,7 @@ proxies:
     public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
     short-id: 83877c9bc8b1934e
   servername: www.apple.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇮🇳 印度 (India) 02
   server: 13.140.56.100
   port: 14430
@@ -103,8 +103,10 @@ proxies:
   network: ws
   ws-opts:
     path: /vless
+    headers:
+      Host: 13.140.56.100
 - name: 🇮🇳 印度 (India) 03
-  server: 178.212.35.198
+  server: in.smrtai.top
   port: 443
   udp: true
   type: vless
@@ -116,7 +118,7 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: chrome
 - name: 🇮🇳 印度 (India) 04
-  server: in.smrtai.top
+  server: 178.212.35.198
   port: 443
   udp: true
   type: vless
@@ -126,7 +128,7 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: random
 - name: 🇮🇳 印度 (India) 05
   server: 152.67.8.205
   port: 80
@@ -138,9 +140,30 @@ proxies:
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: 🇮🇳in-152.67.8.205-0279 | 3.849mb
-- name: 🇮🇳 印度 (India) 06 ⚠TLS
+- name: 🇮🇳 印度 (India) 06
+  server: 67.220.73.204
+  port: 16016
+  udp: true
+  type: vless
+  uuid: 814bd064-544d-4255-a070-5705c03f6da9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: k2hPp0tTW0Da-HK94wYpSCLbuK44LfGqC2MSJIM1Ti0
+    short-id: 48050fab
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇮🇳 印度 (India) 07 ⚠TLS
+  server: 194.61.31.126
+  port: 8446
+  udp: true
+  type: hysteria2
+  password: capadmf1d2526a:IsKN4g2zs8HJo5yTpNcg3YZ1
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: NJGeudnh1XyVY5AB
+- name: 🇮🇳 印度 (India) 08 ⚠TLS
   server: 194.61.31.126
   port: 8446
   udp: true
@@ -203,7 +226,9 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06 ⚠TLS
+  - 🇮🇳 印度 (India) 06
+  - 🇮🇳 印度 (India) 07 ⚠TLS
+  - 🇮🇳 印度 (India) 08 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -306,7 +331,9 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06 ⚠TLS
+  - 🇮🇳 印度 (India) 06
+  - 🇮🇳 印度 (India) 07 ⚠TLS
+  - 🇮🇳 印度 (India) 08 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -325,7 +352,9 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06 ⚠TLS
+  - 🇮🇳 印度 (India) 06
+  - 🇮🇳 印度 (India) 07 ⚠TLS
+  - 🇮🇳 印度 (India) 08 ⚠TLS
 rule-providers:
   private:
     type: http
