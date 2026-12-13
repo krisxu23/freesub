@@ -93,29 +93,42 @@ proxies:
     public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
     short-id: 385366c80310403d
   servername: www.apple.com
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇪🇸 西班牙 (Spain) 02
-  server: 108.181.121.178
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: WSyL4XTwNsdv
-- name: 🇪🇸 西班牙 (Spain) 03
-  server: leviko-es0761.shopingggg.ir
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: qItG8SueYQcP
-- name: 🇪🇸 西班牙 (Spain) 04
   server: 108.181.121.170
   port: 443
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: qItG8SueYQcP
-- name: 🇪🇸 西班牙 (Spain) 05 ⚠TLS
+- name: 🇪🇸 西班牙 (Spain) 03
+  server: 108.181.121.178
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: WSyL4XTwNsdv
+- name: 🇪🇸 西班牙 (Spain) 04
+  server: leviko-es0761.shopingggg.ir
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: qItG8SueYQcP
+- name: 🇪🇸 西班牙 (Spain) 05
+  server: 46.28.71.247
+  port: 443
+  udp: true
+  type: vless
+  uuid: 12c53e32-e589-47d6-b857-e4132294f767
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
+    short-id: 0dfc23fe80778c00
+  servername: www.cloudflare.com
+  client-fingerprint: ios
+- name: 🇪🇸 西班牙 (Spain) 06 ⚠TLS
   server: 212.227.235.66
   port: 8445
   udp: true
@@ -177,7 +190,8 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 02
   - 🇪🇸 西班牙 (Spain) 03
   - 🇪🇸 西班牙 (Spain) 04
-  - 🇪🇸 西班牙 (Spain) 05 ⚠TLS
+  - 🇪🇸 西班牙 (Spain) 05
+  - 🇪🇸 西班牙 (Spain) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -279,7 +293,8 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 02
   - 🇪🇸 西班牙 (Spain) 03
   - 🇪🇸 西班牙 (Spain) 04
-  - 🇪🇸 西班牙 (Spain) 05 ⚠TLS
+  - 🇪🇸 西班牙 (Spain) 05
+  - 🇪🇸 西班牙 (Spain) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -297,7 +312,8 @@ proxy-groups:
   - 🇪🇸 西班牙 (Spain) 02
   - 🇪🇸 西班牙 (Spain) 03
   - 🇪🇸 西班牙 (Spain) 04
-  - 🇪🇸 西班牙 (Spain) 05 ⚠TLS
+  - 🇪🇸 西班牙 (Spain) 05
+  - 🇪🇸 西班牙 (Spain) 06 ⚠TLS
 rule-providers:
   private:
     type: http

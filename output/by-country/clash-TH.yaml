@@ -87,25 +87,25 @@ proxies:
   port: 80
   udp: true
   type: vless
-  uuid: 75af387f-99c5-47a8-9f1b-1eb9703a5707
-  network: ws
-  ws-opts:
-    path: /pro
-    headers:
-      Host: d3ovxdam53bl8f.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 02
-  server: aisplay.ais.co.th
-  port: 80
-  udp: true
-  type: vless
   uuid: 32fd1872-8ab2-44b8-ea16-183924347c12
   network: ws
   ws-opts:
     path: /hag
     headers:
       Host: dqui7e5fwurxg.cloudfront.net
+- name: 🇹🇭 泰国 (Thailand) 02
+  server: 99.86.77.16
+  port: 80
+  udp: true
+  type: vless
+  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  network: ws
+  ws-opts:
+    path: /zaya
+    headers:
+      Host: d18hybc8il36ui.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 03
-  server: 99.86.77.60
+  server: 99.86.77.14
   port: 80
   udp: true
   type: vless
@@ -116,7 +116,7 @@ proxies:
     headers:
       Host: d18hybc8il36ui.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 04
-  server: 13.227.65.57
+  server: 99.86.77.60
   port: 80
   udp: true
   type: vless
@@ -127,7 +127,7 @@ proxies:
     headers:
       Host: d18hybc8il36ui.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 05
-  server: 99.86.77.80
+  server: 13.227.65.121
   port: 80
   udp: true
   type: vless
@@ -138,7 +138,7 @@ proxies:
     headers:
       Host: d18hybc8il36ui.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 06
-  server: 13.227.65.121
+  server: 99.86.77.80
   port: 80
   udp: true
   type: vless
@@ -160,7 +160,7 @@ proxies:
     headers:
       Host: d18hybc8il36ui.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 08
-  server: 99.86.77.16
+  server: 13.227.65.57
   port: 80
   udp: true
   type: vless
@@ -171,16 +171,16 @@ proxies:
     headers:
       Host: d18hybc8il36ui.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 09
-  server: 99.86.77.14
+  server: aisplay.ais.co.th
   port: 80
   udp: true
   type: vless
-  uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+  uuid: 75af387f-99c5-47a8-9f1b-1eb9703a5707
   network: ws
   ws-opts:
-    path: /zaya
+    path: /pro
     headers:
-      Host: d18hybc8il36ui.cloudfront.net
+      Host: d3ovxdam53bl8f.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 10
   server: 13.227.65.33
   port: 80
@@ -214,17 +214,6 @@ proxies:
     path: /put
     headers:
       Host: ds6fb3q8fg3nh.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 13
-  server: 104.18.0.1
-  port: 2052
-  udp: true
-  type: vless
-  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
-  network: ws
-  ws-opts:
-    path: /rain1226
-    headers:
-      Host: eu02.123450908.xyz
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -285,7 +274,6 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 10
   - 🇹🇭 泰国 (Thailand) 11
   - 🇹🇭 泰国 (Thailand) 12
-  - 🇹🇭 泰国 (Thailand) 13
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -395,7 +383,6 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 10
   - 🇹🇭 泰国 (Thailand) 11
   - 🇹🇭 泰国 (Thailand) 12
-  - 🇹🇭 泰国 (Thailand) 13
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -421,7 +408,6 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 10
   - 🇹🇭 泰国 (Thailand) 11
   - 🇹🇭 泰国 (Thailand) 12
-  - 🇹🇭 泰国 (Thailand) 13
 rule-providers:
   private:
     type: http
