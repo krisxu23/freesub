@@ -90,14 +90,7 @@ proxies:
   uuid: Telegram_MojiVPN
   alterId: 0
   cipher: auto
-- name: 🇹🇷 土耳其 (Turkey) 02
-  server: 45.92.219.110
-  port: 2089
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+- name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   server: 188.132.174.106
   port: 443
   udp: true
@@ -110,7 +103,7 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   server: 38.17.64.196
   port: 443
   udp: true
@@ -123,7 +116,7 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
+- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
   server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
@@ -135,14 +128,52 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 06
-  server: tr.subscriptionservice.ir
-  port: 2089
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 05
+  server: 104.21.26.207
+  port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 06
+  server: 172.67.168.139
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 07
+  server: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -195,11 +226,12 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -300,9 +332,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 家宽节点-自动选择
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -316,9 +348,9 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -329,11 +361,12 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -348,11 +381,12 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 05 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 rule-providers:
   private:
     type: http
