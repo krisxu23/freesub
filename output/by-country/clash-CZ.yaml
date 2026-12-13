@@ -83,17 +83,20 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01
-  server: 95.182.80.144
-  port: 8443
+  server: 103.200.28.8
+  port: 25812
   udp: true
   type: vless
-  uuid: 2db97b2a-8ce7-484c-99b2-51d96e563937
+  uuid: 893fdb90-b1a1-4235-8f0d-56aac1cfde9e
   tls: true
   reality-opts:
-    public-key: yIpL6HUCUCvLQFSqgDwVGKW6V-w5DnRqItA8nwd3VCI
-    short-id: 52c46bf7fdd3b5be
-  servername: www.speedtest.net
+    public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
+    short-id: 8643513c64b7f35e
+  servername: cz2.jetstoreapp.ru
   client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 7acacc2cc9d3
 - name: 🇨🇿 捷克 (Czech) 02
   server: 187.52.45.179
   port: 34812
@@ -105,22 +108,7 @@ proxies:
     public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
     short-id: 8643513c64b7f35e
   servername: cz2.jetstoreapp.ru
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 7acacc2cc9d3
-- name: 🇨🇿 捷克 (Czech) 03
-  server: 103.200.28.8
-  port: 25812
-  udp: true
-  type: vless
-  uuid: 893fdb90-b1a1-4235-8f0d-56aac1cfde9e
-  tls: true
-  reality-opts:
-    public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
-    short-id: 8643513c64b7f35e
-  servername: cz2.jetstoreapp.ru
-  client-fingerprint: firefox
+  client-fingerprint: safari
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
@@ -174,7 +162,6 @@ proxy-groups:
   proxies: &id002
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -274,7 +261,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -290,7 +276,6 @@ proxy-groups:
   proxies:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
-  - 🇨🇿 捷克 (Czech) 03
 rule-providers:
   private:
     type: http

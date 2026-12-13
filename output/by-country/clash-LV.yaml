@@ -106,8 +106,21 @@ proxies:
     public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
     short-id: 5c256336e3b673fa
   servername: www.cloudflare.com
-  client-fingerprint: ios
-- name: 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
+  client-fingerprint: chrome
+- name: 🇱🇻 拉脱维亚 (Latvia) 03
+  server: 195.123.213.28
+  port: 443
+  udp: true
+  type: vless
+  uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
+    short-id: 5c256336e3b673fa
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇱🇻 拉脱维亚 (Latvia) 04 ⚠TLS
   server: 104.165.205.42
   port: 8443
   udp: true
@@ -165,7 +178,8 @@ proxy-groups:
   proxies: &id002
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 03
+  - 🇱🇻 拉脱维亚 (Latvia) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -265,7 +279,8 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 03
+  - 🇱🇻 拉脱维亚 (Latvia) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -281,7 +296,8 @@ proxy-groups:
   proxies:
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 03
+  - 🇱🇻 拉脱维亚 (Latvia) 04 ⚠TLS
 rule-providers:
   private:
     type: http
