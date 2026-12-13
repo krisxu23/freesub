@@ -92,7 +92,6 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: CyG0RFxMjzs41uQD4OLuHQ==
-  ports: 20000-30000
 - name: 🇧🇷 巴西 (Brazil) 02
   server: 103.88.232.55
   port: 1270
@@ -125,21 +124,6 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: z/yIxn3sBV03PkAxbnX8rg==
-- name: 🇧🇷 巴西 (Brazil) 05
-  server: 62.72.166.255
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-548f3d923efa
-  tls: true
-  servername: j8zyajexutxs.gdzliieyu01s.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/548f3d923efa/loc-0
-    headers:
-      Host: j8zyajexutxs.gdzliieyu01s.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -192,7 +176,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
-  - 🇧🇷 巴西 (Brazil) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -294,7 +277,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
-  - 🇧🇷 巴西 (Brazil) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -312,7 +294,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 02
   - 🇧🇷 巴西 (Brazil) 03
   - 🇧🇷 巴西 (Brazil) 04
-  - 🇧🇷 巴西 (Brazil) 05
 rule-providers:
   private:
     type: http
