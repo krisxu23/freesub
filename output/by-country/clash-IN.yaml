@@ -83,18 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇳 印度 (India) 01
-  server: 194.61.31.126
-  port: 2053
-  udp: true
-  type: vless
-  uuid: 5417d0d9-ba23-42a1-9425-bba5567a85e3
-  tls: true
-  reality-opts:
-    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
-    short-id: 83877c9bc8b1934e
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇮🇳 印度 (India) 02
   server: 152.67.8.205
   port: 80
   udp: true
@@ -106,7 +94,19 @@ proxies:
   ws-opts:
     path: /
     headers:
-      Host: 🇮🇳in-152.67.8.205-0179 | 0.1mb
+      Host: in-152.67.8.205-0242
+- name: 🇮🇳 印度 (India) 02
+  server: 194.61.31.126
+  port: 2053
+  udp: true
+  type: vless
+  uuid: 5417d0d9-ba23-42a1-9425-bba5567a85e3
+  tls: true
+  reality-opts:
+    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
+    short-id: 83877c9bc8b1934e
+  servername: www.apple.com
+  client-fingerprint: firefox
 - name: 🇮🇳 印度 (India) 03
   server: in.smrtai.top
   port: 443
@@ -141,7 +141,7 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇮🇳 印度 (India) 06
   server: xray-dmr3b3hy-calm-maple-7.cloady.io
   port: 443
@@ -151,14 +151,11 @@ proxies:
   tls: true
   servername: xray-dmr3b3hy-calm-maple-7.cloady.io
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /0175469f14317d82
-    headers:
-      Host: xray-dmr3b3hy-calm-maple-7.cloady.io
 - name: 🇮🇳 印度 (India) 07
-  server: 13.140.253.35
+  server: 13.140.74.242
   port: 443
   udp: true
   type: vless
@@ -173,7 +170,7 @@ proxies:
     headers:
       Host: xray-dmr3b3hy-calm-maple-7.cloady.io
 - name: 🇮🇳 印度 (India) 08
-  server: 13.140.74.242
+  server: 13.140.253.35
   port: 443
   udp: true
   type: vless
