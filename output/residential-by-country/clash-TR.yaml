@@ -83,7 +83,20 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  server: 206.1.96.242
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  udp: true
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  server: trtn.fusetea.ir
   port: 4050
   udp: true
   type: ss
@@ -141,6 +154,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -242,6 +256,7 @@ proxy-groups:
   proxies:
   - 家宽节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,6 +271,7 @@ proxy-groups:
   name: 家宽节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -266,6 +282,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -280,6 +297,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
 rule-providers:
   private:
     type: http
