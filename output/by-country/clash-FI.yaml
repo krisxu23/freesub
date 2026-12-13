@@ -93,39 +93,13 @@ proxies:
     public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
     short-id: abc0f18b2c98bc7e
   servername: www.google.com
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 02
   server: 65.109.182.74
   port: 8585
   udp: true
   type: vless
   uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
-- name: 🇫🇮 芬兰 (Finland) 03
-  server: 84.75.64.40
-  port: 443
-  udp: true
-  type: vless
-  uuid: 51413ff2-53af-4354-9423-e6e375168439
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: pRGxN6c1wER3m2BhOVxEO0JCJSOcXzJra5M4JUq2Vgs
-    short-id: e4df9a46ae4246b7
-  servername: f0d6a8t.fi10.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 04
-  server: 77.83.247.149
-  port: 443
-  udp: true
-  type: vless
-  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
-    short-id: 1b430b2d
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -176,8 +150,6 @@ proxy-groups:
   proxies: &id002
   - 🇫🇮 芬兰 (Finland) 01
   - 🇫🇮 芬兰 (Finland) 02
-  - 🇫🇮 芬兰 (Finland) 03
-  - 🇫🇮 芬兰 (Finland) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -277,8 +249,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇫🇮 芬兰 (Finland) 01
   - 🇫🇮 芬兰 (Finland) 02
-  - 🇫🇮 芬兰 (Finland) 03
-  - 🇫🇮 芬兰 (Finland) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -294,8 +264,6 @@ proxy-groups:
   proxies:
   - 🇫🇮 芬兰 (Finland) 01
   - 🇫🇮 芬兰 (Finland) 02
-  - 🇫🇮 芬兰 (Finland) 03
-  - 🇫🇮 芬兰 (Finland) 04
 rule-providers:
   private:
     type: http
