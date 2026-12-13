@@ -82,21 +82,20 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇮🇪 爱尔兰 (Ireland) 01
-  server: 162.159.160.131
-  port: 2087
+- name: 🇺🇸 美国 (United States) 01 (家宽)
+  server: 103.232.95.89
+  port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-e5e81d100220
+  uuid: 92bc3b48-60a2-4a2a-8146-9fc471cfe1f5
   tls: true
-  servername: g6zw28emu0as.pages.dev
+  servername: jkafhkak.jy.edus.lovie.me
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /stream/PANEL_ZEUS/e5e81d100220
+    path: /pg/lzy1258-5675ea7a3f631ef6
     headers:
-      Host: g6zw28emu0as.pages.dev
+      Host: jkafhkak.jy.edus.lovie.me
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -124,8 +123,10 @@ proxy-groups:
   - AdBlock
   - 漏网之鱼
   - 直连
-  - 其他节点
-  - 其他节点-自动选择
+  - 美国
+  - 美国-自动选择
+  - 家宽节点
+  - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -135,7 +136,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
   - 自动选择
-  - 其他节点
+  - 美国
+  - 家宽节点
   - 手动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -145,7 +147,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇮🇪 爱尔兰 (Ireland) 01
+  - 🇺🇸 美国 (United States) 01 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -170,7 +172,8 @@ proxy-groups:
   - 默认代理
   - 自动选择
   - 手动选择
-  - 其他节点
+  - 美国
+  - 家宽节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -179,7 +182,7 @@ proxy-groups:
   name: AI
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/OpenAI.svg
   proxies: *id003
-  default-selected: 默认代理
+  default-selected: 美国
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -199,7 +202,8 @@ proxy-groups:
   - 默认代理
   - 自动选择
   - 手动选择
-  - 其他节点
+  - 美国
+  - 家宽节点
   - 直连
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -222,7 +226,8 @@ proxy-groups:
   proxies:
   - 默认代理
   - 直连
-  - 其他节点
+  - 美国
+  - 家宽节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -239,11 +244,11 @@ proxy-groups:
   max-failed-times: 3
   empty-fallback: REJECT
   type: select
-  name: 其他节点
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
+  name: 美国
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
-  - 其他节点-自动选择
-  - 🇮🇪 爱尔兰 (Ireland) 01
+  - 美国-自动选择
+  - 🇺🇸 美国 (United States) 01 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -255,9 +260,33 @@ proxy-groups:
   exclude-type: DIRECT
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
   hidden: true
-  name: 其他节点-自动选择
+  name: 美国-自动选择
   proxies:
-  - 🇮🇪 爱尔兰 (Ireland) 01
+  - 🇺🇸 美国 (United States) 01 (家宽)
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: select
+  name: 家宽节点
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
+  proxies:
+  - 家宽节点-自动选择
+  - 🇺🇸 美国 (United States) 01 (家宽)
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: url-test
+  interval: 600
+  lazy: true
+  tolerance: 50
+  exclude-type: DIRECT
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
+  hidden: true
+  name: 家宽节点-自动选择
+  proxies:
+  - 🇺🇸 美国 (United States) 01 (家宽)
 rule-providers:
   private:
     type: http
