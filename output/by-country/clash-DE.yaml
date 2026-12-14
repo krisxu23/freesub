@@ -83,12 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇩🇪 德国 (Germany) 01
+  server: 185.176.204.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 德国 (Germany) 02
   server: 159.195.207.238
   port: 49313
   udp: true
   type: vless
   uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-- name: 🇩🇪 德国 (Germany) 02
+- name: 🇩🇪 德国 (Germany) 03
   server: 89.163.239.238
   port: 2053
   udp: true
@@ -100,29 +107,57 @@ proxies:
     short-id: 2fa414c6dd1189db
   servername: www.apple.com
   client-fingerprint: firefox
-- name: 🇩🇪 德国 (Germany) 03
-  server: 31.58.118.183
+- name: 🇩🇪 德国 (Germany) 04
+  server: 3.250.11.235
   port: 443
   udp: true
-  type: hysteria2
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  sni: dc1.evilnet.lat
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+- name: 🇩🇪 德国 (Germany) 05
+  server: 3.79.231.35
+  port: 443
+  udp: true
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: 🇩🇪 德国 (Germany) 06
+  server: 54.247.223.133
+  port: 443
+  udp: true
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+- name: 🇩🇪 德国 (Germany) 07
+  server: 217.217.222.230
+  port: 20003
+  udp: true
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
   skip-cert-verify: false
-- name: 🇩🇪 德国 (Germany) 04
-  server: 151.241.173.174
+- name: 🇩🇪 德国 (Germany) 08
+  server: 151.241.173.122
   port: 443
   udp: true
   type: vless
-  uuid: 188d6799-e350-489d-929a-9a598fdf187f
+  uuid: 61e05716-d2dd-47e0-914e-8d1eb6e7f952
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: z2iQILvRZy1tKmZcpgxDIl8re0M6NikdeJxyGEdUTAU
-    short-id: e868a1491c7bbafe
+    public-key: IkfL34MRRnevuuUTIL21FaLNPO5YycYiMlSykwu6_FA
+    short-id: 4fc5cca298754087
   servername: www.apple.com
-  client-fingerprint: random
-- name: 🇩🇪 德国 (Germany) 05
-  server: ov-germany1.09vpn.com
+  client-fingerprint: chrome
+- name: 🇩🇪 德国 (Germany) 09
+  server: 35.180.110.148
+  port: 443
+  udp: true
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+- name: 🇩🇪 德国 (Germany) 10
+  server: 57.129.41.216
   port: 80
   udp: true
   type: vless
@@ -131,19 +166,94 @@ proxies:
   ws-opts:
     path: /vless/
     headers:
-      Host: ov-germany1.09vpn.com
-- name: 🇩🇪 德国 (Germany) 06
-  server: 193.108.117.61
-  port: 1270
+      Host: 57.129.41.216
+- name: 🇩🇪 德国 (Germany) 11
+  server: ov-germany1.09vpn.com
+  port: 80
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🇩🇪 德国 (Germany) 12
+  server: 82.118.19.153
+  port: 443
+  udp: true
+  type: vless
+  uuid: adcaa148-7c66-4282-a81a-99ec8afa029d
+  flow: xtls-rprx-vision
   tls: true
-  servername: xmfhlpy.com
+  reality-opts:
+    public-key: Tiuy8om5Lk0pWL95-8LaFFTwH0vbURVMoOkaW9xGaiE
+    short-id: 670ed9f350bd8ee0
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇩🇪 德国 (Germany) 13
+  server: 3.252.189.28
+  port: 443
+  udp: true
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+- name: 🇩🇪 德国 (Germany) 14
+  server: 144.31.125.60
+  port: 443
+  udp: true
+  type: vless
+  uuid: 9015f0bc-2053-4ca1-9b9b-a018b97b32d2
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: SVgtyuD9khylgHuB0treGekxVSHPOS-wPZTNHUf6zj8
+    short-id: 85c86a9863
+  servername: www.intel.com
+  client-fingerprint: random
+- name: 🇩🇪 德国 (Germany) 15
+  server: 54.246.13.192
+  port: 443
+  udp: true
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+- name: 🇩🇪 德国 (Germany) 16
+  server: 78.18.9.17
+  port: 154
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: eCUs1n3b2Fh9b6WATvkNILLBzYbruQ_X
+- name: 🇩🇪 德国 (Germany) 17
+  server: 31.58.118.183
+  port: 443
+  udp: true
+  type: hysteria2
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  sni: dc1.evilnet.lat
   skip-cert-verify: false
-- name: 🇩🇪 德国 (Germany) 07
+- name: 🇩🇪 德国 (Germany) 18
+  server: 177.3.216.57
+  port: 443
+  udp: true
+  type: vless
+  uuid: 1d1eda2e-0bd7-4478-877b-1c5425c6c4dd
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38
+    short-id: 8f3c6e2a1b5d4f09
+  servername: tradingview.com
+  client-fingerprint: chrome
+- name: 🇩🇪 德国 (Germany) 19
+  server: 91.107.246.183
+  port: 443
+  udp: true
+  type: vless
+  uuid: 05c1e0ae-20b2-497e-b3fb-4ec61d80c005
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇩🇪 德国 (Germany) 20
   server: 31.58.182.10
   port: 443
   udp: true
@@ -158,26 +268,67 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: 🇩🇪 德国 (Germany) 08
-  server: 217.60.94.247
+- name: 🇩🇪 德国 (Germany) 21
+  server: 51.44.164.78
   port: 443
   udp: true
-  type: hysteria2
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  sni: dc1.evilnet.lat
-  skip-cert-verify: false
-- name: 🇩🇪 德国 (Germany) 09
-  server: 57.129.41.216
-  port: 80
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+- name: 🇩🇪 德国 (Germany) 22
+  server: 151.241.173.79
+  port: 443
   udp: true
   type: vless
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: ov-germany1.09vpn.com%limburg
-- name: 🇩🇪 德国 (Germany) 10
+  uuid: 9be4a83d-3717-418d-a845-e49147cf7d63
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 2xM5VDhb-h96TPPJ68J9oTt8PI6bBPGT7Alz0N60qlw
+    short-id: c0129ed0f372d951
+  servername: www.apple.com
+  client-fingerprint: random
+- name: 🇩🇪 德国 (Germany) 23
+  server: 179.254.166.3
+  port: 443
+  udp: true
+  type: vless
+  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
+  tls: true
+  servername: graphregion.cleanfoodshop.org
+  skip-cert-verify: false
+  client-fingerprint: edge
+  network: grpc
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+- name: 🇩🇪 德国 (Germany) 24
+  server: 15.237.126.35
+  port: 443
+  udp: true
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+- name: 🇩🇪 德国 (Germany) 25
+  server: 151.241.173.174
+  port: 443
+  udp: true
+  type: vless
+  uuid: 188d6799-e350-489d-929a-9a598fdf187f
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: z2iQILvRZy1tKmZcpgxDIl8re0M6NikdeJxyGEdUTAU
+    short-id: e868a1491c7bbafe
+  servername: www.apple.com
+  client-fingerprint: safari
+- name: 🇩🇪 德国 (Germany) 26
+  server: 52.17.41.3
+  port: 443
+  udp: true
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+- name: 🇩🇪 德国 (Germany) 27
   server: 151.241.173.112
   port: 443
   udp: true
@@ -190,66 +341,115 @@ proxies:
     short-id: 8a8fb1485bee7c6b
   servername: www.apple.com
   client-fingerprint: random
-- name: 🇩🇪 德国 (Germany) 11
-  server: 82.118.19.153
+- name: 🇩🇪 德国 (Germany) 28
+  server: 150.251.113.34
   port: 443
   udp: true
   type: vless
-  uuid: adcaa148-7c66-4282-a81a-99ec8afa029d
+  uuid: d7d724b5-17ce-4f3c-877d-dfbf0f07afa1
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: Tiuy8om5Lk0pWL95-8LaFFTwH0vbURVMoOkaW9xGaiE
-    short-id: 670ed9f350bd8ee0
+    public-key: 8yMLSTbkpJFfbgTjNzotzz7U8OT6AERrclgKdKrXXW8
+    short-id: 150a627d15154cf2
   servername: www.cloudflare.com
-  client-fingerprint: safari
-- name: 🇩🇪 德国 (Germany) 12
-  server: 151.241.173.79
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9be4a83d-3717-418d-a845-e49147cf7d63
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 2xM5VDhb-h96TPPJ68J9oTt8PI6bBPGT7Alz0N60qlw
-    short-id: c0129ed0f372d951
-  servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇩🇪 德国 (Germany) 13
-  server: 151.241.173.122
+- name: 🇩🇪 德国 (Germany) 29
+  server: 104.21.0.1
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 30
+  server: 191.217.215.228
+  port: 2096
+  udp: true
+  type: vless
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  tls: true
+  servername: st3b6e5.rumedia-cdn.com
+  skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /cdn/v3/live
+    headers:
+      Host: st3b6e5.rumedia-cdn.com
+- name: 🇩🇪 德国 (Germany) 31
+  server: 194.87.227.156
+  port: 2053
+  udp: true
+  type: vless
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 194.87.227.156
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇩🇪 德国 (Germany) 32
+  server: london1.herfeishoo20.com
   port: 443
   udp: true
   type: vless
-  uuid: 61e05716-d2dd-47e0-914e-8d1eb6e7f952
+  uuid: 05c1e0ae-20b2-497e-b3fb-4ec61d80c005
+  network: ws
+  ws-opts:
+    path: /?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
+    headers:
+      Host: varzesh3.com
+- name: 🇩🇪 德国 (Germany) 33
+  server: 172.67.118.45
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 34
+  server: 104.24.0.1
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 35
+  server: 104.26.0.1
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 36
+  server: 45.129.242.56
+  port: 443
+  udp: true
+  type: vless
+  uuid: ebdfaf99-41d8-4e48-8196-d54510ffb556
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: IkfL34MRRnevuuUTIL21FaLNPO5YycYiMlSykwu6_FA
-    short-id: 4fc5cca298754087
-  servername: www.apple.com
-  client-fingerprint: random
-- name: 🇩🇪 德国 (Germany) 14
-  server: dc1.evilnet.lat
-  port: 443
-  udp: true
-  type: hysteria2
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  sni: dc1.evilnet.lat
-  skip-cert-verify: false
-- name: 🇩🇪 德国 (Germany) 15
-  server: 193.108.119.87
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇩🇪 德国 (Germany) 16
-  server: 177.3.216.57
+    public-key: YURKlEQ3rap4KOXXGsVFZyYev2oDU2gCEbNTXPdKWRY
+    short-id: abcdef
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: 🇩🇪 德国 (Germany) 37
+  server: cloud-de01.dynv6.net
   port: 443
   udp: true
   type: vless
@@ -261,22 +461,32 @@ proxies:
     short-id: 8f3c6e2a1b5d4f09
   servername: tradingview.com
   client-fingerprint: random
-- name: 🇩🇪 德国 (Germany) 17
-  server: 78.18.9.17
-  port: 154
+- name: 🇩🇪 德国 (Germany) 38
+  server: 104.19.45.195
+  port: 2052
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: eCUs1n3b2Fh9b6WATvkNILLBzYbruQ_X
-- name: 🇩🇪 德国 (Germany) 18
-  server: sclass-c2.catcat321.com
-  port: 20003
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 39
+  server: 45.135.194.154
+  port: 443
   udp: true
-  type: trojan
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
+  type: vless
+  uuid: 9cdf5010-1b94-4f21-8aff-62fb88a50537
+  tls: true
+  servername: 45.135.194.154
   skip-cert-verify: false
-- name: 🇩🇪 德国 (Germany) 19
+  network: ws
+  ws-opts:
+    path: /connect-main
+    headers:
+      Host: 45.135.194.154
+- name: 🇩🇪 德国 (Germany) 40
   server: c3c488t.de27.hopnode.icu
   port: 443
   udp: true
@@ -287,43 +497,46 @@ proxies:
     public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
     short-id: 755b0495328ac861
   servername: c3c488t.de27.hopnode.icu
-  client-fingerprint: chrome
-- name: 🇩🇪 德国 (Germany) 20
-  server: 80.253.251.2
-  port: 1080
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: lPqY7vP1FQ6EN47cUqw2a5tZXA_GAqF_
-- name: 🇩🇪 德国 (Germany) 21
-  server: 213.202.208.199
-  port: 5000
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: Y6R9pAtvxxzmGC
-- name: 🇩🇪 德国 (Germany) 22
-  server: 35.180.110.148
+  client-fingerprint: firefox
+- name: 🇩🇪 德国 (Germany) 41
+  server: 35.180.44.17
   port: 443
   udp: true
   type: ss
   cipher: 2022-blake3-chacha20-poly1305
   password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-- name: 🇩🇪 德国 (Germany) 23
-  server: 52.17.41.3
-  port: 443
+- name: 🇩🇪 德国 (Germany) 42
+  server: 153.52.85.142
+  port: 8443
   udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-- name: 🇩🇪 德国 (Germany) 24
-  server: 57.129.113.16
-  port: 8388
+  type: vless
+  uuid: a6730fb5-a88f-4e9d-992d-e11d19c370d9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 8UHlz5Ih6x8v2_3-d63cHDxI2HwoAbJIwOzNqunY9Uc
+    short-id: fbcbe39a1765a63d
+  servername: www.oxaeprivett.ru
+  client-fingerprint: firefox
+- name: 🇩🇪 德国 (Germany) 43
+  server: 104.17.3.81
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 44
+  server: uk.fusetea.ir
+  port: 154
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
-  password: NcAXc0UZI6yQJE1p8QmOv8
-- name: 🇩🇪 德国 (Germany) 25
+  password: eCUs1n3b2Fh9b6WATvkNILLBzYbruQ_X
+- name: 🇩🇪 德国 (Germany) 45
   server: c2a3fcg.de27.hopnode.icu
   port: 443
   udp: true
@@ -338,48 +551,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 7b9452553f64
-- name: 🇩🇪 德国 (Germany) 26
-  server: 35.180.44.17
-  port: 443
-  udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-- name: 🇩🇪 德国 (Germany) 27
-  server: 45.135.194.154
-  port: 443
-  udp: true
-  type: vless
-  uuid: 9cdf5010-1b94-4f21-8aff-62fb88a50537
-  tls: true
-  servername: 45.135.194.154
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /connect-main
-    headers:
-      Host: 45.135.194.154
-- name: 🇩🇪 德国 (Germany) 28
-  server: 191.217.215.228
-  port: 2096
-  udp: true
-  type: vless
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  tls: true
-  servername: st3b6e5.rumedia-cdn.com
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /cdn/v3/live
-- name: 🇩🇪 德国 (Germany) 29
-  server: 18.203.233.20
-  port: 443
-  udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-- name: 🇩🇪 德国 (Germany) 30
+- name: 🇩🇪 德国 (Germany) 46
   server: 82.39.171.12
   port: 443
   udp: true
@@ -392,28 +564,65 @@ proxies:
     short-id: c39cc7310a
   servername: yahoo.com
   client-fingerprint: ios
-- name: 🇩🇪 德国 (Germany) 31
-  server: uk.fusetea.ir
-  port: 154
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: eCUs1n3b2Fh9b6WATvkNILLBzYbruQ_X
-- name: 🇩🇪 德国 (Germany) 32
-  server: 185.176.204.18
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇩🇪 德国 (Germany) 33
-  server: 3.250.11.235
+- name: 🇩🇪 德国 (Germany) 47
+  server: 71b840t.de40.hopnode.icu
   port: 443
   udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-- name: 🇩🇪 德国 (Germany) 34
+  type: vless
+  uuid: a083b3b6-40b2-4e56-9a3d-dec544126d22
+  tls: true
+  reality-opts:
+    public-key: 3wFF83gtIA0sXj-6GGCAa--oQbSr0MVUj0FBc-0QmiE
+    short-id: e572b6579ea525d4
+  servername: 71b840t.de40.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇩🇪 德国 (Germany) 48
+  server: 104.19.9.47
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 49
+  server: 104.25.0.1
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 50
+  server: 179.254.166.7
+  port: 443
+  udp: true
+  type: vless
+  uuid: a5ab68e6-705d-4df6-af68-a6968d11f0bb
+  tls: true
+  servername: slotsecondary.cleanfoodshop.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+- name: 🇩🇪 德国 (Germany) 51
+  server: 193.108.117.61
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇩🇪 德国 (Germany) 52
   server: 72.56.243.30
   port: 25566
   udp: true
@@ -426,83 +635,82 @@ proxies:
     short-id: 43dcff53849b81e6
   servername: kookas.fi
   client-fingerprint: firefox
-- name: 🇩🇪 德国 (Germany) 35
-  server: 3.79.231.35
-  port: 443
+- name: 🇩🇪 德国 (Germany) 53
+  server: 157.254.38.210
+  port: 20003
   udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-- name: 🇩🇪 德国 (Germany) 36
-  server: cloud-de01.dynv6.net
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1d1eda2e-0bd7-4478-877b-1c5425c6c4dd
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38
-    short-id: 8f3c6e2a1b5d4f09
-  servername: tradingview.com
-  client-fingerprint: chrome
-- name: 🇩🇪 德国 (Germany) 37
-  server: 15.237.126.35
-  port: 443
-  udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-- name: 🇩🇪 德国 (Germany) 38
-  server: 104.17.145.145
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
   skip-cert-verify: false
-  client-fingerprint: firefox
+- name: 🇩🇪 德国 (Germany) 54
+  server: 104.21.63.142
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
   network: ws
   ws-opts:
-    path: /
+    path: /rain1226
     headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 39
-  server: 51.44.164.78
-  port: 443
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 55
+  server: 193.108.119.87
+  port: 1270
   udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-- name: 🇩🇪 德国 (Germany) 40
-  server: 54.247.223.133
-  port: 443
-  udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-- name: 🇩🇪 德国 (Germany) 41
-  server: 54.246.13.192
-  port: 443
-  udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-- name: 🇩🇪 德国 (Germany) 42
-  server: 179.254.166.3
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇩🇪 德国 (Germany) 56
+  server: lay-prairie-corporation-lines.trycloudflare.com
   port: 443
   udp: true
   type: vless
-  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
+  uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
   tls: true
-  servername: graphregion.cleanfoodshop.org
+  servername: lay-prairie-corporation-lines.trycloudflare.com
   skip-cert-verify: false
-  client-fingerprint: edge
+  network: ws
+  ws-opts:
+    path: /AXiiovrXQp
+    headers:
+      Host: lay-prairie-corporation-lines.trycloudflare.com
+- name: 🇩🇪 德国 (Germany) 57
+  server: 179.254.166.8
+  port: 443
+  udp: true
+  type: vless
+  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
+  tls: true
+  servername: rankbackoff.cleanfoodshop.org
+  skip-cert-verify: false
+  client-fingerprint: firefox
   network: grpc
   grpc-opts:
     grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-- name: 🇩🇪 德国 (Germany) 43
+- name: 🇩🇪 德国 (Germany) 58
+  server: 54.217.18.186
+  port: 443
+  udp: true
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+- name: 🇩🇪 德国 (Germany) 59
+  server: 172.67.146.84
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 60
   server: 179.254.166.6
   port: 443
   udp: true
@@ -514,21 +722,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-- name: 🇩🇪 德国 (Germany) 44
-  server: 172.64.150.205
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 45
+- name: 🇩🇪 德国 (Germany) 61
   server: voucherportal.cleanfoodshop.org
   port: 443
   udp: true
@@ -537,146 +731,58 @@ proxies:
   tls: true
   servername: voucherportal.cleanfoodshop.org
   skip-cert-verify: false
+  client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /media/ws/
-- name: 🇩🇪 德国 (Germany) 46
-  server: 91.107.188.129
-  port: 2083
+- name: 🇩🇪 德国 (Germany) 62
+  server: 104.16.0.1
+  port: 2052
   udp: true
   type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 63
+  server: 104.19.45.205
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 64
+  server: 146.185.242.74
+  port: 443
+  udp: true
+  type: vless
+  uuid: ac1b4994-a9db-4b34-a5d6-70fcd0591b0a
   tls: true
-  servername: site.check-looks.space
+  servername: cedar74.tidecanvas.top
   skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /
-- name: 🇩🇪 德国 (Germany) 47
-  server: 104.26.14.111
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  client-fingerprint: qq
-  network: ws
-  ws-opts:
-    path: /
+    path: /api/wash/v74-de
     headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 48
-  server: 188.114.99.137
-  port: 2083
+      Host: cedar74.tidecanvas.top
+- name: 🇩🇪 德国 (Germany) 65
+  server: 46.62.152.237
+  port: 8009
   udp: true
   type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
   tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 49
-  server: 104.17.145.43
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
+  servername: hy.cksurge.ir
   skip-cert-verify: false
   client-fingerprint: edge
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 50
-  server: london1.herfeishoo20.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: 05c1e0ae-20b2-497e-b3fb-4ec61d80c005
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇩🇪 德国 (Germany) 51
-  server: 153.52.85.142
-  port: 8443
-  udp: true
-  type: vless
-  uuid: a6730fb5-a88f-4e9d-992d-e11d19c370d9
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 8UHlz5Ih6x8v2_3-d63cHDxI2HwoAbJIwOzNqunY9Uc
-    short-id: fbcbe39a1765a63d
-  servername: www.oxaeprivett.ru
-  client-fingerprint: firefox
-- name: 🇩🇪 德国 (Germany) 52
-  server: 104.16.7.70
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  client-fingerprint: qq
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 53
-  server: 185.193.30.94
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 54
-  server: 188.114.97.6
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 55
-  server: 104.17.3.81
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 56
+- name: 🇩🇪 德国 (Germany) 66
   server: 45.131.4.255
   port: 2083
   udp: true
@@ -690,23 +796,34 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 57
-  server: 162.159.152.118
-  port: 2083
+- name: 🇩🇪 德国 (Germany) 67
+  server: 104.17.0.1
+  port: 2052
   udp: true
   type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 68
+  server: cedar74.tidecanvas.top
+  port: 443
+  udp: true
+  type: vless
+  uuid: ac1b4994-a9db-4b34-a5d6-70fcd0591b0a
   tls: true
-  servername: site.check-looks.space
+  servername: cedar74.tidecanvas.top
   skip-cert-verify: false
   client-fingerprint: edge
   network: ws
   ws-opts:
-    path: /
+    path: /api/wash/v74-de
     headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 58
-  server: 104.16.117.43
+      Host: cedar74.tidecanvas.top
+- name: 🇩🇪 德国 (Germany) 69
+  server: 104.17.145.145
   port: 2083
   udp: true
   type: vless
@@ -714,24 +831,41 @@ proxies:
   tls: true
   servername: site.check-looks.space
   skip-cert-verify: false
-  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 70
+  server: 91.107.188.129
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
     headers:
       Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 59
-  server: london1.herfeishoo20.com
-  port: 443
+- name: 🇩🇪 德国 (Germany) 71
+  server: 172.67.118.45
+  port: 2083
   udp: true
   type: vless
-  uuid: 05c1e0ae-20b2-497e-b3fb-4ec61d80c005
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: varzesh3.com
-- name: 🇩🇪 德国 (Germany) 60
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 72
   server: 172.64.150.13
   port: 2083
   udp: true
@@ -740,24 +874,28 @@ proxies:
   tls: true
   servername: site.check-looks.space
   skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 73
+  server: 104.16.7.70
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
   client-fingerprint: safari
   network: ws
   ws-opts:
     path: /
     headers:
       Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 61
-  server: 194.87.227.156
-  port: 2053
-  udp: true
-  type: vless
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 194.87.227.156
-  skip-cert-verify: false
-  client-fingerprint: safari
-- name: 🇩🇪 德国 (Germany) 62
+- name: 🇩🇪 德国 (Germany) 74
   server: 172.67.74.177
   port: 2083
   udp: true
@@ -772,89 +910,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 63
-  server: 91.107.246.183
-  port: 443
-  udp: true
-  type: vless
-  uuid: 05c1e0ae-20b2-497e-b3fb-4ec61d80c005
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇩🇪 德国 (Germany) 64
-  server: 104.17.138.33
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 65
-  server: 199.181.197.1
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 66
-  server: 104.24.9.103
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 67
-  server: 104.17.157.48
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 🇩🇪 德国 (Germany) 68
-  server: 179.254.166.8
-  port: 443
-  udp: true
-  type: vless
-  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
-  tls: true
-  servername: rankbackoff.cleanfoodshop.org
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-- name: 🇩🇪 德国 (Germany) 69
+- name: 🇩🇪 德国 (Germany) 75
   server: 144.48.80.235
   port: 20003
   udp: true
@@ -862,33 +918,15 @@ proxies:
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   sni: hk.catxstar.com
   skip-cert-verify: false
-- name: 🇩🇪 德国 (Germany) 70
-  server: 89.150.40.253
-  port: 443
+- name: 🇩🇪 德国 (Germany) 76
+  server: 178.105.180.142
+  port: 4443
   udp: true
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
-    short-id: 54a479e84023e8c0
-  servername: c2a3fcg.de27.hopnode.icu
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 7b9452553f64
-- name: 🇩🇪 德国 (Germany) 71
-  server: 172.67.146.84
-  port: 2052
-  udp: true
-  type: vless
-  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
-  network: ws
-  ws-opts:
-    path: /rain1226
-    headers:
-      Host: eu02.123450908.xyz
-- name: 🇩🇪 德国 (Germany) 72
+  type: vmess
+  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
+  alterId: 0
+  cipher: auto
+- name: 🇩🇪 德国 (Germany) 77
   server: 185.186.140.69
   port: 443
   udp: true
@@ -903,66 +941,23 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: 🇩🇪 德国 (Germany) 73
-  server: 179.254.166.7
-  port: 443
-  udp: true
-  type: vless
-  uuid: a5ab68e6-705d-4df6-af68-a6968d11f0bb
-  tls: true
-  servername: slotsecondary.cleanfoodshop.org
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-- name: 🇩🇪 德国 (Germany) 74
-  server: 71b840t.de40.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: a083b3b6-40b2-4e56-9a3d-dec544126d22
-  tls: true
-  reality-opts:
-    public-key: 3wFF83gtIA0sXj-6GGCAa--oQbSr0MVUj0FBc-0QmiE
-    short-id: e572b6579ea525d4
-  servername: 71b840t.de40.hopnode.icu
-  client-fingerprint: chrome
-- name: 🇩🇪 德国 (Germany) 75
-  server: 3.252.189.28
-  port: 443
-  udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-- name: 🇩🇪 德国 (Germany) 76
-  server: static.237.152.62.46.clients.your-server.de
-  port: 8009
-  udp: true
-  type: vless
-  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
-  tls: true
-  servername: hy.cksurge.ir
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: 🇩🇪 德国 (Germany) 77
-  server: 46.62.152.237
-  port: 8009
-  udp: true
-  type: vless
-  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
-  tls: true
-  servername: hy.cksurge.ir
-  skip-cert-verify: false
 - name: 🇩🇪 德国 (Germany) 78
-  server: 54.217.18.186
-  port: 443
+  server: 162.159.152.118
+  port: 2083
   udp: true
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
 - name: 🇩🇪 德国 (Germany) 79
-  server: 104.17.0.1
+  server: 104.18.0.181
   port: 2052
   udp: true
   type: vless
@@ -973,7 +968,37 @@ proxies:
     headers:
       Host: eu02.123450908.xyz
 - name: 🇩🇪 德国 (Germany) 80
-  server: 104.21.0.1
+  server: 159.112.235.52
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 81
+  server: 188.114.99.137
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 82
+  server: eu02.123450908.xyz
   port: 2052
   udp: true
   type: vless
@@ -983,14 +1008,205 @@ proxies:
     path: /rain1226
     headers:
       Host: eu02.123450908.xyz
-- name: 🇩🇪 德国 (Germany) 81
+- name: 🇩🇪 德国 (Germany) 83
+  server: 172.64.150.205
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 84
+  server: 104.16.117.43
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 85
+  server: 80.253.251.2
+  port: 1080
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: lPqY7vP1FQ6EN47cUqw2a5tZXA_GAqF_
+- name: 🇩🇪 德国 (Germany) 86
+  server: 188.114.97.6
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 87
+  server: 104.17.139.193
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 88
+  server: 104.17.145.43
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 89
+  server: 172.64.229.129
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 90
+  server: 104.26.14.111
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 🇩🇪 德国 (Germany) 91
+  server: 188.114.97.3
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 92
+  server: static.237.152.62.46.clients.your-server.de
+  port: 8009
+  udp: true
+  type: vless
+  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
+  tls: true
+  servername: hy.cksurge.ir
+  skip-cert-verify: false
+  client-fingerprint: edge
+- name: 🇩🇪 德国 (Germany) 93
+  server: 57.129.113.16
+  port: 8388
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: NcAXc0UZI6yQJE1p8QmOv8
+- name: 🇩🇪 德国 (Germany) 94
+  server: 136.176.66.193
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: SWBJ2eOCrLJkAAA
+- name: 🇩🇪 德国 (Germany) 95
+  server: 162.159.140.245
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 96
   server: 213.202.208.199
-  port: 7001
+  port: 5000
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: RexnBgU7EV5ADxG
-- name: 🇩🇪 德国 (Germany) 82 ⚠TLS
+  password: Y6R9pAtvxxzmGC
+- name: 🇩🇪 德国 (Germany) 97
+  server: 172.64.150.43
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 98
+  server: 104.18.0.1
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 🇩🇪 德国 (Germany) 99 ⚠TLS
+  server: 217.60.94.247
+  port: 443
+  udp: true
+  type: hysteria2
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  sni: dc1.evilnet.lat
+  skip-cert-verify: true
+- name: 🇩🇪 德国 (Germany) 100 ⚠TLS
+  server: 216.106.187.170
+  port: 443
+  udp: true
+  type: vless
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  tls: true
+  servername: kuruish.org
+  skip-cert-verify: true
+- name: 🇩🇪 德国 (Germany) 101 ⚠TLS
   server: 89.163.239.238
   port: 8445
   udp: true
@@ -1000,24 +1216,34 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: lBMApke34h6s7Lsb
-- name: 🇩🇪 德国 (Germany) 83 ⚠TLS
-  server: 217.217.222.230
-  port: 20003
-  udp: true
-  type: trojan
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
-  skip-cert-verify: true
-- name: 🇩🇪 德国 (Germany) 84 ⚠TLS
-  server: 216.106.187.170
-  port: 443
+- name: 🇩🇪 德国 (Germany) 102 ⚠TLS
+  server: 185.125.50.21
+  port: 2053
   udp: true
   type: vless
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  flow: xtls-rprx-vision
   tls: true
-  servername: kuruish.org
+  servername: 185.125.50.21
   skip-cert-verify: true
-- name: 🇩🇪 德国 (Germany) 85 ⚠TLS
+  client-fingerprint: chrome
+- name: 🇩🇪 德国 (Germany) 103 ⚠TLS
+  server: vpn-de-002.fastervpn.world
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-de-002.fastervpn.world
+  skip-cert-verify: true
+- name: 🇩🇪 德国 (Germany) 104 ⚠TLS
+  server: dc1.evilnet.lat
+  port: 443
+  udp: true
+  type: hysteria2
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  sni: dc1.evilnet.lat
+  skip-cert-verify: true
+- name: 🇩🇪 德国 (Germany) 105 ⚠TLS
   server: 179.61.138.145
   port: 36264
   udp: true
@@ -1027,23 +1253,15 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: Telegram@vpnjey
-- name: 🇩🇪 德国 (Germany) 86 ⚠TLS
-  server: 157.254.38.210
+- name: 🇩🇪 德国 (Germany) 106 ⚠TLS
+  server: sclass-c2.catcat321.com
   port: 20003
   udp: true
   type: trojan
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: 157.254.38.210
+  sni: sclass-c2.catcat321.com
   skip-cert-verify: true
-- name: 🇩🇪 德国 (Germany) 87 ⚠TLS
-  server: 188.225.83.219
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 0xJ5rAQVkpnQxcwec26DWh
-  sni: www.godotengine.org
-  skip-cert-verify: true
-- name: 🇩🇪 德国 (Germany) 88 ⚠TLS
+- name: 🇩🇪 德国 (Germany) 107 ⚠TLS
   server: 188.225.38.181
   port: 443
   udp: true
@@ -1051,7 +1269,7 @@ proxies:
   password: 0xJ5rAQVkpnQxcwec26DWh
   sni: www.godotengine.org
   skip-cert-verify: true
-- name: 🇩🇪 德国 (Germany) 89 ⚠TLS
+- name: 🇩🇪 德国 (Germany) 108 ⚠TLS
   server: 188.225.83.219
   port: 443
   udp: true
@@ -1059,7 +1277,15 @@ proxies:
   password: 0xJ5rAQVkpnQxcwec26DWh
   sni: www.godotengine.org
   skip-cert-verify: true
-- name: 🇩🇪 德国 (Germany) 90 ⚠TLS
+- name: 🇩🇪 德国 (Germany) 109 ⚠TLS
+  server: 188.225.39.176
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 0xJ5rAQVkpnQxcwec26DWh
+  sni: www.godotengine.org
+  skip-cert-verify: true
+- name: 🇩🇪 德国 (Germany) 110 ⚠TLS
   server: 45.129.228.124
   port: 20003
   udp: true
@@ -1196,15 +1422,35 @@ proxy-groups:
   - 🇩🇪 德国 (Germany) 79
   - 🇩🇪 德国 (Germany) 80
   - 🇩🇪 德国 (Germany) 81
-  - 🇩🇪 德国 (Germany) 82 ⚠TLS
-  - 🇩🇪 德国 (Germany) 83 ⚠TLS
-  - 🇩🇪 德国 (Germany) 84 ⚠TLS
-  - 🇩🇪 德国 (Germany) 85 ⚠TLS
-  - 🇩🇪 德国 (Germany) 86 ⚠TLS
-  - 🇩🇪 德国 (Germany) 87 ⚠TLS
-  - 🇩🇪 德国 (Germany) 88 ⚠TLS
-  - 🇩🇪 德国 (Germany) 89 ⚠TLS
-  - 🇩🇪 德国 (Germany) 90 ⚠TLS
+  - 🇩🇪 德国 (Germany) 82
+  - 🇩🇪 德国 (Germany) 83
+  - 🇩🇪 德国 (Germany) 84
+  - 🇩🇪 德国 (Germany) 85
+  - 🇩🇪 德国 (Germany) 86
+  - 🇩🇪 德国 (Germany) 87
+  - 🇩🇪 德国 (Germany) 88
+  - 🇩🇪 德国 (Germany) 89
+  - 🇩🇪 德国 (Germany) 90
+  - 🇩🇪 德国 (Germany) 91
+  - 🇩🇪 德国 (Germany) 92
+  - 🇩🇪 德国 (Germany) 93
+  - 🇩🇪 德国 (Germany) 94
+  - 🇩🇪 德国 (Germany) 95
+  - 🇩🇪 德国 (Germany) 96
+  - 🇩🇪 德国 (Germany) 97
+  - 🇩🇪 德国 (Germany) 98
+  - 🇩🇪 德国 (Germany) 99 ⚠TLS
+  - 🇩🇪 德国 (Germany) 100 ⚠TLS
+  - 🇩🇪 德国 (Germany) 101 ⚠TLS
+  - 🇩🇪 德国 (Germany) 102 ⚠TLS
+  - 🇩🇪 德国 (Germany) 103 ⚠TLS
+  - 🇩🇪 德国 (Germany) 104 ⚠TLS
+  - 🇩🇪 德国 (Germany) 105 ⚠TLS
+  - 🇩🇪 德国 (Germany) 106 ⚠TLS
+  - 🇩🇪 德国 (Germany) 107 ⚠TLS
+  - 🇩🇪 德国 (Germany) 108 ⚠TLS
+  - 🇩🇪 德国 (Germany) 109 ⚠TLS
+  - 🇩🇪 德国 (Germany) 110 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -1383,15 +1629,35 @@ proxy-groups:
   - 🇩🇪 德国 (Germany) 79
   - 🇩🇪 德国 (Germany) 80
   - 🇩🇪 德国 (Germany) 81
-  - 🇩🇪 德国 (Germany) 82 ⚠TLS
-  - 🇩🇪 德国 (Germany) 83 ⚠TLS
-  - 🇩🇪 德国 (Germany) 84 ⚠TLS
-  - 🇩🇪 德国 (Germany) 85 ⚠TLS
-  - 🇩🇪 德国 (Germany) 86 ⚠TLS
-  - 🇩🇪 德国 (Germany) 87 ⚠TLS
-  - 🇩🇪 德国 (Germany) 88 ⚠TLS
-  - 🇩🇪 德国 (Germany) 89 ⚠TLS
-  - 🇩🇪 德国 (Germany) 90 ⚠TLS
+  - 🇩🇪 德国 (Germany) 82
+  - 🇩🇪 德国 (Germany) 83
+  - 🇩🇪 德国 (Germany) 84
+  - 🇩🇪 德国 (Germany) 85
+  - 🇩🇪 德国 (Germany) 86
+  - 🇩🇪 德国 (Germany) 87
+  - 🇩🇪 德国 (Germany) 88
+  - 🇩🇪 德国 (Germany) 89
+  - 🇩🇪 德国 (Germany) 90
+  - 🇩🇪 德国 (Germany) 91
+  - 🇩🇪 德国 (Germany) 92
+  - 🇩🇪 德国 (Germany) 93
+  - 🇩🇪 德国 (Germany) 94
+  - 🇩🇪 德国 (Germany) 95
+  - 🇩🇪 德国 (Germany) 96
+  - 🇩🇪 德国 (Germany) 97
+  - 🇩🇪 德国 (Germany) 98
+  - 🇩🇪 德国 (Germany) 99 ⚠TLS
+  - 🇩🇪 德国 (Germany) 100 ⚠TLS
+  - 🇩🇪 德国 (Germany) 101 ⚠TLS
+  - 🇩🇪 德国 (Germany) 102 ⚠TLS
+  - 🇩🇪 德国 (Germany) 103 ⚠TLS
+  - 🇩🇪 德国 (Germany) 104 ⚠TLS
+  - 🇩🇪 德国 (Germany) 105 ⚠TLS
+  - 🇩🇪 德国 (Germany) 106 ⚠TLS
+  - 🇩🇪 德国 (Germany) 107 ⚠TLS
+  - 🇩🇪 德国 (Germany) 108 ⚠TLS
+  - 🇩🇪 德国 (Germany) 109 ⚠TLS
+  - 🇩🇪 德国 (Germany) 110 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -1486,15 +1752,35 @@ proxy-groups:
   - 🇩🇪 德国 (Germany) 79
   - 🇩🇪 德国 (Germany) 80
   - 🇩🇪 德国 (Germany) 81
-  - 🇩🇪 德国 (Germany) 82 ⚠TLS
-  - 🇩🇪 德国 (Germany) 83 ⚠TLS
-  - 🇩🇪 德国 (Germany) 84 ⚠TLS
-  - 🇩🇪 德国 (Germany) 85 ⚠TLS
-  - 🇩🇪 德国 (Germany) 86 ⚠TLS
-  - 🇩🇪 德国 (Germany) 87 ⚠TLS
-  - 🇩🇪 德国 (Germany) 88 ⚠TLS
-  - 🇩🇪 德国 (Germany) 89 ⚠TLS
-  - 🇩🇪 德国 (Germany) 90 ⚠TLS
+  - 🇩🇪 德国 (Germany) 82
+  - 🇩🇪 德国 (Germany) 83
+  - 🇩🇪 德国 (Germany) 84
+  - 🇩🇪 德国 (Germany) 85
+  - 🇩🇪 德国 (Germany) 86
+  - 🇩🇪 德国 (Germany) 87
+  - 🇩🇪 德国 (Germany) 88
+  - 🇩🇪 德国 (Germany) 89
+  - 🇩🇪 德国 (Germany) 90
+  - 🇩🇪 德国 (Germany) 91
+  - 🇩🇪 德国 (Germany) 92
+  - 🇩🇪 德国 (Germany) 93
+  - 🇩🇪 德国 (Germany) 94
+  - 🇩🇪 德国 (Germany) 95
+  - 🇩🇪 德国 (Germany) 96
+  - 🇩🇪 德国 (Germany) 97
+  - 🇩🇪 德国 (Germany) 98
+  - 🇩🇪 德国 (Germany) 99 ⚠TLS
+  - 🇩🇪 德国 (Germany) 100 ⚠TLS
+  - 🇩🇪 德国 (Germany) 101 ⚠TLS
+  - 🇩🇪 德国 (Germany) 102 ⚠TLS
+  - 🇩🇪 德国 (Germany) 103 ⚠TLS
+  - 🇩🇪 德国 (Germany) 104 ⚠TLS
+  - 🇩🇪 德国 (Germany) 105 ⚠TLS
+  - 🇩🇪 德国 (Germany) 106 ⚠TLS
+  - 🇩🇪 德国 (Germany) 107 ⚠TLS
+  - 🇩🇪 德国 (Germany) 108 ⚠TLS
+  - 🇩🇪 德国 (Germany) 109 ⚠TLS
+  - 🇩🇪 德国 (Germany) 110 ⚠TLS
 rule-providers:
   private:
     type: http
