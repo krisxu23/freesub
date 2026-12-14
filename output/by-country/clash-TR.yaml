@@ -96,7 +96,7 @@ proxies:
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
-  server: 188.132.174.106
+  server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
   type: vless
@@ -107,7 +107,59 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 03
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+- name: 🇹🇷 土耳其 (Turkey) 04
+  server: 104.21.26.207
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
   client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 05
+  server: 172.67.168.139
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 06
+  server: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  tls: true
+  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    headers:
+      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -161,6 +213,10 @@ proxy-groups:
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -289,6 +345,10 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -304,6 +364,10 @@ proxy-groups:
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
 rule-providers:
   private:
     type: http
