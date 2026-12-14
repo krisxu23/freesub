@@ -94,24 +94,8 @@ proxies:
     public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
     short-id: a3a578ab
   servername: www.apple.com
-  client-fingerprint: random
-- name: 🇮🇱 以色列 (Israel) 02
-  server: cf.877774.xyz
-  port: 443
-  udp: true
-  type: vmess
-  uuid: 60518fc8-889b-4ef0-8b09-63004f8b2964
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: sap-il.086571.xyz
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /vmess-argo
-    headers:
-      Host: sap-il.086571.xyz
-- name: 🇮🇱 以色列 (Israel) 03 ⚠TLS
+  client-fingerprint: chrome
+- name: 🇮🇱 以色列 (Israel) 02 ⚠TLS
   server: 129.159.156.109
   port: 50160
   udp: true
@@ -168,8 +152,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇮🇱 以色列 (Israel) 01
-  - 🇮🇱 以色列 (Israel) 02
-  - 🇮🇱 以色列 (Israel) 03 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 02 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -268,8 +251,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇮🇱 以色列 (Israel) 01
-  - 🇮🇱 以色列 (Israel) 02
-  - 🇮🇱 以色列 (Israel) 03 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 02 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -284,8 +266,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇮🇱 以色列 (Israel) 01
-  - 🇮🇱 以色列 (Israel) 02
-  - 🇮🇱 以色列 (Israel) 03 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 02 ⚠TLS
 rule-providers:
   private:
     type: http
