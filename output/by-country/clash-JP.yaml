@@ -83,69 +83,134 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇯🇵 日本 (Japan) 01
-  server: 8.216.9.217
-  port: 5555
+  server: 84.247.155.196
+  port: 80
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: '123456'
+  password: 3eOFeNssde7PYYMv
 - name: 🇯🇵 日本 (Japan) 02
-  server: 8.216.9.42
+  server: 8.216.18.167
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 03
-  server: 8.216.4.146
+  server: 8.216.18.173
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 04
-  server: 8.211.174.191
+  server: 47.74.40.77
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 05
-  server: 8.216.18.189
+  server: 8.209.198.176
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 06
-  server: 8.216.3.160
+  server: 47.91.2.13
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 07
-  server: 47.74.17.125
+  server: 8.216.18.170
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 08
-  server: 8.209.199.75
+  server: 8.216.9.217
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 09
-  server: 47.91.16.50
+  server: 47.91.29.60
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
 - name: 🇯🇵 日本 (Japan) 10
+  server: 47.91.15.111
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 11
+  server: 8.216.9.190
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 12
+  server: 8.216.8.0
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 13
+  server: 8.216.17.86
+  port: 6666
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 14
+  server: 47.74.17.125
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 🇯🇵 日本 (Japan) 15
+  server: 168.110.63.247
+  port: 8081
+  udp: true
+  type: vmess
+  uuid: c3bde296-8e44-4b8c-a325-577d5b3cc7c8
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /vless
+- name: 🇯🇵 日本 (Japan) 16
+  server: 94.177.131.173
+  port: 443
+  udp: true
+  type: trojan
+  password: UX82473651
+  sni: logical-kodiak.otter826.click
+  skip-cert-verify: false
+- name: 🇯🇵 日本 (Japan) 17
+  server: 161.33.20.255
+  port: 8880
+  udp: true
+  type: vmess
+  uuid: e0856508-d693-450a-a099-455091dc4f25
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /e0856508-d693-450a-a099-455091dc4f25-vm
+- name: 🇯🇵 日本 (Japan) 18
   server: 38.207.136.179
   port: 443
   udp: true
@@ -157,137 +222,25 @@ proxies:
     public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co
     short-id: e60808a5876b245d
   servername: www.apple.com
-  client-fingerprint: firefox
-- name: 🇯🇵 日本 (Japan) 11
-  server: 8.216.7.10
-  port: 6666
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 12
-  server: 8.216.9.190
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 13
-  server: 8.211.131.30
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 14
-  server: 8.216.15.55
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 15
-  server: 116.206.93.33
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
-    short-id: 9b395e284c122848
-  servername: www.apple.com
-  client-fingerprint: firefox
-- name: 🇯🇵 日本 (Japan) 16
-  server: 8.211.132.94
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 17
-  server: 47.91.18.202
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 18
-  server: 47.91.15.175
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
+  client-fingerprint: chrome
 - name: 🇯🇵 日本 (Japan) 19
-  server: 158.101.151.157
+  server: 38.207.136.9
   port: 443
   udp: true
-  type: vless
-  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
-    short-id: 684c7531e599dec0
-  servername: www.microsoft.com
-  client-fingerprint: firefox
+  type: hysteria2
+  password: FuxeHy2_2026Pass
+  sni: jp.fuxe-source.top
+  skip-cert-verify: false
 - name: 🇯🇵 日本 (Japan) 20
-  server: 8.209.196.11
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 21
-  server: 8.209.236.2
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 22
-  server: 23.175.24.62
-  port: 443
+  server: 172.111.146.64
+  port: 80
   udp: true
   type: vless
-  uuid: f0c9d84f-f740-4652-9ebb-d9dcca00c69f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: c5WKO-7R68EgLXpsoa0ShJa0jN8adOSXOiKq7Vrr6xU
-    short-id: a63367d06006b716
-  servername: www.apple.com
-  client-fingerprint: random
-- name: 🇯🇵 日本 (Japan) 23
-  server: 84.247.155.196
-  port: 443
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
-- name: 🇯🇵 日本 (Japan) 24
-  server: 8.211.174.60
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 25
-  server: 161.33.20.255
-  port: 8880
-  udp: true
-  type: vmess
-  uuid: e0856508-d693-450a-a099-455091dc4f25
-  alterId: 0
-  cipher: auto
+  uuid: 904f8ffa-4652-4076-8f2f-e586807840ec
   network: ws
   ws-opts:
-    path: e0856508-d693-450a-a099-455091dc4f25-vm
-    headers:
-      Host: 161.33.20.255
-- name: 🇯🇵 日本 (Japan) 26
+    path: /vless/
+- name: 🇯🇵 日本 (Japan) 21
   server: 103.137.215.121
   port: 443
   udp: true
@@ -299,28 +252,42 @@ proxies:
     public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
     short-id: 9de0781494911ff3
   servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇯🇵 日本 (Japan) 27
-  server: 168.138.43.75
-  port: 80
+  client-fingerprint: safari
+- name: 🇯🇵 日本 (Japan) 22
+  server: 116.206.93.33
+  port: 443
   udp: true
-  type: vmess
-  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 168.138.43.75
-- name: 🇯🇵 日本 (Japan) 28
-  server: 8.216.11.25
-  port: 5555
+  type: vless
+  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+    short-id: 9b395e284c122848
+  servername: www.apple.com
+  client-fingerprint: random
+- name: 🇯🇵 日本 (Japan) 23
+  server: logical-kodiak.otter826.click
+  port: 443
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: 🇯🇵 日本 (Japan) 29
+  type: trojan
+  password: UX82473651
+  sni: logical-kodiak.otter826.click
+  skip-cert-verify: false
+- name: 🇯🇵 日本 (Japan) 24
+  server: 82.118.16.187
+  port: 443
+  udp: true
+  type: vless
+  uuid: dc2259c4-388e-4285-ba18-df619b6672b6
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: R5ycsjJ-v024902dMSqTsSdqxUwCFEXMebdBEWFt9VU
+    short-id: cd6065902eea7a02
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: 🇯🇵 日本 (Japan) 25
   server: 103.56.219.242
   port: 443
   udp: true
@@ -333,29 +300,27 @@ proxies:
     short-id: 34f8e58be7d7693c
   servername: www.apple.com
   client-fingerprint: chrome
-- name: 🇯🇵 日本 (Japan) 30
-  server: 47.74.0.207
+- name: 🇯🇵 日本 (Japan) 26
+  server: 8.216.17.189
   port: 5555
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: '123456'
-- name: 🇯🇵 日本 (Japan) 31
-  server: 104.18.153.10
+- name: 🇯🇵 日本 (Japan) 27
+  server: 23.175.24.62
   port: 443
   udp: true
   type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  uuid: f0c9d84f-f740-4652-9ebb-d9dcca00c69f
+  flow: xtls-rprx-vision
   tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 32
+  reality-opts:
+    public-key: c5WKO-7R68EgLXpsoa0ShJa0jN8adOSXOiKq7Vrr6xU
+    short-id: a63367d06006b716
+  servername: www.apple.com
+  client-fingerprint: random
+- name: 🇯🇵 日本 (Japan) 28
   server: 172.111.146.64
   port: 80
   udp: true
@@ -367,162 +332,39 @@ proxies:
   ws-opts:
     path: /vmess/
     headers:
-      Host: zoom.us
-- name: 🇯🇵 日本 (Japan) 33
-  server: 104.21.33.59
+      Host: 172.111.146.64
+- name: 🇯🇵 日本 (Japan) 29
+  server: 158.101.151.157
   port: 443
   udp: true
   type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
+  flow: xtls-rprx-vision
   tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 34
-  server: 162.159.254.3
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 35
-  server: 84.247.155.196
+  reality-opts:
+    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
+    short-id: 684c7531e599dec0
+  servername: www.microsoft.com
+  client-fingerprint: random
+- name: 🇯🇵 日本 (Japan) 30
+  server: 168.138.43.75
   port: 80
+  udp: true
+  type: vmess
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+- name: 🇯🇵 日本 (Japan) 31
+  server: 84.247.155.196
+  port: 443
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: 3eOFeNssde7PYYMv
-- name: 🇯🇵 日本 (Japan) 36
-  server: jp.075661.xyz
-  port: 46935
-  udp: true
-  type: vless
-  uuid: 7a87d516-058e-495a-bc09-e527178639b4
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: MmzrzoNr4muOhgi1ZAmzHbuciiKTWeu3hoi66Rp8Ai4
-    short-id: e582410c5e3ccd68
-  servername: yahoo.com
-  client-fingerprint: random
-- name: 🇯🇵 日本 (Japan) 37
-  server: 104.21.34.106
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 38
-  server: 188.114.98.0
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: android
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 39
-  server: 104.17.50.227
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 43
-  server: 62.106.75.37
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 46
-  server: 104.16.10.2
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 48
-  server: 104.19.33.237
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: android
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 49
-  server: 104.27.46.35
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 51
+- name: 🇯🇵 日本 (Japan) 32
   server: 160.21.74.16
   port: 2087
   udp: true
@@ -535,8 +377,42 @@ proxies:
     short-id: 147372bc4990246a
   servername: gateway.icloud.com
   client-fingerprint: chrome
-- name: 🇯🇵 日本 (Japan) 52
-  server: 104.21.0.87
+- name: 🇯🇵 日本 (Japan) 33
+  server: jp.075661.xyz
+  port: 46935
+  udp: true
+  type: vless
+  uuid: 7a87d516-058e-495a-bc09-e527178639b4
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: MmzrzoNr4muOhgi1ZAmzHbuciiKTWeu3hoi66Rp8Ai4
+    short-id: e582410c5e3ccd68
+  servername: yahoo.com
+  client-fingerprint: firefox
+- name: 🇯🇵 日本 (Japan) 34
+  server: 216.144.233.50
+  port: 23103
+  udp: true
+  type: vless
+  uuid: 1b777abb-e104-408e-b2a0-db3a38f433e4
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 8DXCULqdASe-VnpQUvrlqiHUg6O272H0Xj3NUxmk1Qw
+    short-id: 68fe8b46be07cec2
+  servername: www.bing.com
+  client-fingerprint: chrome
+- name: 🇯🇵 日本 (Japan) 35
+  server: oracle.fuxe-source.top
+  port: 443
+  udp: true
+  type: hysteria2
+  password: FuxeHy2_2026Pass
+  sni: oracle.fuxe-source.top
+  skip-cert-verify: false
+- name: 🇯🇵 日本 (Japan) 36
+  server: 104.21.70.21
   port: 443
   udp: true
   type: vless
@@ -550,8 +426,8 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 54
-  server: 168.107.36.135
+- name: 🇯🇵 日本 (Japan) 41
+  server: 104.17.50.53
   port: 443
   udp: true
   type: vless
@@ -559,13 +435,67 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
+  client-fingerprint: qq
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 55
-  server: 43.170.8.95
+- name: 🇯🇵 日本 (Japan) 49
+  server: 168.110.21.56
+  port: 12356
+  udp: true
+  type: vmess
+  uuid: 1e13233d-cffb-4674-b691-31e27e9a50b4
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /1e13233d-cffb-4674-b691-31e27e9a50b4-vm
+- name: 🇯🇵 日本 (Japan) 50
+  server: 104.16.10.72
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 51
+  server: 104.21.33.59
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 52
+  server: 35.212.159.236
+  port: 59098
+  udp: true
+  type: vless
+  uuid: d64cd1db-0720-4139-b366-ad6803ae53e3
+  tls: true
+  reality-opts:
+    public-key: 4Pye4dawmsG6vNoc0Dz_0D958g4JfP_hCT3jlgNOWT4
+    short-id: c7f3a060
+  servername: www.tesla.com
+  client-fingerprint: firefox
+- name: 🇯🇵 日本 (Japan) 54
+  server: 104.17.50.227
   port: 443
   udp: true
   type: vless
@@ -579,8 +509,53 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 55
+  server: 104.19.12.94
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: android
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 56
-  server: 172.67.217.240
+  server: 62.106.75.2
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 57
+  server: 162.159.254.3
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 58
+  server: 104.19.48.107
   port: 443
   udp: true
   type: vless
@@ -594,66 +569,7 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 57
-  server: 104.16.10.48
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 58
-  server: 104.19.9.47
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 59
-  server: 64.178.113.127
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 60
-  server: 104.16.10.22
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 62
   server: 104.24.31.89
   port: 443
   udp: true
@@ -668,8 +584,8 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 63
-  server: 104.17.50.53
+- name: 🇯🇵 日本 (Japan) 60
+  server: 185.222.43.175
   port: 443
   udp: true
   type: vless
@@ -679,18 +595,11 @@ proxies:
   skip-cert-verify: false
   network: ws
   ws-opts:
-    path: tyxyws
+    path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 65
-  server: 54.64.16.147
-  port: 8087
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: fuckfuckxjpgfw
-- name: 🇯🇵 日本 (Japan) 66
-  server: 172.67.156.147
+- name: 🇯🇵 日本 (Japan) 61
+  server: 104.27.0.1
   port: 443
   udp: true
   type: vless
@@ -698,13 +607,89 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 62
+  server: 104.27.46.35
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 63
+  server: 104.16.0.1
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 64
+  server: 172.64.190.13
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 65
+  server: 104.16.10.104
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 66
+  server: 168.107.36.135
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 67
-  server: 185.200.66.193
+  server: 104.19.164.155
   port: 443
   udp: true
   type: vless
@@ -712,28 +697,14 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 68
-  server: 104.24.0.1
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: qq
+  client-fingerprint: unsafe
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 69
-  server: 104.17.210.74
+  server: 104.16.10.185
   port: 443
   udp: true
   type: vless
@@ -744,94 +715,24 @@ proxies:
   network: ws
   ws-opts:
     path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 70
+  server: 172.67.217.240
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 71
-  server: 188.114.96.3
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 73
-  server: 35.212.159.236
-  port: 59098
-  udp: true
-  type: vless
-  uuid: d64cd1db-0720-4139-b366-ad6803ae53e3
-  tls: true
-  reality-opts:
-    public-key: 4Pye4dawmsG6vNoc0Dz_0D958g4JfP_hCT3jlgNOWT4
-    short-id: c7f3a060
-  servername: www.tesla.com
-  client-fingerprint: chrome
-- name: 🇯🇵 日本 (Japan) 74
-  server: 23.144.124.76
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 75
-  server: 104.16.10.72
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: qq
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 76
-  server: 104.16.10.63
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 77
-  server: 43.156.62.218
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 78
   server: 104.18.42.98
   port: 443
   udp: true
@@ -846,8 +747,111 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 72
+  server: 104.16.10.63
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 73
+  server: 104.21.6.186
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 74
+  server: 154.12.52.214
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 75
+  server: 154.40.59.238
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 76
+  server: 188.114.97.6
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: edge
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 77
+  server: 185.200.66.193
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 78
+  server: 45.129.8.204
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 79
-  server: 104.21.70.228
+  server: 188.114.98.0
   port: 443
   udp: true
   type: vless
@@ -862,22 +866,19 @@ proxies:
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 80
-  server: 172.64.190.13
-  port: 443
+  server: 82.41.50.104
+  port: 20057
   udp: true
   type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  uuid: c597ad5d-e376-4681-9d5e-8210cdd0f59e
   tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
+  reality-opts:
+    public-key: iirhrR9kcHOJ8sr0G51Aqk7xgVYJwl2aQMOnxqJI2F4
+    short-id: 46e3b75cd192562a
+  servername: aws.amazon.com
+  client-fingerprint: chrome
 - name: 🇯🇵 日本 (Japan) 81
-  server: 104.16.10.135
+  server: 172.67.156.147
   port: 443
   udp: true
   type: vless
@@ -892,7 +893,7 @@ proxies:
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 82
-  server: 188.114.97.6
+  server: 104.18.37.127
   port: 443
   udp: true
   type: vless
@@ -900,29 +901,13 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: ios
   network: ws
   ws-opts:
-    path: /tyxyws
+    path: tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 83
-  server: 188.114.97.3
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 84
-  server: 104.18.37.127
+  server: 104.21.34.106
   port: 443
   udp: true
   type: vless
@@ -936,23 +921,38 @@ proxies:
     path: tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 85
-  server: 38.207.178.173
-  port: 2087
+- name: 🇯🇵 日本 (Japan) 84
+  server: 104.16.10.22
+  port: 443
   udp: true
   type: vless
   uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: unsafe
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 85
+  server: 152.69.200.216
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 86
-  server: 104.19.164.155
+  server: 104.21.0.87
   port: 443
   udp: true
   type: vless
@@ -967,49 +967,21 @@ proxies:
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 87
-  server: 72.249.202.27
-  port: 443
+  server: 154.31.114.162
+  port: 8443
   udp: true
   type: vless
   uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 88
-  server: 104.16.0.1
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  client-fingerprint: ios
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 89
-  server: 216.144.233.50
-  port: 23103
-  udp: true
-  type: vless
-  uuid: 1b777abb-e104-408e-b2a0-db3a38f433e4
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 8DXCULqdASe-VnpQUvrlqiHUg6O272H0Xj3NUxmk1Qw
-    short-id: 68fe8b46be07cec2
-  servername: www.bing.com
-  client-fingerprint: chrome
-- name: 🇯🇵 日本 (Japan) 90
-  server: 104.16.111.202
+  server: 188.114.97.3
   port: 443
   udp: true
   type: vless
@@ -1017,14 +989,29 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: android
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 90
+  server: 104.16.10.48
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: qq
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 91
-  server: 104.16.111.102
+  server: 104.19.33.237
   port: 443
   udp: true
   type: vless
@@ -1032,15 +1019,15 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: edge
+  client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 92
-  server: 104.16.10.185
-  port: 443
+  server: 38.207.178.173
+  port: 2087
   udp: true
   type: vless
   uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
@@ -1054,7 +1041,7 @@ proxies:
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 93
-  server: 104.21.70.21
+  server: 43.170.8.95
   port: 443
   udp: true
   type: vless
@@ -1062,14 +1049,14 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: android
+  client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 94
-  server: 154.40.59.238
+  server: 104.16.10.2
   port: 443
   udp: true
   type: vless
@@ -1084,7 +1071,7 @@ proxies:
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 95
-  server: 104.19.48.107
+  server: 104.16.111.202
   port: 443
   udp: true
   type: vless
@@ -1092,13 +1079,14 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
+  client-fingerprint: qq
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 96
-  server: 104.21.0.1
+  server: 43.156.62.218
   port: 443
   udp: true
   type: vless
@@ -1113,7 +1101,36 @@ proxies:
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 97
-  server: 104.16.10.9
+  server: 104.16.10.56
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  client-fingerprint: android
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 98
+  server: 104.19.33.25
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 🇯🇵 日本 (Japan) 99
+  server: 104.16.10.84
   port: 443
   udp: true
   type: vless
@@ -1122,26 +1139,6 @@ proxies:
   servername: jp3.yohototo.top
   skip-cert-verify: false
   client-fingerprint: qq
-  network: ws
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-- name: 🇯🇵 日本 (Japan) 98
-  server: 168.110.21.56
-  port: 18457
-  udp: true
-  type: vless
-  uuid: 6b486cc9-9f5a-43cf-a707-798a25845e19
-- name: 🇯🇵 日本 (Japan) 99
-  server: 104.17.169.13
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /tyxyws
@@ -1156,14 +1153,14 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: edge
+  client-fingerprint: ios
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 101
-  server: 104.21.6.186
+  server: 45.153.245.217
   port: 443
   udp: true
   type: vless
@@ -1171,37 +1168,28 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🇯🇵 日本 (Japan) 102 ⚠TLS
-  server: logical-kodiak.otter826.click
-  port: 443
-  udp: true
-  type: trojan
-  password: UX82473651
-  sni: logical-kodiak.otter826.click
-  skip-cert-verify: true
-- name: 🇯🇵 日本 (Japan) 103 ⚠TLS
-  server: 94.177.131.173
-  port: 443
-  udp: true
-  type: trojan
-  password: UX82473651
-  sni: logical-kodiak.otter826.click
-  skip-cert-verify: true
-- name: 🇯🇵 日本 (Japan) 104 ⚠TLS
   server: 8.211.175.236
   port: 8443
   udp: true
   type: hysteria2
   password: u63SxILNwtrQZ7Y1ZrFaZfsA
-  sni: 8.211.175.236
+  sni: 'off'
   skip-cert-verify: true
-- name: 🇯🇵 日本 (Japan) 105 ⚠TLS
+- name: 🇯🇵 日本 (Japan) 103 ⚠TLS
+  server: 185.184.223.135
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 9df5fd4683520f3ca1b87bf140efd3e3
+  sni: bing.com
+  skip-cert-verify: true
+- name: 🇯🇵 日本 (Japan) 104 ⚠TLS
   server: oracle.fuxe-source.top
   port: 443
   udp: true
@@ -1209,32 +1197,21 @@ proxies:
   password: FuxeHy2_2026Pass
   sni: oracle.fuxe-source.top
   skip-cert-verify: true
-- name: 🇯🇵 日本 (Japan) 106 ⚠TLS
-  server: jp005.421421.xyz
-  port: 20230
+- name: 🇯🇵 日本 (Japan) 105 ⚠TLS
+  server: 193.123.160.109
+  port: 8443
   udp: true
   type: trojan
-  password: 0400697c-b581-4575-9d2f-0bbd4659312d
-  sni: www.alibaba.com
+  password: F3NzMNuYnG7akU2mSlBY
+  sni: 193.123.160.109
   skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇯🇵 日本 (Japan) 107 ⚠TLS
+- name: 🇯🇵 日本 (Japan) 106 ⚠TLS
   server: 129.225.181.46
   port: 8443
   udp: true
   type: hysteria2
   password: oracle_hy2_pass_2026
-  sni: bing.com
-  skip-cert-verify: true
-- name: 🇯🇵 日本 (Japan) 108 ⚠TLS
-  server: 185.184.223.135
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 9df5fd4683520f3ca1b87bf140efd3e3
-  sni: bing.com
+  sni: bing.com,jp
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -1320,13 +1297,9 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 34
   - 🇯🇵 日本 (Japan) 35
   - 🇯🇵 日本 (Japan) 36
-  - 🇯🇵 日本 (Japan) 37
-  - 🇯🇵 日本 (Japan) 38
-  - 🇯🇵 日本 (Japan) 39
-  - 🇯🇵 日本 (Japan) 43
-  - 🇯🇵 日本 (Japan) 46
-  - 🇯🇵 日本 (Japan) 48
+  - 🇯🇵 日本 (Japan) 41
   - 🇯🇵 日本 (Japan) 49
+  - 🇯🇵 日本 (Japan) 50
   - 🇯🇵 日本 (Japan) 51
   - 🇯🇵 日本 (Japan) 52
   - 🇯🇵 日本 (Japan) 54
@@ -1336,14 +1309,17 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 58
   - 🇯🇵 日本 (Japan) 59
   - 🇯🇵 日本 (Japan) 60
+  - 🇯🇵 日本 (Japan) 61
   - 🇯🇵 日本 (Japan) 62
   - 🇯🇵 日本 (Japan) 63
+  - 🇯🇵 日本 (Japan) 64
   - 🇯🇵 日本 (Japan) 65
   - 🇯🇵 日本 (Japan) 66
   - 🇯🇵 日本 (Japan) 67
-  - 🇯🇵 日本 (Japan) 68
   - 🇯🇵 日本 (Japan) 69
+  - 🇯🇵 日本 (Japan) 70
   - 🇯🇵 日本 (Japan) 71
+  - 🇯🇵 日本 (Japan) 72
   - 🇯🇵 日本 (Japan) 73
   - 🇯🇵 日本 (Japan) 74
   - 🇯🇵 日本 (Japan) 75
@@ -1359,7 +1335,6 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 85
   - 🇯🇵 日本 (Japan) 86
   - 🇯🇵 日本 (Japan) 87
-  - 🇯🇵 日本 (Japan) 88
   - 🇯🇵 日本 (Japan) 89
   - 🇯🇵 日本 (Japan) 90
   - 🇯🇵 日本 (Japan) 91
@@ -1378,8 +1353,6 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 104 ⚠TLS
   - 🇯🇵 日本 (Japan) 105 ⚠TLS
   - 🇯🇵 日本 (Japan) 106 ⚠TLS
-  - 🇯🇵 日本 (Japan) 107 ⚠TLS
-  - 🇯🇵 日本 (Japan) 108 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -1513,13 +1486,9 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 34
   - 🇯🇵 日本 (Japan) 35
   - 🇯🇵 日本 (Japan) 36
-  - 🇯🇵 日本 (Japan) 37
-  - 🇯🇵 日本 (Japan) 38
-  - 🇯🇵 日本 (Japan) 39
-  - 🇯🇵 日本 (Japan) 43
-  - 🇯🇵 日本 (Japan) 46
-  - 🇯🇵 日本 (Japan) 48
+  - 🇯🇵 日本 (Japan) 41
   - 🇯🇵 日本 (Japan) 49
+  - 🇯🇵 日本 (Japan) 50
   - 🇯🇵 日本 (Japan) 51
   - 🇯🇵 日本 (Japan) 52
   - 🇯🇵 日本 (Japan) 54
@@ -1529,14 +1498,17 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 58
   - 🇯🇵 日本 (Japan) 59
   - 🇯🇵 日本 (Japan) 60
+  - 🇯🇵 日本 (Japan) 61
   - 🇯🇵 日本 (Japan) 62
   - 🇯🇵 日本 (Japan) 63
+  - 🇯🇵 日本 (Japan) 64
   - 🇯🇵 日本 (Japan) 65
   - 🇯🇵 日本 (Japan) 66
   - 🇯🇵 日本 (Japan) 67
-  - 🇯🇵 日本 (Japan) 68
   - 🇯🇵 日本 (Japan) 69
+  - 🇯🇵 日本 (Japan) 70
   - 🇯🇵 日本 (Japan) 71
+  - 🇯🇵 日本 (Japan) 72
   - 🇯🇵 日本 (Japan) 73
   - 🇯🇵 日本 (Japan) 74
   - 🇯🇵 日本 (Japan) 75
@@ -1552,7 +1524,6 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 85
   - 🇯🇵 日本 (Japan) 86
   - 🇯🇵 日本 (Japan) 87
-  - 🇯🇵 日本 (Japan) 88
   - 🇯🇵 日本 (Japan) 89
   - 🇯🇵 日本 (Japan) 90
   - 🇯🇵 日本 (Japan) 91
@@ -1571,8 +1542,6 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 104 ⚠TLS
   - 🇯🇵 日本 (Japan) 105 ⚠TLS
   - 🇯🇵 日本 (Japan) 106 ⚠TLS
-  - 🇯🇵 日本 (Japan) 107 ⚠TLS
-  - 🇯🇵 日本 (Japan) 108 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -1622,13 +1591,9 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 34
   - 🇯🇵 日本 (Japan) 35
   - 🇯🇵 日本 (Japan) 36
-  - 🇯🇵 日本 (Japan) 37
-  - 🇯🇵 日本 (Japan) 38
-  - 🇯🇵 日本 (Japan) 39
-  - 🇯🇵 日本 (Japan) 43
-  - 🇯🇵 日本 (Japan) 46
-  - 🇯🇵 日本 (Japan) 48
+  - 🇯🇵 日本 (Japan) 41
   - 🇯🇵 日本 (Japan) 49
+  - 🇯🇵 日本 (Japan) 50
   - 🇯🇵 日本 (Japan) 51
   - 🇯🇵 日本 (Japan) 52
   - 🇯🇵 日本 (Japan) 54
@@ -1638,14 +1603,17 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 58
   - 🇯🇵 日本 (Japan) 59
   - 🇯🇵 日本 (Japan) 60
+  - 🇯🇵 日本 (Japan) 61
   - 🇯🇵 日本 (Japan) 62
   - 🇯🇵 日本 (Japan) 63
+  - 🇯🇵 日本 (Japan) 64
   - 🇯🇵 日本 (Japan) 65
   - 🇯🇵 日本 (Japan) 66
   - 🇯🇵 日本 (Japan) 67
-  - 🇯🇵 日本 (Japan) 68
   - 🇯🇵 日本 (Japan) 69
+  - 🇯🇵 日本 (Japan) 70
   - 🇯🇵 日本 (Japan) 71
+  - 🇯🇵 日本 (Japan) 72
   - 🇯🇵 日本 (Japan) 73
   - 🇯🇵 日本 (Japan) 74
   - 🇯🇵 日本 (Japan) 75
@@ -1661,7 +1629,6 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 85
   - 🇯🇵 日本 (Japan) 86
   - 🇯🇵 日本 (Japan) 87
-  - 🇯🇵 日本 (Japan) 88
   - 🇯🇵 日本 (Japan) 89
   - 🇯🇵 日本 (Japan) 90
   - 🇯🇵 日本 (Japan) 91
@@ -1680,8 +1647,6 @@ proxy-groups:
   - 🇯🇵 日本 (Japan) 104 ⚠TLS
   - 🇯🇵 日本 (Japan) 105 ⚠TLS
   - 🇯🇵 日本 (Japan) 106 ⚠TLS
-  - 🇯🇵 日本 (Japan) 107 ⚠TLS
-  - 🇯🇵 日本 (Japan) 108 ⚠TLS
 rule-providers:
   private:
     type: http
