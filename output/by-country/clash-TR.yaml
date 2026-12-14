@@ -83,19 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  server: 188.132.174.106
-  port: 443
-  udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   server: 38.17.64.196
   port: 443
   udp: true
@@ -108,7 +95,34 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  udp: true
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 03
+  server: 104.17.116.71
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-64fa4cf9e334
+  tls: true
+  servername: ztzo10e1uczs.pasargad7.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/64fa4cf9e334/loc-0
+    headers:
+      Host: ztzo10e1uczs.pasargad7.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 04
   server: tr.subscriptionservice.ir
   port: 2089
   udp: true
@@ -169,6 +183,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -298,6 +313,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -314,6 +330,7 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 04
 rule-providers:
   private:
     type: http
