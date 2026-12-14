@@ -83,6 +83,25 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇫🇮 芬兰 (Finland) 01
+  server: 213.176.92.148
+  port: 40647
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+- name: 🇫🇮 芬兰 (Finland) 02
+  server: 95.216.27.15
+  port: 2054
+  udp: true
+  type: vless
+  uuid: 68015e8f-7a89-458d-88e0-fb31d607c3e0
+  tls: true
+  reality-opts:
+    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+    short-id: abc0f18b2c98bc7e
+  servername: www.google.com
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 03
   server: 178.214.125.6
   port: 443
   udp: true
@@ -95,38 +114,12 @@ proxies:
     short-id: 6172ba9cffe9c22f
   servername: 7k2mx9qvwp.mail.ru
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 02
-  server: 95.216.27.15
-  port: 2054
-  udp: true
-  type: vless
-  uuid: 68015e8f-7a89-458d-88e0-fb31d607c3e0
-  tls: true
-  reality-opts:
-    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
-    short-id: abc0f18b2c98bc7e
-  servername: www.google.com
-  client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 03
-  server: 213.176.92.148
-  port: 40647
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
 - name: 🇫🇮 芬兰 (Finland) 04
-  server: 109.172.54.170
-  port: 8443
+  server: 65.109.182.74
+  port: 8585
   udp: true
   type: vless
-  uuid: 9f195b92-1122-51ce-84de-13f339786fed
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 4ZZ8wkNxaBDq2Y9DhPFg9tK3JUGX4Oo2xZGsMIe-xAc
-    short-id: 36a7c1d53916950c
-  servername: fi.illusion-vpn.ru
-  client-fingerprint: random
+  uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
 - name: 🇫🇮 芬兰 (Finland) 05
   server: 77.83.247.149
   port: 443
@@ -139,9 +132,9 @@ proxies:
     public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
     short-id: 1b430b2d
   servername: www.cloudflare.com
-  client-fingerprint: edge
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 06
-  server: 37.139.40.128
+  server: notes128.gazette.help
   port: 443
   udp: true
   type: vless
@@ -149,10 +142,12 @@ proxies:
   tls: true
   servername: notes128.gazette.help
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: ios
   network: ws
   ws-opts:
     path: /api/notes/v128-fi
+    headers:
+      Host: notes128.gazette.help
 - name: 🇫🇮 芬兰 (Finland) 07
   server: notes128.gazette.help
   port: 443
@@ -177,7 +172,7 @@ proxies:
   tls: true
   servername: notes128.gazette.help
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: edge
   network: ws
   ws-opts:
     path: /api/notes/v128-fi
