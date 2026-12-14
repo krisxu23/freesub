@@ -83,6 +83,12 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇸 西班牙 (Spain) 01
+  server: Www.Speedtest.net
+  port: 2052
+  udp: true
+  type: vless
+  uuid: 17c55428-0036-4459-82ec-d5fc328ee6e8
+- name: 🇪🇸 西班牙 (Spain) 02
   server: 212.227.235.66
   port: 2053
   udp: true
@@ -93,14 +99,7 @@ proxies:
     public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
     short-id: 385366c80310403d
   servername: www.apple.com
-  client-fingerprint: edge
-- name: 🇪🇸 西班牙 (Spain) 02
-  server: 108.181.121.178
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: WSyL4XTwNsdv
+  client-fingerprint: ios
 - name: 🇪🇸 西班牙 (Spain) 03
   server: 108.181.121.170
   port: 443
@@ -122,6 +121,13 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: ios
 - name: 🇪🇸 西班牙 (Spain) 05
+  server: 108.181.121.178
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: WSyL4XTwNsdv
+- name: 🇪🇸 西班牙 (Spain) 06
   server: 94.183.234.245
   port: 443
   udp: true
@@ -133,18 +139,7 @@ proxies:
     public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
     short-id: 7f1e29593aa94ad1
   servername: www.bing.com
-  client-fingerprint: firefox
-- name: 🇪🇸 西班牙 (Spain) 06
-  server: platform108.golnamakcert.top
-  port: 80
-  udp: true
-  type: vless
-  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
-  network: ws
-  ws-opts:
-    path: /platform108
-    headers:
-      Host: platform108.halalkhor.info
+  client-fingerprint: random
 - name: 🇪🇸 西班牙 (Spain) 07
   server: 46.28.71.247
   port: 443
@@ -157,7 +152,7 @@ proxies:
     public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
     short-id: 0dfc23fe80778c00
   servername: www.cloudflare.com
-  client-fingerprint: qq
+  client-fingerprint: safari
 - name: 🇪🇸 西班牙 (Spain) 08 ⚠TLS
   server: 212.227.235.66
   port: 8445
