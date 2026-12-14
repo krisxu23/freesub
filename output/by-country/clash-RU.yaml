@@ -83,25 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01
-  server: 222.167.237.177
-  port: 443
-  udp: true
-  type: vless
-  uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
-  tls: true
-  servername: myrtle-sound.cdn.cachefleet.com
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 86851c9f1da3ba07
-- name: 🇷🇺 俄罗斯 (Russia) 02
-  server: 130.49.189.158
-  port: 43558
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: PL4ahSoLNqrJ8mQZ1uKFLG8o8W4TcYDUIW0gldp9Grs=
-- name: 🇷🇺 俄罗斯 (Russia) 03
   server: xinnusvpn.duckdns.org
   port: 8443
   udp: true
@@ -110,13 +91,11 @@ proxies:
   tls: true
   servername: xinnusvpn.duckdns.org
   skip-cert-verify: false
-  client-fingerprint: ios
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /wsnl
-    headers:
-      Host: xinnusvpn.duckdns.org
-- name: 🇷🇺 俄罗斯 (Russia) 04
+- name: 🇷🇺 俄罗斯 (Russia) 02
   server: 168.113.187.116
   port: 443
   udp: true
@@ -126,38 +105,21 @@ proxies:
   tls: true
   servername: files.vpvi.store
   skip-cert-verify: false
-  client-fingerprint: chrome
-- name: 🇷🇺 俄罗斯 (Russia) 05
-  server: api.14887277.xyz
-  port: 443
+  client-fingerprint: edge
+- name: 🇷🇺 俄罗斯 (Russia) 03
+  server: 147.45.97.130
+  port: 2066
   udp: true
   type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
+  uuid: 4bec3709-0954-4173-ae59-3dee6cb8b961
+  flow: xtls-rprx-vision
   tls: true
-  servername: bioton-trade.ru
-  skip-cert-verify: false
+  reality-opts:
+    public-key: kLCwYNBhCg68BQah9El1lNg6GQ7-7Y7xfTtIs6MiTEg
+    short-id: 1b2a3f
+  servername: google.com
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: fade.api.14887277.xyz
-- name: 🇷🇺 俄罗斯 (Russia) 06
-  server: 185.178.208.167
-  port: 443
-  udp: true
-  type: vless
-  uuid: 251594c5-ee20-0001-b017-8c909e30507e
-  tls: true
-  servername: bioton-trade.ru
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: fade.api.14887277.xyz
-- name: 🇷🇺 俄罗斯 (Russia) 07
+- name: 🇷🇺 俄罗斯 (Russia) 04
   server: 80.66.79.158
   port: 443
   udp: true
@@ -169,7 +131,7 @@ proxies:
     short-id: ec25ece1e3a2ca63
   servername: 90ac46t.msk1.safetunn.shop
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 08
+- name: 🇷🇺 俄罗斯 (Russia) 05
   server: 9a7c6ct.msk5.hopnode.icu
   port: 443
   udp: true
@@ -182,6 +144,21 @@ proxies:
     short-id: 2c88f347d4db6b6c
   servername: 9a7c6ct.msk5.hopnode.icu
   client-fingerprint: firefox
+- name: 🇷🇺 俄罗斯 (Russia) 06
+  server: 185.178.208.167
+  port: 443
+  udp: true
+  type: vless
+  uuid: ab973442-87fc-0001-b73a-6037b9b21778
+  tls: true
+  servername: bioton-trade.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: fade.api.14887277.xyz
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -236,8 +213,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
   - 🇷🇺 俄罗斯 (Russia) 06
-  - 🇷🇺 俄罗斯 (Russia) 07
-  - 🇷🇺 俄罗斯 (Russia) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -341,8 +316,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
   - 🇷🇺 俄罗斯 (Russia) 06
-  - 🇷🇺 俄罗斯 (Russia) 07
-  - 🇷🇺 俄罗斯 (Russia) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -362,8 +335,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
   - 🇷🇺 俄罗斯 (Russia) 06
-  - 🇷🇺 俄罗斯 (Russia) 07
-  - 🇷🇺 俄罗斯 (Russia) 08
 rule-providers:
   private:
     type: http
