@@ -89,17 +89,29 @@ proxies:
   type: vless
   uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
 - name: 🇻🇳 越南 (Vietnam) 02
-  server: 46.250.250.149
-  port: 2053
+  server: 103.163.24.22
+  port: 56026
   udp: true
   type: vless
-  uuid: e7109e79-7211-445a-a8e5-8a2c914bee9c
+  uuid: a1f0cbb8-c74a-4c27-b881-7b14d96aece1
   tls: true
   reality-opts:
-    public-key: zitRNbwTR9MOToLwIhWjBsSfPD1h4ZJqOXLaLq_anGE
-    short-id: 1ae3e2a180b2e0f8
+    public-key: gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls
+    short-id: 99676967e6867063
   servername: www.cloudflare.com
   client-fingerprint: firefox
+- name: 🇻🇳 越南 (Vietnam) 03
+  server: kir3.crackerbinam.org
+  port: 56026
+  udp: true
+  type: vless
+  uuid: a1f0cbb8-c74a-4c27-b881-7b14d96aece1
+  tls: true
+  reality-opts:
+    public-key: gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls
+    short-id: 99676967e6867063
+  servername: www.cloudflare.com
+  client-fingerprint: random
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -150,6 +162,7 @@ proxy-groups:
   proxies: &id002
   - 🇻🇳 越南 (Vietnam) 01
   - 🇻🇳 越南 (Vietnam) 02
+  - 🇻🇳 越南 (Vietnam) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -249,6 +262,7 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇻🇳 越南 (Vietnam) 01
   - 🇻🇳 越南 (Vietnam) 02
+  - 🇻🇳 越南 (Vietnam) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -264,6 +278,7 @@ proxy-groups:
   proxies:
   - 🇻🇳 越南 (Vietnam) 01
   - 🇻🇳 越南 (Vietnam) 02
+  - 🇻🇳 越南 (Vietnam) 03
 rule-providers:
   private:
     type: http

@@ -95,14 +95,19 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 02
-  server: 155.103.70.195
-  port: 26779
+- name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
   udp: true
-  type: vmess
-  uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: chrome
 - name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   server: 188.132.174.106
   port: 443
@@ -115,20 +120,29 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
-  server: 79.182.72.146
-  port: 443
+  client-fingerprint: random
+- name: 🇹🇷 土耳其 (Turkey) 04
+  server: netherlandemg.zeromusix.top
+  port: 6464
   udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM
+- name: 🇹🇷 土耳其 (Turkey) 05
+  server: 155.103.70.195
+  port: 26779
+  udp: true
+  type: vmess
+  uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
+  alterId: 0
+  cipher: auto
+- name: 🇹🇷 土耳其 (Turkey) 06
+  server: d8eur-08.cloud4orbit.com
+  port: 1049
+  udp: true
+  type: ss
+  cipher: aes-128-gcm
+  password: 1d7177e4-bd16-455e-888d-3ae272ddf52a
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -181,9 +195,11 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -285,8 +301,8 @@ proxy-groups:
   proxies:
   - 家宽节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -301,8 +317,8 @@ proxy-groups:
   name: 家宽节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -313,9 +329,11 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -330,9 +348,11 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 04 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
 rule-providers:
   private:
     type: http

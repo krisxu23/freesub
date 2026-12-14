@@ -83,18 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 196.198.111.198
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision-udp443
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 196.198.111.197
+  server: 196.198.111.206
   port: 8443
   udp: true
   type: vless
@@ -103,6 +92,17 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
+- name: 🇪🇪 爱沙尼亚 (Estonia) 02
+  server: 196.198.111.198
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: edge
 - name: 🇪🇪 爱沙尼亚 (Estonia) 03
   server: 196.198.111.205
   port: 8443
@@ -114,7 +114,7 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
 - name: 🇪🇪 爱沙尼亚 (Estonia) 04
-  server: 196.198.111.206
+  server: 196.198.111.197
   port: 8443
   udp: true
   type: vless
@@ -125,7 +125,7 @@ proxies:
   skip-cert-verify: false
   client-fingerprint: edge
 - name: 🇪🇪 爱沙尼亚 (Estonia) 05
-  server: 84.75.64.102
+  server: 196.240.181.22
   port: 443
   udp: true
   type: vless
