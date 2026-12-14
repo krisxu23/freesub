@@ -83,6 +83,36 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇿 捷克 (Czech) 01
+  server: 103.200.28.8
+  port: 25812
+  udp: true
+  type: vless
+  uuid: 893fdb90-b1a1-4235-8f0d-56aac1cfde9e
+  tls: true
+  reality-opts:
+    public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
+    short-id: 8643513c64b7f35e
+  servername: cz2.jetstoreapp.ru
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 7acacc2cc9d3
+- name: 🇨🇿 捷克 (Czech) 02
+  server: 185.234.100.40
+  port: 443
+  udp: true
+  type: vless
+  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+  tls: true
+  servername: vip.freevpn.cloudns.biz
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+    headers:
+      Host: vip.freevpn.cloudns.biz
+- name: 🇨🇿 捷克 (Czech) 03
   server: 103.112.70.144
   port: 34812
   udp: true
@@ -97,37 +127,22 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
-- name: 🇨🇿 捷克 (Czech) 02
-  server: 103.200.28.8
-  port: 25812
-  udp: true
-  type: vless
-  uuid: 893fdb90-b1a1-4235-8f0d-56aac1cfde9e
-  tls: true
-  reality-opts:
-    public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
-    short-id: 8643513c64b7f35e
-  servername: cz2.jetstoreapp.ru
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 7acacc2cc9d3
-- name: 🇨🇿 捷克 (Czech) 03
+- name: 🇨🇿 捷克 (Czech) 04
   server: 187.52.45.179
   port: 34812
   udp: true
   type: vless
-  uuid: a449d403-11e5-4378-a215-b9b3c1c4e21d
+  uuid: abf51bb0-d189-457f-b081-efc15a10a45d
   tls: true
   reality-opts:
     public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
     short-id: 8643513c64b7f35e
   servername: cz2.jetstoreapp.ru
-  client-fingerprint: firefox
+  client-fingerprint: ios
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
-- name: 🇨🇿 捷克 (Czech) 04
+- name: 🇨🇿 捷克 (Czech) 05
   server: 95.182.80.144
   port: 8443
   udp: true
@@ -191,6 +206,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
+  - 🇨🇿 捷克 (Czech) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -292,6 +308,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
+  - 🇨🇿 捷克 (Czech) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -309,6 +326,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
+  - 🇨🇿 捷克 (Czech) 05
 rule-providers:
   private:
     type: http

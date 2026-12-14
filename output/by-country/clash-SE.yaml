@@ -90,45 +90,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇸🇪 瑞典 (Sweden) 02
-  server: 138.124.86.230
-  port: 48115
-  udp: true
-  type: vless
-  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-  tls: true
-  servername: 138-124-86-230.sslip.io
-  skip-cert-verify: false
-  client-fingerprint: edge
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 138-124-86-230-sslip-io
-- name: 🇸🇪 瑞典 (Sweden) 03
-  server: 62.93.166.155
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇸🇪 瑞典 (Sweden) 04
-  server: 138.199.55.246
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-- name: 🇸🇪 瑞典 (Sweden) 05
   server: 62.93.166.168
   port: 52014
   udp: true
@@ -140,23 +101,21 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: safari
-- name: 🇸🇪 瑞典 (Sweden) 06
-  server: multirouterapp.com
-  port: 443
+  client-fingerprint: chrome
+- name: 🇸🇪 瑞典 (Sweden) 03
+  server: 138.199.55.246
+  port: 52014
   udp: true
   type: vless
-  uuid: eababe24-e616-4d04-a1f7-64d737181bf4
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: C6nh6hqFTbtizgSH8vGmw2XUxsQAbAW3jPylpgGvfl4
-    short-id: a1b2c3d4e5f6a7b8
-  servername: my.lunarchaff.com
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: moktana.net.v1.StreamService
-- name: 🇸🇪 瑞典 (Sweden) 07
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: edge
+- name: 🇸🇪 瑞典 (Sweden) 04
   server: 88.216.189.153
   port: 443
   udp: true
@@ -171,18 +130,20 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: moktana.net.v1.StreamService
-- name: 🇸🇪 瑞典 (Sweden) 08
-  server: 138.199.55.230
-  port: 1270
+- name: 🇸🇪 瑞典 (Sweden) 05
+  server: 138.124.86.230
+  port: 48115
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
   tls: true
-  servername: xmfhlpy.com
+  servername: 138-124-86-230.sslip.io
   skip-cert-verify: false
-- name: 🇸🇪 瑞典 (Sweden) 09
+  client-fingerprint: ios
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+- name: 🇸🇪 瑞典 (Sweden) 06
   server: 62.93.166.184
   port: 1270
   udp: true
@@ -193,7 +154,35 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇸🇪 瑞典 (Sweden) 10
+- name: 🇸🇪 瑞典 (Sweden) 07
+  server: multirouterapp.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: eababe24-e616-4d04-a1f7-64d737181bf4
+  tls: true
+  reality-opts:
+    public-key: C6nh6hqFTbtizgSH8vGmw2XUxsQAbAW3jPylpgGvfl4
+    short-id: a1b2c3d4e5f6a7b8
+  servername: my.lunarchaff.com
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: moktana.net.v1.StreamService
+- name: 🇸🇪 瑞典 (Sweden) 08
+  server: 48.102.143.203
+  port: 8443
+  udp: true
+  type: vless
+  uuid: a6730fb5-a88f-4e9d-992d-e11d19c370d9
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1dA7Af_xJu6uwN93twu_q7HJTfzc83y2Q5hD3VCdnwk
+    short-id: a1b2c3d4e5f601
+  servername: www.oxaeprivett.online
+  client-fingerprint: chrome
+- name: 🇸🇪 瑞典 (Sweden) 09
   server: 5.178.109.69
   port: 443
   udp: true
@@ -206,20 +195,61 @@ proxies:
     short-id: af6daddea82034a1
   servername: www.tetrapak.com
   client-fingerprint: firefox
-- name: 🇸🇪 瑞典 (Sweden) 11
-  server: 48.102.143.203
-  port: 8443
+- name: 🇸🇪 瑞典 (Sweden) 10
+  server: 62.93.166.155
+  port: 52014
   udp: true
   type: vless
-  uuid: a6730fb5-a88f-4e9d-992d-e11d19c370d9
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: 1dA7Af_xJu6uwN93twu_q7HJTfzc83y2Q5hD3VCdnwk
-    short-id: a1b2c3d4e5f601
-  servername: www.oxaeprivett.online
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: safari
+- name: 🇸🇪 瑞典 (Sweden) 11
+  server: 31.56.227.187
+  port: 443
+  udp: true
+  type: vless
+  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+  tls: true
+  servername: vip.freevpn.cloudns.biz
+  skip-cert-verify: false
   client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+    headers:
+      Host: vip.freevpn.cloudns.biz
 - name: 🇸🇪 瑞典 (Sweden) 12
+  server: 138.199.55.230
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇪 瑞典 (Sweden) 13
+  server: 185.232.204.31
+  port: 443
+  udp: true
+  type: vless
+  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+  tls: true
+  servername: vip.freevpn.cloudns.biz
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+    headers:
+      Host: vip.freevpn.cloudns.biz
+- name: 🇸🇪 瑞典 (Sweden) 14
   server: 94.183.234.29
   port: 443
   udp: true
@@ -234,7 +264,34 @@ proxies:
     path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
     headers:
       Host: vip.freevpn.cloudns.biz
-- name: 🇸🇪 瑞典 (Sweden) 13
+- name: 🇸🇪 瑞典 (Sweden) 15
+  server: 31.56.117.64
+  port: 443
+  udp: true
+  type: vless
+  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+  tls: true
+  servername: vip.freevpn.cloudns.biz
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+    headers:
+      Host: vip.freevpn.cloudns.biz
+- name: 🇸🇪 瑞典 (Sweden) 16
+  server: 153.56.228.241
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  tls: true
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: firefox
+- name: 🇸🇪 瑞典 (Sweden) 17
   server: 177.3.209.36
   port: 443
   udp: true
@@ -249,19 +306,7 @@ proxies:
     path: /ws-direct-se3
     headers:
       Host: se3.mmgse.dynv6.net
-- name: 🇸🇪 瑞典 (Sweden) 14
-  server: 153.56.228.241
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  tls: true
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: chrome
-- name: 🇸🇪 瑞典 (Sweden) 15
+- name: 🇸🇪 瑞典 (Sweden) 18
   server: 136.148.214.36
   port: 443
   udp: true
@@ -273,31 +318,7 @@ proxies:
     short-id: 5d790b096b251cd7
   servername: 6d0d3ct.se5.h1clayd.shop
   client-fingerprint: firefox
-- name: 🇸🇪 瑞典 (Sweden) 16
-  server: 6d0d3ct.se5.h1clayd.shop
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  tls: true
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: chrome
-- name: 🇸🇪 瑞典 (Sweden) 17
-  server: 196.196.148.227
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  tls: true
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: chrome
-- name: 🇸🇪 瑞典 (Sweden) 18
+- name: 🇸🇪 瑞典 (Sweden) 19
   server: 85.117.240.159
   port: 443
   udp: true
@@ -308,9 +329,33 @@ proxies:
     public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
     short-id: 5d790b096b251cd7
   servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: firefox
-- name: 🇸🇪 瑞典 (Sweden) 19
-  server: 5.175.236.36
+  client-fingerprint: random
+- name: 🇸🇪 瑞典 (Sweden) 20
+  server: 6d0d3ct.se5.h1clayd.shop
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  tls: true
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: random
+- name: 🇸🇪 瑞典 (Sweden) 21
+  server: 196.196.148.227
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  tls: true
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: random
+- name: 🇸🇪 瑞典 (Sweden) 22
+  server: 82.117.84.74
   port: 443
   udp: true
   type: vless
@@ -324,7 +369,7 @@ proxies:
     path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
     headers:
       Host: vip.freevpn.cloudns.biz
-- name: 🇸🇪 瑞典 (Sweden) 20
+- name: 🇸🇪 瑞典 (Sweden) 23
   server: 185.58.115.45
   port: 443
   udp: true
@@ -339,6 +384,21 @@ proxies:
     path: /ws?ip=185.58.115.45:443
     headers:
       Host: app-base-njw3ky.pages.dev
+- name: 🇸🇪 瑞典 (Sweden) 24
+  server: 109.107.171.204
+  port: 443
+  udp: true
+  type: vless
+  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+  tls: true
+  servername: vip.freevpn.cloudns.biz
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+    headers:
+      Host: vip.freevpn.cloudns.biz
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -407,6 +467,10 @@ proxy-groups:
   - 🇸🇪 瑞典 (Sweden) 18
   - 🇸🇪 瑞典 (Sweden) 19
   - 🇸🇪 瑞典 (Sweden) 20
+  - 🇸🇪 瑞典 (Sweden) 21
+  - 🇸🇪 瑞典 (Sweden) 22
+  - 🇸🇪 瑞典 (Sweden) 23
+  - 🇸🇪 瑞典 (Sweden) 24
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -524,6 +588,10 @@ proxy-groups:
   - 🇸🇪 瑞典 (Sweden) 18
   - 🇸🇪 瑞典 (Sweden) 19
   - 🇸🇪 瑞典 (Sweden) 20
+  - 🇸🇪 瑞典 (Sweden) 21
+  - 🇸🇪 瑞典 (Sweden) 22
+  - 🇸🇪 瑞典 (Sweden) 23
+  - 🇸🇪 瑞典 (Sweden) 24
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -557,6 +625,10 @@ proxy-groups:
   - 🇸🇪 瑞典 (Sweden) 18
   - 🇸🇪 瑞典 (Sweden) 19
   - 🇸🇪 瑞典 (Sweden) 20
+  - 🇸🇪 瑞典 (Sweden) 21
+  - 🇸🇪 瑞典 (Sweden) 22
+  - 🇸🇪 瑞典 (Sweden) 23
+  - 🇸🇪 瑞典 (Sweden) 24
 rule-providers:
   private:
     type: http

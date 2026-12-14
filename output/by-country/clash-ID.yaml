@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇩 印尼 (Indonesia) 01
+  server: kozel.cc.cd
+  port: 443
+  udp: true
+  type: vless
+  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
+  tls: true
+  servername: kozel.cc.cd
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /118.151.222.66=17317
+- name: 🇮🇩 印尼 (Indonesia) 02
   server: 188.114.97.6
   port: 80
   udp: true
@@ -93,7 +106,7 @@ proxies:
     path: /id-tksi
     headers:
       Host: www.genflix.co.id.r3xxe.eu.cc
-- name: 🇮🇩 印尼 (Indonesia) 02
+- name: 🇮🇩 印尼 (Indonesia) 03
   server: 188.114.97.6
   port: 443
   udp: true
@@ -108,19 +121,6 @@ proxies:
     path: /id-tksi
     headers:
       Host: investor.fb.com.r3xxe.eu.cc
-- name: 🇮🇩 印尼 (Indonesia) 03
-  server: kozel.cc.cd
-  port: 443
-  udp: true
-  type: vless
-  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
-  tls: true
-  servername: kozel.cc.cd
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /118.151.222.66=17317
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
