@@ -90,6 +90,13 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: -W2B5aIckISJpMBMz-NaTw
 - name: 🇸🇬 新加坡 (Singapore) 02
+  server: 149.88.107.47
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇸🇬 新加坡 (Singapore) 03
   server: 149.88.23.202
   port: 18000
   udp: true
@@ -97,13 +104,6 @@ proxies:
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
-- name: 🇸🇬 新加坡 (Singapore) 03
-  server: 149.88.106.74
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇸🇬 新加坡 (Singapore) 04
   server: 149.88.107.74
   port: 19999
@@ -112,27 +112,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇸🇬 新加坡 (Singapore) 05
-  server: 129.150.59.74
-  port: 14384
-  udp: true
-  type: ss
-  cipher: 2022-blake3-aes-256-gcm
-  password: sUR6Ny8Y6PSvHhl/DUxconwxg6VZyFdsdfaVCvEatJo=:7bTEhHgpErKiRjE1ega+H6pcpJsNLFB0CjQseujAHrA=
-- name: 🇸🇬 新加坡 (Singapore) 06
-  server: 149.88.107.47
+  server: 149.88.106.74
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 07
-  server: sg.sth-outline.giize.com
-  port: 1081
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: mXUlAb2kektPns0ThbCPmA
-- name: 🇸🇬 新加坡 (Singapore) 08
+- name: 🇸🇬 新加坡 (Singapore) 06
   server: 149.88.23.207
   port: 18000
   udp: true
@@ -140,290 +126,14 @@ proxies:
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
-- name: 🇸🇬 新加坡 (Singapore) 09
-  server: 66.225.252.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 10
-  server: 149.88.106.72
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-- name: 🇸🇬 新加坡 (Singapore) 11
-  server: 43.163.97.118
-  port: 8443
-  udp: true
-  type: vless
-  uuid: e64815c8-fb92-47aa-874c-fe34fa750ae7
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: TjScdXaEGNH7Y3-NCilenjTq2anyOMS6DNELoBGQRjc
-    short-id: 0123456789abcdef
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇸🇬 新加坡 (Singapore) 12
-  server: 45.135.228.80
-  port: 443
-  udp: true
-  type: trojan
-  password: UX82473651
-  sni: faithful-lemming.otter826.click
-  skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 13
-  server: 66.90.116.135
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6b9aec02-7ea9-4760-bbfa-738341571e01
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI
-    short-id: 3694f3a8e358a29d
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇸🇬 新加坡 (Singapore) 14
-  server: 163.128.98.245
-  port: 443
-  udp: true
-  type: vless
-  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
-    short-id: f85930b7b7fd1b57
-  servername: www.apple.com
-  client-fingerprint: safari
-- name: 🇸🇬 新加坡 (Singapore) 15
-  server: 163.128.99.186
-  port: 443
-  udp: true
-  type: vless
-  uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
-    short-id: 52cec7b7cc6880ad
-  servername: www.apple.com
-  client-fingerprint: firefox
-- name: 🇸🇬 新加坡 (Singapore) 16
-  server: 149.88.107.51
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 17
-  server: 5.34.177.164
-  port: 443
-  udp: true
-  type: vless
-  uuid: ca678d26-5435-4d13-b378-06c4c3b070ff
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: cwWhNuekusD1iPZZ--7G891dU9PCacxyCYwsZxOApHA
-  servername: gateway.icloud.com
-  client-fingerprint: firefox
-- name: 🇸🇬 新加坡 (Singapore) 18
-  server: 149.88.106.73
-  port: 19999
+- name: 🇸🇬 新加坡 (Singapore) 07
+  server: sg.sth-outline.giize.com
+  port: 1081
   udp: true
   type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇸🇬 新加坡 (Singapore) 19
-  server: 46.202.30.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 20
-  server: 194.233.67.103
-  port: 2053
-  udp: true
-  type: vless
-  uuid: 100cfbe2-afd5-40cf-84df-063b010ee759
-  tls: true
-  reality-opts:
-    public-key: un_9X4oh5ODWIcXl_jiuUaox4XOJE7oZpSPWGb46tRI
-    short-id: 07a66150eac3db28
-  servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇸🇬 新加坡 (Singapore) 21
-  server: support.zoom.us
-  port: 80
-  udp: true
-  type: vless
-  uuid: cac6ec8f-99f0-44c5-814f-2f3f65e4db74
-  network: ws
-  ws-opts:
-    path: /dula
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 22
-  server: 170.114.45.6
-  port: 80
-  udp: true
-  type: vless
-  uuid: cac6ec8f-99f0-44c5-814f-2f3f65e4db74
-  network: ws
-  ws-opts:
-    path: /dula
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 23
-  server: 163.128.98.104
-  port: 443
-  udp: true
-  type: vless
-  uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
-    short-id: 147ee475565ba91c
-  servername: www.apple.com
-  client-fingerprint: firefox
-- name: 🇸🇬 新加坡 (Singapore) 24
-  server: 140.245.113.33
-  port: 443
-  udp: true
-  type: vless
-  uuid: f4ca59b2-767d-3425-8dfc-95a96a0e6802
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: tF9nKF6amexok5wKbieQ2QRKQI5_ZTFE6MUj1hUBBkY
-    short-id: c940a3b6d60b8611
-  servername: learn.microsoft.com
-  client-fingerprint: firefox
-- name: 🇸🇬 新加坡 (Singapore) 25
-  server: 31.56.184.37
-  port: 37447
-  udp: true
-  type: hysteria2
-  password: 4e6e5846-ba8a-4282-8ba4-83f7512ea07a
-  sni: sin.wolfrzb.com
-  skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 26
-  server: 8.222.172.146
-  port: 54327
-  udp: true
-  type: vmess
-  uuid: 8a3d03bc-9b35-43b4-d901-c8531f2bbc6d
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /pages
-    headers:
-      Host: 8.222.172.146
-- name: 🇸🇬 新加坡 (Singapore) 27
-  server: 170.114.46.6
-  port: 80
-  udp: true
-  type: vless
-  uuid: cac6ec8f-99f0-44c5-814f-2f3f65e4db74
-  network: ws
-  ws-opts:
-    path: /dula
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 28
-  server: 185.207.199.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2fp=chrome
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 29
-  server: 185.162.228.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 30
-  server: 5.175.141.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 31
-  server: 108.165.216.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 32
+  cipher: chacha20-ietf-poly1305
+  password: -W2B5aIckISJpMBMz-NaTw
+- name: 🇸🇬 新加坡 (Singapore) 08
   server: 139.64.235.7
   port: 8443
   udp: true
@@ -438,8 +148,306 @@ proxies:
     path: /dula?Telegram-WangCai2
     headers:
       Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 09
+  server: 195.133.135.238
+  port: 10086
+  udp: true
+  type: vmess
+  uuid: b831381d-6324-4d53-ad4f-8cda48b30811
+  alterId: 0
+  cipher: auto
+- name: 🇸🇬 新加坡 (Singapore) 10
+  server: 45.85.118.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 11
+  server: 185.207.199.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 12
+  server: 155.46.213.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 13
+  server: 66.90.116.144
+  port: 443
+  udp: true
+  type: hysteria2
+  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
+  sni: app.streamru30.net
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 14
+  server: 149.88.106.72
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+- name: 🇸🇬 新加坡 (Singapore) 15
+  server: 43.163.97.118
+  port: 8443
+  udp: true
+  type: vless
+  uuid: e64815c8-fb92-47aa-874c-fe34fa750ae7
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: TjScdXaEGNH7Y3-NCilenjTq2anyOMS6DNELoBGQRjc
+    short-id: 0123456789abcdef
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇸🇬 新加坡 (Singapore) 16
+  server: 66.90.116.78
+  port: 443
+  udp: true
+  type: vless
+  uuid: 29fa207c-e157-4aac-b0fb-1eda28031788
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I
+    short-id: e148f71a25c7f167
+  servername: www.apple.com
+  client-fingerprint: random
+- name: 🇸🇬 新加坡 (Singapore) 17
+  server: 8.222.172.146
+  port: 54327
+  udp: true
+  type: vmess
+  uuid: 8a3d03bc-9b35-43b4-d901-c8531f2bbc6d
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /pages
+- name: 🇸🇬 新加坡 (Singapore) 18
+  server: 66.90.116.135
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6b9aec02-7ea9-4760-bbfa-738341571e01
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI
+    short-id: 3694f3a8e358a29d
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇸🇬 新加坡 (Singapore) 19
+  server: 149.88.107.51
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇸🇬 新加坡 (Singapore) 20
+  server: 170.114.45.6
+  port: 80
+  udp: true
+  type: vless
+  uuid: cac6ec8f-99f0-44c5-814f-2f3f65e4db74
+  network: ws
+  ws-opts:
+    path: /dula
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 21
+  server: 140.245.113.33
+  port: 443
+  udp: true
+  type: vless
+  uuid: f4ca59b2-767d-3425-8dfc-95a96a0e6802
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: tF9nKF6amexok5wKbieQ2QRKQI5_ZTFE6MUj1hUBBkY
+    short-id: c940a3b6d60b8611
+  servername: learn.microsoft.com
+  client-fingerprint: random
+- name: 🇸🇬 新加坡 (Singapore) 22
+  server: support.zoom.us
+  port: 80
+  udp: true
+  type: vless
+  uuid: cac6ec8f-99f0-44c5-814f-2f3f65e4db74
+  network: ws
+  ws-opts:
+    path: /dula
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 23
+  server: 163.128.99.186
+  port: 443
+  udp: true
+  type: vless
+  uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
+    short-id: 52cec7b7cc6880ad
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: 🇸🇬 新加坡 (Singapore) 24
+  server: 170.114.46.6
+  port: 80
+  udp: true
+  type: vless
+  uuid: cac6ec8f-99f0-44c5-814f-2f3f65e4db74
+  network: ws
+  ws-opts:
+    path: /dula
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 25
+  server: 129.150.59.74
+  port: 14384
+  udp: true
+  type: ss
+  cipher: 2022-blake3-aes-256-gcm
+  password: sUR6Ny8Y6PSvHhl/DUxconwxg6VZyFdsdfaVCvEatJo=:7bTEhHgpErKiRjE1ega+H6pcpJsNLFB0CjQseujAHrA=
+- name: 🇸🇬 新加坡 (Singapore) 26
+  server: 163.128.98.104
+  port: 443
+  udp: true
+  type: vless
+  uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
+    short-id: 147ee475565ba91c
+  servername: www.apple.com
+  client-fingerprint: safari
+- name: 🇸🇬 新加坡 (Singapore) 27
+  server: 163.128.98.245
+  port: 443
+  udp: true
+  type: vless
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+  servername: www.apple.com
+  client-fingerprint: firefox
+- name: 🇸🇬 新加坡 (Singapore) 28
+  server: 154.198.173.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 29
+  server: 5.34.177.164
+  port: 443
+  udp: true
+  type: vless
+  uuid: ca678d26-5435-4d13-b378-06c4c3b070ff
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: cwWhNuekusD1iPZZ--7G891dU9PCacxyCYwsZxOApHA
+  servername: gateway.icloud.com
+  client-fingerprint: random
+- name: 🇸🇬 新加坡 (Singapore) 30
+  server: 5.75.195.83
+  port: 56879
+  udp: true
+  type: vless
+  uuid: 7b0f8733-03cc-472b-9c50-ed159b48ef59
+  tls: true
+  servername: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+- name: 🇸🇬 新加坡 (Singapore) 31
+  server: 77.232.140.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 32
+  server: 199.34.228.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2fp=chrome
+    headers:
+      Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 33
-  server: 86.38.214.7
+  server: 104.254.140.7
   port: 8443
   udp: true
   type: vless
@@ -454,7 +462,7 @@ proxies:
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 34
-  server: 141.193.213.20
+  server: 164.38.155.7
   port: 8443
   udp: true
   type: vless
@@ -465,11 +473,11 @@ proxies:
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /dula
+    path: /dula?Telegram-WangCai2
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 35
-  server: 89.116.46.7
+  server: 199.181.197.7
   port: 8443
   udp: true
   type: vless
@@ -484,7 +492,7 @@ proxies:
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 36
-  server: 5.10.215.7
+  server: 185.162.228.7
   port: 8443
   udp: true
   type: vless
@@ -492,14 +500,27 @@ proxies:
   tls: true
   servername: speed.dulacloud.store
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /dula?Telegram-WangCai2
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 37
-  server: 141.11.202.7
+  server: 154.211.8.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 38
+  server: 188.42.88.7
   port: 8443
   udp: true
   type: vless
@@ -513,16 +534,8 @@ proxies:
     path: /dula?Telegram-WangCai2
     headers:
       Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 38
-  server: 195.133.135.238
-  port: 10086
-  udp: true
-  type: vmess
-  uuid: b831381d-6324-4d53-ad4f-8cda48b30811
-  alterId: 0
-  cipher: auto
 - name: 🇸🇬 新加坡 (Singapore) 39
-  server: 89.116.250.7
+  server: 86.38.214.7
   port: 8443
   udp: true
   type: vless
@@ -537,7 +550,7 @@ proxies:
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 40
-  server: 154.198.173.7
+  server: 88.216.66.7
   port: 8443
   udp: true
   type: vless
@@ -567,7 +580,7 @@ proxies:
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 42
-  server: 199.181.197.7
+  server: 154.194.0.7
   port: 8443
   udp: true
   type: vless
@@ -582,7 +595,7 @@ proxies:
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 43
-  server: 167.68.42.7
+  server: 185.18.184.7
   port: 8443
   udp: true
   type: vless
@@ -597,7 +610,7 @@ proxies:
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 44
-  server: 45.12.30.7
+  server: 185.225.195.7
   port: 8443
   udp: true
   type: vless
@@ -607,11 +620,11 @@ proxies:
   skip-cert-verify: false
   network: ws
   ws-opts:
-    path: /dula?Telegram-WangCai2fp=chrome
+    path: /dula?Telegram-WangCai2
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 45
-  server: 154.211.8.7
+  server: 141.193.213.20
   port: 8443
   udp: true
   type: vless
@@ -622,11 +635,11 @@ proxies:
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /dula?Telegram-WangCai2
+    path: /dula
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 46
-  server: 37.153.171.7
+  server: 74.49.214.7
   port: 8443
   udp: true
   type: vless
@@ -641,93 +654,6 @@ proxies:
     headers:
       Host: speed.dulacloud.store
 - name: 🇸🇬 新加坡 (Singapore) 47
-  server: 45.131.7.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 48
-  server: 92.53.189.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 49
-  server: 66.90.116.78
-  port: 443
-  udp: true
-  type: vless
-  uuid: 29fa207c-e157-4aac-b0fb-1eda28031788
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I
-    short-id: e148f71a25c7f167
-  servername: www.apple.com
-  client-fingerprint: random
-- name: 🇸🇬 新加坡 (Singapore) 50
-  server: 188.42.88.7
-  port: 8443
-  udp: true
-  type: vless
-  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
-  tls: true
-  servername: speed.dulacloud.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /dula?Telegram-WangCai2
-    headers:
-      Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 51
-  server: 142.91.101.39
-  port: 627
-  udp: true
-  type: vless
-  uuid: aff1ffd0-594c-44c9-9f79-4096fde005ea
-  tls: true
-  servername: 9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristifp=chrome
-    headers:
-      Host: 9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev
-- name: 🇸🇬 新加坡 (Singapore) 52
-  server: 142.91.101.39
-  port: 627
-  udp: true
-  type: vless
-  uuid: e27ffb19-314e-449b-ac9b-44b28cf50ef5
-  tls: true
-  servername: 7nnoiou0z.3xn99hzq2sh7iekktpkeq7rofs3qc8iohrqs4pb9p.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: 7nnoiou0z.3xn99hzq2sh7iekktpkeq7rofs3qc8iohrqs4pb9p.workers.dev
-- name: 🇸🇬 新加坡 (Singapore) 53
   server: 27.50.49.7
   port: 8443
   udp: true
@@ -742,33 +668,571 @@ proxies:
     path: /dula?Telegram-WangCai2
     headers:
       Host: speed.dulacloud.store
-- name: 🇸🇬 新加坡 (Singapore) 54 ⚠TLS
-  server: 18.143.172.78
+- name: 🇸🇬 新加坡 (Singapore) 48
+  server: 185.18.250.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 49
+  server: 141.11.202.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 50
+  server: 45.12.30.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 51
+  server: 89.116.250.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2fp=chrome
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 52
+  server: 185.158.133.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 53
+  server: 80.93.202.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 54
+  server: 185.156.19.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 55
+  server: 62.72.166.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 56
+  server: 45.80.111.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 57
+  server: 193.227.99.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 58
+  server: 89.116.161.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 59
+  server: 45.131.7.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 60
+  server: 46.202.30.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 61
+  server: 45.131.6.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 62
+  server: 45.142.120.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 63
+  server: 188.42.89.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 64
+  server: 167.68.42.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 65
+  server: 89.117.112.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 66
+  server: 92.53.189.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 67
+  server: 37.153.171.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 68
+  server: 66.225.252.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 69
+  server: 88.216.67.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 70
+  server: 188.42.145.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 71
+  server: 5.175.141.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 72
+  server: 89.116.46.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 73
+  server: 108.165.216.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 74
+  server: 77.37.33.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 75
+  server: 190.93.245.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 76
+  server: 5.10.215.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 77
+  server: 185.135.9.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 78
+  server: 5.10.244.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 79
+  server: 45.135.235.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 80
+  server: 185.193.31.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 81
+  server: 167.68.4.7
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 7967bf59-57e3-4cde-9898-527b0fe60022
+  tls: true
+  servername: speed.dulacloud.store
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /dula?Telegram-WangCai2
+    headers:
+      Host: speed.dulacloud.store
+- name: 🇸🇬 新加坡 (Singapore) 82
+  server: sg.075661.xyz
+  port: 47776
+  udp: true
+  type: vless
+  uuid: 7d4a8e01-a063-4745-a791-e24233a14a5d
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: -8GJDHMZABoH7QVKF0nCGx8_C8skEX7px9EHgnjn8wM
+    short-id: d819a4be9016
+  servername: yahoo.com
+  client-fingerprint: random
+- name: 🇸🇬 新加坡 (Singapore) 83
+  server: 5.34.177.164
+  port: 443
+  udp: true
+  type: vless
+  uuid: ca678d26-5435-4d13-b378-06c4c3b070ff
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: cwWhNuekusD1iPZZ--7G891dU9PCacxyCYwsZxOApHA
+  servername: gateway.icloud.com
+  client-fingerprint: chrome
+- name: 🇸🇬 新加坡 (Singapore) 84
+  server: 45.77.241.190
+  port: 8441
+  udp: true
+  type: vless
+  uuid: 3011e40c-228f-4f2e-9dbf-5b256887e071
+  tls: true
+  servername: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
+- name: 🇸🇬 新加坡 (Singapore) 85 ⚠TLS
+  server: 45.135.228.80
+  port: 443
+  udp: true
+  type: trojan
+  password: UX82473651
+  sni: faithful-lemming.otter826.click
+  skip-cert-verify: true
+- name: 🇸🇬 新加坡 (Singapore) 86 ⚠TLS
+  server: 13.212.58.68
   port: 443
   udp: true
   type: hysteria2
   password: qQe1z5kU8kN6SlKnDt9Ru3Qp
   sni: vpn-sg-001.fastervpn.world
   skip-cert-verify: true
-- name: 🇸🇬 新加坡 (Singapore) 55 ⚠TLS
-  server: onhit.shalanax.com
-  port: 17490
-  udp: true
-  type: vless
-  uuid: 51d16b84-aa13-4150-9763-b2f517b4d776
-  tls: true
-  servername: www.microsoft.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: 🇸🇬 新加坡 (Singapore) 56 ⚠TLS
-  server: 66.90.116.144
-  port: 443
-  udp: true
-  type: hysteria2
-  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
-  sni: app.streamru30.net
-  skip-cert-verify: true
-- name: 🇸🇬 新加坡 (Singapore) 57 ⚠TLS
+- name: 🇸🇬 新加坡 (Singapore) 87 ⚠TLS
   server: 138.2.73.238
   port: 50160
   udp: true
@@ -776,7 +1240,7 @@ proxies:
   password: f87376e17da040ed04c9665ce8972930
   sni: www.bing.com,sg
   skip-cert-verify: true
-- name: 🇸🇬 新加坡 (Singapore) 58 ⚠TLS
+- name: 🇸🇬 新加坡 (Singapore) 88 ⚠TLS
   server: 13.212.215.138
   port: 443
   udp: true
@@ -784,15 +1248,15 @@ proxies:
   password: qQe1z5kU8kN6SlKnDt9Ru3Qp
   sni: vpn-sg-001.fastervpn.world
   skip-cert-verify: true
-- name: 🇸🇬 新加坡 (Singapore) 59 ⚠TLS
-  server: vpn-sg-001.fastervpn.world
+- name: 🇸🇬 新加坡 (Singapore) 89 ⚠TLS
+  server: 18.143.172.78
   port: 443
   udp: true
   type: hysteria2
   password: qQe1z5kU8kN6SlKnDt9Ru3Qp
   sni: vpn-sg-001.fastervpn.world
   skip-cert-verify: true
-- name: 🇸🇬 新加坡 (Singapore) 60 ⚠TLS
+- name: 🇸🇬 新加坡 (Singapore) 90 ⚠TLS
   server: 138.2.89.249
   port: 443
   udp: true
@@ -802,13 +1266,31 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 309502c4a8df10b46fb976d4a8c43f42
-- name: 🇸🇬 新加坡 (Singapore) 61 ⚠TLS
-  server: 13.212.58.68
-  port: 443
+- name: 🇸🇬 新加坡 (Singapore) 91 ⚠TLS
+  server: onhit.shalanax.com
+  port: 17490
+  udp: true
+  type: vless
+  uuid: 51d16b84-aa13-4150-9763-b2f517b4d776
+  tls: true
+  servername: www.microsoft.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: 🇸🇬 新加坡 (Singapore) 92 ⚠TLS
+  server: 31.56.184.37
+  port: 37447
   udp: true
   type: hysteria2
-  password: qQe1z5kU8kN6SlKnDt9Ru3Qp
-  sni: vpn-sg-001.fastervpn.world
+  password: 4e6e5846-ba8a-4282-8ba4-83f7512ea07a
+  sni: sin.wolfrzb.com
+  skip-cert-verify: true
+- name: 🇸🇬 新加坡 (Singapore) 93 ⚠TLS
+  server: zaobasg.890718.xyz
+  port: 16435
+  udp: true
+  type: hysteria2
+  password: dca14e9f-0501-4b65-b740-b801c09fd80c
+  sni: zaobasg.890718.xyz
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -911,14 +1393,46 @@ proxy-groups:
   - 🇸🇬 新加坡 (Singapore) 51
   - 🇸🇬 新加坡 (Singapore) 52
   - 🇸🇬 新加坡 (Singapore) 53
-  - 🇸🇬 新加坡 (Singapore) 54 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 55 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 56 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 57 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 58 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 59 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 60 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 61 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 54
+  - 🇸🇬 新加坡 (Singapore) 55
+  - 🇸🇬 新加坡 (Singapore) 56
+  - 🇸🇬 新加坡 (Singapore) 57
+  - 🇸🇬 新加坡 (Singapore) 58
+  - 🇸🇬 新加坡 (Singapore) 59
+  - 🇸🇬 新加坡 (Singapore) 60
+  - 🇸🇬 新加坡 (Singapore) 61
+  - 🇸🇬 新加坡 (Singapore) 62
+  - 🇸🇬 新加坡 (Singapore) 63
+  - 🇸🇬 新加坡 (Singapore) 64
+  - 🇸🇬 新加坡 (Singapore) 65
+  - 🇸🇬 新加坡 (Singapore) 66
+  - 🇸🇬 新加坡 (Singapore) 67
+  - 🇸🇬 新加坡 (Singapore) 68
+  - 🇸🇬 新加坡 (Singapore) 69
+  - 🇸🇬 新加坡 (Singapore) 70
+  - 🇸🇬 新加坡 (Singapore) 71
+  - 🇸🇬 新加坡 (Singapore) 72
+  - 🇸🇬 新加坡 (Singapore) 73
+  - 🇸🇬 新加坡 (Singapore) 74
+  - 🇸🇬 新加坡 (Singapore) 75
+  - 🇸🇬 新加坡 (Singapore) 76
+  - 🇸🇬 新加坡 (Singapore) 77
+  - 🇸🇬 新加坡 (Singapore) 78
+  - 🇸🇬 新加坡 (Singapore) 79
+  - 🇸🇬 新加坡 (Singapore) 80
+  - 🇸🇬 新加坡 (Singapore) 81
+  - 🇸🇬 新加坡 (Singapore) 82
+  - 🇸🇬 新加坡 (Singapore) 83
+  - 🇸🇬 新加坡 (Singapore) 84
+  - 🇸🇬 新加坡 (Singapore) 85 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 86 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 87 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 88 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 89 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 90 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 91 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 92 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 93 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -1069,14 +1583,46 @@ proxy-groups:
   - 🇸🇬 新加坡 (Singapore) 51
   - 🇸🇬 新加坡 (Singapore) 52
   - 🇸🇬 新加坡 (Singapore) 53
-  - 🇸🇬 新加坡 (Singapore) 54 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 55 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 56 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 57 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 58 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 59 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 60 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 61 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 54
+  - 🇸🇬 新加坡 (Singapore) 55
+  - 🇸🇬 新加坡 (Singapore) 56
+  - 🇸🇬 新加坡 (Singapore) 57
+  - 🇸🇬 新加坡 (Singapore) 58
+  - 🇸🇬 新加坡 (Singapore) 59
+  - 🇸🇬 新加坡 (Singapore) 60
+  - 🇸🇬 新加坡 (Singapore) 61
+  - 🇸🇬 新加坡 (Singapore) 62
+  - 🇸🇬 新加坡 (Singapore) 63
+  - 🇸🇬 新加坡 (Singapore) 64
+  - 🇸🇬 新加坡 (Singapore) 65
+  - 🇸🇬 新加坡 (Singapore) 66
+  - 🇸🇬 新加坡 (Singapore) 67
+  - 🇸🇬 新加坡 (Singapore) 68
+  - 🇸🇬 新加坡 (Singapore) 69
+  - 🇸🇬 新加坡 (Singapore) 70
+  - 🇸🇬 新加坡 (Singapore) 71
+  - 🇸🇬 新加坡 (Singapore) 72
+  - 🇸🇬 新加坡 (Singapore) 73
+  - 🇸🇬 新加坡 (Singapore) 74
+  - 🇸🇬 新加坡 (Singapore) 75
+  - 🇸🇬 新加坡 (Singapore) 76
+  - 🇸🇬 新加坡 (Singapore) 77
+  - 🇸🇬 新加坡 (Singapore) 78
+  - 🇸🇬 新加坡 (Singapore) 79
+  - 🇸🇬 新加坡 (Singapore) 80
+  - 🇸🇬 新加坡 (Singapore) 81
+  - 🇸🇬 新加坡 (Singapore) 82
+  - 🇸🇬 新加坡 (Singapore) 83
+  - 🇸🇬 新加坡 (Singapore) 84
+  - 🇸🇬 新加坡 (Singapore) 85 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 86 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 87 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 88 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 89 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 90 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 91 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 92 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 93 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -1143,14 +1689,46 @@ proxy-groups:
   - 🇸🇬 新加坡 (Singapore) 51
   - 🇸🇬 新加坡 (Singapore) 52
   - 🇸🇬 新加坡 (Singapore) 53
-  - 🇸🇬 新加坡 (Singapore) 54 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 55 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 56 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 57 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 58 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 59 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 60 ⚠TLS
-  - 🇸🇬 新加坡 (Singapore) 61 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 54
+  - 🇸🇬 新加坡 (Singapore) 55
+  - 🇸🇬 新加坡 (Singapore) 56
+  - 🇸🇬 新加坡 (Singapore) 57
+  - 🇸🇬 新加坡 (Singapore) 58
+  - 🇸🇬 新加坡 (Singapore) 59
+  - 🇸🇬 新加坡 (Singapore) 60
+  - 🇸🇬 新加坡 (Singapore) 61
+  - 🇸🇬 新加坡 (Singapore) 62
+  - 🇸🇬 新加坡 (Singapore) 63
+  - 🇸🇬 新加坡 (Singapore) 64
+  - 🇸🇬 新加坡 (Singapore) 65
+  - 🇸🇬 新加坡 (Singapore) 66
+  - 🇸🇬 新加坡 (Singapore) 67
+  - 🇸🇬 新加坡 (Singapore) 68
+  - 🇸🇬 新加坡 (Singapore) 69
+  - 🇸🇬 新加坡 (Singapore) 70
+  - 🇸🇬 新加坡 (Singapore) 71
+  - 🇸🇬 新加坡 (Singapore) 72
+  - 🇸🇬 新加坡 (Singapore) 73
+  - 🇸🇬 新加坡 (Singapore) 74
+  - 🇸🇬 新加坡 (Singapore) 75
+  - 🇸🇬 新加坡 (Singapore) 76
+  - 🇸🇬 新加坡 (Singapore) 77
+  - 🇸🇬 新加坡 (Singapore) 78
+  - 🇸🇬 新加坡 (Singapore) 79
+  - 🇸🇬 新加坡 (Singapore) 80
+  - 🇸🇬 新加坡 (Singapore) 81
+  - 🇸🇬 新加坡 (Singapore) 82
+  - 🇸🇬 新加坡 (Singapore) 83
+  - 🇸🇬 新加坡 (Singapore) 84
+  - 🇸🇬 新加坡 (Singapore) 85 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 86 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 87 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 88 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 89 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 90 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 91 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 92 ⚠TLS
+  - 🇸🇬 新加坡 (Singapore) 93 ⚠TLS
 rule-providers:
   private:
     type: http

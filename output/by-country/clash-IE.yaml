@@ -82,18 +82,12 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇲🇽 墨西哥 (Mexico) 01 ⚠TLS
-  server: 45.134.9.133
-  port: 8443
+- name: 🇮🇪 爱尔兰 (Ireland) 01
+  server: zibanabz.jonsonvip.ir
+  port: 8080
   udp: true
   type: vless
-  uuid: a6d20e79-d326-42c1-bc20-f4cecc6dc42d
-  tls: true
-  servername: ul-mexico1.09vpn.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /vless/
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -142,7 +136,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇲🇽 墨西哥 (Mexico) 01 ⚠TLS
+  - 🇮🇪 爱尔兰 (Ireland) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,7 +234,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇲🇽 墨西哥 (Mexico) 01 ⚠TLS
+  - 🇮🇪 爱尔兰 (Ireland) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -254,7 +248,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇲🇽 墨西哥 (Mexico) 01 ⚠TLS
+  - 🇮🇪 爱尔兰 (Ireland) 01
 rule-providers:
   private:
     type: http
