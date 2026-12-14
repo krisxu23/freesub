@@ -95,32 +95,8 @@ proxies:
   network: ws
   ws-opts:
     path: /118.151.222.66=17317
-- name: 🇮🇩 印尼 (Indonesia) 02
-  server: 188.114.97.6
-  port: 80
-  udp: true
-  type: vless
-  uuid: 33ebe52d-cd35-4d0f-a3e9-14adb7ff1ff4
-  network: ws
-  ws-opts:
-    path: /id-tksi
     headers:
-      Host: www.genflix.co.id.r3xxe.eu.cc
-- name: 🇮🇩 印尼 (Indonesia) 03
-  server: 188.114.97.6
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1246e51a-97cd-4d5c-9842-76dd3420bbe2
-  tls: true
-  servername: investor.fb.com.r3xxe.eu.cc
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /id-tksi
-    headers:
-      Host: investor.fb.com.r3xxe.eu.cc
+      Host: kozel.cc.cd
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -170,8 +146,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -270,8 +244,6 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -286,8 +258,6 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
 rule-providers:
   private:
     type: http

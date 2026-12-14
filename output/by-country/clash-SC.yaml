@@ -83,19 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01
-  server: courses.mftplus.qzz.io
-  port: 2096
-  udp: true
-  type: vless
-  uuid: b9ede7a5-5b4b-4aee-ac37-2c307e587e47
-  tls: true
-  servername: courses.mftplus.qzz.io
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
-- name: 🇸🇨 塞舌尔 (Seychelles) 02
   server: 196.196.149.4
   port: 443
   udp: true
@@ -110,7 +97,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: fbff9296e4c2
-- name: 🇸🇨 塞舌尔 (Seychelles) 03
+- name: 🇸🇨 塞舌尔 (Seychelles) 02
   server: ec5a2bg.es2.hopnode.icu
   port: 443
   udp: true
@@ -125,20 +112,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: fbff9296e4c2
-- name: 🇸🇨 塞舌尔 (Seychelles) 04
-  server: 199.19.77.70
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 05
+- name: 🇸🇨 塞舌尔 (Seychelles) 03
   server: 35752dr.es1.hopnode.icu
   port: 25330
   udp: true
@@ -150,8 +124,8 @@ proxies:
     public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
     short-id: d5ecb7f638c7d229
   servername: 35752dr.es1.hopnode.icu
-  client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 06
+  client-fingerprint: random
+- name: 🇸🇨 塞舌尔 (Seychelles) 04
   server: 169.40.37.218
   port: 25330
   udp: true
@@ -164,21 +138,21 @@ proxies:
     short-id: d5ecb7f638c7d229
   servername: 35752dr.es1.hopnode.icu
   client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 07
+- name: 🇸🇨 塞舌尔 (Seychelles) 05 ⚠TLS
+  server: 156.226.174.41
+  port: 8773
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: 156.226.174.41
+  skip-cert-verify: true
+- name: 🇸🇨 塞舌尔 (Seychelles) 06 ⚠TLS
   server: 156.226.174.41
   port: 3232
   udp: true
   type: trojan
   password: afb659e0-ffab-471e-b682-696f8c5b3c47
   sni: t29.emnode.top
-  skip-cert-verify: false
-- name: 🇸🇨 塞舌尔 (Seychelles) 08 ⚠TLS
-  server: 156.226.174.41
-  port: 8773
-  udp: true
-  type: trojan
-  password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t21.emnode.top
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -232,10 +206,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
   - 🇸🇨 塞舌尔 (Seychelles) 04
-  - 🇸🇨 塞舌尔 (Seychelles) 05
-  - 🇸🇨 塞舌尔 (Seychelles) 06
-  - 🇸🇨 塞舌尔 (Seychelles) 07
-  - 🇸🇨 塞舌尔 (Seychelles) 08 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 05 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -337,10 +309,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
   - 🇸🇨 塞舌尔 (Seychelles) 04
-  - 🇸🇨 塞舌尔 (Seychelles) 05
-  - 🇸🇨 塞舌尔 (Seychelles) 06
-  - 🇸🇨 塞舌尔 (Seychelles) 07
-  - 🇸🇨 塞舌尔 (Seychelles) 08 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 05 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -358,10 +328,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
   - 🇸🇨 塞舌尔 (Seychelles) 04
-  - 🇸🇨 塞舌尔 (Seychelles) 05
-  - 🇸🇨 塞舌尔 (Seychelles) 06
-  - 🇸🇨 塞舌尔 (Seychelles) 07
-  - 🇸🇨 塞舌尔 (Seychelles) 08 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 05 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 06 ⚠TLS
 rule-providers:
   private:
     type: http

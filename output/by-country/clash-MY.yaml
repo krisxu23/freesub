@@ -82,21 +82,14 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇨🇾 塞浦路斯 (Cyprus) 01
-  server: 194.76.146.25
-  port: 443
+- name: 🇲🇾 马来西亚 (Malaysia) 01
+  server: 47.250.135.244
+  port: 10000
   udp: true
-  type: vless
-  uuid: 92e8d9dc-8e3b-4f81-a278-d18c6bf1b962
-  tls: true
-  servername: app-base-njw3ky.pages.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws?ip=194.76.146.25:443fp=chrome
-    headers:
-      Host: app-base-njw3ky.pages.dev
+  type: vmess
+  uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
+  alterId: 0
+  cipher: auto
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -145,7 +138,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
+  - 🇲🇾 马来西亚 (Malaysia) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,7 +236,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
+  - 🇲🇾 马来西亚 (Malaysia) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,7 +250,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇨🇾 塞浦路斯 (Cyprus) 01
+  - 🇲🇾 马来西亚 (Malaysia) 01
 rule-providers:
   private:
     type: http

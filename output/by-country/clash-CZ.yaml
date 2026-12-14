@@ -98,21 +98,6 @@ proxies:
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
 - name: 🇨🇿 捷克 (Czech) 02
-  server: 185.234.100.40
-  port: 443
-  udp: true
-  type: vless
-  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
-  tls: true
-  servername: vip.freevpn.cloudns.biz
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
-    headers:
-      Host: vip.freevpn.cloudns.biz
-- name: 🇨🇿 捷克 (Czech) 03
   server: 103.112.70.144
   port: 34812
   udp: true
@@ -127,7 +112,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
-- name: 🇨🇿 捷克 (Czech) 04
+- name: 🇨🇿 捷克 (Czech) 03
   server: 187.52.45.179
   port: 34812
   udp: true
@@ -138,11 +123,11 @@ proxies:
     public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
     short-id: 8643513c64b7f35e
   servername: cz2.jetstoreapp.ru
-  client-fingerprint: ios
+  client-fingerprint: edge
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
-- name: 🇨🇿 捷克 (Czech) 05
+- name: 🇨🇿 捷克 (Czech) 04
   server: 95.182.80.144
   port: 8443
   udp: true
@@ -206,7 +191,6 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
-  - 🇨🇿 捷克 (Czech) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -308,7 +292,6 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
-  - 🇨🇿 捷克 (Czech) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -326,7 +309,6 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
-  - 🇨🇿 捷克 (Czech) 05
 rule-providers:
   private:
     type: http

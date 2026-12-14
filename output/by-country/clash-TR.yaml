@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  server: 188.132.174.106
+  server: 38.17.64.196
   port: 443
   udp: true
   type: vless
@@ -96,7 +96,7 @@ proxies:
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
-  server: 6eceedt.tr2.safetunn.shop
+  server: 188.132.174.106
   port: 443
   udp: true
   type: vless
@@ -109,65 +109,27 @@ proxies:
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 03
-  server: 155.103.70.195
-  port: 26779
-  udp: true
-  type: vmess
-  uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
-  alterId: 0
-  cipher: auto
-- name: 🇹🇷 土耳其 (Turkey) 04
-  server: 172.67.168.139
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
-  tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
-    headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-- name: 🇹🇷 土耳其 (Turkey) 05
   server: tr.subscriptionservice.ir
   port: 2089
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
   password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-- name: 🇹🇷 土耳其 (Turkey) 06
-  server: 104.21.26.207
+- name: 🇹🇷 土耳其 (Turkey) 04
+  server: 141.193.213.124
   port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
+  uuid: 50414e45-4c5f-5a45-5553-d68dfa1db853
   tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
-    headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-- name: 🇹🇷 土耳其 (Turkey) 07
-  server: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
-  tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+  servername: 0jz0ygexukzs.zeus-vmerdp.workers.dev
   skip-cert-verify: false
   client-fingerprint: unsafe
   network: ws
   ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
+    path: /stream/PANEL_ZEUS/d68dfa1db853/loc-0
     headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+      Host: 0jz0ygexukzs.zeus-vmerdp.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -223,9 +185,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
   - 🇹🇷 土耳其 (Turkey) 04
-  - 🇹🇷 土耳其 (Turkey) 05
-  - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -356,9 +315,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
   - 🇹🇷 土耳其 (Turkey) 04
-  - 🇹🇷 土耳其 (Turkey) 05
-  - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -376,9 +332,6 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 03
   - 🇹🇷 土耳其 (Turkey) 04
-  - 🇹🇷 土耳其 (Turkey) 05
-  - 🇹🇷 土耳其 (Turkey) 06
-  - 🇹🇷 土耳其 (Turkey) 07
 rule-providers:
   private:
     type: http
