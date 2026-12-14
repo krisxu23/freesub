@@ -95,8 +95,15 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
-  server: 188.132.174.106
+- name: 🇹🇷 土耳其 (Turkey) 02
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+- name: 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
+  server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
   type: vless
@@ -108,28 +115,65 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 03
-  server: tr.subscriptionservice.ir
-  port: 2089
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
 - name: 🇹🇷 土耳其 (Turkey) 04
-  server: 141.193.213.124
+  server: 172.67.209.246
   port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-d68dfa1db853
+  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
   tls: true
-  servername: 0jz0ygexukzs.zeus-vmerdp.workers.dev
+  servername: rezblheru5ds.8cznx9eeukls.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
+    headers:
+      Host: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 05
+  server: rezblheru5ds.8cznx9eeukls.workers.dev
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
+  tls: true
+  servername: rezblheru5ds.8cznx9eeukls.workers.dev
   skip-cert-verify: false
   client-fingerprint: unsafe
   network: ws
   ws-opts:
-    path: /stream/PANEL_ZEUS/d68dfa1db853/loc-0
+    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
     headers:
-      Host: 0jz0ygexukzs.zeus-vmerdp.workers.dev
+      Host: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 06
+  server: 104.21.75.4
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
+  tls: true
+  servername: rezblheru5ds.8cznx9eeukls.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
+    headers:
+      Host: rezblheru5ds.8cznx9eeukls.workers.dev
+- name: 🇹🇷 土耳其 (Turkey) 07
+  server: 104.17.116.71
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-64fa4cf9e334
+  tls: true
+  servername: ztzo10e1uczs.pasargad7.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/64fa4cf9e334/loc-0
+    headers:
+      Host: ztzo10e1uczs.pasargad7.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -182,9 +226,12 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -286,7 +333,7 @@ proxy-groups:
   proxies:
   - 家宽节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -301,7 +348,7 @@ proxy-groups:
   name: 家宽节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -312,9 +359,12 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -329,9 +379,12 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 02 (移动家宽)
-  - 🇹🇷 土耳其 (Turkey) 03
+  - 🇹🇷 土耳其 (Turkey) 02
+  - 🇹🇷 土耳其 (Turkey) 03 (移动家宽)
   - 🇹🇷 土耳其 (Turkey) 04
+  - 🇹🇷 土耳其 (Turkey) 05
+  - 🇹🇷 土耳其 (Turkey) 06
+  - 🇹🇷 土耳其 (Turkey) 07
 rule-providers:
   private:
     type: http

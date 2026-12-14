@@ -82,7 +82,7 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡17.7M
+- name: 🇺🇸 美国 (United States) 01 (家宽·Gemini) ⚡9.6M
   server: ld.235231.xyz
   port: 443
   udp: true
@@ -91,36 +91,23 @@ proxies:
   tls: true
   servername: ld.235231.xyz
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
-- name: 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡17.9M
-  server: 204.138.145.163
+- name: 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.3M
+  server: xstack.mahanfixe.workers.dev
   port: 443
   udp: true
   type: vless
-  uuid: 9e92bb57-2332-4c30-bb97-f269a94e53a3
+  uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
   tls: true
-  reality-opts:
-    public-key: SkR5Vn9gdkPsr7MInaC9rkAaJz57VeGN4U2AgXaol0s
-    short-id: 296654cee8d6832e
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-- name: 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
-  server: 172.66.44.211
-  port: 2083
-  udp: true
-  type: vless
-  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
-  tls: true
-  servername: wk1.f1w.de5.net
+  servername: xstack.mahanfixe.workers.dev
   skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: wk1.f1w.de5.net
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -172,9 +159,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡17.7M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡17.9M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·Gemini) ⚡9.6M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.3M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -275,9 +261,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
   - 美国-自动选择
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡17.7M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡17.9M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·Gemini) ⚡9.6M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.3M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,9 +276,8 @@ proxy-groups:
   hidden: true
   name: 美国-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡17.7M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡17.9M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·Gemini) ⚡9.6M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.3M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -303,9 +287,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 家宽节点-自动选择
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡17.7M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡17.9M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·Gemini) ⚡9.6M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.3M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -319,9 +302,8 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini+Claude) ⚡17.7M
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini) ⚡17.9M
-  - 🇺🇸 美国 (United States) 03 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·Gemini) ⚡9.6M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.3M
 rule-providers:
   private:
     type: http
