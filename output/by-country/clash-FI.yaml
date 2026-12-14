@@ -112,7 +112,7 @@ proxies:
     public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
     short-id: 1b430b2d
   servername: www.cloudflare.com
-  client-fingerprint: safari
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 04
   server: 213.176.92.148
   port: 40647
@@ -129,13 +129,14 @@ proxies:
   tls: true
   servername: bbz1x6eau6gs.88bahpu62r.workers.dev
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /stream/PANEL_ZEUS/5a447647929ffp=chrome
     headers:
       Host: bbz1x6eau6gs.88bahpu62r.workers.dev
 - name: 🇫🇮 芬兰 (Finland) 06
-  server: 188.114.98.0
+  server: 77.232.140.7
   port: 443
   udp: true
   type: vless
@@ -159,10 +160,24 @@ proxies:
   skip-cert-verify: false
   network: ws
   ws-opts:
-    path: /stream/PANEL_ZEUS/5a447647929f
+    path: /stream/PANEL_ZEUS/5a447647929ffp=chrome
     headers:
       Host: bbz1x6eau6gs.88bahpu62r.workers.dev
 - name: 🇫🇮 芬兰 (Finland) 08
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-5a447647929f
+  tls: true
+  servername: bbz1x6eau6gs.88bahpu62r.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/5a447647929f
+    headers:
+      Host: bbz1x6eau6gs.88bahpu62r.workers.dev
+- name: 🇫🇮 芬兰 (Finland) 09
   server: 188.114.98.0
   port: 443
   udp: true
@@ -177,7 +192,7 @@ proxies:
     path: /stream/PANEL_ZEUS/5a447647929f
     headers:
       Host: bbz1x6eau6gs.88bahpu62r.workers.dev
-- name: 🇫🇮 芬兰 (Finland) 09
+- name: 🇫🇮 芬兰 (Finland) 10
   server: 200.165.226.254
   port: 25570
   udp: true
@@ -190,21 +205,6 @@ proxies:
     short-id: 43dcff53849b81e6
   servername: kookas.fi
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 10
-  server: 77.232.140.7
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-5a447647929f
-  tls: true
-  servername: bbz1x6eau6gs.88bahpu62r.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/5a447647929ffp=chrome
-    headers:
-      Host: bbz1x6eau6gs.88bahpu62r.workers.dev
 - name: 🇫🇮 芬兰 (Finland) 11
   server: 109.172.54.170
   port: 8443
@@ -223,16 +223,16 @@ proxies:
   port: 7443
   udp: true
   type: vless
-  uuid: 5cc814de-2bbb-4409-ad8c-ee841ca7bad1
+  uuid: 9d5cbb90-876b-448d-9874-27ab35bae6e7
   tls: true
-  servername: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
+  servername: woc0zvrf11w2endu.dphdlc1u77bs3y4kvussbuap4p576f1ws7igthq8zbf3.workers.dev
   skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /@Marisa_kristi
     headers:
-      Host: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
+      Host: woc0zvrf11w2endu.dphdlc1u77bs3y4kvussbuap4p576f1ws7igthq8zbf3.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先

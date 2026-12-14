@@ -82,18 +82,36 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇺🇸 美国 (United States) 01 (家宽) ⚡21.2M
-  server: 204.138.145.163
+- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡6.2M
+  server: 199.181.197.99
   port: 443
   udp: true
   type: vless
-  uuid: 9e92bb57-2332-4c30-bb97-f269a94e53a3
+  uuid: 70756c73-0000-4000-8000-650000000000
   tls: true
-  reality-opts:
-    public-key: SkR5Vn9gdkPsr7MInaC9rkAaJz57VeGN4U2AgXaol0s
-    short-id: 296654cee8d6832e
-  servername: www.microsoft.com
+  servername: parsa-panel-u48we.wotic15356.workers.dev
+  skip-cert-verify: false
   client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: parsa-panel-u48we.wotic15356.workers.dev
+- name: 🇺🇸 美国 (United States) 02 (家宽·GPT⁺)
+  server: 199.181.197.99
+  port: 443
+  udp: true
+  type: vless
+  uuid: 70756c73-0000-4000-8000-650000000000
+  tls: true
+  servername: parsa-panel-u48we.wotic15356.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /pulsefp=chrome
+    headers:
+      Host: parsa-panel-u48we.wotic15356.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -145,7 +163,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇺🇸 美国 (United States) 01 (家宽) ⚡21.2M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡6.2M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -246,7 +265,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
   - 美国-自动选择
-  - 🇺🇸 美国 (United States) 01 (家宽) ⚡21.2M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡6.2M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -260,7 +280,8 @@ proxy-groups:
   hidden: true
   name: 美国-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽) ⚡21.2M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡6.2M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -270,7 +291,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 家宽节点-自动选择
-  - 🇺🇸 美国 (United States) 01 (家宽) ⚡21.2M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡6.2M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -284,7 +306,8 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽) ⚡21.2M
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡6.2M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺)
 rule-providers:
   private:
     type: http
