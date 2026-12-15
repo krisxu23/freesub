@@ -91,7 +91,6 @@ proxies:
   tls: true
   servername: myrtle-sound.cdn.cachefleet.com
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: 86851c9f1da3ba07
@@ -104,10 +103,12 @@ proxies:
   tls: true
   servername: xinnusvpn.duckdns.org
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: edge
   network: ws
   ws-opts:
     path: /wsnl
+    headers:
+      Host: xinnusvpn.duckdns.org
 - name: 🇷🇺 俄罗斯 (Russia) 03
   server: 159.194.229.179
   port: 443
@@ -120,42 +121,25 @@ proxies:
     public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
     short-id: '00000000'
   servername: static.rutube.ru
-  client-fingerprint: qq
+  client-fingerprint: firefox
 - name: 🇷🇺 俄罗斯 (Russia) 04
-  server: 78.159.240.11
-  port: 445
-  udp: true
-  type: vless
-  uuid: 37af0181-5598-4aad-a040-d926bcb65757
-  tls: true
-  reality-opts:
-    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
-  servername: passport.yandex.ru
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-- name: 🇷🇺 俄罗斯 (Russia) 05
-  server: api.14887277.xyz
+  server: f776ae32.al4.hopnode.icu
   port: 443
   udp: true
   type: vless
-  uuid: 696c54e7-5da8-0001-b34a-42ac0725ff6e
+  uuid: e777327e-b885-4aba-9a4f-e0d0fc0986fb
   tls: true
-  servername: bioton-trade.ru
-  skip-cert-verify: false
+  reality-opts:
+    public-key: Py-w6Mv3rwwqYnpFKkK76dKCM_3v_fZQhSF5zmRnJik
+    short-id: dc05dd1014774457
+  servername: f776ae32.al4.hopnode.icu
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: fade.api.14887277.xyz
-- name: 🇷🇺 俄罗斯 (Russia) 06
+- name: 🇷🇺 俄罗斯 (Russia) 05
   server: 185.178.208.167
   port: 443
   udp: true
   type: vless
-  uuid: 32e4d838-71fa-0001-93d3-5047c0550eb0
+  uuid: 22d00afb-5cfd-0001-b0f1-f5905bd9b6af
   tls: true
   servername: bioton-trade.ru
   skip-cert-verify: false
@@ -165,6 +149,18 @@ proxies:
     path: /session-ws
     headers:
       Host: fade.api.14887277.xyz
+- name: 🇷🇺 俄罗斯 (Russia) 06
+  server: 80.66.79.158
+  port: 443
+  udp: true
+  type: vless
+  uuid: 70dbe40d-1974-49ab-a293-cf6063298321
+  tls: true
+  reality-opts:
+    public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24
+    short-id: ec25ece1e3a2ca63
+  servername: 90ac46t.msk1.safetunn.shop
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先

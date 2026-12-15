@@ -93,7 +93,7 @@ proxies:
     public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
     short-id: 83877c9bc8b1934e
   servername: www.apple.com
-  client-fingerprint: chrome
+  client-fingerprint: random
 - name: 🇮🇳 印度 (India) 02
   server: 178.212.35.198
   port: 443
@@ -105,7 +105,7 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: random
 - name: 🇮🇳 印度 (India) 03
   server: 13.140.56.100
   port: 14430
@@ -128,13 +128,6 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: random
 - name: 🇮🇳 印度 (India) 05
-  server: 172.105.39.124
-  port: 7002
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: RexnBgU7EV5ADxG
-- name: 🇮🇳 印度 (India) 06
   server: 152.67.8.205
   port: 80
   udp: true
@@ -146,7 +139,7 @@ proxies:
   ws-opts:
     path: /
     headers:
-      Host: in-152.67.8.205-0179
+      Host: in-152.67.8.205-0200
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -200,7 +193,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -303,7 +295,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -322,7 +313,6 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06
 rule-providers:
   private:
     type: http

@@ -89,13 +89,6 @@ proxies:
   type: vless
   uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
 - name: 🇫🇮 芬兰 (Finland) 02
-  server: 45.152.167.40
-  port: 43
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: fn4qmSkSUL64wA26yeKRaA
-- name: 🇫🇮 芬兰 (Finland) 03
   server: 95.216.27.15
   port: 2054
   udp: true
@@ -106,7 +99,14 @@ proxies:
     public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
     short-id: abc0f18b2c98bc7e
   servername: www.google.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 03
+  server: 45.152.167.40
+  port: 43
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: fn4qmSkSUL64wA26yeKRaA
 - name: 🇫🇮 芬兰 (Finland) 04
   server: 109.172.54.170
   port: 8443
@@ -119,8 +119,21 @@ proxies:
     public-key: 4ZZ8wkNxaBDq2Y9DhPFg9tK3JUGX4Oo2xZGsMIe-xAc
     short-id: 36a7c1d53916950c
   servername: fi.illusion-vpn.ru
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 05
+  server: 196.196.204.171
+  port: 443
+  udp: true
+  type: vless
+  uuid: 804a5943-d73a-4961-aebc-aa73c8d6515c
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: pRGxN6c1wER3m2BhOVxEO0JCJSOcXzJra5M4JUq2Vgs
+    short-id: e4df9a46ae4246b7
+  servername: f0d6a8t.fi11.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 06
   server: 77.83.247.149
   port: 443
   udp: true
@@ -132,38 +145,8 @@ proxies:
     public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
     short-id: 1b430b2d
   servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇫🇮 芬兰 (Finland) 06
-  server: notes128.gazette.help
-  port: 443
-  udp: true
-  type: vless
-  uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
-  tls: true
-  servername: notes128.gazette.help
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api/notes/v128-fi
-    headers:
-      Host: notes128.gazette.help
-- name: 🇫🇮 芬兰 (Finland) 07
-  server: 37.139.40.128
-  port: 443
-  udp: true
-  type: vless
-  uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
-  tls: true
-  servername: notes128.gazette.help
-  skip-cert-verify: false
-  client-fingerprint: edge
-  network: ws
-  ws-opts:
-    path: /api/notes/v128-fi
-    headers:
-      Host: notes128.gazette.help
-- name: 🇫🇮 芬兰 (Finland) 08 ⚠TLS
+  client-fingerprint: ios
+- name: 🇫🇮 芬兰 (Finland) 07 ⚠TLS
   server: 95.216.27.15
   port: 8444
   udp: true
@@ -227,8 +210,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
-  - 🇫🇮 芬兰 (Finland) 07
-  - 🇫🇮 芬兰 (Finland) 08 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -332,8 +314,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
-  - 🇫🇮 芬兰 (Finland) 07
-  - 🇫🇮 芬兰 (Finland) 08 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -353,8 +334,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
-  - 🇫🇮 芬兰 (Finland) 07
-  - 🇫🇮 芬兰 (Finland) 08 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 07 ⚠TLS
 rule-providers:
   private:
     type: http
