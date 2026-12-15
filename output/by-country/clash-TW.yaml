@@ -88,7 +88,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%253a%252f%252ft.me%252foneclickvpnkeys
+  sni: https%3a%2f%2ft.me%2foneclickvpnkeys
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   server: 160.187.100.109
@@ -96,7 +96,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 'off'
+  sni: 160.187.100.109
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   server: vpn-tw-002.fastervpn.world
@@ -104,15 +104,7 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: www.bing.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
-  server: 188.225.83.219
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 0xJ5rAQVkpnQxcwec26DWh
-  sni: www.godotengine.org
+  sni: vpn-tw-002.fastervpn.world\u0026insecure=1\u0026allowinsecure=1
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -165,7 +157,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -266,7 +257,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -283,7 +273,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 02 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
 rule-providers:
   private:
     type: http
