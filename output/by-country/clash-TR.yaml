@@ -83,6 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
+  server: netherlandemg.zeromusix.top
+  port: 6464
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: I2a_NSONeVOie_XwIv6nNs5aZrqFpGgM
+- name: 🇹🇷 土耳其 (Turkey) 02
   server: 155.103.70.195
   port: 26779
   udp: true
@@ -139,6 +146,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇹🇷 土耳其 (Turkey) 01
+  - 🇹🇷 土耳其 (Turkey) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -237,6 +245,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇹🇷 土耳其 (Turkey) 01
+  - 🇹🇷 土耳其 (Turkey) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -251,6 +260,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇹🇷 土耳其 (Turkey) 01
+  - 🇹🇷 土耳其 (Turkey) 02
 rule-providers:
   private:
     type: http
