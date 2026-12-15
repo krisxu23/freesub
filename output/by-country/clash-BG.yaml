@@ -93,7 +93,7 @@ proxies:
   reality-opts:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
   servername: gateway.icloud.com
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇧🇬 保加利亚 (Bulgaria) 02
   server: 195.123.226.21
   port: 443
@@ -106,22 +106,7 @@ proxies:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
     short-id: 77bb0d07bddbc832
   servername: gateway.icloud.com
-  client-fingerprint: chrome
-- name: 🇧🇬 保加利亚 (Bulgaria) 03
-  server: 213.218.160.100
-  port: 443
-  udp: true
-  type: vless
-  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
-  tls: true
-  servername: vip.freevpn.cloudns.biz
-  skip-cert-verify: false
   client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
-    headers:
-      Host: vip.freevpn.cloudns.biz
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -172,7 +157,6 @@ proxy-groups:
   proxies: &id002
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
-  - 🇧🇬 保加利亚 (Bulgaria) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -272,7 +256,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
-  - 🇧🇬 保加利亚 (Bulgaria) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,7 +271,6 @@ proxy-groups:
   proxies:
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
-  - 🇧🇬 保加利亚 (Bulgaria) 03
 rule-providers:
   private:
     type: http
