@@ -83,20 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇳 印度 (India) 01
-  server: 152.67.8.205
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: in-152.67.8.205-0204
-- name: 🇮🇳 印度 (India) 02
   server: 178.212.35.198
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
+  tls: true
+  reality-opts:
+    public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+    short-id: 6bdc8320
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇮🇳 印度 (India) 02
+  server: in.smrtai.top
   port: 443
   udp: true
   type: vless
@@ -108,27 +107,6 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: firefox
 - name: 🇮🇳 印度 (India) 03
-  server: in.smrtai.top
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-  tls: true
-  reality-opts:
-    public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-    short-id: 6bdc8320
-  servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇮🇳 印度 (India) 04
-  server: 13.140.56.100
-  port: 14430
-  udp: true
-  type: vless
-  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
-  network: ws
-  ws-opts:
-    path: /vless
-- name: 🇮🇳 印度 (India) 05
   server: 194.61.31.126
   port: 2053
   udp: true
@@ -139,8 +117,45 @@ proxies:
     public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
     short-id: 83877c9bc8b1934e
   servername: www.apple.com
+  client-fingerprint: firefox
+- name: 🇮🇳 印度 (India) 04
+  server: 152.67.8.205
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: in-152.67.8.205-0128
+- name: 🇮🇳 印度 (India) 05
+  server: 13.140.56.100
+  port: 14430
+  udp: true
+  type: vless
+  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
+  network: ws
+  ws-opts:
+    path: /vless
+- name: 🇮🇳 印度 (India) 06
+  server: 168.144.70.236
+  port: 443
+  udp: true
+  type: vless
+  uuid: 92e8d9dc-8e3b-4f81-a278-d18c6bf1b962
+  tls: true
+  servername: app-base-njw3ky.pages.dev
+  skip-cert-verify: false
   client-fingerprint: chrome
-- name: 🇮🇳 印度 (India) 06 ⚠TLS
+  network: ws
+  ws-opts:
+    path: /ws?ip=168.144.70.236:443
+    headers:
+      Host: app-base-njw3ky.pages.dev
+- name: 🇮🇳 印度 (India) 07 ⚠TLS
   server: 194.61.31.126
   port: 8446
   udp: true
@@ -203,7 +218,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06 ⚠TLS
+  - 🇮🇳 印度 (India) 06
+  - 🇮🇳 印度 (India) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -306,7 +322,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06 ⚠TLS
+  - 🇮🇳 印度 (India) 06
+  - 🇮🇳 印度 (India) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -325,7 +342,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 03
   - 🇮🇳 印度 (India) 04
   - 🇮🇳 印度 (India) 05
-  - 🇮🇳 印度 (India) 06 ⚠TLS
+  - 🇮🇳 印度 (India) 06
+  - 🇮🇳 印度 (India) 07 ⚠TLS
 rule-providers:
   private:
     type: http

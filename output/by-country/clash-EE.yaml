@@ -83,6 +83,52 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
+  server: 87.232.116.187
+  port: 443
+  udp: true
+  type: vless
+  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+  tls: true
+  servername: cobalt-spark.cdn.cachefleet.com
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 67h2o3erm0t9imsj
+- name: 🇪🇪 爱沙尼亚 (Estonia) 02
+  server: 87.232.116.171
+  port: 443
+  udp: true
+  type: vless
+  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+  tls: true
+  servername: cobalt-spark.cdn.cachefleet.com
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 67h2o3erm0t9imsj
+- name: 🇪🇪 爱沙尼亚 (Estonia) 03
+  server: 196.198.111.197
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+- name: 🇪🇪 爱沙尼亚 (Estonia) 04
+  server: 196.198.111.198
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+- name: 🇪🇪 爱沙尼亚 (Estonia) 05
   server: 196.198.111.206
   port: 8443
   udp: true
@@ -93,18 +139,7 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
   client-fingerprint: edge
-- name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 196.198.111.198
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision-udp443
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: 🇪🇪 爱沙尼亚 (Estonia) 03
+- name: 🇪🇪 爱沙尼亚 (Estonia) 06
   server: 196.198.111.205
   port: 8443
   udp: true
@@ -114,17 +149,21 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-- name: 🇪🇪 爱沙尼亚 (Estonia) 04
-  server: 196.198.111.197
-  port: 8443
+- name: 🇪🇪 爱沙尼亚 (Estonia) 07
+  server: 109.120.155.155
+  port: 444
   udp: true
   type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
+  uuid: c325206e-0f0c-4472-9d76-43e9b9b2ef63
   tls: true
-  servername: 6b128932-v4.cervantes.org.uk
+  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
   skip-cert-verify: false
-  client-fingerprint: edge
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -177,6 +216,9 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06
+  - 🇪🇪 爱沙尼亚 (Estonia) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -278,6 +320,9 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06
+  - 🇪🇪 爱沙尼亚 (Estonia) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -295,6 +340,9 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 02
   - 🇪🇪 爱沙尼亚 (Estonia) 03
   - 🇪🇪 爱沙尼亚 (Estonia) 04
+  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇪🇪 爱沙尼亚 (Estonia) 06
+  - 🇪🇪 爱沙尼亚 (Estonia) 07
 rule-providers:
   private:
     type: http

@@ -83,12 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇸 西班牙 (Spain) 01
-  server: Www.Speedtest.net
-  port: 2052
-  udp: true
-  type: vless
-  uuid: 17c55428-0036-4459-82ec-d5fc328ee6e8
-- name: 🇪🇸 西班牙 (Spain) 02
   server: 212.227.235.66
   port: 2053
   udp: true
@@ -99,7 +93,14 @@ proxies:
     public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
     short-id: 385366c80310403d
   servername: www.apple.com
-  client-fingerprint: ios
+  client-fingerprint: random
+- name: 🇪🇸 西班牙 (Spain) 02
+  server: 108.181.121.178
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: WSyL4XTwNsdv
 - name: 🇪🇸 西班牙 (Spain) 03
   server: 108.181.121.170
   port: 443
@@ -119,15 +120,38 @@ proxies:
     public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
     short-id: 0dfc23fe80778c00
   servername: www.cloudflare.com
-  client-fingerprint: ios
+  client-fingerprint: safari
 - name: 🇪🇸 西班牙 (Spain) 05
-  server: 108.181.121.178
+  server: 45.86.229.39
   port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: WSyL4XTwNsdv
+  type: vless
+  uuid: 92e8d9dc-8e3b-4f81-a278-d18c6bf1b962
+  tls: true
+  servername: app-base-njw3ky.pages.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws?ip=45.86.229.39:443
+    headers:
+      Host: app-base-njw3ky.pages.dev
 - name: 🇪🇸 西班牙 (Spain) 06
+  server: 217.154.185.87
+  port: 443
+  udp: true
+  type: vless
+  uuid: 92e8d9dc-8e3b-4f81-a278-d18c6bf1b962
+  tls: true
+  servername: app-base-njw3ky.pages.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws?ip=217.154.185.87:443
+    headers:
+      Host: app-base-njw3ky.pages.dev
+- name: 🇪🇸 西班牙 (Spain) 07
   server: 94.183.234.245
   port: 443
   udp: true
@@ -139,20 +163,7 @@ proxies:
     public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
     short-id: 7f1e29593aa94ad1
   servername: www.bing.com
-  client-fingerprint: random
-- name: 🇪🇸 西班牙 (Spain) 07
-  server: 46.28.71.247
-  port: 443
-  udp: true
-  type: vless
-  uuid: 12c53e32-e589-47d6-b857-e4132294f767
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
-    short-id: 0dfc23fe80778c00
-  servername: www.cloudflare.com
-  client-fingerprint: safari
+  client-fingerprint: firefox
 - name: 🇪🇸 西班牙 (Spain) 08 ⚠TLS
   server: 212.227.235.66
   port: 8445
