@@ -90,17 +90,12 @@ proxies:
   cipher: aes-256-gcm
   password: itzvpn@321
 - name: 🇨🇦 加拿大 (Canada) 02
-  server: 66.70.179.198
-  port: 2053
+  server: 51.222.136.236
+  port: 8882
   udp: true
-  type: vless
-  uuid: 54e63e71-e69e-4955-ad51-20b8dcb23587
-  tls: true
-  reality-opts:
-    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
-    short-id: d9706edfd06bbdd1
-  servername: www.google.com
-  client-fingerprint: firefox
+  type: ss
+  cipher: aes-256-gcm
+  password: kDWvXYZoTBcGkC4
 - name: 🇨🇦 加拿大 (Canada) 03
   server: 178.93.212.231
   port: 11371
@@ -113,6 +108,38 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 04
+  server: 66.70.179.198
+  port: 2053
+  udp: true
+  type: vless
+  uuid: 54e63e71-e69e-4955-ad51-20b8dcb23587
+  tls: true
+  reality-opts:
+    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
+    short-id: d9706edfd06bbdd1
+  servername: www.google.com
+  client-fingerprint: ios
+- name: 🇨🇦 加拿大 (Canada) 05
+  server: 209.200.246.148
+  port: 443
+  udp: true
+  type: vless
+  uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
+    short-id: f98843107912e782
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇨🇦 加拿大 (Canada) 06
+  server: 134.195.198.163
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: PmCqK98WqhSC
+- name: 🇨🇦 加拿大 (Canada) 07
   server: 134.195.196.211
   port: 18000
   udp: true
@@ -120,21 +147,22 @@ proxies:
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
-- name: 🇨🇦 加拿大 (Canada) 05
-  server: 134.195.198.163
-  port: 443
+- name: 🇨🇦 加拿大 (Canada) 08
+  server: 23.162.200.198
+  port: 18000
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: PmCqK98WqhSC
-- name: 🇨🇦 加拿大 (Canada) 06
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+- name: 🇨🇦 加拿大 (Canada) 09
   server: 51.222.155.113
   port: 5601
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: Y6R9pAtvxxzmGC
-- name: 🇨🇦 加拿大 (Canada) 07 ⚠TLS
+- name: 🇨🇦 加拿大 (Canada) 10 ⚠TLS
   server: 66.163.113.9
   port: 443
   udp: true
@@ -143,28 +171,6 @@ proxies:
   tls: true
   servername: kuruish.org
   skip-cert-verify: true
-- name: 🇨🇦 加拿大 (Canada) 08
-  server: 51.222.136.236
-  port: 8882
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
-- name: 🇨🇦 加拿大 (Canada) 09
-  server: 23.162.200.198
-  port: 18000
-  udp: true
-  type: vmess
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-- name: 🇨🇦 加拿大 (Canada) 10
-  server: 51.79.49.116
-  port: 8882
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -219,10 +225,10 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 04
   - 🇨🇦 加拿大 (Canada) 05
   - 🇨🇦 加拿大 (Canada) 06
-  - 🇨🇦 加拿大 (Canada) 07 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 07
   - 🇨🇦 加拿大 (Canada) 08
   - 🇨🇦 加拿大 (Canada) 09
-  - 🇨🇦 加拿大 (Canada) 10
+  - 🇨🇦 加拿大 (Canada) 10 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -326,10 +332,10 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 04
   - 🇨🇦 加拿大 (Canada) 05
   - 🇨🇦 加拿大 (Canada) 06
-  - 🇨🇦 加拿大 (Canada) 07 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 07
   - 🇨🇦 加拿大 (Canada) 08
   - 🇨🇦 加拿大 (Canada) 09
-  - 🇨🇦 加拿大 (Canada) 10
+  - 🇨🇦 加拿大 (Canada) 10 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -349,10 +355,10 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 04
   - 🇨🇦 加拿大 (Canada) 05
   - 🇨🇦 加拿大 (Canada) 06
-  - 🇨🇦 加拿大 (Canada) 07 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 07
   - 🇨🇦 加拿大 (Canada) 08
   - 🇨🇦 加拿大 (Canada) 09
-  - 🇨🇦 加拿大 (Canada) 10
+  - 🇨🇦 加拿大 (Canada) 10 ⚠TLS
 rule-providers:
   private:
     type: http
