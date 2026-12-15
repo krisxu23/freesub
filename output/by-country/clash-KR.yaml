@@ -82,7 +82,7 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇰🇷 韩国 (South Korea) 01
+- name: 🇰🇷 韩国 (South Korea) 02
   server: 129.154.61.196
   port: 800
   udp: true
@@ -90,17 +90,6 @@ proxies:
   uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
   alterId: 0
   cipher: auto
-- name: 🇰🇷 韩国 (South Korea) 02
-  server: 161.118.136.62
-  port: 23620
-  udp: true
-  type: vmess
-  uuid: 6843fee4-fb63-4e90-bda9-039e68aa0c43
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
 - name: 🇰🇷 韩国 (South Korea) 03
   server: 132.145.80.230
   port: 80
@@ -112,7 +101,17 @@ proxies:
   network: ws
   ws-opts:
     path: /cctv13.m3u8
+    headers:
+      Host: kr02.a0a.xyz
 - name: 🇰🇷 韩国 (South Korea) 04
+  server: 146.56.112.110
+  port: 8888
+  udp: true
+  type: vmess
+  uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
+  alterId: 0
+  cipher: auto
+- name: 🇰🇷 韩国 (South Korea) 05
   server: 203.227.191.97
   port: 443
   udp: true
@@ -125,7 +124,7 @@ proxies:
     short-id: 48a23b8e56c6a285
   servername: www.apple.com
   client-fingerprint: random
-- name: 🇰🇷 韩国 (South Korea) 05
+- name: 🇰🇷 韩国 (South Korea) 06
   server: 193.122.106.29
   port: 20000
   udp: true
@@ -135,7 +134,7 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: C0DD7bgChaltqnh/T2az6ijM
-- name: 🇰🇷 韩国 (South Korea) 06
+- name: 🇰🇷 韩国 (South Korea) 07
   server: 152.69.226.63
   port: 25555
   udp: true
@@ -144,39 +143,29 @@ proxies:
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: 152.69.226.63
-- name: 🇰🇷 韩国 (South Korea) 07
-  server: 146.56.112.110
-  port: 8888
-  udp: true
-  type: vmess
-  uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
-  alterId: 0
-  cipher: auto
-- name: 🇰🇷 韩国 (South Korea) 17 ⚠TLS
-  server: 152.70.237.123
-  port: 2053
-  udp: true
-  type: hysteria2
-  password: maintell
-  sni: bing.com
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 18 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 21 ⚠TLS
   server: 132.226.226.189
   port: 50160
   udp: true
   type: hysteria2
   password: 1671a252e2a97dc2bda4e515475931da
-  sni: 'off'
+  sni: www.bing.com
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 19 ⚠TLS
+- name: 🇰🇷 韩国 (South Korea) 22 ⚠TLS
+  server: 152.70.237.123
+  port: 2053
+  udp: true
+  type: hysteria2
+  password: maintell
+  sni: bing.comsocks5://152.70.237.238:3128,kr
+  skip-cert-verify: true
+- name: 🇰🇷 韩国 (South Korea) 23 ⚠TLS
   server: 152.67.200.82
   port: 50160
   udp: true
   type: hysteria2
   password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: vk.com
+  sni: www.bing.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -226,16 +215,15 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
   - 🇰🇷 韩国 (South Korea) 04
   - 🇰🇷 韩国 (South Korea) 05
   - 🇰🇷 韩国 (South Korea) 06
   - 🇰🇷 韩国 (South Korea) 07
-  - 🇰🇷 韩国 (South Korea) 17 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 18 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 19 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 21 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 22 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 23 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -333,16 +321,15 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
   - 🇰🇷 韩国 (South Korea) 04
   - 🇰🇷 韩国 (South Korea) 05
   - 🇰🇷 韩国 (South Korea) 06
   - 🇰🇷 韩国 (South Korea) 07
-  - 🇰🇷 韩国 (South Korea) 17 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 18 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 19 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 21 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 22 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 23 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -356,16 +343,15 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇰🇷 韩国 (South Korea) 01
   - 🇰🇷 韩国 (South Korea) 02
   - 🇰🇷 韩国 (South Korea) 03
   - 🇰🇷 韩国 (South Korea) 04
   - 🇰🇷 韩国 (South Korea) 05
   - 🇰🇷 韩国 (South Korea) 06
   - 🇰🇷 韩国 (South Korea) 07
-  - 🇰🇷 韩国 (South Korea) 17 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 18 ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 19 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 21 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 22 ⚠TLS
+  - 🇰🇷 韩国 (South Korea) 23 ⚠TLS
 rule-providers:
   private:
     type: http
