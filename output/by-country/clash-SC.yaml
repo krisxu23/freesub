@@ -82,37 +82,22 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇸🇨 塞舌尔 (Seychelles) 01
-  server: courses.mftplus.qzz.io
-  port: 2096
-  udp: true
-  type: vless
-  uuid: b9ede7a5-5b4b-4aee-ac37-2c307e587e47
-  tls: true
-  servername: courses.mftplus.qzz.io
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
-    headers:
-      Host: courses.mftplus.qzz.io
-- name: 🇸🇨 塞舌尔 (Seychelles) 02
-  server: www.buydomains.com
+- name: 🇸🇨 塞舌尔 (Seychelles) 01 ⚡8.3M
+  server: 188.114.98.0
   port: 443
   udp: true
   type: vless
-  uuid: 4d945644-69ab-47e0-98b3-d43a6313135d
+  uuid: 9921b176-e013-4b66-adc3-a6bc33c3ab7d
   tls: true
-  servername: mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV
+  servername: cdn-edge-334a28-gw.build-svc-987d46.workers.dev
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: unsafe
   network: ws
   ws-opts:
-    path: /vl/SaXqikbSPA3ImtmZKAFin?ed=2560
+    path: /8a3c663fe6311479?ed=2560
     headers:
-      Host: mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV
-- name: 🇸🇨 塞舌尔 (Seychelles) 03
+      Host: cdn-edge-334a28-gw.build-svc-987d46.workers.dev
+- name: 🇸🇨 塞舌尔 (Seychelles) 02
   server: 169.40.37.218
   port: 25330
   udp: true
@@ -124,7 +109,20 @@ proxies:
     public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
     short-id: d5ecb7f638c7d229
   servername: 35752dr.es1.hopnode.icu
-  client-fingerprint: random
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 03
+  server: 196.242.3.52
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
+  client-fingerprint: chrome
 - name: 🇸🇨 塞舌尔 (Seychelles) 04
   server: 35752dr.es1.hopnode.icu
   port: 25330
@@ -137,8 +135,44 @@ proxies:
     public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
     short-id: d5ecb7f638c7d229
   servername: 35752dr.es1.hopnode.icu
-  client-fingerprint: chrome
+  client-fingerprint: random
 - name: 🇸🇨 塞舌尔 (Seychelles) 05
+  server: 196.196.149.4
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  tls: true
+  reality-opts:
+    public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
+    short-id: 5bdc33e6167b1475
+  servername: ec5a2bg.es2.hopnode.icu
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: fbff9296e4c2
+- name: 🇸🇨 塞舌尔 (Seychelles) 06
+  server: t21.emnode.top
+  port: 8773
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t21.emnode.top
+  skip-cert-verify: false
+- name: 🇸🇨 塞舌尔 (Seychelles) 07
+  server: da1c91t.es2.hopnode.icu
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 08
   server: ec5a2bg.es2.hopnode.icu
   port: 443
   udp: true
@@ -153,33 +187,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: fbff9296e4c2
-- name: 🇸🇨 塞舌尔 (Seychelles) 06
-  server: 196.196.149.4
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 07
-  server: 196.242.3.52
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 08
+- name: 🇸🇨 塞舌尔 (Seychelles) 09
   server: 199.19.77.70
   port: 443
   udp: true
@@ -191,27 +199,14 @@ proxies:
     public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
     short-id: 495b02e4ce9bacd3
   servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 09
-  server: da1c91t.es2.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇸🇨 塞舌尔 (Seychelles) 10 ⚠TLS
-  server: t29.emnode.top
-  port: 3232
+  server: 156.226.174.41
+  port: 8773
   udp: true
   type: trojan
   password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  sni: t29.emnode.top
+  sni: t21.emnode.top
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -261,7 +256,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇸🇨 塞舌尔 (Seychelles) 01
+  - 🇸🇨 塞舌尔 (Seychelles) 01 ⚡8.3M
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
   - 🇸🇨 塞舌尔 (Seychelles) 04
@@ -368,7 +363,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇸🇨 塞舌尔 (Seychelles) 01
+  - 🇸🇨 塞舌尔 (Seychelles) 01 ⚡8.3M
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
   - 🇸🇨 塞舌尔 (Seychelles) 04
@@ -391,7 +386,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇸🇨 塞舌尔 (Seychelles) 01
+  - 🇸🇨 塞舌尔 (Seychelles) 01 ⚡8.3M
   - 🇸🇨 塞舌尔 (Seychelles) 02
   - 🇸🇨 塞舌尔 (Seychelles) 03
   - 🇸🇨 塞舌尔 (Seychelles) 04
