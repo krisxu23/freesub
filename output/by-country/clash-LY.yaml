@@ -82,14 +82,19 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇵🇭 菲律宾 (Philippines) 01 ⚠TLS
-  server: op.bcv1.com
-  port: 11000
+- name: 🇱🇾 LY 01
+  server: 109.66.98.32
+  port: 443
   udp: true
-  type: trojan
-  password: 38208e6f-9957-403d-a363-ab64e9664262
-  sni: www.biliimg.com
-  skip-cert-verify: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -138,7 +143,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇵🇭 菲律宾 (Philippines) 01 ⚠TLS
+  - 🇱🇾 LY 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -236,7 +241,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇵🇭 菲律宾 (Philippines) 01 ⚠TLS
+  - 🇱🇾 LY 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -250,7 +255,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇵🇭 菲律宾 (Philippines) 01 ⚠TLS
+  - 🇱🇾 LY 01
 rule-providers:
   private:
     type: http
