@@ -95,13 +95,6 @@ proxies:
   grpc-opts:
     grpc-service-name: 86851c9f1da3ba07
 - name: 🇷🇺 俄罗斯 (Russia) 02
-  server: 130.49.189.158
-  port: 43558
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 0SxLXFtomY9ypO4o8rrNWEpNSZEFzsMnfhBETUd3oOw=
-- name: 🇷🇺 俄罗斯 (Russia) 03
   server: 168.113.187.116
   port: 443
   udp: true
@@ -112,7 +105,7 @@ proxies:
   servername: files.vpvi.store
   skip-cert-verify: false
   client-fingerprint: edge
-- name: 🇷🇺 俄罗斯 (Russia) 04
+- name: 🇷🇺 俄罗斯 (Russia) 03
   server: api.14887277.xyz
   port: 443
   udp: true
@@ -127,8 +120,8 @@ proxies:
     path: /session-ws
     headers:
       Host: fade.api.14887277.xyz
-- name: 🇷🇺 俄罗斯 (Russia) 05
-  server: 9a7c6ct.msk5.hopnode.icu
+- name: 🇷🇺 俄罗斯 (Russia) 04
+  server: 92.243.66.100
   port: 443
   udp: true
   type: vless
@@ -139,22 +132,34 @@ proxies:
     public-key: lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4
     short-id: 2c88f347d4db6b6c
   servername: 9a7c6ct.msk5.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 06 ⚠TLS
+  client-fingerprint: chrome
+- name: 🇷🇺 俄罗斯 (Russia) 05
   server: 185.178.208.167
   port: 443
   udp: true
   type: vless
-  uuid: 4c6aeec7-fe62-0001-a071-9574ec342097
+  uuid: 22d00afb-5cfd-0001-b0f1-f5905bd9b6af
   tls: true
   servername: bioton-trade.ru
-  skip-cert-verify: true
+  skip-cert-verify: false
   client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /session-ws
     headers:
       Host: fade.api.14887277.xyz
+- name: 🇷🇺 俄罗斯 (Russia) 06
+  server: 80.66.79.158
+  port: 443
+  udp: true
+  type: vless
+  uuid: 70dbe40d-1974-49ab-a293-cf6063298321
+  tls: true
+  reality-opts:
+    public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24
+    short-id: ec25ece1e3a2ca63
+  servername: 90ac46t.msk1.safetunn.shop
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -208,7 +213,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
-  - 🇷🇺 俄罗斯 (Russia) 06 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -311,7 +316,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
-  - 🇷🇺 俄罗斯 (Russia) 06 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -330,7 +335,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
-  - 🇷🇺 俄罗斯 (Russia) 06 ⚠TLS
+  - 🇷🇺 俄罗斯 (Russia) 06
 rule-providers:
   private:
     type: http
