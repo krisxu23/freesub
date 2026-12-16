@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇩 印尼 (Indonesia) 01
-  server: kozel.cc.cd
+  server: 104.21.9.150
   port: 443
   udp: true
   type: vless
@@ -94,17 +94,23 @@ proxies:
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /118.151.222.66=17317
+    path: /118.151.222.66=17317fp=chrome
     headers:
       Host: kozel.cc.cd
-- name: 🇮🇩 印尼 (Indonesia) 02 ⚠TLS
-  server: op.bcv1.com
-  port: 11000
+- name: 🇮🇩 印尼 (Indonesia) 02
+  server: kozel.cc.cd
+  port: 443
   udp: true
-  type: trojan
-  password: da2ba9e8-dccd-44a5-ac80-dacbe128609c
-  sni: www.biliimg.com
-  skip-cert-verify: true
+  type: vless
+  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
+  tls: true
+  servername: kozel.cc.cd
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /118.151.222.66=17317fp=chrome
+    headers:
+      Host: kozel.cc.cd
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -154,7 +160,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02 ⚠TLS
+  - 🇮🇩 印尼 (Indonesia) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,7 +259,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02 ⚠TLS
+  - 🇮🇩 印尼 (Indonesia) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -268,7 +274,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇮🇩 印尼 (Indonesia) 01
-  - 🇮🇩 印尼 (Indonesia) 02 ⚠TLS
+  - 🇮🇩 印尼 (Indonesia) 02
 rule-providers:
   private:
     type: http

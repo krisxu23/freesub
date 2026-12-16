@@ -83,6 +83,21 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇫🇷 法国 (France) 01
+  server: 162.159.152.4
+  port: 443
+  udp: true
+  type: vless
+  uuid: f2a73750-3087-48ff-a763-1348c15dce68
+  tls: true
+  servername: rAyAn-007.mAxImA.DpDnS.OrG
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /fp=chrome
+    headers:
+      Host: rAyAn-007.mAxImA.DpDnS.OrG
+- name: 🇫🇷 法国 (France) 02
   server: 162.159.153.4
   port: 443
   udp: true
@@ -97,50 +112,43 @@ proxies:
     path: /
     headers:
       Host: rAyAn-007.mAxImA.DpDnS.OrG
-- name: 🇫🇷 法国 (France) 02
-  server: 198.244.202.215
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇫🇷 法国 (France) 03
-  server: 23.162.152.22
+  server: 198.244.201.129
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇫🇷 法国 (France) 04
-  server: 172.99.189.142
+  server: 198.244.202.215
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇫🇷 法国 (France) 05
-  server: 167.17.64.27
+  server: 172.99.189.142
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇫🇷 法国 (France) 06
-  server: 167.17.64.22
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇫🇷 法国 (France) 07
   server: 38.109.228.110
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇫🇷 法国 (France) 07
+  server: 79.137.99.183
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇫🇷 法国 (France) 08
-  server: 198.244.201.129
+  server: 167.17.64.27
   port: 19999
   udp: true
   type: ss
@@ -154,26 +162,40 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇫🇷 法国 (France) 10
-  server: 79.137.99.183
+  server: 167.17.64.22
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇫🇷 法国 (France) 11
-  server: 62.210.91.10
-  port: 23576
+  server: 23.162.152.22
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇫🇷 法国 (France) 12
+  server: 152.228.162.19
+  port: 80
   udp: true
   type: vless
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  servername: fuck.rkn
-  client-fingerprint: chrome
-- name: 🇫🇷 法国 (France) 12
+  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🇫🇷 法国 (France) 13
+  server: ov-france1.09vpn.com
+  port: 80
+  udp: true
+  type: vless
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-france1.09vpn.com
+- name: 🇫🇷 法国 (France) 14
   server: 62.210.91.2
   port: 23576
   udp: true
@@ -184,41 +206,8 @@ proxies:
   reality-opts:
     public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
   servername: fuck.rkn
-  client-fingerprint: chrome
-- name: 🇫🇷 法国 (France) 13
-  server: 167.17.64.176
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: ios
-- name: 🇫🇷 法国 (France) 14
-  server: 23.162.152.245
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: ySGkGhr2sKHV
-- name: 🇫🇷 法国 (France) 15
-  server: 172.99.189.133
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
   client-fingerprint: firefox
-- name: 🇫🇷 法国 (France) 16
+- name: 🇫🇷 法国 (France) 15
   server: 51.77.217.70
   port: 2053
   udp: true
@@ -229,8 +218,53 @@ proxies:
     public-key: ekzDelSQeyL_mkDLybS2AbFV4Iw5zA632HfEmAUnSHA
     short-id: a20cbc598110b179
   servername: www.cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: edge
+- name: 🇫🇷 法国 (France) 16
+  server: 62.210.91.10
+  port: 23576
+  udp: true
+  type: vless
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+  servername: fuck.rkn
+  client-fingerprint: chrome
 - name: 🇫🇷 法国 (France) 17
+  server: 23.162.152.127
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇫🇷 法国 (France) 18
+  server: 79.137.99.183
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇫🇷 法国 (France) 19
+  server: 46.105.222.155
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇫🇷 法国 (France) 20
   server: 167.17.64.42
   port: 52014
   udp: true
@@ -243,81 +277,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: ios
-- name: 🇫🇷 法国 (France) 18
-  server: 152.228.162.19
-  port: 80
-  udp: true
-  type: vless
-  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: akamaized.net
-- name: 🇫🇷 法国 (France) 19
-  server: ip5.934618.xyz
-  port: 36650
-  udp: true
-  type: anytls
-  password: dongtaiwang.com
-  sni: ip5.934618.xyz
-  skip-cert-verify: false
-- name: 🇫🇷 法国 (France) 20
-  server: 46.105.222.155
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
 - name: 🇫🇷 法国 (France) 21
-  server: 46.105.222.157
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇫🇷 法国 (France) 22
-  server: 23.162.152.127
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇫🇷 法国 (France) 23
-  server: 95.182.87.188
-  port: 8443
-  udp: true
-  type: vless
-  uuid: d639b803-3748-4883-824f-a9816fa082db
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: okbRy4yKxfETTJy2lbf2XWZOd7pT0a68D2IpgdpbOSU
-    short-id: 9c6e9c8b
-  servername: learn.microsoft.com
-  client-fingerprint: firefox
-- name: 🇫🇷 法国 (France) 24
-  server: ov-france1.09vpn.com
-  port: 80
-  udp: true
-  type: vless
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  network: ws
-  ws-opts:
-    path: /vless/
-- name: 🇫🇷 法国 (France) 25
   server: 162.19.82.57
   port: 1270
   udp: true
@@ -328,22 +288,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇫🇷 法国 (France) 26
-  server: 92.53.190.167
+- name: 🇫🇷 法国 (France) 22
+  server: 104.24.210.142
   port: 443
   udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
-  tls: true
-  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+  type: trojan
+  password: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
+  sni: fgzb39ezu86s.ycz7syeeu3is.workers.dev
   skip-cert-verify: false
   network: ws
   ws-opts:
-    path: /stream/PANEL_ZEUS/ccc0e8cd3a83fp=unsafe
-    headers:
-      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-- name: 🇫🇷 法国 (France) 27
-  server: 172.99.189.239
+    path: /stream/PANEL_ZEUS/ccc0e8cd3a83
+- name: 🇫🇷 法国 (France) 23
+  server: 46.105.222.156
   port: 1270
   udp: true
   type: vmess
@@ -353,7 +310,44 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇫🇷 法国 (France) 28
+- name: 🇫🇷 法国 (France) 24
+  server: 172.99.189.133
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: firefox
+- name: 🇫🇷 法国 (France) 25
+  server: 46.105.222.157
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇫🇷 法国 (France) 26
+  server: 167.17.64.176
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: ios
+- name: 🇫🇷 法国 (France) 27
   server: 91.134.35.72
   port: 1270
   udp: true
@@ -364,19 +358,32 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇫🇷 法国 (France) 29
-  server: 145.223.68.58
+- name: 🇫🇷 法国 (France) 28
+  server: 92.53.190.167
   port: 443
   udp: true
   type: vless
-  uuid: edb50d20-2d3e-4c1e-8a75-a17168a89aa5
-  flow: xtls-rprx-vision
+  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
   tls: true
-  reality-opts:
-    public-key: qc2DcqT9zPPZr6ePZ7ukxACWrYhRNIBjDIjCK7veyQg
-    short-id: a44ff7d2e80213c2
-  servername: www.cloudflare.com
+  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+  skip-cert-verify: false
   client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/ccc0e8cd3a83fp=unsafe
+    headers:
+      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+- name: 🇫🇷 法国 (France) 29
+  server: 172.99.189.239
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇫🇷 法国 (France) 30
   server: 46.105.222.153
   port: 1270
@@ -389,34 +396,6 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇫🇷 法国 (France) 31
-  server: 104.24.210.142
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
-  tls: true
-  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/ccc0e8cd3a83
-    headers:
-      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-- name: 🇫🇷 法国 (France) 32
-  server: 188.114.98.0
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
-  tls: true
-  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/ccc0e8cd3a83
-    headers:
-      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-- name: 🇫🇷 法国 (France) 33
   server: 54.37.136.194
   port: 2053
   udp: true
@@ -427,9 +406,23 @@ proxies:
     public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
     short-id: c11f8da39d01266b
   servername: www.apple.com
-  client-fingerprint: chrome
-- name: 🇫🇷 法国 (France) 34
+  client-fingerprint: random
+- name: 🇫🇷 法国 (France) 32
   server: 92.53.190.167
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
+  tls: true
+  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/ccc0e8cd3a83fp=unsafe
+    headers:
+      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+- name: 🇫🇷 法国 (France) 33
+  server: 104.239.72.227
   port: 443
   udp: true
   type: vless
@@ -443,17 +436,35 @@ proxies:
     path: /stream/PANEL_ZEUS/ccc0e8cd3a83fp=unsafe
     headers:
       Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-- name: 🇫🇷 法国 (France) 35
-  server: 79.137.99.183
-  port: 1270
+- name: 🇫🇷 法国 (France) 34
+  server: 104.239.72.227
+  port: 443
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
   tls: true
-  servername: xmfhlpy.com
+  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
   skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/ccc0e8cd3a83fp=unsafe
+    headers:
+      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+- name: 🇫🇷 法国 (France) 35
+  server: 45.12.30.196
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
+  tls: true
+  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/ccc0e8cd3a83
+    headers:
+      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
 - name: 🇫🇷 法国 (France) 36
   server: 45.12.30.196
   port: 443
@@ -463,13 +474,41 @@ proxies:
   tls: true
   servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
   skip-cert-verify: false
-  client-fingerprint: unsafe
   network: ws
   ws-opts:
     path: /stream/PANEL_ZEUS/ccc0e8cd3a83
     headers:
       Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
 - name: 🇫🇷 法国 (France) 37
+  server: 104.24.210.142
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
+  tls: true
+  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/ccc0e8cd3a83
+    headers:
+      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+- name: 🇫🇷 法国 (France) 38
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
+  tls: true
+  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/ccc0e8cd3a83
+    headers:
+      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+- name: 🇫🇷 法国 (France) 39
   server: 104.239.72.227
   port: 443
   udp: true
@@ -484,61 +523,14 @@ proxies:
     path: /stream/PANEL_ZEUS/ccc0e8cd3a83
     headers:
       Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-- name: 🇫🇷 法国 (France) 38
-  server: 104.239.72.227
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
-  tls: true
-  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/ccc0e8cd3a83fp=unsafe
-    headers:
-      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-- name: 🇫🇷 法国 (France) 39
-  server: 161.97.160.224
-  port: 443
-  udp: true
-  type: vless
-  uuid: b81b4d1b-7f20-48f1-82dc-d24bef898cab
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 33zaT3jHXjtynSQ0Ucw9bK92-XH2zolJmuIeZ1XyZB0
-    short-id: e6
-  servername: passport.yandex.ru
-  client-fingerprint: firefox
 - name: 🇫🇷 法国 (France) 40
-  server: 104.239.72.227
+  server: 23.162.152.245
   port: 443
   udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
-  tls: true
-  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/ccc0e8cd3a83fp=unsafe
-    headers:
-      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: ySGkGhr2sKHV
 - name: 🇫🇷 法国 (France) 41
-  server: 169.58.236.100
-  port: 443
-  udp: true
-  type: vless
-  uuid: 27f173b9-dccb-4f67-858a-a728bc26f1b1
-  tls: true
-  servername: testas.hspro.xyz
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇫🇷 法国 (France) 42
   server: 104.24.210.142
   port: 443
   udp: true
@@ -553,6 +545,18 @@ proxies:
     path: /stream/PANEL_ZEUS/ccc0e8cd3a83
     headers:
       Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+- name: 🇫🇷 法国 (France) 42
+  server: 161.97.160.224
+  port: 443
+  udp: true
+  type: vless
+  uuid: b81b4d1b-7f20-48f1-82dc-d24bef898cab
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 33zaT3jHXjtynSQ0Ucw9bK92-XH2zolJmuIeZ1XyZB0
+  servername: passport.yandex.ru
+  client-fingerprint: chrome
 - name: 🇫🇷 法国 (France) 43
   server: 45.12.30.196
   port: 443
@@ -562,40 +566,26 @@ proxies:
   tls: true
   servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: unsafe
   network: ws
   ws-opts:
     path: /stream/PANEL_ZEUS/ccc0e8cd3a83
     headers:
       Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
 - name: 🇫🇷 法国 (France) 44
-  server: 76574ct.nl8.h1clayd.click
+  server: 161.97.160.224
   port: 443
   udp: true
   type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  uuid: b81b4d1b-7f20-48f1-82dc-d24bef898cab
+  flow: xtls-rprx-vision-udp443
   tls: true
   reality-opts:
-    public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
-    short-id: 2ca59bdc5121f921
-  servername: 76574ct.nl8.h1clayd.click
-  client-fingerprint: safari
-- name: 🇫🇷 法国 (France) 45
-  server: 5.75.195.83
-  port: 56879
-  udp: true
-  type: vless
-  uuid: 5fe048f2-68e2-42e0-9758-c33a5ac2ee6d
-  tls: true
-  servername: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
-  skip-cert-verify: false
+    public-key: 33zaT3jHXjtynSQ0Ucw9bK92-XH2zolJmuIeZ1XyZB0
+    short-id: e6
+  servername: passport.yandex.ru
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
-- name: 🇫🇷 法国 (France) 46
+- name: 🇫🇷 法国 (France) 45
   server: 188.225.27.89
   port: 443
   udp: true
@@ -608,89 +598,22 @@ proxies:
     short-id: 02c3c84909d66ef9
   servername: spot.dataconflux.org
   client-fingerprint: firefox
-- name: 🇫🇷 法国 (France) 47
+- name: 🇫🇷 法国 (France) 46
   server: 178.105.133.160
   port: 4443
   udp: true
   type: vless
-  uuid: 97eb918d-fc81-4660-92c9-edb1322561db
+  uuid: c780af16-aa21-487b-82c1-fe6cc2e63b3a
   tls: true
-  servername: c6dbx99g6stb418qeo.t3jmlj0r152zji4htdkm9.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: c6dbx99g6stb418qeo.t3jmlj0r152zji4htdkm9.workers.dev
-- name: 🇫🇷 法国 (France) 48
-  server: 5.75.195.83
-  port: 56879
-  udp: true
-  type: vless
-  uuid: 57706df6-58d8-4441-b7e3-bfb266b3aa8d
-  tls: true
-  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristifp=chrome
-    headers:
-      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-- name: 🇫🇷 法国 (France) 49
-  server: 178.105.133.160
-  port: 4443
-  udp: true
-  type: vless
-  uuid: fb0818b3-4031-4843-b5f7-1d75177a1758
-  tls: true
-  servername: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev
-- name: 🇫🇷 法国 (France) 50
-  server: 178.105.133.160
-  port: 4443
-  udp: true
-  type: vless
-  uuid: 39d32e21-92cb-4f99-82c7-59e34848bf1c
-  tls: true
-  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+  servername: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
   skip-cert-verify: false
   client-fingerprint: edge
   network: ws
   ws-opts:
     path: /@Marisa_kristi
     headers:
-      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
-- name: 🇫🇷 法国 (France) 51
-  server: 46.105.222.156
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇫🇷 法国 (France) 52
-  server: 104.24.210.142
-  port: 443
-  udp: true
-  type: trojan
-  password: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
-  sni: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/ccc0e8cd3a83
-- name: 🇫🇷 法国 (France) 53
+      Host: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
+- name: 🇫🇷 法国 (France) 47
   server: 178.104.70.11
   port: 443
   udp: true
@@ -704,35 +627,20 @@ proxies:
     path: /fp=firefox
     headers:
       Host: parsa-panel-dy55x.railway1385-2a46.workers.dev
-- name: 🇫🇷 法国 (France) 54
-  server: 188.114.98.0
+- name: 🇫🇷 法国 (France) 48
+  server: 145.223.68.58
   port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-ccc0e8cd3a83
-  tls: true
-  servername: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/ccc0e8cd3a83
-    headers:
-      Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
-- name: 🇫🇷 法国 (France) 55
-  server: 161.97.160.224
-  port: 443
-  udp: true
-  type: vless
-  uuid: b81b4d1b-7f20-48f1-82dc-d24bef898cab
+  uuid: edb50d20-2d3e-4c1e-8a75-a17168a89aa5
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: 33zaT3jHXjtynSQ0Ucw9bK92-XH2zolJmuIeZ1XyZB0
-    short-id: e6
-  servername: passport.yandex.ru
-  client-fingerprint: random
-- name: 🇫🇷 法国 (France) 56 ⚠TLS
+    public-key: qc2DcqT9zPPZr6ePZ7ukxACWrYhRNIBjDIjCK7veyQg
+    short-id: a44ff7d2e80213c2
+  servername: www.cloudflare.com
+  client-fingerprint: qq
+- name: 🇫🇷 法国 (France) 49 ⚠TLS
   server: 62.210.7.139
   port: 60111
   udp: true
@@ -740,7 +648,7 @@ proxies:
   password: github.com/Alvin9999-newpac/fanqiang
   sni: google.com
   skip-cert-verify: true
-- name: 🇫🇷 法国 (France) 57 ⚠TLS
+- name: 🇫🇷 法国 (France) 50 ⚠TLS
   server: 13.36.234.11
   port: 443
   udp: true
@@ -748,7 +656,7 @@ proxies:
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   sni: 'off'
   skip-cert-verify: true
-- name: 🇫🇷 法国 (France) 58 ⚠TLS
+- name: 🇫🇷 法国 (France) 51 ⚠TLS
   server: 62.210.147.2
   port: 43115
   udp: true
@@ -756,7 +664,7 @@ proxies:
   password: github.com/Alvin9999-newpac/fanqiang
   sni: www.microsoft.com
   skip-cert-verify: true
-- name: 🇫🇷 法国 (France) 59 ⚠TLS
+- name: 🇫🇷 法国 (France) 52 ⚠TLS
   server: 62.210.124.146
   port: 22000
   udp: true
@@ -764,16 +672,15 @@ proxies:
   password: dongtaiwang.com
   sni: www.microsoft.com
   skip-cert-verify: true
-- name: 🇫🇷 法国 (France) 60 ⚠TLS
-  server: 45.80.215.8
-  port: 443
+- name: 🇫🇷 法国 (France) 53 ⚠TLS
+  server: ip5.934618.xyz
+  port: 36650
   udp: true
-  type: vless
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-  tls: true
-  servername: kuruish.org
+  type: anytls
+  password: dongtaiwang.com
+  sni: ip5.934618.xyz
   skip-cert-verify: true
-- name: 🇫🇷 法国 (France) 61 ⚠TLS
+- name: 🇫🇷 法国 (France) 54 ⚠TLS
   server: 104.24.210.142
   port: 443
   udp: true
@@ -788,6 +695,15 @@ proxies:
     path: /stream/PANEL_ZEUS/ccc0e8cd3a83
     headers:
       Host: fgzb39ezu86s.ycz7syeeu3is.workers.dev
+- name: 🇫🇷 法国 (France) 55 ⚠TLS
+  server: 45.80.215.8
+  port: 443
+  udp: true
+  type: vless
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  tls: true
+  servername: kuruish.org
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -884,19 +800,13 @@ proxy-groups:
   - 🇫🇷 法国 (France) 46
   - 🇫🇷 法国 (France) 47
   - 🇫🇷 法国 (France) 48
-  - 🇫🇷 法国 (France) 49
-  - 🇫🇷 法国 (France) 50
-  - 🇫🇷 法国 (France) 51
-  - 🇫🇷 法国 (France) 52
-  - 🇫🇷 法国 (France) 53
-  - 🇫🇷 法国 (France) 54
-  - 🇫🇷 法国 (France) 55
-  - 🇫🇷 法国 (France) 56 ⚠TLS
-  - 🇫🇷 法国 (France) 57 ⚠TLS
-  - 🇫🇷 法国 (France) 58 ⚠TLS
-  - 🇫🇷 法国 (France) 59 ⚠TLS
-  - 🇫🇷 法国 (France) 60 ⚠TLS
-  - 🇫🇷 法国 (France) 61 ⚠TLS
+  - 🇫🇷 法国 (France) 49 ⚠TLS
+  - 🇫🇷 法国 (France) 50 ⚠TLS
+  - 🇫🇷 法国 (France) 51 ⚠TLS
+  - 🇫🇷 法国 (France) 52 ⚠TLS
+  - 🇫🇷 法国 (France) 53 ⚠TLS
+  - 🇫🇷 法国 (France) 54 ⚠TLS
+  - 🇫🇷 法国 (France) 55 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -1042,19 +952,13 @@ proxy-groups:
   - 🇫🇷 法国 (France) 46
   - 🇫🇷 法国 (France) 47
   - 🇫🇷 法国 (France) 48
-  - 🇫🇷 法国 (France) 49
-  - 🇫🇷 法国 (France) 50
-  - 🇫🇷 法国 (France) 51
-  - 🇫🇷 法国 (France) 52
-  - 🇫🇷 法国 (France) 53
-  - 🇫🇷 法国 (France) 54
-  - 🇫🇷 法国 (France) 55
-  - 🇫🇷 法国 (France) 56 ⚠TLS
-  - 🇫🇷 法国 (France) 57 ⚠TLS
-  - 🇫🇷 法国 (France) 58 ⚠TLS
-  - 🇫🇷 法国 (France) 59 ⚠TLS
-  - 🇫🇷 法国 (France) 60 ⚠TLS
-  - 🇫🇷 法国 (France) 61 ⚠TLS
+  - 🇫🇷 法国 (France) 49 ⚠TLS
+  - 🇫🇷 法国 (France) 50 ⚠TLS
+  - 🇫🇷 法国 (France) 51 ⚠TLS
+  - 🇫🇷 法国 (France) 52 ⚠TLS
+  - 🇫🇷 法国 (France) 53 ⚠TLS
+  - 🇫🇷 法国 (France) 54 ⚠TLS
+  - 🇫🇷 法国 (France) 55 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -1116,19 +1020,13 @@ proxy-groups:
   - 🇫🇷 法国 (France) 46
   - 🇫🇷 法国 (France) 47
   - 🇫🇷 法国 (France) 48
-  - 🇫🇷 法国 (France) 49
-  - 🇫🇷 法国 (France) 50
-  - 🇫🇷 法国 (France) 51
-  - 🇫🇷 法国 (France) 52
-  - 🇫🇷 法国 (France) 53
-  - 🇫🇷 法国 (France) 54
-  - 🇫🇷 法国 (France) 55
-  - 🇫🇷 法国 (France) 56 ⚠TLS
-  - 🇫🇷 法国 (France) 57 ⚠TLS
-  - 🇫🇷 法国 (France) 58 ⚠TLS
-  - 🇫🇷 法国 (France) 59 ⚠TLS
-  - 🇫🇷 法国 (France) 60 ⚠TLS
-  - 🇫🇷 法国 (France) 61 ⚠TLS
+  - 🇫🇷 法国 (France) 49 ⚠TLS
+  - 🇫🇷 法国 (France) 50 ⚠TLS
+  - 🇫🇷 法国 (France) 51 ⚠TLS
+  - 🇫🇷 法国 (France) 52 ⚠TLS
+  - 🇫🇷 法国 (France) 53 ⚠TLS
+  - 🇫🇷 法国 (France) 54 ⚠TLS
+  - 🇫🇷 法国 (France) 55 ⚠TLS
 rule-providers:
   private:
     type: http
