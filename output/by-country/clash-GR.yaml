@@ -106,7 +106,7 @@ proxies:
     public-key: oRgfT_i7AzI-jnMtdxD1rUTQPTYZYQT2azgGN4xyMWs
     short-id: 11fabcaec9235f38
   servername: make-academy.ru
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇬🇷 希腊 (Greece) 03
   server: 85.90.197.220
   port: 443
@@ -119,7 +119,20 @@ proxies:
     public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
     short-id: 94acb54627612d43
   servername: www.cloudflare.com
-  client-fingerprint: safari
+  client-fingerprint: ios
+- name: 🇬🇷 希腊 (Greece) 04
+  server: 85.90.197.220
+  port: 443
+  udp: true
+  type: vless
+  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
+    short-id: 94acb54627612d43
+  servername: www.cloudflare.com
+  client-fingerprint: random
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -171,6 +184,7 @@ proxy-groups:
   - 🇬🇷 希腊 (Greece) 01
   - 🇬🇷 希腊 (Greece) 02
   - 🇬🇷 希腊 (Greece) 03
+  - 🇬🇷 希腊 (Greece) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -271,6 +285,7 @@ proxy-groups:
   - 🇬🇷 希腊 (Greece) 01
   - 🇬🇷 希腊 (Greece) 02
   - 🇬🇷 希腊 (Greece) 03
+  - 🇬🇷 希腊 (Greece) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -287,6 +302,7 @@ proxy-groups:
   - 🇬🇷 希腊 (Greece) 01
   - 🇬🇷 希腊 (Greece) 02
   - 🇬🇷 希腊 (Greece) 03
+  - 🇬🇷 希腊 (Greece) 04
 rule-providers:
   private:
     type: http

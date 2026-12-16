@@ -83,19 +83,28 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
-  server: 188.132.174.106
-  port: 443
+  server: 168.222.66.17
+  port: 1270
   udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: random
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇹🇷 土耳其 (Turkey) 02
+  server: 168.222.66.15
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇹🇷 土耳其 (Turkey) 03
   server: 38.17.64.132
   port: 443
   udp: true
@@ -108,7 +117,14 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 03
+- name: 🇹🇷 土耳其 (Turkey) 04
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+- name: 🇹🇷 土耳其 (Turkey) 05
   server: 38.17.64.196
   port: 443
   udp: true
@@ -120,32 +136,20 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 04
-  server: 168.222.66.15
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇷 土耳其 (Turkey) 05
-  server: 185.93.68.214
-  port: 2053
-  udp: true
-  type: ss
-  cipher: 2022-blake3-aes-128-gcm
-  password: E5W+0sixBIscvIY9np/bpw==:cCJCY4W6+uKrFAY9ov92Ww==
+  client-fingerprint: chrome
 - name: 🇹🇷 土耳其 (Turkey) 06
-  server: tr.subscriptionservice.ir
-  port: 2089
+  server: 188.132.174.106
+  port: 443
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: chrome
 - name: 🇹🇷 土耳其 (Turkey) 07
   server: 6eceedt.tr2.safetunn.shop
   port: 443
@@ -159,6 +163,34 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 08
+  server: 79.182.72.146
+  port: 443
+  udp: true
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 09
+  server: 185.93.68.214
+  port: 2053
+  udp: true
+  type: ss
+  cipher: 2022-blake3-aes-128-gcm
+  password: E5W+0sixBIscvIY9np/bpw==:cCJCY4W6+uKrFAY9ov92Ww==
+- name: 🇹🇷 土耳其 (Turkey) 10
+  server: 155.103.70.195
+  port: 26779
+  udp: true
+  type: vmess
+  uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
+  alterId: 0
+  cipher: auto
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -214,6 +246,9 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
+  - 🇹🇷 土耳其 (Turkey) 08
+  - 🇹🇷 土耳其 (Turkey) 09
+  - 🇹🇷 土耳其 (Turkey) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -318,6 +353,9 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
+  - 🇹🇷 土耳其 (Turkey) 08
+  - 🇹🇷 土耳其 (Turkey) 09
+  - 🇹🇷 土耳其 (Turkey) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -338,6 +376,9 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 05
   - 🇹🇷 土耳其 (Turkey) 06
   - 🇹🇷 土耳其 (Turkey) 07
+  - 🇹🇷 土耳其 (Turkey) 08
+  - 🇹🇷 土耳其 (Turkey) 09
+  - 🇹🇷 土耳其 (Turkey) 10
 rule-providers:
   private:
     type: http
