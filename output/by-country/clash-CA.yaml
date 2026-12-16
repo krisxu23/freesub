@@ -83,27 +83,27 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇦 加拿大 (Canada) 01
-  server: 66.70.179.198
-  port: 2053
+  server: 134.195.196.211
+  port: 18000
   udp: true
-  type: vless
-  uuid: 54e63e71-e69e-4955-ad51-20b8dcb23587
-  tls: true
-  reality-opts:
-    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
-    short-id: d9706edfd06bbdd1
-  servername: www.google.com
-  client-fingerprint: safari
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
 - name: 🇨🇦 加拿大 (Canada) 02
-  server: 192.99.151.230
-  port: 8388
+  server: 178.93.212.105
+  port: 11371
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: itzvpn@321
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 03
-  server: 178.93.212.152
-  port: 1270
+  server: 178.93.212.231
+  port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -113,7 +113,7 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 04
-  server: 178.93.212.132
+  server: 178.93.212.159
   port: 11371
   udp: true
   type: vmess
@@ -124,18 +124,7 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 05
-  server: 178.93.212.170
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 06
-  server: 178.93.212.69
+  server: 178.93.212.222
   port: 11371
   udp: true
   type: vmess
@@ -145,8 +134,8 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 07
-  server: 178.93.212.98
+- name: 🇨🇦 加拿大 (Canada) 06
+  server: 178.93.212.116
   port: 1270
   udp: true
   type: vmess
@@ -156,7 +145,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 08
+- name: 🇨🇦 加拿大 (Canada) 07
   server: 178.93.212.168
   port: 11371
   udp: true
@@ -167,9 +156,20 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 08
+  server: 178.93.212.150
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 09
-  server: 178.93.212.161
-  port: 1270
+  server: 178.93.212.96
+  port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -190,83 +190,6 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 11
-  server: 178.93.212.195
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 12
-  server: 178.93.212.105
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 13
-  server: 178.93.212.222
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 14
-  server: 178.93.212.114
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 15
-  server: 178.93.212.51
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 16
-  server: 178.93.212.24
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 17
-  server: 178.93.212.224
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 18
   server: 178.93.212.143
   port: 1270
   udp: true
@@ -277,9 +200,86 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 19
-  server: 178.93.212.141
+- name: 🇨🇦 加拿大 (Canada) 12
+  server: 178.93.212.98
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 13
+  server: 178.93.212.170
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 14
+  server: 178.93.212.71
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 15
+  server: 178.93.212.123
   port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 16
+  server: 178.93.212.69
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 17
+  server: 178.93.212.114
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 18
+  server: 178.93.212.51
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 19
+  server: 178.93.212.224
+  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -300,6 +300,17 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 21
+  server: 178.93.212.132
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 22
   server: 178.93.212.107
   port: 1270
   udp: true
@@ -310,20 +321,9 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 22
-  server: 178.93.212.123
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 23
-  server: 178.93.212.116
-  port: 1270
+  server: 178.93.212.141
+  port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -333,19 +333,15 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 24
-  server: 178.93.212.71
-  port: 1270
+  server: 192.99.151.230
+  port: 8388
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  type: ss
+  cipher: aes-256-gcm
+  password: itzvpn@321
 - name: 🇨🇦 加拿大 (Canada) 25
-  server: 178.93.212.159
-  port: 11371
+  server: 178.93.212.152
+  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -355,28 +351,6 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇨🇦 加拿大 (Canada) 26
-  server: 178.93.212.233
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 27
-  server: 178.93.212.150
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 28
   server: 178.93.212.125
   port: 1270
   udp: true
@@ -387,7 +361,52 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 27
+  server: 178.93.212.233
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 28
+  server: 66.70.179.198
+  port: 2053
+  udp: true
+  type: vless
+  uuid: 54e63e71-e69e-4955-ad51-20b8dcb23587
+  tls: true
+  reality-opts:
+    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
+    short-id: d9706edfd06bbdd1
+  servername: www.google.com
+  client-fingerprint: safari
 - name: 🇨🇦 加拿大 (Canada) 29
+  server: 178.93.212.195
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 30
+  server: 178.93.212.161
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇨🇦 加拿大 (Canada) 31
   server: 209.200.246.148
   port: 443
   udp: true
@@ -399,26 +418,7 @@ proxies:
     public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
     short-id: f98843107912e782
   servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇨🇦 加拿大 (Canada) 30
-  server: 178.93.212.96
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 31
-  server: 23.162.200.198
-  port: 18000
-  udp: true
-  type: vmess
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
+  client-fingerprint: random
 - name: 🇨🇦 加拿大 (Canada) 32
   server: 134.195.198.163
   port: 443
@@ -427,7 +427,7 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: PmCqK98WqhSC
 - name: 🇨🇦 加拿大 (Canada) 33
-  server: 178.93.212.231
+  server: 178.93.212.24
   port: 11371
   udp: true
   type: vmess
@@ -437,41 +437,22 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇨🇦 加拿大 (Canada) 34 ⚠TLS
-  server: 66.163.113.9
-  port: 443
+- name: 🇨🇦 加拿大 (Canada) 34
+  server: 23.162.200.198
+  port: 18000
   udp: true
-  type: vless
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-  tls: true
-  servername: kuruish.org
-  skip-cert-verify: true
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
 - name: 🇨🇦 加拿大 (Canada) 35
-  server: 51.222.141.125
-  port: 445
+  server: 51.222.155.32
+  port: 5003
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: zDNVedRFPQexG9v
+  password: g5MeD6Ft3CWlJId
 - name: 🇨🇦 加拿大 (Canada) 36
-  server: 103.106.229.177
-  port: 21004
-  udp: true
-  type: vless
-  uuid: 67952583-8572-42e1-943d-0602794f885b
-  tls: true
-  reality-opts:
-    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
-    short-id: 4e0418d648f86141
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇨🇦 加拿大 (Canada) 37
-  server: 51.21.127.61
-  port: 443
-  udp: true
-  type: vless
-  uuid: 59dcf86b-3174-4ea4-83a3-307b618554d2
-- name: 🇨🇦 加拿大 (Canada) 38
   server: 103.106.229.177
   port: 21001
   udp: true
@@ -483,7 +464,7 @@ proxies:
     short-id: a51c3ccb2320024a
   servername: www.cloudflare.com
   client-fingerprint: firefox
-- name: 🇨🇦 加拿大 (Canada) 39
+- name: 🇨🇦 加拿大 (Canada) 37
   server: 103.106.229.177
   port: 21002
   udp: true
@@ -494,8 +475,8 @@ proxies:
     public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
     short-id: d9a6b52e98121db2
   servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇨🇦 加拿大 (Canada) 40
+  client-fingerprint: firefox
+- name: 🇨🇦 加拿大 (Canada) 38
   server: 103.106.229.177
   port: 21003
   udp: true
@@ -506,14 +487,50 @@ proxies:
     public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
     short-id: f3602a3a1cf928b7
   servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇨🇦 加拿大 (Canada) 41
-  server: 51.222.12.127
-  port: 445
+  client-fingerprint: chrome
+- name: 🇨🇦 加拿大 (Canada) 39
+  server: 103.106.229.177
+  port: 21004
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: zDNVedRFPQexG9v
+  type: vless
+  uuid: 67952583-8572-42e1-943d-0602794f885b
+  tls: true
+  reality-opts:
+    public-key: IRaSB0ImgMO7fsrIbh9i3Pz-bgo5F1jKeC51Fpfs9AA
+    short-id: 4e0418d648f86141
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇨🇦 加拿大 (Canada) 40 ⚠TLS
+  server: 148.113.196.75
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 08f96221-9b7b-4e6f-8ffe-aee8b9c9b504
+  tls: true
+  servername: ov-canada1.09vpn.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /vless/
+- name: 🇨🇦 加拿大 (Canada) 41 ⚠TLS
+  server: 66.163.113.9
+  port: 443
+  udp: true
+  type: vless
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  tls: true
+  servername: kuruish.org
+  skip-cert-verify: true
+- name: 🇨🇦 加拿大 (Canada) 42 ⚠TLS
+  server: 66.70.179.198
+  port: 8446
+  udp: true
+  type: hysteria2
+  password: capadm0121188a:mF0JwWCUwwH2iVUJLhUfDL20
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: B50trH7TnbvvBsqf
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -595,14 +612,15 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 31
   - 🇨🇦 加拿大 (Canada) 32
   - 🇨🇦 加拿大 (Canada) 33
-  - 🇨🇦 加拿大 (Canada) 34 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 34
   - 🇨🇦 加拿大 (Canada) 35
   - 🇨🇦 加拿大 (Canada) 36
   - 🇨🇦 加拿大 (Canada) 37
   - 🇨🇦 加拿大 (Canada) 38
   - 🇨🇦 加拿大 (Canada) 39
-  - 🇨🇦 加拿大 (Canada) 40
-  - 🇨🇦 加拿大 (Canada) 41
+  - 🇨🇦 加拿大 (Canada) 40 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 41 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 42 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -733,14 +751,15 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 31
   - 🇨🇦 加拿大 (Canada) 32
   - 🇨🇦 加拿大 (Canada) 33
-  - 🇨🇦 加拿大 (Canada) 34 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 34
   - 🇨🇦 加拿大 (Canada) 35
   - 🇨🇦 加拿大 (Canada) 36
   - 🇨🇦 加拿大 (Canada) 37
   - 🇨🇦 加拿大 (Canada) 38
   - 🇨🇦 加拿大 (Canada) 39
-  - 🇨🇦 加拿大 (Canada) 40
-  - 🇨🇦 加拿大 (Canada) 41
+  - 🇨🇦 加拿大 (Canada) 40 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 41 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 42 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -787,14 +806,15 @@ proxy-groups:
   - 🇨🇦 加拿大 (Canada) 31
   - 🇨🇦 加拿大 (Canada) 32
   - 🇨🇦 加拿大 (Canada) 33
-  - 🇨🇦 加拿大 (Canada) 34 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 34
   - 🇨🇦 加拿大 (Canada) 35
   - 🇨🇦 加拿大 (Canada) 36
   - 🇨🇦 加拿大 (Canada) 37
   - 🇨🇦 加拿大 (Canada) 38
   - 🇨🇦 加拿大 (Canada) 39
-  - 🇨🇦 加拿大 (Canada) 40
-  - 🇨🇦 加拿大 (Canada) 41
+  - 🇨🇦 加拿大 (Canada) 40 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 41 ⚠TLS
+  - 🇨🇦 加拿大 (Canada) 42 ⚠TLS
 rule-providers:
   private:
     type: http

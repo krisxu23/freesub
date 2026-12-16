@@ -100,29 +100,40 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  server: 103.115.109.49
-  port: 443
+- name: 🇹🇼 中国台湾 (Taiwan) 03
+  server: 136.176.200.15
+  port: 11371
   udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https://t.me/oneclickvpnkeys
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
-  server: vpn-tw-002.fastervpn.world
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: css.rbxcdn.com
-  skip-cert-verify: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   server: 160.187.100.109
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 127.0.0.1
+  sni: vpn-tw-002.fastervpn.world
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  server: 103.115.109.49
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https://t.me/wangcai2🇨🇳
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
+  server: vpn-tw-002.fastervpn.world
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-tw-002.fastervpn.world%255cu0026insecure%253d1%255cu0026allowinsecure%253d1
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -174,9 +185,10 @@ proxy-groups:
   proxies: &id002
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
-  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 03
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,9 +288,10 @@ proxy-groups:
   - 台湾-自动选择
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
-  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 03
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -294,9 +307,10 @@ proxy-groups:
   proxies:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
-  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 03
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 rule-providers:
   private:
     type: http
