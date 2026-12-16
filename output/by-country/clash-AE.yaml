@@ -83,33 +83,20 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇦🇪 阿联酋 (UAE) 01
-  server: 151.241.19.36
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇦🇪 阿联酋 (UAE) 02
   server: 151.241.19.29
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇦🇪 阿联酋 (UAE) 03
-  server: 31.58.212.10
-  port: 443
+- name: 🇦🇪 阿联酋 (UAE) 02
+  server: 151.241.19.36
+  port: 19999
   udp: true
-  type: vless
-  uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-    short-id: 4fa44664f6a566d3
-  servername: eng.milas.top
-  client-fingerprint: firefox
-- name: 🇦🇪 阿联酋 (UAE) 04
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇦🇪 阿联酋 (UAE) 03
   server: 31.58.212.162
   port: 443
   udp: true
@@ -122,8 +109,21 @@ proxies:
     short-id: 4fa44664f6a566d3
   servername: eng.milas.top
   client-fingerprint: firefox
+- name: 🇦🇪 阿联酋 (UAE) 04
+  server: 31.58.212.10
+  port: 443
+  udp: true
+  type: vless
+  uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: eng.milas.top
+  client-fingerprint: chrome
 - name: 🇦🇪 阿联酋 (UAE) 05
-  server: 217.60.132.11
+  server: 217.60.132.14
   port: 443
   udp: true
   type: vless
@@ -134,9 +134,9 @@ proxies:
     public-key: aWaA6-GFKPXkYr9S6_wKIJxgznaU_Czmokv1lTswVxg
     short-id: c787e06189a11366
   servername: fra.milas.top
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇦🇪 阿联酋 (UAE) 06
-  server: 217.60.132.14
+  server: 217.60.132.11
   port: 443
   udp: true
   type: vless
@@ -159,6 +159,17 @@ proxies:
     path: /vless
 - name: 🇦🇪 阿联酋 (UAE) 08
   server: uae.unixzone.us
+  port: 22573
+  udp: true
+  type: vless
+  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: uae.unixzone.us
+- name: 🇦🇪 阿联酋 (UAE) 09
+  server: 84.235.244.108
   port: 22573
   udp: true
   type: vless
@@ -224,6 +235,7 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
+  - 🇦🇪 阿联酋 (UAE) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -329,6 +341,7 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
+  - 🇦🇪 阿联酋 (UAE) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -350,6 +363,7 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
+  - 🇦🇪 阿联酋 (UAE) 09
 rule-providers:
   private:
     type: http

@@ -82,75 +82,18 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 104.21.26.207
+- name: 🇨🇳 CN 01 (家宽)
+  server: 82.118.19.153
   port: 443
   udp: true
   type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
-  tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
-    headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-- name: 🇪🇪 爱沙尼亚 (Estonia) 02
-  server: 172.67.168.139
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
-  tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
-    headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-- name: 🇪🇪 爱沙尼亚 (Estonia) 03
-  server: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-647c99716a54
-  tls: true
-  servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/647c99716a54/loc-0
-    headers:
-      Host: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
-- name: 🇪🇪 爱沙尼亚 (Estonia) 04
-  server: 196.242.3.52
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  uuid: adcaa148-7c66-4282-a81a-99ec8afa029d
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇪🇪 爱沙尼亚 (Estonia) 05
-  server: 178.130.46.77
-  port: 443
-  udp: true
-  type: vless
-  uuid: f4e6c89d-42e8-4a96-9a29-99645f97f755
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 3Z5GjsUKeiLet6VwOQAGtOWJIad-XDEfFXu58HBc6Do
-    short-id: a0965d38b04e
-  servername: www.netlify.com
+    public-key: Tiuy8om5Lk0pWL95-8LaFFTwH0vbURVMoOkaW9xGaiE
+    short-id: 670ed9f350bd8ee0
+  servername: www.cloudflare.com
   client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -179,6 +122,8 @@ proxy-groups:
   - AdBlock
   - 漏网之鱼
   - 直连
+  - 家宽节点
+  - 家宽节点-自动选择
   - 其他节点
   - 其他节点-自动选择
 - timeout: 5000
@@ -190,6 +135,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Proxy.svg
   proxies:
   - 自动选择
+  - 家宽节点
   - 其他节点
   - 手动选择
 - timeout: 5000
@@ -200,11 +146,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇪🇪 爱沙尼亚 (Estonia) 01
-  - 🇪🇪 爱沙尼亚 (Estonia) 02
-  - 🇪🇪 爱沙尼亚 (Estonia) 03
-  - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇨🇳 CN 01 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -229,6 +171,7 @@ proxy-groups:
   - 默认代理
   - 自动选择
   - 手动选择
+  - 家宽节点
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -258,6 +201,7 @@ proxy-groups:
   - 默认代理
   - 自动选择
   - 手动选择
+  - 家宽节点
   - 其他节点
   - 直连
 - timeout: 5000
@@ -281,6 +225,7 @@ proxy-groups:
   proxies:
   - 默认代理
   - 直连
+  - 家宽节点
   - 其他节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -298,15 +243,35 @@ proxy-groups:
   max-failed-times: 3
   empty-fallback: REJECT
   type: select
+  name: 家宽节点
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
+  proxies:
+  - 家宽节点-自动选择
+  - 🇨🇳 CN 01 (家宽)
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: url-test
+  interval: 600
+  lazy: true
+  tolerance: 50
+  exclude-type: DIRECT
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
+  hidden: true
+  name: 家宽节点-自动选择
+  proxies:
+  - 🇨🇳 CN 01 (家宽)
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: select
   name: 其他节点
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇪🇪 爱沙尼亚 (Estonia) 01
-  - 🇪🇪 爱沙尼亚 (Estonia) 02
-  - 🇪🇪 爱沙尼亚 (Estonia) 03
-  - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇨🇳 CN 01 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -320,11 +285,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇪🇪 爱沙尼亚 (Estonia) 01
-  - 🇪🇪 爱沙尼亚 (Estonia) 02
-  - 🇪🇪 爱沙尼亚 (Estonia) 03
-  - 🇪🇪 爱沙尼亚 (Estonia) 04
-  - 🇪🇪 爱沙尼亚 (Estonia) 05
+  - 🇨🇳 CN 01 (家宽)
 rule-providers:
   private:
     type: http

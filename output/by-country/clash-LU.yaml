@@ -106,19 +106,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇱🇺 卢森堡 (Luxembourg) 03
-  server: 5.252.26.141
-  port: 443
-  udp: true
-  type: vless
-  uuid: 12755d63-ea77-4c60-ad26-0d83ae7a2fed
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: HuZZ87NzDQOGG3y3uvvEI-CVssXarfLE1x52DR2gNDU
-    short-id: 47627d90f0ae48eb
-  servername: wargaming.net
-  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -169,7 +156,6 @@ proxy-groups:
   proxies: &id002
   - 🇱🇺 卢森堡 (Luxembourg) 01
   - 🇱🇺 卢森堡 (Luxembourg) 02
-  - 🇱🇺 卢森堡 (Luxembourg) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -269,7 +255,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇱🇺 卢森堡 (Luxembourg) 01
   - 🇱🇺 卢森堡 (Luxembourg) 02
-  - 🇱🇺 卢森堡 (Luxembourg) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -285,7 +270,6 @@ proxy-groups:
   proxies:
   - 🇱🇺 卢森堡 (Luxembourg) 01
   - 🇱🇺 卢森堡 (Luxembourg) 02
-  - 🇱🇺 卢森堡 (Luxembourg) 03
 rule-providers:
   private:
     type: http
