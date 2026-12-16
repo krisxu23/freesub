@@ -121,8 +121,38 @@ proxies:
     public-key: aWaA6-GFKPXkYr9S6_wKIJxgznaU_Czmokv1lTswVxg
     short-id: c787e06189a11366
   servername: fra.milas.top
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇦🇪 阿联酋 (UAE) 05
+  server: 104.21.108.4
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa45096d-bed0-ad80-c773-23c300000018
+  tls: true
+  servername: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
+- name: 🇦🇪 阿联酋 (UAE) 06
+  server: 104.24.255.191
+  port: 2087
+  udp: true
+  type: vless
+  uuid: fa45096d-bed0-ad80-c773-23c300000018
+  tls: true
+  servername: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
+- name: 🇦🇪 阿联酋 (UAE) 07
   server: 31.58.191.140
   port: 8443
   udp: true
@@ -134,7 +164,16 @@ proxies:
     short-id: 75add29ad308a69f
   servername: aws.amazon.com
   client-fingerprint: firefox
-- name: 🇦🇪 阿联酋 (UAE) 06
+- name: 🇦🇪 阿联酋 (UAE) 08
+  server: 95.174.68.188
+  port: 14430
+  udp: true
+  type: vless
+  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+  network: ws
+  ws-opts:
+    path: /vless
+- name: 🇦🇪 阿联酋 (UAE) 09
   server: uae.unixzone.us
   port: 22573
   udp: true
@@ -145,18 +184,7 @@ proxies:
     path: /
     headers:
       Host: uae.unixzone.us
-- name: 🇦🇪 阿联酋 (UAE) 07
-  server: 95.174.68.188
-  port: 14430
-  udp: true
-  type: vless
-  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 95.174.68.188
-- name: 🇦🇪 阿联酋 (UAE) 08
+- name: 🇦🇪 阿联酋 (UAE) 10
   server: 84.235.244.108
   port: 22573
   udp: true
@@ -223,6 +251,8 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
+  - 🇦🇪 阿联酋 (UAE) 09
+  - 🇦🇪 阿联酋 (UAE) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -328,6 +358,8 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
+  - 🇦🇪 阿联酋 (UAE) 09
+  - 🇦🇪 阿联酋 (UAE) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -349,6 +381,8 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
+  - 🇦🇪 阿联酋 (UAE) 09
+  - 🇦🇪 阿联酋 (UAE) 10
 rule-providers:
   private:
     type: http

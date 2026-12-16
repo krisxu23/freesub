@@ -89,18 +89,6 @@ proxies:
   type: vless
   uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
 - name: 🇫🇮 芬兰 (Finland) 02
-  server: 95.216.27.15
-  port: 2054
-  udp: true
-  type: vless
-  uuid: 68015e8f-7a89-458d-88e0-fb31d607c3e0
-  tls: true
-  reality-opts:
-    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
-    short-id: abc0f18b2c98bc7e
-  servername: www.google.com
-  client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 03
   server: 77.83.247.149
   port: 443
   udp: true
@@ -112,7 +100,19 @@ proxies:
     public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
     short-id: 1b430b2d
   servername: www.cloudflare.com
-  client-fingerprint: edge
+  client-fingerprint: ios
+- name: 🇫🇮 芬兰 (Finland) 03
+  server: 95.216.27.15
+  port: 2054
+  udp: true
+  type: vless
+  uuid: 68015e8f-7a89-458d-88e0-fb31d607c3e0
+  tls: true
+  reality-opts:
+    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+    short-id: abc0f18b2c98bc7e
+  servername: www.google.com
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 04
   server: 109.172.54.170
   port: 8443
@@ -125,8 +125,23 @@ proxies:
     public-key: 4ZZ8wkNxaBDq2Y9DhPFg9tK3JUGX4Oo2xZGsMIe-xAc
     short-id: 36a7c1d53916950c
   servername: fi.illusion-vpn.ru
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 05
+  server: 77.232.140.7
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-5a447647929f
+  tls: true
+  servername: bbz1x6eau6gs.88bahpu62r.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/5a447647929ffp=chrome
+    headers:
+      Host: bbz1x6eau6gs.88bahpu62r.workers.dev
+- name: 🇫🇮 芬兰 (Finland) 06
   server: 85.234.84.227
   port: 443
   udp: true
@@ -139,7 +154,22 @@ proxies:
     short-id: c28fef206ef396db
   servername: wargaming.net
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 06
+- name: 🇫🇮 芬兰 (Finland) 07
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-5a447647929f
+  tls: true
+  servername: bbz1x6eau6gs.88bahpu62r.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/5a447647929f
+    headers:
+      Host: bbz1x6eau6gs.88bahpu62r.workers.dev
+- name: 🇫🇮 芬兰 (Finland) 08
   server: fi-pool-rw.hpdata.click
   port: 443
   udp: true
@@ -151,8 +181,142 @@ proxies:
     public-key: Mxaw6zfHftkK1NBLqLKGTQ9NQjCcWSY4eHLSJGzI3Xc
     short-id: c28fef206ef396db
   servername: wargaming.net
-  client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 07 ⚠TLS
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 09
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-5a447647929f
+  tls: true
+  servername: bbz1x6eau6gs.88bahpu62r.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/5a447647929f
+    headers:
+      Host: bbz1x6eau6gs.88bahpu62r.workers.dev
+- name: 🇫🇮 芬兰 (Finland) 10
+  server: 77.232.140.7
+  port: 443
+  udp: true
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-5a447647929f
+  tls: true
+  servername: bbz1x6eau6gs.88bahpu62r.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/5a447647929f
+    headers:
+      Host: bbz1x6eau6gs.88bahpu62r.workers.dev
+- name: 🇫🇮 芬兰 (Finland) 11
+  server: 89.22.232.140
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 4859c235-2530-4062-9a0b-ea859cbbf861
+  tls: true
+  servername: 1.proxy2.us.ci.
+  skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: 1.proxy2.us.ci.
+- name: 🇫🇮 芬兰 (Finland) 12
+  server: 37.139.40.128
+  port: 443
+  udp: true
+  type: vless
+  uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
+  tls: true
+  servername: notes128.gazette.help
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /api/notes/v128-fi
+- name: 🇫🇮 芬兰 (Finland) 13
+  server: 213.176.92.148
+  port: 40647
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+- name: 🇫🇮 芬兰 (Finland) 14
+  server: notes128.gazette.help
+  port: 443
+  udp: true
+  type: vless
+  uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
+  tls: true
+  servername: notes128.gazette.help
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /api/notes/v128-fi
+- name: 🇫🇮 芬兰 (Finland) 15
+  server: 37.139.40.128
+  port: 443
+  udp: true
+  type: vless
+  uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
+  tls: true
+  servername: notes128.gazette.help
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /api/notes/v128-fi
+    headers:
+      Host: notes128.gazette.help
+- name: 🇫🇮 芬兰 (Finland) 16
+  server: notes128.gazette.help
+  port: 443
+  udp: true
+  type: vless
+  uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
+  tls: true
+  servername: notes128.gazette.help
+  skip-cert-verify: false
+  client-fingerprint: edge
+  network: ws
+  ws-opts:
+    path: /api/notes/v128-fi
+    headers:
+      Host: notes128.gazette.help
+- name: 🇫🇮 芬兰 (Finland) 17
+  server: 77.221.138.243
+  port: 443
+  udp: true
+  type: vless
+  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+  tls: true
+  servername: vip.freevpn.cloudns.biz
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+    headers:
+      Host: vip.freevpn.cloudns.biz
+- name: 🇫🇮 芬兰 (Finland) 18
+  server: 196.196.204.171
+  port: 443
+  udp: true
+  type: vless
+  uuid: 804a5943-d73a-4961-aebc-aa73c8d6515c
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: pRGxN6c1wER3m2BhOVxEO0JCJSOcXzJra5M4JUq2Vgs
+    short-id: e4df9a46ae4246b7
+  servername: f0d6a8t.fi11.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 19 ⚠TLS
   server: 95.216.27.15
   port: 8444
   udp: true
@@ -216,7 +380,19 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
-  - 🇫🇮 芬兰 (Finland) 07 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
+  - 🇫🇮 芬兰 (Finland) 09
+  - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
+  - 🇫🇮 芬兰 (Finland) 12
+  - 🇫🇮 芬兰 (Finland) 13
+  - 🇫🇮 芬兰 (Finland) 14
+  - 🇫🇮 芬兰 (Finland) 15
+  - 🇫🇮 芬兰 (Finland) 16
+  - 🇫🇮 芬兰 (Finland) 17
+  - 🇫🇮 芬兰 (Finland) 18
+  - 🇫🇮 芬兰 (Finland) 19 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -320,7 +496,19 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
-  - 🇫🇮 芬兰 (Finland) 07 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
+  - 🇫🇮 芬兰 (Finland) 09
+  - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
+  - 🇫🇮 芬兰 (Finland) 12
+  - 🇫🇮 芬兰 (Finland) 13
+  - 🇫🇮 芬兰 (Finland) 14
+  - 🇫🇮 芬兰 (Finland) 15
+  - 🇫🇮 芬兰 (Finland) 16
+  - 🇫🇮 芬兰 (Finland) 17
+  - 🇫🇮 芬兰 (Finland) 18
+  - 🇫🇮 芬兰 (Finland) 19 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -340,7 +528,19 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 04
   - 🇫🇮 芬兰 (Finland) 05
   - 🇫🇮 芬兰 (Finland) 06
-  - 🇫🇮 芬兰 (Finland) 07 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 07
+  - 🇫🇮 芬兰 (Finland) 08
+  - 🇫🇮 芬兰 (Finland) 09
+  - 🇫🇮 芬兰 (Finland) 10
+  - 🇫🇮 芬兰 (Finland) 11
+  - 🇫🇮 芬兰 (Finland) 12
+  - 🇫🇮 芬兰 (Finland) 13
+  - 🇫🇮 芬兰 (Finland) 14
+  - 🇫🇮 芬兰 (Finland) 15
+  - 🇫🇮 芬兰 (Finland) 16
+  - 🇫🇮 芬兰 (Finland) 17
+  - 🇫🇮 芬兰 (Finland) 18
+  - 🇫🇮 芬兰 (Finland) 19 ⚠TLS
 rule-providers:
   private:
     type: http

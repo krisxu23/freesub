@@ -83,6 +83,49 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01
+  server: 172.64.146.111
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4d945644-69ab-47e0-98b3-d43a6313135d
+  tls: true
+  servername: mhox6xz96zge3qv5hisufj9b.pages.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vl/SaXqikbSPA3ImtmZKAFin?ed=2560
+    headers:
+      Host: mhox6xz96zge3qv5hisufj9b.pages.dev
+- name: 🇸🇨 塞舌尔 (Seychelles) 02
+  server: 188.114.98.5
+  port: 443
+  udp: true
+  type: vless
+  uuid: c3647117-baf4-4072-a872-fc762fc24ec9
+  tls: true
+  servername: cdn-edge-2fba99-gw.eng-ops-7084b7.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /9ea36182644d0f1f?ed=2560
+    headers:
+      Host: cdn-edge-2fba99-gw.eng-ops-7084b7.workers.dev
+- name: 🇸🇨 塞舌尔 (Seychelles) 03
+  server: 196.244.194.82
+  port: 4443
+  udp: true
+  type: vless
+  uuid: 0741cea1-e32c-4ed1-aefd-d975aa05a27d
+  tls: true
+  servername: fig.spacessupport.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpcfin21a14c5a81
+- name: 🇸🇨 塞舌尔 (Seychelles) 04
   server: 169.40.37.218
   port: 25330
   udp: true
@@ -94,8 +137,23 @@ proxies:
     public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
     short-id: d5ecb7f638c7d229
   servername: 35752dr.es1.hopnode.icu
-  client-fingerprint: random
-- name: 🇸🇨 塞舌尔 (Seychelles) 02
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 05
+  server: 5.175.236.36
+  port: 443
+  udp: true
+  type: vless
+  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
+  tls: true
+  servername: vip.freevpn.cloudns.biz
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+    headers:
+      Host: vip.freevpn.cloudns.biz
+- name: 🇸🇨 塞舌尔 (Seychelles) 06
   server: 35752dr.es1.hopnode.icu
   port: 25330
   udp: true
@@ -107,8 +165,42 @@ proxies:
     public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
     short-id: d5ecb7f638c7d229
   servername: 35752dr.es1.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 07
+  server: 156.226.174.41
+  port: 8773
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t21.emnode.top
+  skip-cert-verify: false
+- name: 🇸🇨 塞舌尔 (Seychelles) 08
+  server: da1c91t.es2.hopnode.icu
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
   client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 03
+- name: 🇸🇨 塞舌尔 (Seychelles) 09
+  server: 196.196.149.4
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇸🇨 塞舌尔 (Seychelles) 10
   server: 196.242.3.52
   port: 443
   udp: true
@@ -121,20 +213,7 @@ proxies:
     short-id: 495b02e4ce9bacd3
   servername: da1c91t.es2.hopnode.icu
   client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 04
-  server: da1c91t.es2.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇸🇨 塞舌尔 (Seychelles) 05
+- name: 🇸🇨 塞舌尔 (Seychelles) 11
   server: ec5a2bg.es2.hopnode.icu
   port: 443
   udp: true
@@ -149,7 +228,22 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: fbff9296e4c2
-- name: 🇸🇨 塞舌尔 (Seychelles) 06
+- name: 🇸🇨 塞舌尔 (Seychelles) 12
+  server: 199.19.77.70
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  tls: true
+  reality-opts:
+    public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
+    short-id: 5bdc33e6167b1475
+  servername: ec5a2bg.es2.hopnode.icu
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: fbff9296e4c2
+- name: 🇸🇨 塞舌尔 (Seychelles) 13
   server: 109.66.98.32
   port: 443
   udp: true
@@ -162,6 +256,22 @@ proxies:
     short-id: 495b02e4ce9bacd3
   servername: da1c91t.es2.hopnode.icu
   client-fingerprint: chrome
+- name: 🇸🇨 塞舌尔 (Seychelles) 14 ⚠TLS
+  server: t21.emnode.top
+  port: 8773
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t21.emnode.top
+  skip-cert-verify: true
+- name: 🇸🇨 塞舌尔 (Seychelles) 15 ⚠TLS
+  server: t29.emnode.top
+  port: 3232
+  udp: true
+  type: trojan
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  sni: t29.emnode.top
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -216,6 +326,15 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 04
   - 🇸🇨 塞舌尔 (Seychelles) 05
   - 🇸🇨 塞舌尔 (Seychelles) 06
+  - 🇸🇨 塞舌尔 (Seychelles) 07
+  - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
+  - 🇸🇨 塞舌尔 (Seychelles) 11
+  - 🇸🇨 塞舌尔 (Seychelles) 12
+  - 🇸🇨 塞舌尔 (Seychelles) 13
+  - 🇸🇨 塞舌尔 (Seychelles) 14 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 15 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -319,6 +438,15 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 04
   - 🇸🇨 塞舌尔 (Seychelles) 05
   - 🇸🇨 塞舌尔 (Seychelles) 06
+  - 🇸🇨 塞舌尔 (Seychelles) 07
+  - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
+  - 🇸🇨 塞舌尔 (Seychelles) 11
+  - 🇸🇨 塞舌尔 (Seychelles) 12
+  - 🇸🇨 塞舌尔 (Seychelles) 13
+  - 🇸🇨 塞舌尔 (Seychelles) 14 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 15 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -338,6 +466,15 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 04
   - 🇸🇨 塞舌尔 (Seychelles) 05
   - 🇸🇨 塞舌尔 (Seychelles) 06
+  - 🇸🇨 塞舌尔 (Seychelles) 07
+  - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
+  - 🇸🇨 塞舌尔 (Seychelles) 11
+  - 🇸🇨 塞舌尔 (Seychelles) 12
+  - 🇸🇨 塞舌尔 (Seychelles) 13
+  - 🇸🇨 塞舌尔 (Seychelles) 14 ⚠TLS
+  - 🇸🇨 塞舌尔 (Seychelles) 15 ⚠TLS
 rule-providers:
   private:
     type: http
