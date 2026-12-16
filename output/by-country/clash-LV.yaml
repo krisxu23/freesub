@@ -96,8 +96,8 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
 - name: 🇱🇻 拉脱维亚 (Latvia) 02
-  server: 87.82.206.17
-  port: 1270
+  server: 87.82.206.15
+  port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -107,8 +107,8 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇱🇻 拉脱维亚 (Latvia) 03
-  server: 87.82.206.15
-  port: 11371
+  server: 87.82.206.17
+  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -140,19 +140,7 @@ proxies:
     public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
     short-id: 67ece882d65d0f1a
   servername: m.vk.com
-  client-fingerprint: chrome
-- name: 🇱🇻 拉脱维亚 (Latvia) 06
-  server: e842det.lv1.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: c9bd36f2-b3a8-4fc7-a3bd-6a4597d8eacd
-  tls: true
-  reality-opts:
-    public-key: 7EdAyo2noqBOpvAUkbE8mhYDHUzSmO_d0_tI5VpWbDw
-    short-id: 0b33dbeefa773325
-  servername: e842det.lv1.hopnode.icu
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -206,7 +194,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
   - 🇱🇻 拉脱维亚 (Latvia) 05
-  - 🇱🇻 拉脱维亚 (Latvia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -309,7 +296,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
   - 🇱🇻 拉脱维亚 (Latvia) 05
-  - 🇱🇻 拉脱维亚 (Latvia) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -328,7 +314,6 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
   - 🇱🇻 拉脱维亚 (Latvia) 05
-  - 🇱🇻 拉脱维亚 (Latvia) 06
 rule-providers:
   private:
     type: http
