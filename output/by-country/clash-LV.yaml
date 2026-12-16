@@ -83,51 +83,21 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇻 拉脱维亚 (Latvia) 01
-  server: courses.mftplus.qzz.io
-  port: 2096
-  udp: true
-  type: vless
-  uuid: b9ede7a5-5b4b-4aee-ac37-2c307e587e47
-  tls: true
-  servername: CoURsEs.MftPLus.QZZ.IO
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=?ed=2560
-    headers:
-      Host: courses.mftplus.qzz.io
-- name: 🇱🇻 拉脱维亚 (Latvia) 02
-  server: 104.25.140.242
-  port: 443
-  udp: true
-  type: vless
-  uuid: ccf77c73-e06f-4bca-8fa7-08806ada8360
-  tls: true
-  servername: micro-svc-d2e6ee-gw.nova-a6e6d4.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ef76a487a3a6a1fb?ed=2560
-    headers:
-      Host: micro-svc-d2e6ee-gw.nova-a6e6d4.workers.dev
-- name: 🇱🇻 拉脱维亚 (Latvia) 03
   server: 188.114.98.0
   port: 443
   udp: true
   type: vless
-  uuid: c3647117-baf4-4072-a872-fc762fc24ec9
+  uuid: fcb837fd-eb72-4944-b09a-2342188a41f3
   tls: true
-  servername: cdn-edge-2fba99-gw.eng-ops-7084b7.workers.dev
+  servername: user-svc-475c3f-gw.dev-team-4664ae.workers.dev
   skip-cert-verify: false
   client-fingerprint: unsafe
   network: ws
   ws-opts:
-    path: /9ea36182644d0f1f?ed=2560
+    path: /1180286ff800fff7?ed=2560
     headers:
-      Host: cdn-edge-2fba99-gw.eng-ops-7084b7.workers.dev
-- name: 🇱🇻 拉脱维亚 (Latvia) 04
+      Host: user-svc-475c3f-gw.dev-team-4664ae.workers.dev
+- name: 🇱🇻 拉脱维亚 (Latvia) 02
   server: 45.38.143.210
   port: 30584
   udp: true
@@ -139,7 +109,7 @@ proxies:
     short-id: 67ece882d65d0f1a
   servername: m.vk.com
   client-fingerprint: chrome
-- name: 🇱🇻 拉脱维亚 (Latvia) 05 ⚠TLS
+- name: 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
   server: 104.165.205.42
   port: 8443
   udp: true
@@ -197,9 +167,7 @@ proxy-groups:
   proxies: &id002
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -299,9 +267,7 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -317,9 +283,7 @@ proxy-groups:
   proxies:
   - 🇱🇻 拉脱维亚 (Latvia) 01
   - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03
-  - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
 rule-providers:
   private:
     type: http

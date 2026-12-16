@@ -91,20 +91,6 @@ proxies:
   tls: true
   servername: j8zyajexutxs.gdzliieyu01s.workers.dev
   skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/548f3d923efa/loc-0
-    headers:
-      Host: j8zyajexutxs.gdzliieyu01s.workers.dev
-- name: 🇪🇬 埃及 (Egypt) 02
-  server: 45.131.209.127
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-548f3d923efa
-  tls: true
-  servername: j8zyajexutxs.gdzliieyu01s.workers.dev
-  skip-cert-verify: false
   client-fingerprint: unsafe
   network: ws
   ws-opts:
@@ -160,7 +146,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇪🇬 埃及 (Egypt) 01
-  - 🇪🇬 埃及 (Egypt) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -259,7 +244,6 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇪🇬 埃及 (Egypt) 01
-  - 🇪🇬 埃及 (Egypt) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -274,7 +258,6 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇪🇬 埃及 (Egypt) 01
-  - 🇪🇬 埃及 (Egypt) 02
 rule-providers:
   private:
     type: http
