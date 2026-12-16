@@ -94,15 +94,22 @@ proxies:
     public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
     short-id: a3a578ab
   servername: www.apple.com
-  client-fingerprint: random
+  client-fingerprint: firefox
 - name: 🇮🇱 以色列 (Israel) 02
+  server: 115.161.136.145
+  port: 10099
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: '12242'
+- name: 🇮🇱 以色列 (Israel) 03
   server: 79.176.255.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇮🇱 以色列 (Israel) 03 ⚠TLS
+- name: 🇮🇱 以色列 (Israel) 04 ⚠TLS
   server: 129.159.156.109
   port: 50160
   udp: true
@@ -160,7 +167,8 @@ proxy-groups:
   proxies: &id002
   - 🇮🇱 以色列 (Israel) 01
   - 🇮🇱 以色列 (Israel) 02
-  - 🇮🇱 以色列 (Israel) 03 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 03
+  - 🇮🇱 以色列 (Israel) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -260,7 +268,8 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇮🇱 以色列 (Israel) 01
   - 🇮🇱 以色列 (Israel) 02
-  - 🇮🇱 以色列 (Israel) 03 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 03
+  - 🇮🇱 以色列 (Israel) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,7 +285,8 @@ proxy-groups:
   proxies:
   - 🇮🇱 以色列 (Israel) 01
   - 🇮🇱 以色列 (Israel) 02
-  - 🇮🇱 以色列 (Israel) 03 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 03
+  - 🇮🇱 以色列 (Israel) 04 ⚠TLS
 rule-providers:
   private:
     type: http
