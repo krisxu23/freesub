@@ -100,21 +100,13 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  server: 160.187.100.109
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 127.0.0.1
-  skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   server: 103.115.109.49
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https://t.me/wangcai2
+  sni: https%3a%2f%2ft.me%2fwangcai2%f0%9f%87%a8%f0%9f%87%b3
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   server: vpn-tw-002.fastervpn.world
@@ -122,7 +114,23 @@ proxies:
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vpn-tw-002.fastervpn.world\u0026insecure=1\u0026allowinsecure=1
+  sni: vpn-tw-002.fastervpn.world%5cu0026insecure%3d1%5cu0026allowinsecure%3d1
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  server: 160.187.100.109
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: 160.187.100.109
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 07 (家宽) ⚠TLS
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  port: 443
+  udp: true
+  type: anytls
+  password: 0324fbc29561
+  sni: 127.0.0.1
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -153,6 +161,8 @@ proxy-groups:
   - 直连
   - 台湾
   - 台湾-自动选择
+  - 家宽节点
+  - 家宽节点-自动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -163,6 +173,7 @@ proxy-groups:
   proxies:
   - 自动选择
   - 台湾
+  - 家宽节点
   - 手动选择
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -174,9 +185,10 @@ proxy-groups:
   proxies: &id002
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
-  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 (家宽) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -202,6 +214,7 @@ proxy-groups:
   - 自动选择
   - 手动选择
   - 台湾
+  - 家宽节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -231,6 +244,7 @@ proxy-groups:
   - 自动选择
   - 手动选择
   - 台湾
+  - 家宽节点
   - 直连
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
@@ -254,6 +268,7 @@ proxy-groups:
   - 默认代理
   - 直连
   - 台湾
+  - 家宽节点
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,9 +291,10 @@ proxy-groups:
   - 台湾-自动选择
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
-  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 (家宽) ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -294,9 +310,34 @@ proxy-groups:
   proxies:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
-  - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 (家宽) ⚠TLS
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: select
+  name: 家宽节点
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
+  proxies:
+  - 家宽节点-自动选择
+  - 🇹🇼 中国台湾 (Taiwan) 07 (家宽) ⚠TLS
+- timeout: 5000
+  url: https://www.apple.com/library/test/success.html
+  max-failed-times: 3
+  empty-fallback: REJECT
+  type: url-test
+  interval: 600
+  lazy: true
+  tolerance: 50
+  exclude-type: DIRECT
+  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
+  hidden: true
+  name: 家宽节点-自动选择
+  proxies:
+  - 🇹🇼 中国台湾 (Taiwan) 07 (家宽) ⚠TLS
 rule-providers:
   private:
     type: http
