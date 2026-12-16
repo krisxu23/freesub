@@ -83,6 +83,78 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇻 拉脱维亚 (Latvia) 01
+  server: 172.64.80.1
+  port: 2083
+  udp: true
+  type: vless
+  uuid: 2b8738de-1af5-4267-b101-c05707769ed4
+  tls: true
+  servername: fans.liverpool.qzz.io
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoiY0Y0cENQUmxsNyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    headers:
+      Host: fans.liverpool.qzz.io
+- name: 🇱🇻 拉脱维亚 (Latvia) 02
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2e305ebe-f6e6-4689-b32f-cd04ab5ff541
+  tls: true
+  servername: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vl/9yvcoLdzdOXLUYfH7r5gwJhu1CHrj
+    headers:
+      Host: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+- name: 🇱🇻 拉脱维亚 (Latvia) 03
+  server: 172.67.208.235
+  port: 2096
+  udp: true
+  type: vless
+  uuid: b9ede7a5-5b4b-4aee-ac37-2c307e587e47
+  tls: true
+  servername: courses.mftplus.qzz.io
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    headers:
+      Host: courses.mftplus.qzz.io
+- name: 🇱🇻 拉脱维亚 (Latvia) 04
+  server: 104.21.3.133
+  port: 2083
+  udp: true
+  type: vless
+  uuid: 2b8738de-1af5-4267-b101-c05707769ed4
+  tls: true
+  servername: fans.liverpool.qzz.io
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoiY0Y0cENQUmxsNyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0
+    headers:
+      Host: fans.liverpool.qzz.io
+- name: 🇱🇻 拉脱维亚 (Latvia) 05
+  server: 188.114.96.9
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2e305ebe-f6e6-4689-b32f-cd04ab5ff541
+  tls: true
+  servername: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /vl/9yvcoldzdoxluyfh7r5gwjhu1chrj
+    headers:
+      Host: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+- name: 🇱🇻 拉脱维亚 (Latvia) 06
   server: 45.38.143.210
   port: 30584
   udp: true
@@ -93,8 +165,8 @@ proxies:
     public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
     short-id: 67ece882d65d0f1a
   servername: m.vk.com
-  client-fingerprint: chrome
-- name: 🇱🇻 拉脱维亚 (Latvia) 02 ⚠TLS
+  client-fingerprint: edge
+- name: 🇱🇻 拉脱维亚 (Latvia) 07 ⚠TLS
   server: 104.165.205.42
   port: 8443
   udp: true
@@ -151,7 +223,12 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇱🇻 拉脱维亚 (Latvia) 01
-  - 🇱🇻 拉脱维亚 (Latvia) 02 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 02
+  - 🇱🇻 拉脱维亚 (Latvia) 03
+  - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06
+  - 🇱🇻 拉脱维亚 (Latvia) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -250,7 +327,12 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇱🇻 拉脱维亚 (Latvia) 01
-  - 🇱🇻 拉脱维亚 (Latvia) 02 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 02
+  - 🇱🇻 拉脱维亚 (Latvia) 03
+  - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06
+  - 🇱🇻 拉脱维亚 (Latvia) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -265,7 +347,12 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇱🇻 拉脱维亚 (Latvia) 01
-  - 🇱🇻 拉脱维亚 (Latvia) 02 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 02
+  - 🇱🇻 拉脱维亚 (Latvia) 03
+  - 🇱🇻 拉脱维亚 (Latvia) 04
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06
+  - 🇱🇻 拉脱维亚 (Latvia) 07 ⚠TLS
 rule-providers:
   private:
     type: http

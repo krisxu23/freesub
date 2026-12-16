@@ -83,17 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇳 CN 01
-  server: 120.48.133.162
-  port: 10086
-  udp: true
-  type: vmess
-  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇨🇳 CN 02
   server: 39.108.113.127
   port: 10086
   udp: true
@@ -104,6 +93,28 @@ proxies:
   network: ws
   ws-opts:
     path: /
+- name: 🇨🇳 CN 02
+  server: 120.48.133.162
+  port: 10086
+  udp: true
+  type: vmess
+  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇨🇳 CN 03
+  server: 104.25.72.124
+  port: 2053
+  udp: true
+  type: trojan
+  password: c08498df-c401-4371-b517-159ccd497137
+  sni: vota-hp92.kabe-j644wz.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/DEVCOP/159ccd497137/loc-0?ed=2048
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -154,6 +165,7 @@ proxy-groups:
   proxies: &id002
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
+  - 🇨🇳 CN 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,6 +265,7 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
+  - 🇨🇳 CN 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -268,6 +281,7 @@ proxy-groups:
   proxies:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
+  - 🇨🇳 CN 03
 rule-providers:
   private:
     type: http
