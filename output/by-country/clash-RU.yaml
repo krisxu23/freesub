@@ -83,13 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01
-  server: 130.49.189.158
-  port: 43558
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: Pv0pCYQq31k7Ewh2HYgHrRjSDzBrCMl+hG0pkB2Z+hk=
-- name: 🇷🇺 俄罗斯 (Russia) 02
   server: 178.130.46.77
   port: 443
   udp: true
@@ -102,18 +95,26 @@ proxies:
     short-id: a0965d38b04e
   servername: www.netlify.com
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 03
-  server: f776ae32.al4.hopnode.icu
+- name: 🇷🇺 俄罗斯 (Russia) 02
+  server: 159.194.229.179
   port: 443
   udp: true
   type: vless
-  uuid: e777327e-b885-4aba-9a4f-e0d0fc0986fb
+  uuid: 110bbb92-bdb1-4970-8989-7b2c6e5a1762
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: Py-w6Mv3rwwqYnpFKkK76dKCM_3v_fZQhSF5zmRnJik
-    short-id: dc05dd1014774457
-  servername: f776ae32.al4.hopnode.icu
-  client-fingerprint: chrome
+    public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
+    short-id: '00000000'
+  servername: static.rutube.ru
+  client-fingerprint: firefox
+- name: 🇷🇺 俄罗斯 (Russia) 03
+  server: 130.49.189.158
+  port: 43558
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: eGKDQxf3TC9eZlex7uLlh834sJ/00ZuBQml3SLT7M+o=
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先

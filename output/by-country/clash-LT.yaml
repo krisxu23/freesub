@@ -117,8 +117,20 @@ proxies:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
   servername: bdc5a0t.lt4.h1clayd.click
-  client-fingerprint: random
+  client-fingerprint: qq
 - name: 🇱🇹 立陶宛 (Lithuania) 04
+  server: 45.15.179.54
+  port: 443
+  udp: true
+  type: vless
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+  tls: true
+  reality-opts:
+    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
+    short-id: 0b7a02ad3ef5b4e3
+  servername: bdc5a0t.lt4.h1clayd.click
+  client-fingerprint: chrome
+- name: 🇱🇹 立陶宛 (Lithuania) 05
   server: bdc5a0t.lt3.h1clayd.click
   port: 443
   udp: true
@@ -130,7 +142,7 @@ proxies:
     short-id: 0b7a02ad3ef5b4e3
   servername: bdc5a0t.lt3.h1clayd.click
   client-fingerprint: random
-- name: 🇱🇹 立陶宛 (Lithuania) 05
+- name: 🇱🇹 立陶宛 (Lithuania) 06
   server: 84.75.64.61
   port: 443
   udp: true
@@ -142,18 +154,6 @@ proxies:
     short-id: 0b7a02ad3ef5b4e3
   servername: bdc5a0t.lt3.h1clayd.click
   client-fingerprint: firefox
-- name: 🇱🇹 立陶宛 (Lithuania) 06
-  server: 45.15.179.54
-  port: 443
-  udp: true
-  type: vless
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-  tls: true
-  reality-opts:
-    public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
-    short-id: 0b7a02ad3ef5b4e3
-  servername: bdc5a0t.lt4.h1clayd.click
-  client-fingerprint: random
 - name: 🇱🇹 立陶宛 (Lithuania) 07
   server: 45.88.183.55
   port: 443
@@ -165,19 +165,6 @@ proxies:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
   servername: bdc5a0t.lt3.h1clayd.click
-  client-fingerprint: chrome
-- name: 🇱🇹 立陶宛 (Lithuania) 08
-  server: 157.22.192.234
-  port: 443
-  udp: true
-  type: vless
-  uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
-    short-id: 14b06766e0c1d3b2
-  servername: www.lamoda.ru
   client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -234,7 +221,6 @@ proxy-groups:
   - 🇱🇹 立陶宛 (Lithuania) 05
   - 🇱🇹 立陶宛 (Lithuania) 06
   - 🇱🇹 立陶宛 (Lithuania) 07
-  - 🇱🇹 立陶宛 (Lithuania) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -339,7 +325,6 @@ proxy-groups:
   - 🇱🇹 立陶宛 (Lithuania) 05
   - 🇱🇹 立陶宛 (Lithuania) 06
   - 🇱🇹 立陶宛 (Lithuania) 07
-  - 🇱🇹 立陶宛 (Lithuania) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -360,7 +345,6 @@ proxy-groups:
   - 🇱🇹 立陶宛 (Lithuania) 05
   - 🇱🇹 立陶宛 (Lithuania) 06
   - 🇱🇹 立陶宛 (Lithuania) 07
-  - 🇱🇹 立陶宛 (Lithuania) 08
 rule-providers:
   private:
     type: http
