@@ -83,7 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇷 巴西 (Brazil) 01
-  server: 103.88.232.55
+  server: 201.7.22.35
+  port: 443
+  udp: true
+  type: vless
+  uuid: 46fe6605-7b52-401a-a6a3-5c7de1a128de
+  flow: xtls-rprx-vision
+  tls: true
+  servername: pl-35.cdcult.ru
+  skip-cert-verify: false
+- name: 🇧🇷 巴西 (Brazil) 02
+  server: 103.14.27.207
   port: 1270
   udp: true
   type: vmess
@@ -93,8 +103,8 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇧🇷 巴西 (Brazil) 02
-  server: 103.14.27.207
+- name: 🇧🇷 巴西 (Brazil) 03
+  server: 103.88.232.55
   port: 1270
   udp: true
   type: vmess
@@ -154,6 +164,7 @@ proxy-groups:
   proxies: &id002
   - 🇧🇷 巴西 (Brazil) 01
   - 🇧🇷 巴西 (Brazil) 02
+  - 🇧🇷 巴西 (Brazil) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,6 +264,7 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇧🇷 巴西 (Brazil) 01
   - 🇧🇷 巴西 (Brazil) 02
+  - 🇧🇷 巴西 (Brazil) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -268,6 +280,7 @@ proxy-groups:
   proxies:
   - 🇧🇷 巴西 (Brazil) 01
   - 🇧🇷 巴西 (Brazil) 02
+  - 🇧🇷 巴西 (Brazil) 03
 rule-providers:
   private:
     type: http

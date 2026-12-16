@@ -111,23 +111,29 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
-  server: vpn-tw-002.fastervpn.world
-  port: 443
+- name: 🇹🇼 中国台湾 (Taiwan) 04
+  server: 151.101.67.8
+  port: 80
   udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vk.com
-  skip-cert-verify: true
+  type: vless
+  uuid: TELEGRAM-CONFiGLiNE-48
 - name: 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   server: 103.115.109.49
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%3a%2f%2ft.me%2fwangcai2%f0%9f%87%a8%f0%9f%87%b3
+  sni: https://t.me/WangCai2
   skip-cert-verify: true
 - name: 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  server: vpn-tw-002.fastervpn.world
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-tw-002.fastervpn.world%25255cu0026insecure%25253d1%25255cu0026allowinsecure%25253d1
+  skip-cert-verify: true
+- name: 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
   server: 160.187.100.109
   port: 443
   udp: true
@@ -186,9 +192,10 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 04
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -289,9 +296,10 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 04
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -308,9 +316,10 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
-  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 04
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 rule-providers:
   private:
     type: http
