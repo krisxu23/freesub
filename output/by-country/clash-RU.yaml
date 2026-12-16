@@ -95,25 +95,31 @@ proxies:
   grpc-opts:
     grpc-service-name: 86851c9f1da3ba07
 - name: 🇷🇺 俄罗斯 (Russia) 02
-  server: 201.10.76.172
+  server: xinnusvpn.duckdns.org
+  port: 8443
+  udp: true
+  type: vless
+  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
+  tls: true
+  servername: xinnusvpn.duckdns.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /wsnl
+- name: 🇷🇺 俄罗斯 (Russia) 03
+  server: 87.232.116.102
   port: 443
   udp: true
   type: vless
   uuid: 645710cd-317d-420b-bb07-db6620cc65d0
   tls: true
-  servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
+  servername: 14tnpzjdll7nbio3vy53.cdn.cachefleet.com
   skip-cert-verify: false
-  client-fingerprint: edge
+  client-fingerprint: qq
   network: grpc
   grpc-opts:
     grpc-service-name: 67h2o3erm0t9imsj
-- name: 🇷🇺 俄罗斯 (Russia) 03
-  server: 130.49.189.158
-  port: 43558
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: yZiPrr484OdSYcivDUv+UIygwvyW+HQYytKsIgTw9tU=
 - name: 🇷🇺 俄罗斯 (Russia) 04
   server: 87.232.116.50
   port: 443
@@ -128,45 +134,134 @@ proxies:
   grpc-opts:
     grpc-service-name: 67h2o3erm0t9imsj
 - name: 🇷🇺 俄罗斯 (Russia) 05
-  server: 87.232.116.102
-  port: 443
+  server: 130.49.189.158
+  port: 43558
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
+- name: 🇷🇺 俄罗斯 (Russia) 06
+  server: 46.243.234.101
+  port: 445
   udp: true
   type: vless
-  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+  uuid: 37af0181-5598-4aad-a040-d926bcb65757
   tls: true
-  servername: 14tnpzjdll7nbio3vy53.cdn.cachefleet.com
-  skip-cert-verify: false
-  client-fingerprint: qq
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
-    grpc-service-name: 67h2o3erm0t9imsj
-- name: 🇷🇺 俄罗斯 (Russia) 06
-  server: 168.113.187.116
-  port: 443
-  udp: true
-  type: vless
-  uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
-  flow: xtls-rprx-vision
-  tls: true
-  servername: files.vpvi.store
-  skip-cert-verify: false
-  client-fingerprint: chrome
+    grpc-service-name: grpc
 - name: 🇷🇺 俄罗斯 (Russia) 07
-  server: xinnusvpn.duckdns.org
-  port: 8443
+  server: 78.159.240.11
+  port: 445
   udp: true
   type: vless
-  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
+  uuid: 37af0181-5598-4aad-a040-d926bcb65757
   tls: true
-  servername: xinnusvpn.duckdns.org
-  skip-cert-verify: false
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
+  client-fingerprint: safari
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 🇷🇺 俄罗斯 (Russia) 08
+  server: 78.159.240.11
+  port: 445
+  udp: true
+  type: vless
+  uuid: 37af0181-5598-4aad-a040-d926bcb65757
+  tls: true
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 🇷🇺 俄罗斯 (Russia) 09
+  server: 78.159.246.83
+  port: 445
+  udp: true
+  type: vless
+  uuid: 37af0181-5598-4aad-a040-d926bcb65757
+  tls: true
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
+  client-fingerprint: ios
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 🇷🇺 俄罗斯 (Russia) 10
+  server: 78.159.240.11
+  port: 445
+  udp: true
+  type: vless
+  uuid: 37af0181-5598-4aad-a040-d926bcb65757
+  tls: true
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 🇷🇺 俄罗斯 (Russia) 11
+  server: 78.159.246.83
+  port: 445
+  udp: true
+  type: vless
+  uuid: 37af0181-5598-4aad-a040-d926bcb65757
+  tls: true
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
+  client-fingerprint: edge
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 🇷🇺 俄罗斯 (Russia) 12
+  server: 78.159.246.83
+  port: 445
+  udp: true
+  type: vless
+  uuid: 37af0181-5598-4aad-a040-d926bcb65757
+  tls: true
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
   client-fingerprint: random
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 🇷🇺 俄罗斯 (Russia) 13
+  server: 78.159.240.11
+  port: 445
+  udp: true
+  type: vless
+  uuid: 37af0181-5598-4aad-a040-d926bcb65757
+  tls: true
+  reality-opts:
+    public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+  servername: passport.yandex.ru
+  client-fingerprint: random
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+- name: 🇷🇺 俄罗斯 (Russia) 14
+  server: 194.26.229.207
+  port: 2200
+  udp: true
+  type: vless
+  uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
   network: ws
   ws-opts:
-    path: /wsnl
-    headers:
-      Host: xinnusvpn.duckdns.org
-- name: 🇷🇺 俄罗斯 (Russia) 08
+    path: /v1
+- name: 🇷🇺 俄罗斯 (Russia) 15
   server: 159.194.229.179
   port: 443
   udp: true
@@ -179,7 +274,47 @@ proxies:
     short-id: '00000000'
   servername: static.rutube.ru
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 09
+- name: 🇷🇺 俄罗斯 (Russia) 16
+  server: 46.243.234.230
+  port: 2053
+  udp: true
+  type: vless
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  tls: true
+  servername: burstwe.net
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /api/v2/events
+    headers:
+      Host: burstwe.net
+- name: 🇷🇺 俄罗斯 (Russia) 17
+  server: 46.243.234.230
+  port: 2053
+  udp: true
+  type: vless
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  tls: true
+  servername: burstwe.net
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /api/v2/events
+    headers:
+      Host: burstwe.net
+- name: 🇷🇺 俄罗斯 (Russia) 18
+  server: f776ae32.al4.hopnode.icu
+  port: 443
+  udp: true
+  type: vless
+  uuid: e777327e-b885-4aba-9a4f-e0d0fc0986fb
+  tls: true
+  reality-opts:
+    public-key: Py-w6Mv3rwwqYnpFKkK76dKCM_3v_fZQhSF5zmRnJik
+    short-id: dc05dd1014774457
+  servername: f776ae32.al4.hopnode.icu
+  client-fingerprint: chrome
+- name: 🇷🇺 俄罗斯 (Russia) 19
   server: 92.53.189.245
   port: 443
   udp: true
@@ -194,18 +329,19 @@ proxies:
     path: /stream/PANEL_ZEUS/548f3d923efa/loc-1
     headers:
       Host: j8zyajexutxs.gdzliieyu01s.workers.dev
-- name: 🇷🇺 俄罗斯 (Russia) 10
-  server: 80.66.79.158
+- name: 🇷🇺 俄罗斯 (Russia) 20 ⚠TLS
+  server: 201.10.76.172
   port: 443
   udp: true
   type: vless
-  uuid: 70dbe40d-1974-49ab-a293-cf6063298321
+  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
   tls: true
-  reality-opts:
-    public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24
-    short-id: ec25ece1e3a2ca63
-  servername: 90ac46t.msk1.safetunn.shop
-  client-fingerprint: firefox
+  servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
+  skip-cert-verify: true
+  client-fingerprint: edge
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 67h2o3erm0t9imsj
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -264,6 +400,16 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 08
   - 🇷🇺 俄罗斯 (Russia) 09
   - 🇷🇺 俄罗斯 (Russia) 10
+  - 🇷🇺 俄罗斯 (Russia) 11
+  - 🇷🇺 俄罗斯 (Russia) 12
+  - 🇷🇺 俄罗斯 (Russia) 13
+  - 🇷🇺 俄罗斯 (Russia) 14
+  - 🇷🇺 俄罗斯 (Russia) 15
+  - 🇷🇺 俄罗斯 (Russia) 16
+  - 🇷🇺 俄罗斯 (Russia) 17
+  - 🇷🇺 俄罗斯 (Russia) 18
+  - 🇷🇺 俄罗斯 (Russia) 19
+  - 🇷🇺 俄罗斯 (Russia) 20 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -371,6 +517,16 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 08
   - 🇷🇺 俄罗斯 (Russia) 09
   - 🇷🇺 俄罗斯 (Russia) 10
+  - 🇷🇺 俄罗斯 (Russia) 11
+  - 🇷🇺 俄罗斯 (Russia) 12
+  - 🇷🇺 俄罗斯 (Russia) 13
+  - 🇷🇺 俄罗斯 (Russia) 14
+  - 🇷🇺 俄罗斯 (Russia) 15
+  - 🇷🇺 俄罗斯 (Russia) 16
+  - 🇷🇺 俄罗斯 (Russia) 17
+  - 🇷🇺 俄罗斯 (Russia) 18
+  - 🇷🇺 俄罗斯 (Russia) 19
+  - 🇷🇺 俄罗斯 (Russia) 20 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -394,6 +550,16 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 08
   - 🇷🇺 俄罗斯 (Russia) 09
   - 🇷🇺 俄罗斯 (Russia) 10
+  - 🇷🇺 俄罗斯 (Russia) 11
+  - 🇷🇺 俄罗斯 (Russia) 12
+  - 🇷🇺 俄罗斯 (Russia) 13
+  - 🇷🇺 俄罗斯 (Russia) 14
+  - 🇷🇺 俄罗斯 (Russia) 15
+  - 🇷🇺 俄罗斯 (Russia) 16
+  - 🇷🇺 俄罗斯 (Russia) 17
+  - 🇷🇺 俄罗斯 (Russia) 18
+  - 🇷🇺 俄罗斯 (Russia) 19
+  - 🇷🇺 俄罗斯 (Russia) 20 ⚠TLS
 rule-providers:
   private:
     type: http

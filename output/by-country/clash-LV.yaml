@@ -83,21 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇻 拉脱维亚 (Latvia) 01
-  server: netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev
-  port: 443
-  udp: true
-  type: vless
-  uuid: ccaa9413-2163-466e-a915-29c215b0be0a
-  tls: true
-  servername: nEtRa-28e601.rUZgArSiS053GmAIlCoMsaccOunT.WORKERs.DEV
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /vl/D1utewa490l8iCymueVABy77F5t?ed=2560
-    headers:
-      Host: netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev
-- name: 🇱🇻 拉脱维亚 (Latvia) 02
   server: 45.38.143.210
   port: 30584
   udp: true
@@ -108,8 +93,8 @@ proxies:
     public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
     short-id: 67ece882d65d0f1a
   servername: m.vk.com
-  client-fingerprint: random
-- name: 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
+  client-fingerprint: chrome
+- name: 🇱🇻 拉脱维亚 (Latvia) 02 ⚠TLS
   server: 104.165.205.42
   port: 8443
   udp: true
@@ -166,8 +151,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇱🇻 拉脱维亚 (Latvia) 01
-  - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 02 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -266,8 +250,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇱🇻 拉脱维亚 (Latvia) 01
-  - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 02 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -282,8 +265,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇱🇻 拉脱维亚 (Latvia) 01
-  - 🇱🇻 拉脱维亚 (Latvia) 02
-  - 🇱🇻 拉脱维亚 (Latvia) 03 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 02 ⚠TLS
 rule-providers:
   private:
     type: http

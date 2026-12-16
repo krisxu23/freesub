@@ -84,6 +84,17 @@ hosts:
 proxies:
 - name: 🇮🇩 印尼 (Indonesia) 01
   server: 188.114.97.6
+  port: 80
+  udp: true
+  type: vless
+  uuid: 33ebe52d-cd35-4d0f-a3e9-14adb7ff1ff4
+  network: ws
+  ws-opts:
+    path: /id-tksi
+    headers:
+      Host: www.genflix.co.id.r3xxe.eu.cc
+- name: 🇮🇩 印尼 (Indonesia) 02
+  server: 188.114.97.6
   port: 443
   udp: true
   type: vless
@@ -97,7 +108,7 @@ proxies:
     path: /id-tksi
     headers:
       Host: investor.fb.com.r3xxe.eu.cc
-- name: 🇮🇩 印尼 (Indonesia) 02
+- name: 🇮🇩 印尼 (Indonesia) 03
   server: kozel.cc.cd
   port: 443
   udp: true
@@ -110,31 +121,9 @@ proxies:
   network: ws
   ws-opts:
     path: /118.151.222.66=17317
-- name: 🇮🇩 印尼 (Indonesia) 03
-  server: 188.114.97.6
-  port: 80
-  udp: true
-  type: vless
-  uuid: 33ebe52d-cd35-4d0f-a3e9-14adb7ff1ff4
-  network: ws
-  ws-opts:
-    path: /id-tksi
     headers:
-      Host: www.genflix.co.id.r3xxe.eu.cc
-- name: 🇮🇩 印尼 (Indonesia) 04
-  server: jp.075661.xyz
-  port: 46935
-  udp: true
-  type: vless
-  uuid: 7a87d516-058e-495a-bc09-e527178639b4
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: MmzrzoNr4muOhgi1ZAmzHbuciiKTWeu3hoi66Rp8Ai4
-    short-id: e582410c5e3ccd68
-  servername: yahoo.com
-  client-fingerprint: firefox
-- name: 🇮🇩 印尼 (Indonesia) 05 ⚠TLS
+      Host: kozel.cc.cd
+- name: 🇮🇩 印尼 (Indonesia) 04 ⚠TLS
   server: op.bcv1.com
   port: 11000
   udp: true
@@ -193,8 +182,7 @@ proxy-groups:
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
   - 🇮🇩 印尼 (Indonesia) 03
-  - 🇮🇩 印尼 (Indonesia) 04
-  - 🇮🇩 印尼 (Indonesia) 05 ⚠TLS
+  - 🇮🇩 印尼 (Indonesia) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -295,8 +283,7 @@ proxy-groups:
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
   - 🇮🇩 印尼 (Indonesia) 03
-  - 🇮🇩 印尼 (Indonesia) 04
-  - 🇮🇩 印尼 (Indonesia) 05 ⚠TLS
+  - 🇮🇩 印尼 (Indonesia) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -313,8 +300,7 @@ proxy-groups:
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
   - 🇮🇩 印尼 (Indonesia) 03
-  - 🇮🇩 印尼 (Indonesia) 04
-  - 🇮🇩 印尼 (Indonesia) 05 ⚠TLS
+  - 🇮🇩 印尼 (Indonesia) 04 ⚠TLS
 rule-providers:
   private:
     type: http
