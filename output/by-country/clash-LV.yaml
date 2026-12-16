@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇻 拉脱维亚 (Latvia) 01
+  server: 87.82.206.17
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇱🇻 拉脱维亚 (Latvia) 02
   server: 87.82.206.16
   port: 52014
   udp: true
@@ -95,17 +106,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: random
-- name: 🇱🇻 拉脱维亚 (Latvia) 02
-  server: 87.82.206.17
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
 - name: 🇱🇻 拉脱维亚 (Latvia) 03
   server: 87.82.206.15
   port: 11371
@@ -128,8 +128,20 @@ proxies:
     public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
     short-id: 67ece882d65d0f1a
   servername: m.vk.com
-  client-fingerprint: random
-- name: 🇱🇻 拉脱维亚 (Latvia) 05 ⚠TLS
+  client-fingerprint: firefox
+- name: 🇱🇻 拉脱维亚 (Latvia) 05
+  server: e842det.lv1.hopnode.icu
+  port: 443
+  udp: true
+  type: vless
+  uuid: c9bd36f2-b3a8-4fc7-a3bd-6a4597d8eacd
+  tls: true
+  reality-opts:
+    public-key: 7EdAyo2noqBOpvAUkbE8mhYDHUzSmO_d0_tI5VpWbDw
+    short-id: 0b33dbeefa773325
+  servername: e842det.lv1.hopnode.icu
+  client-fingerprint: chrome
+- name: 🇱🇻 拉脱维亚 (Latvia) 06 ⚠TLS
   server: 104.165.205.42
   port: 8443
   udp: true
@@ -189,7 +201,8 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,7 +304,8 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -309,7 +323,8 @@ proxy-groups:
   - 🇱🇻 拉脱维亚 (Latvia) 02
   - 🇱🇻 拉脱维亚 (Latvia) 03
   - 🇱🇻 拉脱维亚 (Latvia) 04
-  - 🇱🇻 拉脱维亚 (Latvia) 05 ⚠TLS
+  - 🇱🇻 拉脱维亚 (Latvia) 05
+  - 🇱🇻 拉脱维亚 (Latvia) 06 ⚠TLS
 rule-providers:
   private:
     type: http

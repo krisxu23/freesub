@@ -101,36 +101,28 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
-  server: vpn-tw-002.fastervpn.world
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: whatsapp.com
-  skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   server: 160.187.100.109
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 'off'
+  sni: 160.187.100.109
   skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+- name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   server: 103.115.109.49
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%3A
+  sni: https://t.me/oneclickvpnkeys
   skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
-  server: dnsjp.85s.me
-  port: 31078
+- name: 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+  server: vpn-tw-002.fastervpn.world
+  port: 443
   udp: true
-  type: anytls
-  password: bf2a2884-d60e-4b50-a45e-90120755360a
-  sni: dnsjp.85s.me
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vk.com
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -185,7 +177,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,7 +279,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -307,7 +297,6 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 03 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
 rule-providers:
   private:
     type: http

@@ -83,20 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇺 匈牙利 (Hungary) 01
-  server: 188.114.98.0
-  port: 443
-  udp: true
-  type: vless
-  uuid: f418674e-f518-4318-8ff9-e10000000046
-  tls: true
-  servername: smart-edge-424.arti98399-1905.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: smart-edge-424.arti98399-1905.workers.dev
-- name: 🇭🇺 匈牙利 (Hungary) 02
   server: 172.67.131.125
   port: 2083
   udp: true
@@ -106,6 +92,21 @@ proxies:
   servername: smart-edge-424.arti98399-1905.workers.dev
   skip-cert-verify: false
   client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: smart-edge-424.arti98399-1905.workers.dev
+- name: 🇭🇺 匈牙利 (Hungary) 02
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: f418674e-f518-4318-8ff9-e10000000046
+  tls: true
+  servername: smart-edge-424.arti98399-1905.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: unsafe
   network: ws
   ws-opts:
     path: /

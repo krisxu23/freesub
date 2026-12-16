@@ -83,6 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇳 CN 01
+  server: guangzhou.ednovas.life
+  port: 22222
+  udp: true
+  type: vmess
+  uuid: eaaef743-5189-4ccb-bbe4-912a35cc5669
+  alterId: 0
+  cipher: auto
+- name: 🇨🇳 CN 02
   server: 39.108.113.127
   port: 10086
   udp: true
@@ -93,7 +101,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: 🇨🇳 CN 02
+- name: 🇨🇳 CN 03
   server: 120.48.133.162
   port: 10086
   udp: true
@@ -154,6 +162,7 @@ proxy-groups:
   proxies: &id002
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
+  - 🇨🇳 CN 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,6 +262,7 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
+  - 🇨🇳 CN 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -268,6 +278,7 @@ proxy-groups:
   proxies:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
+  - 🇨🇳 CN 03
 rule-providers:
   private:
     type: http

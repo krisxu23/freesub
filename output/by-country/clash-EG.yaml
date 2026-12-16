@@ -100,20 +100,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇪🇬 埃及 (Egypt) 03
-  server: 62.72.166.255
-  port: 443
-  udp: true
-  type: vless
-  uuid: 50414e45-4c5f-5a45-5553-548f3d923efa
-  tls: true
-  servername: j8zyajexutxs.gdzliieyu01s.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/548f3d923efa/loc-0
-    headers:
-      Host: j8zyajexutxs.gdzliieyu01s.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -164,7 +150,6 @@ proxy-groups:
   proxies: &id002
   - 🇪🇬 埃及 (Egypt) 01
   - 🇪🇬 埃及 (Egypt) 02
-  - 🇪🇬 埃及 (Egypt) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -264,7 +249,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇪🇬 埃及 (Egypt) 01
   - 🇪🇬 埃及 (Egypt) 02
-  - 🇪🇬 埃及 (Egypt) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -280,7 +264,6 @@ proxy-groups:
   proxies:
   - 🇪🇬 埃及 (Egypt) 01
   - 🇪🇬 埃及 (Egypt) 02
-  - 🇪🇬 埃及 (Egypt) 03
 rule-providers:
   private:
     type: http
