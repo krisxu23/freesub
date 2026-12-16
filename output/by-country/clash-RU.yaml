@@ -96,29 +96,19 @@ proxies:
   grpc-opts:
     grpc-service-name: 86851c9f1da3ba07
 - name: 🇷🇺 俄罗斯 (Russia) 02
-  server: 168.113.187.116
+  server: 159.194.229.179
   port: 443
   udp: true
   type: vless
-  uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
+  uuid: 110bbb92-bdb1-4970-8989-7b2c6e5a1762
   flow: xtls-rprx-vision
   tls: true
-  servername: files.vpvi.store
-  skip-cert-verify: false
-  client-fingerprint: edge
-- name: 🇷🇺 俄罗斯 (Russia) 03
-  server: f776ae32.al4.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: e777327e-b885-4aba-9a4f-e0d0fc0986fb
-  tls: true
   reality-opts:
-    public-key: Py-w6Mv3rwwqYnpFKkK76dKCM_3v_fZQhSF5zmRnJik
-    short-id: dc05dd1014774457
-  servername: f776ae32.al4.hopnode.icu
-  client-fingerprint: chrome
-- name: 🇷🇺 俄罗斯 (Russia) 04
+    public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
+    short-id: '00000000'
+  servername: static.rutube.ru
+  client-fingerprint: firefox
+- name: 🇷🇺 俄罗斯 (Russia) 03
   server: 92.53.189.245
   port: 443
   udp: true
@@ -127,7 +117,6 @@ proxies:
   tls: true
   servername: j8zyajexutxs.gdzliieyu01s.workers.dev
   skip-cert-verify: false
-  client-fingerprint: unsafe
   network: ws
   ws-opts:
     path: /stream/PANEL_ZEUS/548f3d923efa/loc-1
@@ -184,7 +173,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 01
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
-  - 🇷🇺 俄罗斯 (Russia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -285,7 +273,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 01
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
-  - 🇷🇺 俄罗斯 (Russia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -302,7 +289,6 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 01
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
-  - 🇷🇺 俄罗斯 (Russia) 04
 rule-providers:
   private:
     type: http

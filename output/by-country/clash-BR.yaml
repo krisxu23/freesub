@@ -104,6 +104,17 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇧🇷 巴西 (Brazil) 03
+  server: pl-35.cdcult.ru
+  port: 443
+  udp: true
+  type: vless
+  uuid: 019c3410-5bef-4be8-997b-41a80ce2391e
+  flow: xtls-rprx-vision
+  tls: true
+  servername: pl-35.cdcult.ru
+  skip-cert-verify: false
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -154,6 +165,7 @@ proxy-groups:
   proxies: &id002
   - 🇧🇷 巴西 (Brazil) 01
   - 🇧🇷 巴西 (Brazil) 02
+  - 🇧🇷 巴西 (Brazil) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,6 +265,7 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇧🇷 巴西 (Brazil) 01
   - 🇧🇷 巴西 (Brazil) 02
+  - 🇧🇷 巴西 (Brazil) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -268,6 +281,7 @@ proxy-groups:
   proxies:
   - 🇧🇷 巴西 (Brazil) 01
   - 🇧🇷 巴西 (Brazil) 02
+  - 🇧🇷 巴西 (Brazil) 03
 rule-providers:
   private:
     type: http

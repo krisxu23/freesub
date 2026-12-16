@@ -83,6 +83,30 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇺 卢森堡 (Luxembourg) 01
+  server: 158.173.198.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇱🇺 卢森堡 (Luxembourg) 02
+  server: 158.173.198.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+- name: 🇱🇺 卢森堡 (Luxembourg) 03
   server: 5.252.26.141
   port: 443
   udp: true
@@ -95,7 +119,7 @@ proxies:
     short-id: 47627d90f0ae48eb
   servername: wargaming.net
   client-fingerprint: chrome
-- name: 🇱🇺 卢森堡 (Luxembourg) 02
+- name: 🇱🇺 卢森堡 (Luxembourg) 04
   server: 5.252.26.141
   port: 443
   udp: true
@@ -158,6 +182,8 @@ proxy-groups:
   proxies: &id002
   - 🇱🇺 卢森堡 (Luxembourg) 01
   - 🇱🇺 卢森堡 (Luxembourg) 02
+  - 🇱🇺 卢森堡 (Luxembourg) 03
+  - 🇱🇺 卢森堡 (Luxembourg) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,6 +283,8 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇱🇺 卢森堡 (Luxembourg) 01
   - 🇱🇺 卢森堡 (Luxembourg) 02
+  - 🇱🇺 卢森堡 (Luxembourg) 03
+  - 🇱🇺 卢森堡 (Luxembourg) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -272,6 +300,8 @@ proxy-groups:
   proxies:
   - 🇱🇺 卢森堡 (Luxembourg) 01
   - 🇱🇺 卢森堡 (Luxembourg) 02
+  - 🇱🇺 卢森堡 (Luxembourg) 03
+  - 🇱🇺 卢森堡 (Luxembourg) 04
 rule-providers:
   private:
     type: http
