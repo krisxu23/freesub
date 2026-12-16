@@ -83,20 +83,27 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇷 克罗地亚 (Croatia) 01
-  server: leviko-hr8386.shopingggg.ir
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇭🇷 克罗地亚 (Croatia) 02
   server: 82.47.142.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇭🇷 克罗地亚 (Croatia) 02
+  server: leviko-hr8386.shopingggg.ir
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇭🇷 克罗地亚 (Croatia) 03
+  server: 82.38.31.157
+  port: 8080
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: 🇭🇷 克罗地亚 (Croatia) 04
   server: 82.47.142.7
   port: 52014
   udp: true
@@ -160,6 +167,7 @@ proxy-groups:
   - 🇭🇷 克罗地亚 (Croatia) 01
   - 🇭🇷 克罗地亚 (Croatia) 02
   - 🇭🇷 克罗地亚 (Croatia) 03
+  - 🇭🇷 克罗地亚 (Croatia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -260,6 +268,7 @@ proxy-groups:
   - 🇭🇷 克罗地亚 (Croatia) 01
   - 🇭🇷 克罗地亚 (Croatia) 02
   - 🇭🇷 克罗地亚 (Croatia) 03
+  - 🇭🇷 克罗地亚 (Croatia) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,6 +285,7 @@ proxy-groups:
   - 🇭🇷 克罗地亚 (Croatia) 01
   - 🇭🇷 克罗地亚 (Croatia) 02
   - 🇭🇷 克罗地亚 (Croatia) 03
+  - 🇭🇷 克罗地亚 (Croatia) 04
 rule-providers:
   private:
     type: http
