@@ -102,7 +102,7 @@ proxies:
   port: 34812
   udp: true
   type: vless
-  uuid: a449d403-11e5-4378-a215-b9b3c1c4e21d
+  uuid: abf51bb0-d189-457f-b081-efc15a10a45d
   tls: true
   reality-opts:
     public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
@@ -124,21 +124,6 @@ proxies:
     short-id: 52c46bf7fdd3b5be
   servername: www.speedtest.net
   client-fingerprint: firefox
-- name: 🇨🇿 捷克 (Czech) 04
-  server: 45.12.28.202
-  port: 443
-  udp: true
-  type: vless
-  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
-  tls: true
-  servername: vip.freevpn.cloudns.biz
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
-    headers:
-      Host: vip.freevpn.cloudns.biz
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -190,7 +175,6 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
-  - 🇨🇿 捷克 (Czech) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,7 +275,6 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
-  - 🇨🇿 捷克 (Czech) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -308,7 +291,6 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 01
   - 🇨🇿 捷克 (Czech) 02
   - 🇨🇿 捷克 (Czech) 03
-  - 🇨🇿 捷克 (Czech) 04
 rule-providers:
   private:
     type: http
