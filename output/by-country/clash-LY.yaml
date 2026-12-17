@@ -82,21 +82,19 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇩🇴 DO 01
-  server: 181.36.229.212
+- name: 🇱🇾 LY 01
+  server: da1c91t.es2.hopnode.icu
   port: 443
   udp: true
   type: vless
-  uuid: 4859c235-2530-4062-9a0b-ea859cbbf861
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
   tls: true
-  servername: 1.proxy2.us.ci.
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: 1.proxy2.us.ci.
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -145,7 +143,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇩🇴 DO 01
+  - 🇱🇾 LY 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -243,7 +241,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇩🇴 DO 01
+  - 🇱🇾 LY 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -257,7 +255,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇩🇴 DO 01
+  - 🇱🇾 LY 01
 rule-providers:
   private:
     type: http

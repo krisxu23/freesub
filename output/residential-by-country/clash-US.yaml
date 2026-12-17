@@ -82,36 +82,33 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇺🇸 美国 (United States) 01 (移动家宽·GPT⁺+Gemini) ⚡37.3M ⚠TLS
-  server: mybb.com
+- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡9.0M
+  server: 789156.xyz
   port: 443
   udp: true
   type: vless
-  uuid: aebe5a70-0ca3-46ce-8208-8b5bab1346ce
+  uuid: 5f11c240-89df-494c-9c81-8b619023bb58
   tls: true
-  servername: rAyAn-007.nAsTaRaN.DpDnS.OrG
-  skip-cert-verify: true
+  servername: 789156.xyz
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /?ed=2048fp=randomized
+- name: 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.4M
+  server: 140.238.33.0
+  port: 33940
+  udp: true
+  type: vless
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  tls: true
+  servername: notls.lukongtou.eu.org
+  skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /?ed=2560
+    path: /Telegram-WangCai2🇨🇳
     headers:
-      Host: rayan-007.nastaran.dpdns.org
-- name: 🇺🇸 美国 (United States) 02 (家宽·GPT)
-  server: 188.114.98.0
-  port: 443
-  udp: true
-  type: vless
-  uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
-  tls: true
-  servername: xstack.mahanfixe.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /xiron
-    headers:
-      Host: xstack.mahanfixe.workers.dev
+      Host: notls.lukongtou.eu.org
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -163,8 +160,8 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇺🇸 美国 (United States) 01 (移动家宽·GPT⁺+Gemini) ⚡37.3M ⚠TLS
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡9.0M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.4M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -265,8 +262,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
   - 美国-自动选择
-  - 🇺🇸 美国 (United States) 01 (移动家宽·GPT⁺+Gemini) ⚡37.3M ⚠TLS
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡9.0M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.4M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -280,8 +277,8 @@ proxy-groups:
   hidden: true
   name: 美国-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (移动家宽·GPT⁺+Gemini) ⚡37.3M ⚠TLS
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡9.0M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.4M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -291,8 +288,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 家宽节点-自动选择
-  - 🇺🇸 美国 (United States) 01 (移动家宽·GPT⁺+Gemini) ⚡37.3M ⚠TLS
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡9.0M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.4M
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -306,8 +303,8 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (移动家宽·GPT⁺+Gemini) ⚡37.3M ⚠TLS
-  - 🇺🇸 美国 (United States) 02 (家宽·GPT)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡9.0M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT+Gemini) ⚡7.4M
 rule-providers:
   private:
     type: http
