@@ -104,18 +104,6 @@ proxies:
   reality-opts:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
   servername: gateway.icloud.com
-  client-fingerprint: random
-- name: 🇧🇬 保加利亚 (Bulgaria) 03
-  server: leviko-bg4799.shopingggg.ir
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6589c320-db68-43cd-a273-b46299bab355
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
-  servername: gateway.icloud.com
   client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -167,7 +155,6 @@ proxy-groups:
   proxies: &id002
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
-  - 🇧🇬 保加利亚 (Bulgaria) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -267,7 +254,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
-  - 🇧🇬 保加利亚 (Bulgaria) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -283,7 +269,6 @@ proxy-groups:
   proxies:
   - 🇧🇬 保加利亚 (Bulgaria) 01
   - 🇧🇬 保加利亚 (Bulgaria) 02
-  - 🇧🇬 保加利亚 (Bulgaria) 03
 rule-providers:
   private:
     type: http

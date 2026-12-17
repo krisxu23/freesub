@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇳 CN 01
+  server: 120.48.133.162
+  port: 10086
+  udp: true
+  type: vmess
+  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇨🇳 CN 02
   server: 39.108.113.127
   port: 10086
   udp: true
@@ -93,20 +104,15 @@ proxies:
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: 39.108.113.127
-- name: 🇨🇳 CN 02
-  server: 120.48.133.162
-  port: 10086
+- name: 🇨🇳 CN 03
+  server: guangzhou.ednovas.life
+  port: 22222
   udp: true
   type: vmess
-  uuid: c2739007-0b45-4799-8c8f-63265965d926
+  uuid: eaaef743-5189-4ccb-bbe4-912a35cc5669
   alterId: 0
   cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇨🇳 CN 03
+- name: 🇨🇳 CN 04
   server: 188.114.98.198
   port: 443
   udp: true
@@ -115,7 +121,7 @@ proxies:
   tls: true
   servername: guduz-tmvr.fggf2026.workers.dev
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: ios
   network: ws
   ws-opts:
     path: /stream/DEVCOP/b40bde92d08e/loc-0?ed=2048
@@ -172,6 +178,7 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
+  - 🇨🇳 CN 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -272,6 +279,7 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
+  - 🇨🇳 CN 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,6 +296,7 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
+  - 🇨🇳 CN 04
 rule-providers:
   private:
     type: http
