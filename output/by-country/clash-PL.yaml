@@ -83,14 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇵🇱 波兰 (Poland) 01
-  server: 84.20.4.84
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇵🇱 波兰 (Poland) 02
-  server: 31.59.159.27
+  server: 31.59.159.28
   port: 443
   udp: true
   type: vless
@@ -101,13 +94,26 @@ proxies:
     public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 03
-  server: 31.59.159.28
+  client-fingerprint: chrome
+- name: 🇵🇱 波兰 (Poland) 02
+  server: 31.59.159.25
   port: 443
   udp: true
   type: vless
-  uuid: a341fa62-790d-47d5-919d-33d7c183b9a1
+  uuid: c8d047d7-5818-4495-b1cb-99bf9e58cf68
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 03
+  server: 31.59.159.25
+  port: 443
+  udp: true
+  type: vless
+  uuid: c8d047d7-5818-4495-b1cb-99bf9e58cf68
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
@@ -116,7 +122,7 @@ proxies:
   servername: plk.milas.click
   client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 04
-  server: 31.59.159.27
+  server: 31.59.159.21
   port: 443
   udp: true
   type: vless
@@ -129,7 +135,7 @@ proxies:
   servername: plk.milas.click
   client-fingerprint: random
 - name: 🇵🇱 波兰 (Poland) 05
-  server: 31.59.159.22
+  server: 31.59.159.27
   port: 443
   udp: true
   type: vless
@@ -140,26 +146,13 @@ proxies:
     public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
-  client-fingerprint: firefox
+  client-fingerprint: random
 - name: 🇵🇱 波兰 (Poland) 06
-  server: 31.59.159.31
+  server: 31.59.159.25
   port: 443
   udp: true
   type: vless
-  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-    short-id: 4fa44664f6a566d3
-  servername: plk.milas.click
-  client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 07
-  server: 31.59.159.28
-  port: 443
-  udp: true
-  type: vless
-  uuid: a341fa62-790d-47d5-919d-33d7c183b9a1
+  uuid: 99da6992-4484-415b-b46f-6fd93b802bb6
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
@@ -167,8 +160,15 @@ proxies:
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
   client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 07
+  server: 84.20.4.84
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇵🇱 波兰 (Poland) 08
-  server: 31.59.159.31
+  server: 31.59.159.28
   port: 443
   udp: true
   type: vless
@@ -181,20 +181,20 @@ proxies:
   servername: plk.milas.click
   client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 09
-  server: 31.59.159.25
+  server: 82.24.145.177
   port: 443
   udp: true
   type: vless
-  uuid: c8d047d7-5818-4495-b1cb-99bf9e58cf68
+  uuid: 43deb886-de17-42a7-accb-986bd91014e1
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-    short-id: 4fa44664f6a566d3
-  servername: plk.milas.click
-  client-fingerprint: random
+    public-key: zb7e7wBLOKv3Ow-N1KB15TKVTB886ZPsigbK-25h0TA
+    short-id: ade1cf236f098397
+  servername: 6a64d6t.pl1.hopnode.icu
+  client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 10
-  server: 31.59.159.30
+  server: 31.59.159.21
   port: 443
   udp: true
   type: vless
@@ -207,6 +207,32 @@ proxies:
   servername: plk.milas.click
   client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 11
+  server: 31.59.159.32
+  port: 443
+  udp: true
+  type: vless
+  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: chrome
+- name: 🇵🇱 波兰 (Poland) 12
+  server: 109.66.98.220
+  port: 443
+  udp: true
+  type: vless
+  uuid: 91f166f4-09d8-4cdc-b93b-2e008fd657df
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: zb7e7wBLOKv3Ow-N1KB15TKVTB886ZPsigbK-25h0TA
+    short-id: ade1cf236f098397
+  servername: 6a64d6t.pl1.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 13
   server: 54.37.131.126
   port: 80
   udp: true
@@ -219,46 +245,7 @@ proxies:
     path: /
     headers:
       Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
-- name: 🇵🇱 波兰 (Poland) 12
-  server: 31.59.159.25
-  port: 443
-  udp: true
-  type: vless
-  uuid: 5dc3e613-2c3d-4ddd-884c-1fe738719327
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-    short-id: 4fa44664f6a566d3
-  servername: plk.milas.click
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 13
-  server: 31.59.159.30
-  port: 443
-  udp: true
-  type: vless
-  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-    short-id: 4fa44664f6a566d3
-  servername: plk.milas.click
-  client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 14
-  server: 82.24.145.177
-  port: 443
-  udp: true
-  type: vless
-  uuid: eddc266f-3554-4a2a-b349-7d0d4e977e2f
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: zb7e7wBLOKv3Ow-N1KB15TKVTB886ZPsigbK-25h0TA
-    short-id: ade1cf236f098397
-  servername: 6a64d6t.pl1.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 15
   server: 31.59.159.25
   port: 443
   udp: true
@@ -270,9 +257,22 @@ proxies:
     public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
-  client-fingerprint: firefox
+  client-fingerprint: random
+- name: 🇵🇱 波兰 (Poland) 15
+  server: 31.59.159.22
+  port: 443
+  udp: true
+  type: vless
+  uuid: 232b03ee-d460-44be-95c9-75cae57d527b
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 16
-  server: 31.59.159.23
+  server: 31.59.159.32
   port: 443
   udp: true
   type: vless
@@ -285,33 +285,31 @@ proxies:
   servername: plk.milas.click
   client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 17
-  server: 178.95.224.7
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 18
-  server: 31.59.159.32
+  server: 31.59.159.28
   port: 443
   udp: true
   type: vless
-  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
+  uuid: a341fa62-790d-47d5-919d-33d7c183b9a1
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
     public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
-  client-fingerprint: chrome
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 18
+  server: 178.95.224.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇵🇱 波兰 (Poland) 19
-  server: 31.59.159.32
+  server: 31.59.159.21
   port: 443
   udp: true
   type: vless
@@ -324,33 +322,33 @@ proxies:
   servername: plk.milas.click
   client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 20
-  server: 31.59.159.22
+  server: 31.59.159.31
   port: 443
   udp: true
   type: vless
-  uuid: 232b03ee-d460-44be-95c9-75cae57d527b
+  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
     public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
-  client-fingerprint: firefox
+  client-fingerprint: random
 - name: 🇵🇱 波兰 (Poland) 21
-  server: 31.59.159.22
+  server: 84.75.64.147
   port: 443
   udp: true
   type: vless
-  uuid: 232b03ee-d460-44be-95c9-75cae57d527b
+  uuid: 90b92c89-a06d-4e83-8ea9-75f95bdb3824
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-    short-id: 4fa44664f6a566d3
-  servername: plk.milas.click
-  client-fingerprint: chrome
+    public-key: zb7e7wBLOKv3Ow-N1KB15TKVTB886ZPsigbK-25h0TA
+    short-id: ade1cf236f098397
+  servername: 6a64d6t.pl1.hopnode.icu
+  client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 22
-  server: 31.59.159.20
+  server: 31.59.159.27
   port: 443
   udp: true
   type: vless
@@ -363,7 +361,7 @@ proxies:
   servername: plk.milas.click
   client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 23
-  server: 31.59.159.21
+  server: 31.59.159.27
   port: 443
   udp: true
   type: vless
@@ -380,29 +378,16 @@ proxies:
   port: 443
   udp: true
   type: vless
-  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
+  uuid: a341fa62-790d-47d5-919d-33d7c183b9a1
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
     public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 25
-  server: 82.40.62.137
-  port: 8443
-  udp: true
-  type: vless
-  uuid: d7111544-b755-5ee9-9e1e-97faf99bc6a0
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: CrczD7yTgleZrusuQSxwWtW9UB6xdwLbz-36XUsIf3A
-    short-id: 52c92aac1925af3b
-  servername: pl.illusion-vpn.ru
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 26
-  server: 31.59.159.21
+  server: plk.milas.click
   port: 443
   udp: true
   type: vless
@@ -414,6 +399,19 @@ proxies:
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
   client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 26
+  server: 31.59.159.31
+  port: 443
+  udp: true
+  type: vless
+  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 27
   server: 150.251.113.34
   port: 443
@@ -426,30 +424,8 @@ proxies:
     public-key: 8yMLSTbkpJFfbgTjNzotzz7U8OT6AERrclgKdKrXXW8
     short-id: 150a627d15154cf2
   servername: www.cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: safari
 - name: 🇵🇱 波兰 (Poland) 28
-  server: 178.95.224.6
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 29
-  server: 178.95.224.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 30
   server: 31.59.159.29
   port: 443
   udp: true
@@ -462,7 +438,70 @@ proxies:
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
   client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 29
+  server: 31.59.159.25
+  port: 443
+  udp: true
+  type: vless
+  uuid: 5dc3e613-2c3d-4ddd-884c-1fe738719327
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 30
+  server: 31.59.159.20
+  port: 443
+  udp: true
+  type: vless
+  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 31
+  server: 31.59.159.22
+  port: 443
+  udp: true
+  type: vless
+  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 32
+  server: 178.95.224.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇵🇱 波兰 (Poland) 33
+  server: 31.59.159.30
+  port: 443
+  udp: true
+  type: vless
+  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 34
   server: plk.milas.click
   port: 443
   udp: true
@@ -475,7 +514,46 @@ proxies:
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
   client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 32
+- name: 🇵🇱 波兰 (Poland) 35
+  server: 178.95.224.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: chrome
+- name: 🇵🇱 波兰 (Poland) 36
+  server: 31.59.159.22
+  port: 443
+  udp: true
+  type: vless
+  uuid: 232b03ee-d460-44be-95c9-75cae57d527b
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 37
+  server: 82.40.62.137
+  port: 8443
+  udp: true
+  type: vless
+  uuid: d7111544-b755-5ee9-9e1e-97faf99bc6a0
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: CrczD7yTgleZrusuQSxwWtW9UB6xdwLbz-36XUsIf3A
+    short-id: 52c92aac1925af3b
+  servername: pl.illusion-vpn.ru
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 38
   server: 31.77.75.78
   port: 2096
   udp: true
@@ -489,8 +567,21 @@ proxies:
   network: ws
   ws-opts:
     path: /ws
-- name: 🇵🇱 波兰 (Poland) 33
-  server: plk.milas.click
+    headers:
+      Host: 31.77.75.78.sslip.io
+- name: 🇵🇱 波兰 (Poland) 39
+  server: 78.17.171.140
+  port: 2053
+  udp: true
+  type: trojan
+  password: t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX
+  sni: ra-p1.victorycloud.ru
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /2fc2ec03a65d451dffa4592d68c43a29?
+- name: 🇵🇱 波兰 (Poland) 40
+  server: 31.59.159.23
   port: 443
   udp: true
   type: vless
@@ -502,67 +593,20 @@ proxies:
     short-id: 4fa44664f6a566d3
   servername: plk.milas.click
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 34
-  server: 78.17.171.140
-  port: 2053
-  udp: true
-  type: trojan
-  password: t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX
-  sni: ra-p1.victorycloud.ru
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /2fc2ec03a65d451dffa4592d68c43a29?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
-- name: 🇵🇱 波兰 (Poland) 35
-  server: 31.77.75.78.sslip.io
-  port: 8388
-  udp: true
-  type: ss
-  cipher: 2022-blake3-aes-256-gcm
-  password: Twv+IASvMUJl7Or3sWhn1ztVXPrNyUp7UOW9YG0kTDo=:6KgFDITwnwyJPqXFRhQO7viuOREWwtYb6WEI1d8dKr8=
-- name: 🇵🇱 波兰 (Poland) 36
-  server: 188.130.139.13
-  port: 8506
+- name: 🇵🇱 波兰 (Poland) 41
+  server: 82.118.22.161
+  port: 443
   udp: true
   type: vless
-  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
+  uuid: 05488656-d4bf-4634-8b2e-e4ff5a56c7e2
   flow: xtls-rprx-vision
   tls: true
-  servername: figuno.karzino-connected.com
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 37
-  server: 188.130.233.23
-  port: 8506
-  udp: true
-  type: vless
-  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
-  flow: xtls-rprx-vision
-  tls: true
-  servername: loravu.karzino-connected.com
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 38
-  server: 188.130.233.23
-  port: 8506
-  udp: true
-  type: vless
-  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
-  flow: xtls-rprx-vision
-  tls: true
-  servername: loravu.karzino-connected.com
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 39
-  server: 188.130.139.13
-  port: 8506
-  udp: true
-  type: vless
-  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
-  flow: xtls-rprx-vision
-  tls: true
-  servername: figuno.karzino-connected.com
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 40
+  reality-opts:
+    public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
+    short-id: fa3ea655619a3e78
+  servername: www.cloudflare.com
+  client-fingerprint: ios
+- name: 🇵🇱 波兰 (Poland) 42
   server: 0dbe20t.pl9.pellwick.top
   port: 443
   udp: true
@@ -574,7 +618,7 @@ proxies:
     short-id: a0b179dd8354b7b2
   servername: 0dbe20t.pl9.pellwick.top
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 41
+- name: 🇵🇱 波兰 (Poland) 43
   server: 31.77.75.78.sslip.io
   port: 2096
   udp: true
@@ -588,7 +632,16 @@ proxies:
   network: ws
   ws-opts:
     path: /ws
-- name: 🇵🇱 波兰 (Poland) 42
+    headers:
+      Host: 31.77.75.78.sslip.io
+- name: 🇵🇱 波兰 (Poland) 44
+  server: 31.77.75.78.sslip.io
+  port: 8388
+  udp: true
+  type: ss
+  cipher: 2022-blake3-aes-256-gcm
+  password: Twv+IASvMUJl7Or3sWhn1ztVXPrNyUp7UOW9YG0kTDo=:6KgFDITwnwyJPqXFRhQO7viuOREWwtYb6WEI1d8dKr8=
+- name: 🇵🇱 波兰 (Poland) 45
   server: 82.118.22.161
   port: 443
   udp: true
@@ -600,8 +653,8 @@ proxies:
     public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
     short-id: fa3ea655619a3e78
   servername: www.cloudflare.com
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 43
+  client-fingerprint: random
+- name: 🇵🇱 波兰 (Poland) 46
   server: pl2r-a.hpdata.click
   port: 443
   udp: true
@@ -614,20 +667,7 @@ proxies:
     short-id: b41a7f2ce963d81a
   servername: wargaming.net
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 44
-  server: 82.118.22.161
-  port: 443
-  udp: true
-  type: vless
-  uuid: 05488656-d4bf-4634-8b2e-e4ff5a56c7e2
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
-    short-id: fa3ea655619a3e78
-  servername: www.cloudflare.com
-  client-fingerprint: safari
-- name: 🇵🇱 波兰 (Poland) 45
+- name: 🇵🇱 波兰 (Poland) 47
   server: 188.132.174.143
   port: 443
   udp: true
@@ -640,6 +680,39 @@ proxies:
     short-id: 4fe1be6dc5eb3a59
   servername: c739cet.pl6.hopnode.icu
   client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 48
+  server: 31.59.159.31
+  port: 443
+  udp: true
+  type: vless
+  uuid: bd433ebf-41a3-44e1-98d7-4d5006b93def
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+    short-id: 4fa44664f6a566d3
+  servername: plk.milas.click
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 49
+  server: 188.130.233.23
+  port: 8506
+  udp: true
+  type: vless
+  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
+  flow: xtls-rprx-vision
+  tls: true
+  servername: loravu.karzino-connected.com
+  skip-cert-verify: false
+- name: 🇵🇱 波兰 (Poland) 50
+  server: 188.130.139.13
+  port: 8506
+  udp: true
+  type: vless
+  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
+  flow: xtls-rprx-vision
+  tls: true
+  servername: figuno.karzino-connected.com
+  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -733,6 +806,11 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 43
   - 🇵🇱 波兰 (Poland) 44
   - 🇵🇱 波兰 (Poland) 45
+  - 🇵🇱 波兰 (Poland) 46
+  - 🇵🇱 波兰 (Poland) 47
+  - 🇵🇱 波兰 (Poland) 48
+  - 🇵🇱 波兰 (Poland) 49
+  - 🇵🇱 波兰 (Poland) 50
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -875,6 +953,11 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 43
   - 🇵🇱 波兰 (Poland) 44
   - 🇵🇱 波兰 (Poland) 45
+  - 🇵🇱 波兰 (Poland) 46
+  - 🇵🇱 波兰 (Poland) 47
+  - 🇵🇱 波兰 (Poland) 48
+  - 🇵🇱 波兰 (Poland) 49
+  - 🇵🇱 波兰 (Poland) 50
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -933,6 +1016,11 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 43
   - 🇵🇱 波兰 (Poland) 44
   - 🇵🇱 波兰 (Poland) 45
+  - 🇵🇱 波兰 (Poland) 46
+  - 🇵🇱 波兰 (Poland) 47
+  - 🇵🇱 波兰 (Poland) 48
+  - 🇵🇱 波兰 (Poland) 49
+  - 🇵🇱 波兰 (Poland) 50
 rule-providers:
   private:
     type: http
