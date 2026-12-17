@@ -83,18 +83,18 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇫🇮 芬兰 (Finland) 01
-  server: 65.109.182.74
-  port: 8585
-  udp: true
-  type: vless
-  uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
-- name: 🇫🇮 芬兰 (Finland) 02
   server: 107.149.35.18
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇫🇮 芬兰 (Finland) 02
+  server: 65.109.182.74
+  port: 8585
+  udp: true
+  type: vless
+  uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
 - name: 🇫🇮 芬兰 (Finland) 03
   server: 107.149.35.16
   port: 52014
@@ -120,32 +120,8 @@ proxies:
     public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
     short-id: 2d68a3ea032368b8
   servername: fi.nepulsed.org
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 05
-  server: leviko-fi2936.shopingggg.ir
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
   client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 06
-  server: 65.109.187.2
-  port: 443
-  udp: true
-  type: vless
-  uuid: 894bfb03-ccd6-46b8-bc62-42a081b3e539
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cd6-46b8-b-fi-d.pclients.de
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 07
+- name: 🇫🇮 芬兰 (Finland) 05
   server: 107.149.35.15
   port: 11371
   udp: true
@@ -156,7 +132,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇫🇮 芬兰 (Finland) 08
+- name: 🇫🇮 芬兰 (Finland) 06
   server: 196.196.204.171
   port: 443
   udp: true
@@ -169,18 +145,43 @@ proxies:
     short-id: e4df9a46ae4246b7
   servername: f0d6a8t.fi11.hopnode.icu
   client-fingerprint: firefox
-- name: 🇫🇮 芬兰 (Finland) 09
+- name: 🇫🇮 芬兰 (Finland) 07
+  server: 77.83.247.149
+  port: 443
+  udp: true
+  type: vless
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+  servername: www.cloudflare.com
+  client-fingerprint: edge
+- name: 🇫🇮 芬兰 (Finland) 08
   server: 82.24.145.172
   port: 443
   udp: true
   type: vless
-  uuid: e21179eb-07f0-4ca9-85ad-85abb02f5275
+  uuid: 804a5943-d73a-4961-aebc-aa73c8d6515c
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
     public-key: pRGxN6c1wER3m2BhOVxEO0JCJSOcXzJra5M4JUq2Vgs
     short-id: e4df9a46ae4246b7
   servername: f0d6a8t.fi11.hopnode.icu
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 09
+  server: 82.41.162.83
+  port: 443
+  udp: true
+  type: vless
+  uuid: cd4d6821-8096-4f63-b853-9e587d72dadc
+  tls: true
+  reality-opts:
+    public-key: LuOw6zy9Q-yubP35IyR8hYLemzdOJja0GyNJ7BnrchY
+    short-id: af4f3fb56565d3cd
+  servername: c53d64t.fi17.mirabelt.icu
   client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 10
   server: 109.66.98.89
@@ -196,46 +197,44 @@ proxies:
   servername: f0d6a8t.fi11.hopnode.icu
   client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 11
-  server: 77.83.247.149
+  server: 109.66.98.77
   port: 443
   udp: true
   type: vless
-  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
-  flow: xtls-rprx-vision
+  uuid: cd4d6821-8096-4f63-b853-9e587d72dadc
   tls: true
   reality-opts:
-    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
-    short-id: 1b430b2d
-  servername: www.cloudflare.com
-  client-fingerprint: ios
+    public-key: LuOw6zy9Q-yubP35IyR8hYLemzdOJja0GyNJ7BnrchY
+    short-id: af4f3fb56565d3cd
+  servername: c53d64t.fi17.mirabelt.icu
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 12
-  server: esg.cryo-networks.com
+  server: 82.24.154.90
   port: 443
   udp: true
   type: vless
-  uuid: 1c53af73-b797-4864-843e-b3d1edfa62fb
-  flow: xtls-rprx-vision
+  uuid: cd4d6821-8096-4f63-b853-9e587d72dadc
   tls: true
   reality-opts:
-    public-key: tIQQp41fRrliguh9hOjPdKHkR5P_tFHqfhpHU_SKazc
-    short-id: eb11f7630faaaf60
-  servername: graphs.4cdn.de
-  client-fingerprint: edge
+    public-key: LuOw6zy9Q-yubP35IyR8hYLemzdOJja0GyNJ7BnrchY
+    short-id: af4f3fb56565d3cd
+  servername: c53d64t.fi17.mirabelt.icu
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 13
-  server: f0d6a8t.fi11.hopnode.icu
-  port: 443
+  server: leviko-fi2936.shopingggg.ir
+  port: 52014
   udp: true
   type: vless
-  uuid: e21179eb-07f0-4ca9-85ad-85abb02f5275
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: pRGxN6c1wER3m2BhOVxEO0JCJSOcXzJra5M4JUq2Vgs
-    short-id: e4df9a46ae4246b7
-  servername: f0d6a8t.fi11.hopnode.icu
-  client-fingerprint: chrome
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 14
-  server: 196.196.208.15
+  server: f0d6a8t.fi11.hopnode.icu
   port: 443
   udp: true
   type: vless
@@ -248,6 +247,17 @@ proxies:
   servername: f0d6a8t.fi11.hopnode.icu
   client-fingerprint: firefox
 - name: 🇫🇮 芬兰 (Finland) 15
+  server: 65.109.197.143
+  port: 443
+  udp: true
+  type: vless
+  uuid: 894bfb03-ccd6-46b8-bc62-42a081b3e539
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cd6-46b8-b-fi-d.pclients.de
+  skip-cert-verify: false
+  client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 16
   server: c53d64t.fi17.mirabelt.icu
   port: 443
   udp: true
@@ -258,7 +268,54 @@ proxies:
     public-key: LuOw6zy9Q-yubP35IyR8hYLemzdOJja0GyNJ7BnrchY
     short-id: af4f3fb56565d3cd
   servername: c53d64t.fi17.mirabelt.icu
+  client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 17
+  server: sub.mrfilter.cv
+  port: 8443
+  udp: true
+  type: vless
+  uuid: eb7bd084-cae5-4466-8045-8ea041e1fdf2
+  tls: true
+  servername: Toys.mrfilter.cv
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: Toys.mrfilter.cv
+- name: 🇫🇮 芬兰 (Finland) 18
+  server: 48.102.8.126
+  port: 8443
+  udp: true
+  type: vless
+  uuid: eb7bd084-cae5-4466-8045-8ea041e1fdf2
+  tls: true
+  servername: toys.mrfilter.cv
+  skip-cert-verify: false
   client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: toys.mrfilter.cv
+- name: 🇫🇮 芬兰 (Finland) 19
+  server: 213.176.92.148
+  port: 40647
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+- name: 🇫🇮 芬兰 (Finland) 20 ⚠TLS
+  server: 95.216.27.15
+  port: 8444
+  udp: true
+  type: hysteria2
+  password: capadm258b1ab7:C4wYg47vEaPHbS7sk8CVhbXO
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: RdUhzis2KPCYxV3y
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -322,6 +379,11 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 13
   - 🇫🇮 芬兰 (Finland) 14
   - 🇫🇮 芬兰 (Finland) 15
+  - 🇫🇮 芬兰 (Finland) 16
+  - 🇫🇮 芬兰 (Finland) 17
+  - 🇫🇮 芬兰 (Finland) 18
+  - 🇫🇮 芬兰 (Finland) 19
+  - 🇫🇮 芬兰 (Finland) 20 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -434,6 +496,11 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 13
   - 🇫🇮 芬兰 (Finland) 14
   - 🇫🇮 芬兰 (Finland) 15
+  - 🇫🇮 芬兰 (Finland) 16
+  - 🇫🇮 芬兰 (Finland) 17
+  - 🇫🇮 芬兰 (Finland) 18
+  - 🇫🇮 芬兰 (Finland) 19
+  - 🇫🇮 芬兰 (Finland) 20 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -462,6 +529,11 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 13
   - 🇫🇮 芬兰 (Finland) 14
   - 🇫🇮 芬兰 (Finland) 15
+  - 🇫🇮 芬兰 (Finland) 16
+  - 🇫🇮 芬兰 (Finland) 17
+  - 🇫🇮 芬兰 (Finland) 18
+  - 🇫🇮 芬兰 (Finland) 19
+  - 🇫🇮 芬兰 (Finland) 20 ⚠TLS
 rule-providers:
   private:
     type: http
