@@ -83,39 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇯 TJ 01
-  server: 186.241.190.6
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇯 TJ 02
-  server: 186.241.190.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇯 TJ 03
-  server: 178.95.224.6
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇯 TJ 04
   server: 186.241.190.7
   port: 52014
   udp: true
@@ -128,7 +95,29 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: random
-- name: 🇹🇯 TJ 05
+- name: 🇹🇯 TJ 02
+  server: 186.241.190.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇹🇯 TJ 03
+  server: 186.241.190.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇹🇯 TJ 04
   server: leviko-tj8457.shopingggg.ir
   port: 52014
   udp: true
@@ -193,7 +182,6 @@ proxy-groups:
   - 🇹🇯 TJ 02
   - 🇹🇯 TJ 03
   - 🇹🇯 TJ 04
-  - 🇹🇯 TJ 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -295,7 +283,6 @@ proxy-groups:
   - 🇹🇯 TJ 02
   - 🇹🇯 TJ 03
   - 🇹🇯 TJ 04
-  - 🇹🇯 TJ 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -313,7 +300,6 @@ proxy-groups:
   - 🇹🇯 TJ 02
   - 🇹🇯 TJ 03
   - 🇹🇯 TJ 04
-  - 🇹🇯 TJ 05
 rule-providers:
   private:
     type: http

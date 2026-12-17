@@ -83,13 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇺 俄罗斯 (Russia) 01
-  server: 130.49.189.158
-  port: 43558
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: yZiPrr484OdSYcivDUv+UIygwvyW+HQYytKsIgTw9tU=
-- name: 🇷🇺 俄罗斯 (Russia) 02
   server: 178.130.46.77
   port: 443
   udp: true
@@ -102,7 +95,27 @@ proxies:
     short-id: a0965d38b04e
   servername: www.netlify.com
   client-fingerprint: firefox
+- name: 🇷🇺 俄罗斯 (Russia) 02
+  server: 130.49.189.158
+  port: 43558
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: JYevOrmujurJsNP1ata0kNfjsxwFLAhgD73mrZPJP1I=
 - name: 🇷🇺 俄罗斯 (Russia) 03
+  server: 159.194.229.179
+  port: 443
+  udp: true
+  type: vless
+  uuid: 110bbb92-bdb1-4970-8989-7b2c6e5a1762
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
+    short-id: '00000000'
+  servername: static.rutube.ru
+  client-fingerprint: qq
+- name: 🇷🇺 俄罗斯 (Russia) 04
   server: smallyak.com
   port: 2053
   udp: true
@@ -116,19 +129,20 @@ proxies:
     path: /api/v2/events
     headers:
       Host: smallyak.com
-- name: 🇷🇺 俄罗斯 (Russia) 04
-  server: 159.194.229.179
-  port: 443
+- name: 🇷🇺 俄罗斯 (Russia) 05
+  server: 185.86.145.118
+  port: 2053
   udp: true
   type: vless
-  uuid: 110bbb92-bdb1-4970-8989-7b2c6e5a1762
-  flow: xtls-rprx-vision
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
   tls: true
-  reality-opts:
-    public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
-    short-id: '00000000'
-  servername: static.rutube.ru
-  client-fingerprint: firefox
+  servername: smallyak.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /api/v2/events
+    headers:
+      Host: smallyak.com
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -181,6 +195,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
+  - 🇷🇺 俄罗斯 (Russia) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -282,6 +297,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
+  - 🇷🇺 俄罗斯 (Russia) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -299,6 +315,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 02
   - 🇷🇺 俄罗斯 (Russia) 03
   - 🇷🇺 俄罗斯 (Russia) 04
+  - 🇷🇺 俄罗斯 (Russia) 05
 rule-providers:
   private:
     type: http
