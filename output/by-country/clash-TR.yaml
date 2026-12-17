@@ -83,15 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
-  server: 168.222.66.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇹🇷 土耳其 (Turkey) 02
   server: 168.222.66.17
   port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇹🇷 土耳其 (Turkey) 02
+  server: 168.222.66.15
+  port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -112,20 +116,16 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇹🇷 土耳其 (Turkey) 04
-  server: 168.222.66.15
-  port: 11371
+  server: 168.222.66.9
+  port: 19999
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇹🇷 土耳其 (Turkey) 05
-  server: 38.17.64.132
+  server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
   type: vless
@@ -138,7 +138,27 @@ proxies:
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 06
-  server: 38.17.64.196
+  server: trn33.mobileemdad.top
+  port: 443
+  udp: true
+  type: vless
+  uuid: 1c53af73-b797-4864-843e-b3d1edfa62fb
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: PjR-SM4fOm2fY4mTqWoqZDRyxontvpailM0gBqUxlUQ
+    short-id: cbe2503ffd040d
+  servername: delivery.mp.microsoft.com
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 07
+  server: 185.93.68.214
+  port: 2053
+  udp: true
+  type: ss
+  cipher: 2022-blake3-aes-128-gcm
+  password: E5W+0sixBIscvIY9np/bpw==:cCJCY4W6+uKrFAY9ov92Ww==
+- name: 🇹🇷 土耳其 (Turkey) 08
+  server: 38.17.64.132
   port: 443
   udp: true
   type: vless
@@ -150,8 +170,8 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 07
-  server: 79.182.72.146
+- name: 🇹🇷 土耳其 (Turkey) 09
+  server: 38.17.64.196
   port: 443
   udp: true
   type: vless
@@ -163,26 +183,6 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: chrome
-- name: 🇹🇷 土耳其 (Turkey) 08
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: random
-- name: 🇹🇷 土耳其 (Turkey) 09
-  server: 185.93.68.214
-  port: 2053
-  udp: true
-  type: ss
-  cipher: 2022-blake3-aes-128-gcm
-  password: E5W+0sixBIscvIY9np/bpw==:cCJCY4W6+uKrFAY9ov92Ww==
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
