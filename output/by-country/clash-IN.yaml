@@ -83,6 +83,25 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇳 印度 (India) 01
+  server: 172.105.39.124
+  port: 7002
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: RexnBgU7EV5ADxG
+- name: 🇮🇳 印度 (India) 02
+  server: 194.61.31.126
+  port: 2053
+  udp: true
+  type: vless
+  uuid: 5417d0d9-ba23-42a1-9425-bba5567a85e3
+  tls: true
+  reality-opts:
+    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
+    short-id: 83877c9bc8b1934e
+  servername: www.apple.com
+  client-fingerprint: random
+- name: 🇮🇳 印度 (India) 03
   server: 155.117.141.7
   port: 52014
   udp: true
@@ -95,24 +114,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: random
-- name: 🇮🇳 印度 (India) 02
-  server: 172.105.39.124
-  port: 7002
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: RexnBgU7EV5ADxG
-- name: 🇮🇳 印度 (India) 03
-  server: 13.140.56.100
-  port: 14430
-  udp: true
-  type: vless
-  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 13.140.56.100
 - name: 🇮🇳 印度 (India) 04
   server: 178.212.35.198
   port: 443
@@ -124,7 +125,7 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇮🇳 印度 (India) 05
   server: in.smrtai.top
   port: 443
@@ -136,19 +137,18 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: random
 - name: 🇮🇳 印度 (India) 06
-  server: 194.61.31.126
-  port: 2053
+  server: 13.140.56.100
+  port: 14430
   udp: true
   type: vless
-  uuid: 5417d0d9-ba23-42a1-9425-bba5567a85e3
-  tls: true
-  reality-opts:
-    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
-    short-id: 83877c9bc8b1934e
-  servername: www.apple.com
-  client-fingerprint: chrome
+  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: 13.140.56.100
 - name: 🇮🇳 印度 (India) 07
   server: 152.67.8.205
   port: 80
@@ -161,8 +161,17 @@ proxies:
   ws-opts:
     path: /
     headers:
-      Host: 🇮🇳in-152.67.8.205-0179 | 0.0mb
-- name: 🇮🇳 印度 (India) 08 ⚠TLS
+      Host: 🇮🇳in-152.67.8.205-0297 | 3.97mb
+- name: 🇮🇳 印度 (India) 08
+  server: 13.140.56.100
+  port: 14430
+  udp: true
+  type: vless
+  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
+  network: ws
+  ws-opts:
+    path: /vless
+- name: 🇮🇳 印度 (India) 09 ⚠TLS
   server: 194.61.31.126
   port: 8446
   udp: true
@@ -227,7 +236,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 05
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
-  - 🇮🇳 印度 (India) 08 ⚠TLS
+  - 🇮🇳 印度 (India) 08
+  - 🇮🇳 印度 (India) 09 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -332,7 +342,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 05
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
-  - 🇮🇳 印度 (India) 08 ⚠TLS
+  - 🇮🇳 印度 (India) 08
+  - 🇮🇳 印度 (India) 09 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -353,7 +364,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 05
   - 🇮🇳 印度 (India) 06
   - 🇮🇳 印度 (India) 07
-  - 🇮🇳 印度 (India) 08 ⚠TLS
+  - 🇮🇳 印度 (India) 08
+  - 🇮🇳 印度 (India) 09 ⚠TLS
 rule-providers:
   private:
     type: http
