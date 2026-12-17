@@ -83,34 +83,27 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01
-  server: 43.154.98.199
-  port: 18888
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 4b6bc6ca5a8dc860
-- name: 🇭🇰 中国香港 (Hong Kong) 02
-  server: 151.247.44.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇭🇰 中国香港 (Hong Kong) 03
-  server: 151.247.44.18
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇭🇰 中国香港 (Hong Kong) 04
   server: 187.54.52.254
   port: 30115
   udp: true
   type: ss
   cipher: 2022-blake3-aes-256-gcm
   password: bm0OMtdY8v/SOYzAqxukrpdVELY5HyuGwyw5kc4MsDI=
-- name: 🇭🇰 中国香港 (Hong Kong) 05
+- name: 🇭🇰 中国香港 (Hong Kong) 02
+  server: 151.247.44.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇭🇰 中国香港 (Hong Kong) 03
+  server: 151.247.44.9
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇭🇰 中国香港 (Hong Kong) 04
   server: 8.217.1.203
   port: 8443
   udp: true
@@ -123,42 +116,7 @@ proxies:
     short-id: 0bf55f64
   servername: www.apple.com
   client-fingerprint: firefox
-- name: 🇭🇰 中国香港 (Hong Kong) 06
-  server: 87.83.171.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 07
-  server: 151.247.44.7
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 08
-  server: 151.247.44.6
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 09
+- name: 🇭🇰 中国香港 (Hong Kong) 05
   server: 210.0.244.253
   port: 443
   udp: true
@@ -170,8 +128,47 @@ proxies:
     short-id: ca82ffe0b09674f2
   servername: cloudflare.com
   client-fingerprint: firefox
-- name: 🇭🇰 中国香港 (Hong Kong) 10
-  server: 151.247.44.15
+- name: 🇭🇰 中国香港 (Hong Kong) 06
+  server: 159.195.112.41
+  port: 443
+  udp: true
+  type: vless
+  uuid: 27f173b9-dccb-4f67-858a-a728bc26f1b1
+  tls: true
+  servername: testas.hspro.xyz
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vless-ws
+    headers:
+      Host: testas.hspro.xyz
+- name: 🇭🇰 中国香港 (Hong Kong) 07
+  server: 151.247.44.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 08
+  server: 151.247.44.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+- name: 🇭🇰 中国香港 (Hong Kong) 09
+  server: 151.247.44.6
   port: 11371
   udp: true
   type: vmess
@@ -181,9 +178,22 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 10
+  server: 151.247.44.16
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
 - name: 🇭🇰 中国香港 (Hong Kong) 11
-  server: 151.247.44.8
-  port: 1270
+  server: 151.247.44.15
+  port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -204,19 +214,28 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇭🇰 中国香港 (Hong Kong) 13
-  server: 151.247.44.16
-  port: 52014
+  server: 104.26.13.31
+  port: 8080
   udp: true
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
 - name: 🇭🇰 中国香港 (Hong Kong) 14
+  server: 87.83.171.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 15
   server: 185.14.47.138
   port: 443
   udp: true
@@ -224,65 +243,7 @@ proxies:
   password: UX82473651
   sni: peaceful-lamprey.otter826.click
   skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 15
-  server: 156.226.168.118
-  port: 56045
-  udp: true
-  type: vless
-  uuid: d482e657-ef11-45d1-8fc9-1533a26ae35a
-  tls: true
-  servername: 156.226.168.118
-  skip-cert-verify: false
 - name: 🇭🇰 中国香港 (Hong Kong) 16 ⚠TLS
-  server: 202.146.222.29
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%3a%2f%2ft.me%2fwangcai2%ef%bf%bd%ef%bf%bd
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 17 ⚠TLS
-  server: 202.146.222.89
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: t.me
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 18 ⚠TLS
-  server: 202.146.222.54
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vpn-hk-004.fastervpn.world
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 19 ⚠TLS
-  server: vpn-hk-004.fastervpn.world
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vpn-hk-004.fastervpn.world
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 20 ⚠TLS
-  server: peaceful-lamprey.otter826.click
-  port: 443
-  udp: true
-  type: trojan
-  password: UX82473651
-  sni: peaceful-lamprey.otter826.click
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 21 ⚠TLS
-  server: 91.199.84.134
-  port: 443
-  udp: true
-  type: vless
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-  tls: true
-  servername: ekb.eg
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 22 ⚠TLS
   server: 152.32.254.68
   port: 5010
   udp: true
@@ -292,6 +253,54 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
+- name: 🇭🇰 中国香港 (Hong Kong) 17 ⚠TLS
+  server: 31.57.248.176
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: b0917015b656b3dd2286b5633af0c5c1
+  sni: www.bing.com%23%e9%a6%83%e5%9a%9f%e9%a6%83%e5%9a%a2%7chk%7c%40wxgqlfx%7c147
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 18 ⚠TLS
+  server: 202.146.222.89
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vk.com"
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 19 ⚠TLS
+  server: 202.146.222.29
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https://t.me/wangcai2üá
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 20 ⚠TLS
+  server: vpn-hk-004.fastervpn.world
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-hk-004.fastervpn.world
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 21 ⚠TLS
+  server: peaceful-lamprey.otter826.click
+  port: 443
+  udp: true
+  type: trojan
+  password: UX82473651
+  sni: peaceful-lamprey.otter826.click
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 22 ⚠TLS
+  server: 202.146.222.54
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-hk-004.fastervpn.world
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先

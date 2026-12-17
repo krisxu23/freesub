@@ -83,11 +83,12 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇪 爱尔兰 (Ireland) 01
-  server: zibanabz.jonsonvip.ir
-  port: 8080
+  server: 151.245.149.18
+  port: 19999
   udp: true
-  type: vless
-  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇮🇪 爱尔兰 (Ireland) 02
   server: 149.34.243.244
   port: 1270
@@ -99,13 +100,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇮🇪 爱尔兰 (Ireland) 03
-  server: 151.245.149.18
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -156,7 +150,6 @@ proxy-groups:
   proxies: &id002
   - 🇮🇪 爱尔兰 (Ireland) 01
   - 🇮🇪 爱尔兰 (Ireland) 02
-  - 🇮🇪 爱尔兰 (Ireland) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,7 +249,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇮🇪 爱尔兰 (Ireland) 01
   - 🇮🇪 爱尔兰 (Ireland) 02
-  - 🇮🇪 爱尔兰 (Ireland) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -272,7 +264,6 @@ proxy-groups:
   proxies:
   - 🇮🇪 爱尔兰 (Ireland) 01
   - 🇮🇪 爱尔兰 (Ireland) 02
-  - 🇮🇪 爱尔兰 (Ireland) 03
 rule-providers:
   private:
     type: http
