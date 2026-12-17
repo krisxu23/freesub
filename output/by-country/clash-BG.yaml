@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇬 保加利亚 (Bulgaria) 01
+  server: 195.123.226.21
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6589c320-db68-43cd-a273-b46299bab355
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+    short-id: 77bb0d07bddbc832
+  servername: gateway.icloud.com
+  client-fingerprint: chrome
+- name: 🇧🇬 保加利亚 (Bulgaria) 02
   server: 82.22.99.6
   port: 11371
   udp: true
@@ -93,29 +106,18 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇧🇬 保加利亚 (Bulgaria) 02
-  server: p1real5.greewebservices.ir
-  port: 1270
-  udp: true
-  type: vless
-  uuid: 2787fd1b-9ca6-4f42-ad3a-5f67f8969428
-  tls: true
-  reality-opts:
-    public-key: xQnXh5EfPDhcEBB7rRiLca33GYrMEeUa35domLL_yA8
-    short-id: 9b60d3
-  servername: play.googleapis.com
-  client-fingerprint: chrome
 - name: 🇧🇬 保加利亚 (Bulgaria) 03
-  server: p1real4.greewebservices.ir
-  port: 1260
+  server: leviko-bg4799.shopingggg.ir
+  port: 443
   udp: true
   type: vless
-  uuid: 2787fd1b-9ca6-4f42-ad3a-5f67f8969428
+  uuid: 6589c320-db68-43cd-a273-b46299bab355
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: xQnXh5EfPDhcEBB7rRiLca33GYrMEeUa35domLL_yA8
-    short-id: 9b60d3
-  servername: play.googleapis.com
+    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+    short-id: 77bb0d07bddbc832
+  servername: gateway.icloud.com
   client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
