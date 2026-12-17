@@ -83,14 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇷🇴 罗马尼亚 (Romania) 01
-  server: 172.111.130.18
+  server: 149.102.239.195
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇷🇴 罗马尼亚 (Romania) 02
-  server: 149.102.239.195
+  server: 172.111.130.18
   port: 19999
   udp: true
   type: ss
@@ -108,19 +108,8 @@ proxies:
     public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: ios
 - name: 🇷🇴 罗马尼亚 (Romania) 04
-  server: 172.111.130.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇷🇴 罗马尼亚 (Romania) 05
   server: 46.28.67.55
   port: 443
   udp: true
@@ -132,7 +121,18 @@ proxies:
     public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
-  client-fingerprint: ios
+  client-fingerprint: firefox
+- name: 🇷🇴 罗马尼亚 (Romania) 05
+  server: 172.111.130.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
   server: 185.156.44.99
   port: 443
@@ -147,7 +147,7 @@ proxies:
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: www.amazon.com
+  sni: speedtest.tinkoff.ru
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
