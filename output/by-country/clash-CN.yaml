@@ -112,6 +112,35 @@ proxies:
   network: ws
   ws-opts:
     path: /
+- name: 🇨🇳 CN 04
+  server: 188.114.98.198
+  port: 443
+  udp: true
+  type: vless
+  uuid: d394eddd-cbc3-4576-8f75-b40bde92d08e
+  tls: true
+  servername: guduz-tmvr.fggf2026.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/DEVCOP/b40bde92d08e/loc-0?ed=2048
+    headers:
+      Host: guduz-tmvr.fggf2026.workers.dev
+- name: 🇨🇳 CN 05
+  server: 172.66.44.42
+  port: 443
+  udp: true
+  type: vless
+  uuid: d394eddd-cbc3-4576-8f75-b40bde92d08e
+  tls: true
+  servername: guduz-tmvr.fggf2026.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /stream/DEVCOP/b40bde92d08e/loc-0?ed=2048
+    headers:
+      Host: guduz-tmvr.fggf2026.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -163,6 +192,8 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
+  - 🇨🇳 CN 04
+  - 🇨🇳 CN 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -263,6 +294,8 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
+  - 🇨🇳 CN 04
+  - 🇨🇳 CN 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -279,6 +312,8 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
+  - 🇨🇳 CN 04
+  - 🇨🇳 CN 05
 rule-providers:
   private:
     type: http

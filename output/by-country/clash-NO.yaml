@@ -83,6 +83,24 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇳🇴 挪威 (Norway) 01
+  server: 217.79.117.20
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇳🇴 挪威 (Norway) 02
+  server: 82.40.51.15
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇳🇴 挪威 (Norway) 03
   server: 82.40.51.17
   port: 1270
   udp: true
@@ -93,7 +111,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇳🇴 挪威 (Norway) 02
+- name: 🇳🇴 挪威 (Norway) 04
   server: 82.40.51.16
   port: 52014
   udp: true
@@ -105,7 +123,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -156,6 +174,8 @@ proxy-groups:
   proxies: &id002
   - 🇳🇴 挪威 (Norway) 01
   - 🇳🇴 挪威 (Norway) 02
+  - 🇳🇴 挪威 (Norway) 03
+  - 🇳🇴 挪威 (Norway) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -255,6 +275,8 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇳🇴 挪威 (Norway) 01
   - 🇳🇴 挪威 (Norway) 02
+  - 🇳🇴 挪威 (Norway) 03
+  - 🇳🇴 挪威 (Norway) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -270,6 +292,8 @@ proxy-groups:
   proxies:
   - 🇳🇴 挪威 (Norway) 01
   - 🇳🇴 挪威 (Norway) 02
+  - 🇳🇴 挪威 (Norway) 03
+  - 🇳🇴 挪威 (Norway) 04
 rule-providers:
   private:
     type: http
