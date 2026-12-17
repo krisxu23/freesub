@@ -94,18 +94,18 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇬🇷 希腊 (Greece) 02
-  server: 82.47.179.25
-  port: 52014
+  server: 85.90.197.220
+  port: 443
   udp: true
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
+    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
+    short-id: 94acb54627612d43
+  servername: www.cloudflare.com
+  client-fingerprint: ios
 - name: 🇬🇷 希腊 (Greece) 03
   server: 82.47.179.16
   port: 52014
@@ -120,18 +120,18 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
 - name: 🇬🇷 希腊 (Greece) 04
-  server: 85.90.197.220
-  port: 443
+  server: 82.47.179.25
+  port: 52014
   udp: true
   type: vless
-  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-    short-id: 94acb54627612d43
-  servername: www.cloudflare.com
-  client-fingerprint: safari
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
 - name: 🇬🇷 希腊 (Greece) 05
   server: 95.81.123.150
   port: 8443
@@ -144,19 +144,6 @@ proxies:
     short-id: 11fabcaec9235f38
   servername: make-academy.ru
   client-fingerprint: firefox
-- name: 🇬🇷 希腊 (Greece) 06
-  server: 85.90.197.220
-  port: 443
-  udp: true
-  type: vless
-  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-    short-id: 94acb54627612d43
-  servername: www.cloudflare.com
-  client-fingerprint: random
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -210,7 +197,6 @@ proxy-groups:
   - 🇬🇷 希腊 (Greece) 03
   - 🇬🇷 希腊 (Greece) 04
   - 🇬🇷 希腊 (Greece) 05
-  - 🇬🇷 希腊 (Greece) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -313,7 +299,6 @@ proxy-groups:
   - 🇬🇷 希腊 (Greece) 03
   - 🇬🇷 希腊 (Greece) 04
   - 🇬🇷 希腊 (Greece) 05
-  - 🇬🇷 希腊 (Greece) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -332,7 +317,6 @@ proxy-groups:
   - 🇬🇷 希腊 (Greece) 03
   - 🇬🇷 希腊 (Greece) 04
   - 🇬🇷 希腊 (Greece) 05
-  - 🇬🇷 希腊 (Greece) 06
 rule-providers:
   private:
     type: http
