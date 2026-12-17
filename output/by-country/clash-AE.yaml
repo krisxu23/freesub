@@ -83,21 +83,21 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇦🇪 阿联酋 (UAE) 01
-  server: 151.241.19.29
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇦🇪 阿联酋 (UAE) 02
   server: 151.241.19.36
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇦🇪 阿联酋 (UAE) 02
+  server: 151.241.19.29
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇪 阿联酋 (UAE) 03
-  server: 31.58.212.162
+  server: 31.58.212.10
   port: 443
   udp: true
   type: vless
@@ -110,19 +110,6 @@ proxies:
   servername: eng.milas.top
   client-fingerprint: chrome
 - name: 🇦🇪 阿联酋 (UAE) 04
-  server: 31.58.212.10
-  port: 443
-  udp: true
-  type: vless
-  uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-    short-id: 4fa44664f6a566d3
-  servername: eng.milas.top
-  client-fingerprint: firefox
-- name: 🇦🇪 阿联酋 (UAE) 05
   server: 31.58.212.162
   port: 443
   udp: true
@@ -134,6 +121,19 @@ proxies:
     public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
     short-id: 4fa44664f6a566d3
   servername: eng.milas.top
+  client-fingerprint: chrome
+- name: 🇦🇪 阿联酋 (UAE) 05
+  server: 217.60.132.14
+  port: 443
+  udp: true
+  type: vless
+  uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: aWaA6-GFKPXkYr9S6_wKIJxgznaU_Czmokv1lTswVxg
+    short-id: c787e06189a11366
+  servername: fra.milas.top
   client-fingerprint: firefox
 - name: 🇦🇪 阿联酋 (UAE) 06
   server: 217.60.132.11
@@ -147,19 +147,18 @@ proxies:
     public-key: aWaA6-GFKPXkYr9S6_wKIJxgznaU_Czmokv1lTswVxg
     short-id: c787e06189a11366
   servername: fra.milas.top
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇦🇪 阿联酋 (UAE) 07
-  server: 217.60.132.14
-  port: 443
+  server: 31.58.191.140
+  port: 8443
   udp: true
   type: vless
-  uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
-  flow: xtls-rprx-vision
+  uuid: ddba5bcc-f901-4188-bdb1-a1e725463763
   tls: true
   reality-opts:
-    public-key: aWaA6-GFKPXkYr9S6_wKIJxgznaU_Czmokv1lTswVxg
-    short-id: c787e06189a11366
-  servername: fra.milas.top
+    public-key: X77b9yraSB4efd1T1sw-9uy_CnyDUUsoE7JmmNeYUjc
+    short-id: 75add29ad308a69f
+  servername: aws.amazon.com
   client-fingerprint: firefox
 - name: 🇦🇪 阿联酋 (UAE) 08
   server: 95.174.68.188
@@ -170,6 +169,8 @@ proxies:
   network: ws
   ws-opts:
     path: /vless
+    headers:
+      Host: 95.174.68.188
 - name: 🇦🇪 阿联酋 (UAE) 09
   server: 84.235.244.108
   port: 22573
@@ -192,18 +193,6 @@ proxies:
     path: /
     headers:
       Host: uae.unixzone.us
-- name: 🇦🇪 阿联酋 (UAE) 11
-  server: 31.58.191.140
-  port: 8443
-  udp: true
-  type: vless
-  uuid: ddba5bcc-f901-4188-bdb1-a1e725463763
-  tls: true
-  reality-opts:
-    public-key: X77b9yraSB4efd1T1sw-9uy_CnyDUUsoE7JmmNeYUjc
-    short-id: 75add29ad308a69f
-  servername: aws.amazon.com
-  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -262,7 +251,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
   - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -370,7 +358,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
   - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -394,7 +381,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 08
   - 🇦🇪 阿联酋 (UAE) 09
   - 🇦🇪 阿联酋 (UAE) 10
-  - 🇦🇪 阿联酋 (UAE) 11
 rule-providers:
   private:
     type: http

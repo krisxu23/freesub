@@ -83,19 +83,18 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇨🇳 CN 01
-  server: uitestytre-production.up.railway.app
-  port: 443
+  server: 39.108.113.127
+  port: 10086
   udp: true
-  type: vless
-  uuid: 6a9443a2-b756-21f8-0e91-5eacf9a86382
-  tls: true
-  servername: uitestytre-production.up.railway.app
-  skip-cert-verify: false
+  type: vmess
+  uuid: c2739007-0b45-4799-8c8f-63265965d926
+  alterId: 0
+  cipher: auto
   network: ws
   ws-opts:
-    path: /ws/6a9443a2-b756-21f8-0e91-5eacf9a86382fp=chrome
+    path: /
     headers:
-      Host: uitestytre-production.up.railway.app
+      Host: 39.108.113.127
 - name: 🇨🇳 CN 02
   server: 120.48.133.162
   port: 10086
@@ -107,20 +106,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: 120.48.133.162
 - name: 🇨🇳 CN 03
-  server: 39.108.113.127
-  port: 10086
-  udp: true
-  type: vmess
-  uuid: c2739007-0b45-4799-8c8f-63265965d926
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇨🇳 CN 04
   server: 188.114.98.198
   port: 443
   udp: true
@@ -129,35 +115,12 @@ proxies:
   tls: true
   servername: guduz-tmvr.fggf2026.workers.dev
   skip-cert-verify: false
-  client-fingerprint: ios
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /stream/DEVCOP/b40bde92d08e/loc-0?ed=2048
     headers:
       Host: guduz-tmvr.fggf2026.workers.dev
-- name: 🇨🇳 CN 05
-  server: 172.66.44.42
-  port: 443
-  udp: true
-  type: vless
-  uuid: d394eddd-cbc3-4576-8f75-b40bde92d08e
-  tls: true
-  servername: guduz-tmvr.fggf2026.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /stream/DEVCOP/b40bde92d08e/loc-0?ed=2048
-    headers:
-      Host: guduz-tmvr.fggf2026.workers.dev
-- name: 🇨🇳 CN 06
-  server: guangzhou.ednovas.life
-  port: 22222
-  udp: true
-  type: vmess
-  uuid: eaaef743-5189-4ccb-bbe4-912a35cc5669
-  alterId: 0
-  cipher: auto
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -209,9 +172,6 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
-  - 🇨🇳 CN 04
-  - 🇨🇳 CN 05
-  - 🇨🇳 CN 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -312,9 +272,6 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
-  - 🇨🇳 CN 04
-  - 🇨🇳 CN 05
-  - 🇨🇳 CN 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -331,9 +288,6 @@ proxy-groups:
   - 🇨🇳 CN 01
   - 🇨🇳 CN 02
   - 🇨🇳 CN 03
-  - 🇨🇳 CN 04
-  - 🇨🇳 CN 05
-  - 🇨🇳 CN 06
 rule-providers:
   private:
     type: http

@@ -83,20 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇼 中国台湾 (Taiwan) 01
-  server: 136.176.200.18
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇹🇼 中国台湾 (Taiwan) 02
   server: 136.176.200.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇹🇼 中国台湾 (Taiwan) 03
+- name: 🇹🇼 中国台湾 (Taiwan) 02
   server: 136.176.200.6
   port: 11371
   udp: true
@@ -107,40 +100,42 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇹🇼 中国台湾 (Taiwan) 04
-  server: 136.176.200.15
-  port: 11371
+- name: 🇹🇼 中国台湾 (Taiwan) 03
+  server: 154.9.247.40
+  port: 443
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: 3963f2bd-4aea-4461-b8e5-d485c76de9ce
+  flow: xtls-rprx-vision
   tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
+  reality-opts:
+    public-key: 5m097eI1NG5Dp1moupuIcsLaBKUJt9EQfk_nW0Qn51I
+    short-id: 67e88077ab331caa
+  servername: www.cloudflare.com
+  client-fingerprint: random
+- name: 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   server: 103.115.109.49
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%3a%2f%2ft.me%2foneclickvpnkeys
+  sni: https%253a%252f%252ft.me%252fwangcai2
   skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
+- name: 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   server: vpn-tw-002.fastervpn.world
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: whatsapp.com
+  sni: google.com
   skip-cert-verify: true
-- name: 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
+- name: 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
   server: 160.187.100.109
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 127.0.0.1
+  sni: 160.187.100.109
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -193,10 +188,9 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
-  - 🇹🇼 中国台湾 (Taiwan) 04
+  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -297,10 +291,9 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
-  - 🇹🇼 中国台湾 (Taiwan) 04
+  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -317,10 +310,9 @@ proxy-groups:
   - 🇹🇼 中国台湾 (Taiwan) 01
   - 🇹🇼 中国台湾 (Taiwan) 02
   - 🇹🇼 中国台湾 (Taiwan) 03
-  - 🇹🇼 中国台湾 (Taiwan) 04
+  - 🇹🇼 中国台湾 (Taiwan) 04 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 05 ⚠TLS
   - 🇹🇼 中国台湾 (Taiwan) 06 ⚠TLS
-  - 🇹🇼 中国台湾 (Taiwan) 07 ⚠TLS
 rule-providers:
   private:
     type: http
