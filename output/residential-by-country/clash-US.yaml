@@ -82,7 +82,32 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+- name: 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡16.1M
+  server: 104.21.13.229
+  port: 443
+  udp: true
+  type: vless
+  uuid: 5f11c240-89df-494c-9c81-8b619023bb58
+  tls: true
+  servername: 789156.xyz
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 789156.xyz
+- name: 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
+  server: 104.21.70.21
+  port: 8080
+  udp: true
+  type: vless
+  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: newwk1.f1w.de5.net
+- name: 🇺🇸 美国 (United States) 03 (家宽)
   server: 66.132.239.9
   port: 1443
   udp: true
@@ -146,7 +171,9 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡16.1M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 03 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -247,7 +274,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/America.svg
   proxies:
   - 美国-自动选择
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡16.1M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 03 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -261,7 +290,9 @@ proxy-groups:
   hidden: true
   name: 美国-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡16.1M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 03 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -271,7 +302,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Home.svg
   proxies:
   - 家宽节点-自动选择
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡16.1M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 03 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -285,7 +318,9 @@ proxy-groups:
   hidden: true
   name: 家宽节点-自动选择
   proxies:
-  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 01 (家宽·GPT⁺+Gemini) ⚡16.1M
+  - 🇺🇸 美国 (United States) 02 (家宽·GPT⁺+Gemini)
+  - 🇺🇸 美国 (United States) 03 (家宽)
 rule-providers:
   private:
     type: http

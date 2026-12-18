@@ -90,18 +90,20 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇿 捷克 (Czech) 02
-  server: 95.182.87.188
-  port: 8443
+  server: 31.56.117.64
+  port: 443
   udp: true
   type: vless
-  uuid: d639b803-3748-4883-824f-a9816fa082db
-  flow: xtls-rprx-vision
+  uuid: 0bb8b560-b056-4245-8b9d-231a0a78c54b
   tls: true
-  reality-opts:
-    public-key: okbRy4yKxfETTJy2lbf2XWZOd7pT0a68D2IpgdpbOSU
-    short-id: 9c6e9c8b
-  servername: learn.microsoft.com
+  servername: vip.freevpn.cloudns.biz
+  skip-cert-verify: false
   client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /0bb8b560-b056-4245-8b9d-231a0a78c54b
+    headers:
+      Host: vip.freevpn.cloudns.biz
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
