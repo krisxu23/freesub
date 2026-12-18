@@ -83,19 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01
-  server: 151.247.44.18
+  server: 151.247.44.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇭🇰 中国香港 (Hong Kong) 02
-  server: 43.154.98.199
-  port: 18888
+  server: 151.247.44.18
+  port: 19999
   udp: true
   type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 4b6bc6ca5a8dc860
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇭🇰 中国香港 (Hong Kong) 03
   server: 187.54.52.254
   port: 30115
@@ -104,28 +104,6 @@ proxies:
   cipher: 2022-blake3-aes-256-gcm
   password: bm0OMtdY8v/SOYzAqxukrpdVELY5HyuGwyw5kc4MsDI=
 - name: 🇭🇰 中国香港 (Hong Kong) 04
-  server: 210.0.244.253
-  port: 443
-  udp: true
-  type: vless
-  uuid: 29bd7fe5-59dd-4f34-becf-36b2f8527c52
-  tls: true
-  reality-opts:
-    public-key: sHpcftFhtFlGhECuIQAzBTu2Cu2mrKF2Gs6rpSKIsUE
-  servername: cloudflare.com
-  client-fingerprint: firefox
-- name: 🇭🇰 中国香港 (Hong Kong) 05
-  server: 151.247.44.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 06
   server: 151.247.44.16
   port: 52014
   udp: true
@@ -137,8 +115,8 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇭🇰 中国香港 (Hong Kong) 07
+  client-fingerprint: random
+- name: 🇭🇰 中国香港 (Hong Kong) 05
   server: 151.247.44.7
   port: 52014
   udp: true
@@ -151,18 +129,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: firefox
-- name: 🇭🇰 中国香港 (Hong Kong) 08
-  server: 151.247.44.6
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 09
+- name: 🇭🇰 中国香港 (Hong Kong) 06
   server: 151.247.44.17
   port: 1270
   udp: true
@@ -173,16 +140,8 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 10
-  server: h1.woyaosongwaimai.top
-  port: 55102
-  udp: true
-  type: anytls
-  password: c06066fd-e1d4-4bbc-9b7d-b8933d7476c5
-  sni: atlhk2.jueduibupao.top
-  skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 11
-  server: 87.83.171.8
+- name: 🇭🇰 中国香港 (Hong Kong) 07
+  server: 151.247.44.8
   port: 1270
   udp: true
   type: vmess
@@ -192,7 +151,18 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 12
+- name: 🇭🇰 中国香港 (Hong Kong) 08
+  server: 210.0.244.253
+  port: 443
+  udp: true
+  type: vless
+  uuid: 29bd7fe5-59dd-4f34-becf-36b2f8527c52
+  tls: true
+  reality-opts:
+    public-key: sHpcftFhtFlGhECuIQAzBTu2Cu2mrKF2Gs6rpSKIsUE
+  servername: cloudflare.com
+  client-fingerprint: chrome
+- name: 🇭🇰 中国香港 (Hong Kong) 09
   server: 151.247.44.15
   port: 11371
   udp: true
@@ -203,38 +173,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 13
-  server: 151.247.44.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇭🇰 中国香港 (Hong Kong) 14
-  server: 185.14.47.138
-  port: 443
-  udp: true
-  type: trojan
-  password: UX82473651
-  sni: peaceful-lamprey.otter826.click
-  skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 15
-  server: h1.woyaosongwaimai.top
-  port: 55001
-  udp: true
-  type: anytls
-  password: c06066fd-e1d4-4bbc-9b7d-b8933d7476c5
-  sni: atlhk1.jueduibupao.top
-  skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 16
-  server: hkat.85s.me
-  port: 443
-  udp: true
-  type: anytls
-  password: bf2a2884-d60e-4b50-a45e-90120755360a
-  sni: hkat.85s.me
-  skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 17
+- name: 🇭🇰 中国香港 (Hong Kong) 10
   server: 8.217.1.203
   port: 8443
   udp: true
@@ -247,47 +186,115 @@ proxies:
     short-id: 0bf55f64
   servername: www.apple.com
   client-fingerprint: random
-- name: 🇭🇰 中国香港 (Hong Kong) 18 ⚠TLS
-  server: 152.32.254.68
-  port: 5010
+- name: 🇭🇰 中国香港 (Hong Kong) 11
+  server: h1.woyaosongwaimai.top
+  port: 55102
   udp: true
-  type: hysteria2
-  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
-  sni: 152.32.254.68
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
-- name: 🇭🇰 中国香港 (Hong Kong) 19 ⚠TLS
+  type: anytls
+  password: c06066fd-e1d4-4bbc-9b7d-b8933d7476c5
+  sni: atlhk2.jueduibupao.top
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 12
+  server: 87.83.171.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 13
+  server: 185.14.47.138
+  port: 443
+  udp: true
+  type: trojan
+  password: UX82473651
+  sni: peaceful-lamprey.otter826.click
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 14
+  server: 151.247.44.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 15
+  server: 156.226.168.118
+  port: 56045
+  udp: true
+  type: vless
+  uuid: d482e657-ef11-45d1-8fc9-1533a26ae35a
+  tls: true
+  servername: 156.226.168.118
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 16
+  server: hkat.85s.me
+  port: 443
+  udp: true
+  type: anytls
+  password: bf2a2884-d60e-4b50-a45e-90120755360a
+  sni: hkat.85s.me
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 17
+  server: 87.83.105.68
+  port: 443
+  udp: true
+  type: vless
+  uuid: 003be168-dcbe-4039-84c3-4af09cf9935e
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6xlfoa6iSWENBzvPi1Ia6ye4aPlY0PerAcdYT46GBTM
+    short-id: 25a7c4da
+  servername: v1-dy.ixigua.com
+  client-fingerprint: edge
+- name: 🇭🇰 中国香港 (Hong Kong) 18 ⚠TLS
   server: 202.146.222.29
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: 202.146.222.29
+  sni: whatsapp.com
   skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 20 ⚠TLS
+- name: 🇭🇰 中国香港 (Hong Kong) 19 ⚠TLS
   server: 202.146.222.89
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: https%25253a%25252f%25252ft.me%25252fclashv8%2525f0%25259f%252587%2525a8%2525f0%25259f%252587%2525b3
+  sni: https%3a%2f%2ft.me%2fclashv8%5cu0001f1e8%5cu0001f1f3
+  skip-cert-verify: true
+- name: 🇭🇰 中国香港 (Hong Kong) 20 ⚠TLS
+  server: 202.146.222.174
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: https%3A%2F%2Ft.me%2FWangCai2%F0%9F%87%A8%F0%9F%87%B3
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 21 ⚠TLS
+  server: 152.32.254.68
+  port: 5010
+  udp: true
+  type: hysteria2
+  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
+  sni: 127.0.0.1
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
+- name: 🇭🇰 中国香港 (Hong Kong) 22 ⚠TLS
   server: 202.146.222.54
   port: 443
   udp: true
   type: hysteria2
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   sni: vpn-hk-004.fastervpn.world
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 22 ⚠TLS
-  server: dnsjp.85s.me
-  port: 5045
-  udp: true
-  type: anytls
-  password: bf2a2884-d60e-4b50-a45e-90120755360a
-  sni: dnsjp.85s.me
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 23 ⚠TLS
   server: vpn-hk-004.fastervpn.world
@@ -316,13 +323,12 @@ proxies:
   sni: peaceful-lamprey.otter826.click
   skip-cert-verify: true
 - name: 🇭🇰 中国香港 (Hong Kong) 26 ⚠TLS
-  server: 156.226.168.118
-  port: 56045
+  server: dnsjp.85s.me
+  port: 5045
   udp: true
-  type: vless
-  uuid: d482e657-ef11-45d1-8fc9-1533a26ae35a
-  tls: true
-  servername: 156.226.168.118
+  type: anytls
+  password: bf2a2884-d60e-4b50-a45e-90120755360a
+  sni: dnsjp.85s.me
   skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
