@@ -83,17 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
-  server: 3h-kazakhstan1.09vpn.com
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /vmess/
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   server: 38.107.234.57
   port: 80
   udp: true
@@ -105,35 +94,48 @@ proxies:
   ws-opts:
     path: /vmess/
     headers:
-      Host: google.com
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
+      Host: 3h-kazakhstan1.09vpn.com
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
   server: 3h-kazakhstan1.09vpn.com
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: 3h-kazakhstan1.09vpn.com
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 03 ⚠TLS
+  server: 38.107.234.57
   port: 8443
   udp: true
   type: vless
   uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
   tls: true
   servername: 3h-kazakhstan1.09vpn.com
-  skip-cert-verify: false
+  skip-cert-verify: true
   network: ws
   ws-opts:
     path: /vless/
     headers:
       Host: 3h-kazakhstan1.09vpn.com
-- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
-  server: 38.107.234.57
+- name: 🇰🇿 哈萨克斯坦 (Kazakhstan) 04 ⚠TLS
+  server: 3h-kazakhstan1.09vpn.com
   port: 8443
   udp: true
   type: vless
   uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
   tls: true
   servername: 3h-kazakhstan1.09vpn.com
-  skip-cert-verify: false
+  skip-cert-verify: true
   network: ws
   ws-opts:
     path: /vless/
     headers:
-      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+      Host: 3h-kazakhstan1.09vpn.com
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -184,8 +186,8 @@ proxy-groups:
   proxies: &id002
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03 ⚠TLS
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -285,8 +287,8 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03 ⚠TLS
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -302,8 +304,8 @@ proxy-groups:
   proxies:
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 01
   - 🇰🇿 哈萨克斯坦 (Kazakhstan) 02
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03
-  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 03 ⚠TLS
+  - 🇰🇿 哈萨克斯坦 (Kazakhstan) 04 ⚠TLS
 rule-providers:
   private:
     type: http
