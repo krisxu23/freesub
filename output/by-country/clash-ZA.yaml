@@ -83,32 +83,26 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇿🇦 南非 (South Africa) 01
-  server: 161.123.241.15
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇿🇦 南非 (South Africa) 02
   server: 217.217.207.18
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇿🇦 南非 (South Africa) 03
-  server: 217.217.207.7
-  port: 52014
+- name: 🇿🇦 南非 (South Africa) 02
+  server: 102.37.156.224
+  port: 443
   udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: aduB9HGxQHjA2SBMRjkHX6
+- name: 🇿🇦 南非 (South Africa) 03
+  server: 102.133.165.160
+  port: 16233
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: Xsy8Ox4yOV3xLlpxtjzs3X
 - name: 🇿🇦 南非 (South Africa) 04
   server: 217.217.207.8
   port: 1270
@@ -121,7 +115,7 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇿🇦 南非 (South Africa) 05
-  server: 217.217.207.16
+  server: 217.217.207.7
   port: 52014
   udp: true
   type: vless
@@ -134,19 +128,18 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: chrome
 - name: 🇿🇦 南非 (South Africa) 06
-  server: 102.133.165.160
-  port: 16233
+  server: 217.217.207.16
+  port: 52014
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: Xsy8Ox4yOV3xLlpxtjzs3X
-- name: 🇿🇦 南非 (South Africa) 07
-  server: 102.37.156.224
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: aduB9HGxQHjA2SBMRjkHX6
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -201,7 +194,6 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 04
   - 🇿🇦 南非 (South Africa) 05
   - 🇿🇦 南非 (South Africa) 06
-  - 🇿🇦 南非 (South Africa) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -305,7 +297,6 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 04
   - 🇿🇦 南非 (South Africa) 05
   - 🇿🇦 南非 (South Africa) 06
-  - 🇿🇦 南非 (South Africa) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -325,7 +316,6 @@ proxy-groups:
   - 🇿🇦 南非 (South Africa) 04
   - 🇿🇦 南非 (South Africa) 05
   - 🇿🇦 南非 (South Africa) 06
-  - 🇿🇦 南非 (South Africa) 07
 rule-providers:
   private:
     type: http
