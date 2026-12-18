@@ -83,33 +83,20 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇲🇩 摩尔多瓦 (Moldova) 01
-  server: 158.173.196.73
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇲🇩 摩尔多瓦 (Moldova) 02
   server: leviko-md1474.shopingggg.ir
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇲🇩 摩尔多瓦 (Moldova) 03
-  server: 158.173.196.80
-  port: 52014
+- name: 🇲🇩 摩尔多瓦 (Moldova) 02
+  server: 158.173.196.73
+  port: 19999
   udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-- name: 🇲🇩 摩尔多瓦 (Moldova) 04
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇲🇩 摩尔多瓦 (Moldova) 03
   server: 158.173.196.71
   port: 52014
   udp: true
@@ -122,7 +109,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: firefox
-- name: 🇲🇩 摩尔多瓦 (Moldova) 05
+- name: 🇲🇩 摩尔多瓦 (Moldova) 04
   server: 158.173.196.72
   port: 1270
   udp: true
@@ -133,13 +120,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇲🇩 摩尔多瓦 (Moldova) 06
-  server: 178.93.212.171
-  port: 19999
+- name: 🇲🇩 摩尔多瓦 (Moldova) 05
+  server: 158.173.196.80
+  port: 52014
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -193,7 +186,6 @@ proxy-groups:
   - 🇲🇩 摩尔多瓦 (Moldova) 03
   - 🇲🇩 摩尔多瓦 (Moldova) 04
   - 🇲🇩 摩尔多瓦 (Moldova) 05
-  - 🇲🇩 摩尔多瓦 (Moldova) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -296,7 +288,6 @@ proxy-groups:
   - 🇲🇩 摩尔多瓦 (Moldova) 03
   - 🇲🇩 摩尔多瓦 (Moldova) 04
   - 🇲🇩 摩尔多瓦 (Moldova) 05
-  - 🇲🇩 摩尔多瓦 (Moldova) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -315,7 +306,6 @@ proxy-groups:
   - 🇲🇩 摩尔多瓦 (Moldova) 03
   - 🇲🇩 摩尔多瓦 (Moldova) 04
   - 🇲🇩 摩尔多瓦 (Moldova) 05
-  - 🇲🇩 摩尔多瓦 (Moldova) 06
 rule-providers:
   private:
     type: http
