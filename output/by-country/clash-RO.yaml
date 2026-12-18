@@ -90,6 +90,17 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇷🇴 罗马尼亚 (Romania) 02
+  server: 172.111.130.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇷🇴 罗马尼亚 (Romania) 03
   server: 46.28.67.55
   port: 443
   udp: true
@@ -101,27 +112,29 @@ proxies:
     public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
     short-id: d06d78e974491b6e
   servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇷🇴 罗马尼亚 (Romania) 03
-  server: 172.111.130.8
-  port: 1270
+  client-fingerprint: edge
+- name: 🇷🇴 罗马尼亚 (Romania) 04
+  server: 46.28.67.55
+  port: 443
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: vless
+  uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
+  flow: xtls-rprx-vision
   tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  reality-opts:
+    public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
+    short-id: d06d78e974491b6e
+  servername: www.cloudflare.com
+  client-fingerprint: ios
+- name: 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
   server: 185.156.44.99
   port: 443
   udp: true
   type: hysteria2
   password: gf1:gfhysteria2024
-  sni: 185.156.44.99
+  sni: vk.com
   skip-cert-verify: true
-- name: 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
+- name: 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
   server: 185.156.44.99
   port: 443
   udp: true
@@ -180,8 +193,9 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -282,8 +296,9 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -300,8 +315,9 @@ proxy-groups:
   - 🇷🇴 罗马尼亚 (Romania) 01
   - 🇷🇴 罗马尼亚 (Romania) 02
   - 🇷🇴 罗马尼亚 (Romania) 03
-  - 🇷🇴 罗马尼亚 (Romania) 04 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 04
   - 🇷🇴 罗马尼亚 (Romania) 05 ⚠TLS
+  - 🇷🇴 罗马尼亚 (Romania) 06 ⚠TLS
 rule-providers:
   private:
     type: http
