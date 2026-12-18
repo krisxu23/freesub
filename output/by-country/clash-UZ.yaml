@@ -82,19 +82,20 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇱🇾 LY 01
-  server: da1c91t.es2.hopnode.icu
-  port: 443
+- name: 🇺🇿 乌兹别克斯坦 (Uzbekistan) 01
+  server: 104.18.29.234
+  port: 2053
   udp: true
   type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
+  uuid: 1cf2ec68-dd79-42cc-8653-55b3f01d93e6
   tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: firefox
+  servername: CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -143,7 +144,7 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇱🇾 LY 01
+  - 🇺🇿 乌兹别克斯坦 (Uzbekistan) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -241,7 +242,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇱🇾 LY 01
+  - 🇺🇿 乌兹别克斯坦 (Uzbekistan) 01
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -255,7 +256,7 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇱🇾 LY 01
+  - 🇺🇿 乌兹别克斯坦 (Uzbekistan) 01
 rule-providers:
   private:
     type: http
