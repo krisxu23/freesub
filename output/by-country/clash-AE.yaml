@@ -125,21 +125,7 @@ proxies:
     headers:
       Host: d1qgbph83a8fw2.cloudfront.net
 - name: 🇦🇪 阿联酋 (UAE) 05
-  server: 18.66.102.11
-  port: 443
-  udp: true
-  type: vless
-  uuid: 33bee56c-5708-417d-8f4a-2c132601a033
-  tls: true
-  servername: d1qgbph83a8fw2.cloudfront.net
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: d1qgbph83a8fw2.cloudfront.net
-- name: 🇦🇪 阿联酋 (UAE) 06
-  server: uae.unixzone.us
+  server: 84.235.244.108
   port: 22573
   udp: true
   type: vless
@@ -149,7 +135,7 @@ proxies:
     path: /
     headers:
       Host: uae.unixzone.us
-- name: 🇦🇪 阿联酋 (UAE) 07
+- name: 🇦🇪 阿联酋 (UAE) 06
   server: 95.174.68.188
   port: 14430
   udp: true
@@ -158,8 +144,10 @@ proxies:
   network: ws
   ws-opts:
     path: /vless
-- name: 🇦🇪 阿联酋 (UAE) 08
-  server: 84.235.244.108
+    headers:
+      Host: 95.174.68.188
+- name: 🇦🇪 阿联酋 (UAE) 07
+  server: uae.unixzone.us
   port: 22573
   udp: true
   type: vless
@@ -224,7 +212,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 05
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
-  - 🇦🇪 阿联酋 (UAE) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -329,7 +316,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 05
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
-  - 🇦🇪 阿联酋 (UAE) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -350,7 +336,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 05
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
-  - 🇦🇪 阿联酋 (UAE) 08
 rule-providers:
   private:
     type: http
