@@ -83,14 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇦🇷 阿根廷 (Argentina) 01
-  server: 89.40.166.9
+  server: 89.40.166.18
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇷 阿根廷 (Argentina) 02
-  server: 89.40.166.18
+  server: 89.40.166.9
   port: 19999
   udp: true
   type: ss
@@ -103,19 +103,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇦🇷 阿根廷 (Argentina) 04
-  server: 89.40.166.16
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -167,7 +154,6 @@ proxy-groups:
   - 🇦🇷 阿根廷 (Argentina) 01
   - 🇦🇷 阿根廷 (Argentina) 02
   - 🇦🇷 阿根廷 (Argentina) 03
-  - 🇦🇷 阿根廷 (Argentina) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -268,7 +254,6 @@ proxy-groups:
   - 🇦🇷 阿根廷 (Argentina) 01
   - 🇦🇷 阿根廷 (Argentina) 02
   - 🇦🇷 阿根廷 (Argentina) 03
-  - 🇦🇷 阿根廷 (Argentina) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -285,7 +270,6 @@ proxy-groups:
   - 🇦🇷 阿根廷 (Argentina) 01
   - 🇦🇷 阿根廷 (Argentina) 02
   - 🇦🇷 阿根廷 (Argentina) 03
-  - 🇦🇷 阿根廷 (Argentina) 04
 rule-providers:
   private:
     type: http

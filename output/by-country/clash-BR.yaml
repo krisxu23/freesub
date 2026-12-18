@@ -83,14 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇷 巴西 (Brazil) 01
-  server: 103.14.27.77
+  server: 103.14.27.185
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇧🇷 巴西 (Brazil) 02
-  server: 151.245.115.18
+  server: 103.14.27.77
   port: 19999
   udp: true
   type: ss
@@ -108,9 +108,9 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇧🇷 巴西 (Brazil) 04
-  server: 103.14.27.207
+  server: 103.14.27.111
   port: 1270
   udp: true
   type: vmess
@@ -121,14 +121,7 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇧🇷 巴西 (Brazil) 05
-  server: 103.14.27.185
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇧🇷 巴西 (Brazil) 06
-  server: 103.88.232.55
+  server: 103.14.27.207
   port: 1270
   udp: true
   type: vmess
@@ -138,21 +131,8 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇧🇷 巴西 (Brazil) 07
-  server: 151.245.115.16
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇧🇷 巴西 (Brazil) 08
-  server: 103.14.27.111
+- name: 🇧🇷 巴西 (Brazil) 06
+  server: 103.88.232.55
   port: 1270
   udp: true
   type: vmess
@@ -216,8 +196,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 04
   - 🇧🇷 巴西 (Brazil) 05
   - 🇧🇷 巴西 (Brazil) 06
-  - 🇧🇷 巴西 (Brazil) 07
-  - 🇧🇷 巴西 (Brazil) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -321,8 +299,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 04
   - 🇧🇷 巴西 (Brazil) 05
   - 🇧🇷 巴西 (Brazil) 06
-  - 🇧🇷 巴西 (Brazil) 07
-  - 🇧🇷 巴西 (Brazil) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -342,8 +318,6 @@ proxy-groups:
   - 🇧🇷 巴西 (Brazil) 04
   - 🇧🇷 巴西 (Brazil) 05
   - 🇧🇷 巴西 (Brazil) 06
-  - 🇧🇷 巴西 (Brazil) 07
-  - 🇧🇷 巴西 (Brazil) 08
 rule-providers:
   private:
     type: http

@@ -90,6 +90,14 @@ proxies:
   password: 847a3355-7d5e-4dc7-a7e4-a0c5ab9b8aa1
   sni: bing.com
   skip-cert-verify: true
+- name: 🇲🇴 MO 02 ⚠TLS
+  server: gzcmtj.alibabaapi6.com
+  port: 33028
+  udp: true
+  type: trojan
+  password: 847a3355-7d5e-4dc7-a7e4-a0c5ab9b8aa1
+  sni: bing.com
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -139,6 +147,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇲🇴 MO 01 ⚠TLS
+  - 🇲🇴 MO 02 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -237,6 +246,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇲🇴 MO 01 ⚠TLS
+  - 🇲🇴 MO 02 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -251,6 +261,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇲🇴 MO 01 ⚠TLS
+  - 🇲🇴 MO 02 ⚠TLS
 rule-providers:
   private:
     type: http

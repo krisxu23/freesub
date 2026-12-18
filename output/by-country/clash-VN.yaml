@@ -83,18 +83,18 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇻🇳 越南 (Vietnam) 01
-  server: 150.95.109.109
-  port: 2086
-  udp: true
-  type: vless
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-- name: 🇻🇳 越南 (Vietnam) 02
   server: 171.244.3.121
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇻🇳 越南 (Vietnam) 02
+  server: 150.95.109.109
+  port: 2086
+  udp: true
+  type: vless
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
 - name: 🇻🇳 越南 (Vietnam) 03
   server: Kir3.crackerbinam.org
   port: 56026
@@ -118,7 +118,15 @@ proxies:
     public-key: gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls
     short-id: 99676967e6867063
   servername: www.cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: chrome
+- name: 🇻🇳 越南 (Vietnam) 05 ⚠TLS
+  server: see.dongliyun.click
+  port: 12344
+  udp: true
+  type: anytls
+  password: 087d2d6f-3eac-4d3f-84d8-c9619d65abae
+  sni: see.dongliyun.click
+  skip-cert-verify: true
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -171,6 +179,7 @@ proxy-groups:
   - 🇻🇳 越南 (Vietnam) 02
   - 🇻🇳 越南 (Vietnam) 03
   - 🇻🇳 越南 (Vietnam) 04
+  - 🇻🇳 越南 (Vietnam) 05 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -272,6 +281,7 @@ proxy-groups:
   - 🇻🇳 越南 (Vietnam) 02
   - 🇻🇳 越南 (Vietnam) 03
   - 🇻🇳 越南 (Vietnam) 04
+  - 🇻🇳 越南 (Vietnam) 05 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -289,6 +299,7 @@ proxy-groups:
   - 🇻🇳 越南 (Vietnam) 02
   - 🇻🇳 越南 (Vietnam) 03
   - 🇻🇳 越南 (Vietnam) 04
+  - 🇻🇳 越南 (Vietnam) 05 ⚠TLS
 rule-providers:
   private:
     type: http
