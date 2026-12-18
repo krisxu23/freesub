@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇱🇻 拉脱维亚 (Latvia) 01
+  server: 87.82.206.17
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇱🇻 拉脱维亚 (Latvia) 02
   server: 87.82.206.16
   port: 52014
   udp: true
@@ -94,21 +105,10 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: firefox
-- name: 🇱🇻 拉脱维亚 (Latvia) 02
+  client-fingerprint: chrome
+- name: 🇱🇻 拉脱维亚 (Latvia) 03
   server: 87.82.206.15
   port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇱🇻 拉脱维亚 (Latvia) 03
-  server: 87.82.206.17
-  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -128,20 +128,8 @@ proxies:
     public-key: 7EdAyo2noqBOpvAUkbE8mhYDHUzSmO_d0_tI5VpWbDw
     short-id: 0b33dbeefa773325
   servername: e842det.lv1.hopnode.icu
-  client-fingerprint: firefox
-- name: 🇱🇻 拉脱维亚 (Latvia) 05
-  server: 82.24.154.90
-  port: 443
-  udp: true
-  type: vless
-  uuid: c9bd36f2-b3a8-4fc7-a3bd-6a4597d8eacd
-  tls: true
-  reality-opts:
-    public-key: 7EdAyo2noqBOpvAUkbE8mhYDHUzSmO_d0_tI5VpWbDw
-    short-id: 0b33dbeefa773325
-  servername: e842det.lv1.hopnode.icu
   client-fingerprint: chrome
-- name: 🇱🇻 拉脱维亚 (Latvia) 06
+- name: 🇱🇻 拉脱维亚 (Latvia) 05
   server: 82.24.154.88
   port: 443
   udp: true
@@ -153,7 +141,7 @@ proxies:
     short-id: 0b33dbeefa773325
   servername: e842det.lv1.hopnode.icu
   client-fingerprint: chrome
-- name: 🇱🇻 拉脱维亚 (Latvia) 07
+- name: 🇱🇻 拉脱维亚 (Latvia) 06
   server: 82.24.145.222
   port: 443
   udp: true
@@ -165,7 +153,7 @@ proxies:
     short-id: 0b33dbeefa773325
   servername: e842det.lv1.hopnode.icu
   client-fingerprint: firefox
-- name: 🇱🇻 拉脱维亚 (Latvia) 08
+- name: 🇱🇻 拉脱维亚 (Latvia) 07
   server: 109.66.98.77
   port: 443
   udp: true
@@ -177,6 +165,18 @@ proxies:
     short-id: 0b33dbeefa773325
   servername: e842det.lv1.hopnode.icu
   client-fingerprint: firefox
+- name: 🇱🇻 拉脱维亚 (Latvia) 08
+  server: 82.24.154.90
+  port: 443
+  udp: true
+  type: vless
+  uuid: c9bd36f2-b3a8-4fc7-a3bd-6a4597d8eacd
+  tls: true
+  reality-opts:
+    public-key: 7EdAyo2noqBOpvAUkbE8mhYDHUzSmO_d0_tI5VpWbDw
+    short-id: 0b33dbeefa773325
+  servername: e842det.lv1.hopnode.icu
+  client-fingerprint: chrome
 - name: 🇱🇻 拉脱维亚 (Latvia) 09
   server: e842det.lv1.hopnode.icu
   port: 443

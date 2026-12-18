@@ -97,7 +97,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇿 捷克 (Czech) 03
-  server: 91.146.124.16
+  server: 91.146.124.7
   port: 52014
   udp: true
   type: vless
@@ -121,7 +121,20 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇨🇿 捷克 (Czech) 05
-  server: 91.146.124.7
+  server: 95.182.87.188
+  port: 8443
+  udp: true
+  type: vless
+  uuid: d639b803-3748-4883-824f-a9816fa082db
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: okbRy4yKxfETTJy2lbf2XWZOd7pT0a68D2IpgdpbOSU
+    short-id: 9c6e9c8b
+  servername: learn.microsoft.com
+  client-fingerprint: firefox
+- name: 🇨🇿 捷克 (Czech) 06
+  server: 91.146.124.16
   port: 52014
   udp: true
   type: vless
@@ -186,6 +199,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
   - 🇨🇿 捷克 (Czech) 05
+  - 🇨🇿 捷克 (Czech) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,6 +302,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
   - 🇨🇿 捷克 (Czech) 05
+  - 🇨🇿 捷克 (Czech) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -306,6 +321,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
   - 🇨🇿 捷克 (Czech) 05
+  - 🇨🇿 捷克 (Czech) 06
 rule-providers:
   private:
     type: http
