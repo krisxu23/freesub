@@ -93,14 +93,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇩🇰 丹麦 (Denmark) 02
-  server: 52.77.222.153
-  port: 10000
-  udp: true
-  type: hysteria2
-  password: wWy7LbUXOkb6IOmtH2PhW4az
-  sni: sg-transit-1.nebulacloud.win
-  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -150,7 +142,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇩🇰 丹麦 (Denmark) 01
-  - 🇩🇰 丹麦 (Denmark) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -249,7 +240,6 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇩🇰 丹麦 (Denmark) 01
-  - 🇩🇰 丹麦 (Denmark) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -264,7 +254,6 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇩🇰 丹麦 (Denmark) 01
-  - 🇩🇰 丹麦 (Denmark) 02
 rule-providers:
   private:
     type: http

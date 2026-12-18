@@ -83,13 +83,27 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇷 土耳其 (Turkey) 01
-  server: 168.222.66.18
+  server: 168.222.66.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇹🇷 土耳其 (Turkey) 02
+  server: 168.222.66.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇹🇷 土耳其 (Turkey) 03
+  server: 206.1.103.76
+  port: 1080
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: wApgECv9idx-VpJcR6PbcQ
+- name: 🇹🇷 土耳其 (Turkey) 04
   server: 144.31.130.96
   port: 443
   udp: true
@@ -102,18 +116,7 @@ proxies:
     short-id: 76fcb5564b425e62
   servername: tr1.nfnpx.online
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 03
-  server: 168.222.66.17
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇷 土耳其 (Turkey) 04
+- name: 🇹🇷 土耳其 (Turkey) 05
   server: 168.222.66.15
   port: 11371
   udp: true
@@ -124,7 +127,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇹🇷 土耳其 (Turkey) 05
+- name: 🇹🇷 土耳其 (Turkey) 06
   server: 168.222.66.16
   port: 52014
   udp: true
@@ -136,41 +139,8 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: random
-- name: 🇹🇷 土耳其 (Turkey) 06
-  server: 168.222.66.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇹🇷 土耳其 (Turkey) 07
-  server: 38.17.64.196
-  port: 443
-  udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: random
-- name: 🇹🇷 土耳其 (Turkey) 08
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  udp: true
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: chrome
-- name: 🇹🇷 土耳其 (Turkey) 09
+- name: 🇹🇷 土耳其 (Turkey) 07
   server: 168.222.66.7
   port: 52014
   udp: true
@@ -183,7 +153,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: chrome
-- name: 🇹🇷 土耳其 (Turkey) 10
+- name: 🇹🇷 土耳其 (Turkey) 08
   server: 38.17.64.132
   port: 443
   udp: true
@@ -196,7 +166,44 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 09
+  server: 188.132.174.106
+  port: 443
+  udp: true
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
+- name: 🇹🇷 土耳其 (Turkey) 10
+  server: 38.17.64.196
+  port: 443
+  udp: true
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
 - name: 🇹🇷 土耳其 (Turkey) 11
+  server: 168.222.66.17
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇹🇷 土耳其 (Turkey) 12
   server: 79.182.72.146
   port: 443
   udp: true
@@ -209,7 +216,7 @@ proxies:
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
-- name: 🇹🇷 土耳其 (Turkey) 12
+- name: 🇹🇷 土耳其 (Turkey) 13
   server: p11real4.greewebservices.ir
   port: 1050
   udp: true
@@ -221,8 +228,8 @@ proxies:
     short-id: 9b60d3
   servername: play.googleapis.com
   client-fingerprint: chrome
-- name: 🇹🇷 土耳其 (Turkey) 13
-  server: 188.132.174.106
+- name: 🇹🇷 土耳其 (Turkey) 14
+  server: 6eceedt.tr2.safetunn.shop
   port: 443
   udp: true
   type: vless
@@ -233,7 +240,14 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: random
+  client-fingerprint: chrome
+- name: 🇹🇷 土耳其 (Turkey) 15
+  server: tr.subscriptionservice.ir
+  port: 2089
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -295,6 +309,8 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 11
   - 🇹🇷 土耳其 (Turkey) 12
   - 🇹🇷 土耳其 (Turkey) 13
+  - 🇹🇷 土耳其 (Turkey) 14
+  - 🇹🇷 土耳其 (Turkey) 15
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -405,6 +421,8 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 11
   - 🇹🇷 土耳其 (Turkey) 12
   - 🇹🇷 土耳其 (Turkey) 13
+  - 🇹🇷 土耳其 (Turkey) 14
+  - 🇹🇷 土耳其 (Turkey) 15
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -431,6 +449,8 @@ proxy-groups:
   - 🇹🇷 土耳其 (Turkey) 11
   - 🇹🇷 土耳其 (Turkey) 12
   - 🇹🇷 土耳其 (Turkey) 13
+  - 🇹🇷 土耳其 (Turkey) 14
+  - 🇹🇷 土耳其 (Turkey) 15
 rule-providers:
   private:
     type: http
