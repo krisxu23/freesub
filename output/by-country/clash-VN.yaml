@@ -83,6 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇻🇳 越南 (Vietnam) 01
+  server: 171.244.3.121
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇻🇳 越南 (Vietnam) 02
   server: 150.95.109.109
   port: 2086
   udp: true
@@ -137,6 +144,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇻🇳 越南 (Vietnam) 01
+  - 🇻🇳 越南 (Vietnam) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -235,6 +243,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇻🇳 越南 (Vietnam) 01
+  - 🇻🇳 越南 (Vietnam) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -249,6 +258,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇻🇳 越南 (Vietnam) 01
+  - 🇻🇳 越南 (Vietnam) 02
 rule-providers:
   private:
     type: http
