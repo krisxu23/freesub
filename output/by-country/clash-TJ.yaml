@@ -83,7 +83,7 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇯 TJ 01
-  server: leviko-tj8457.shopingggg.ir
+  server: 186.241.190.7
   port: 52014
   udp: true
   type: vless
@@ -96,7 +96,7 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: chrome
 - name: 🇹🇯 TJ 02
-  server: 186.241.190.7
+  server: 186.241.190.16
   port: 52014
   udp: true
   type: vless
@@ -120,29 +120,7 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇹🇯 TJ 04
-  server: 186.241.190.15
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇯 TJ 05
-  server: 186.241.190.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇯 TJ 06
-  server: 186.241.190.16
+  server: leviko-tj8457.shopingggg.ir
   port: 52014
   udp: true
   type: vless
@@ -153,7 +131,18 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
+- name: 🇹🇯 TJ 05
+  server: 186.241.190.15
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -207,7 +196,6 @@ proxy-groups:
   - 🇹🇯 TJ 03
   - 🇹🇯 TJ 04
   - 🇹🇯 TJ 05
-  - 🇹🇯 TJ 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -310,7 +298,6 @@ proxy-groups:
   - 🇹🇯 TJ 03
   - 🇹🇯 TJ 04
   - 🇹🇯 TJ 05
-  - 🇹🇯 TJ 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -329,7 +316,6 @@ proxy-groups:
   - 🇹🇯 TJ 03
   - 🇹🇯 TJ 04
   - 🇹🇯 TJ 05
-  - 🇹🇯 TJ 06
 rule-providers:
   private:
     type: http

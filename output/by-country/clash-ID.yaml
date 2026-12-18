@@ -120,10 +120,25 @@ proxies:
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /118.151.222.66=17317
+    path: /118.151.222.66=17317fp=chrome
     headers:
       Host: kozel.cc.cd
 - name: 🇮🇩 印尼 (Indonesia) 04
+  server: 104.21.9.150
+  port: 443
+  udp: true
+  type: vless
+  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
+  tls: true
+  servername: kozel.cc.cd
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /118.151.222.66=17317fp=chrome
+    headers:
+      Host: kozel.cc.cd
+- name: 🇮🇩 印尼 (Indonesia) 05
   server: 87.229.48.6
   port: 11371
   udp: true
@@ -186,6 +201,7 @@ proxy-groups:
   - 🇮🇩 印尼 (Indonesia) 02
   - 🇮🇩 印尼 (Indonesia) 03
   - 🇮🇩 印尼 (Indonesia) 04
+  - 🇮🇩 印尼 (Indonesia) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -287,6 +303,7 @@ proxy-groups:
   - 🇮🇩 印尼 (Indonesia) 02
   - 🇮🇩 印尼 (Indonesia) 03
   - 🇮🇩 印尼 (Indonesia) 04
+  - 🇮🇩 印尼 (Indonesia) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -304,6 +321,7 @@ proxy-groups:
   - 🇮🇩 印尼 (Indonesia) 02
   - 🇮🇩 印尼 (Indonesia) 03
   - 🇮🇩 印尼 (Indonesia) 04
+  - 🇮🇩 印尼 (Indonesia) 05
 rule-providers:
   private:
     type: http

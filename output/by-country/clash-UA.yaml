@@ -96,6 +96,21 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e
+- name: 🇺🇦 乌克兰 (Ukraine) 03
+  server: 173.242.63.235
+  port: 8443
+  udp: true
+  type: vless
+  uuid: 4859c235-2530-4062-9a0b-ea859cbbf861
+  tls: true
+  servername: 1.proxy2.us.ci.
+  skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: 1.proxy2.us.ci.
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -146,6 +161,7 @@ proxy-groups:
   proxies: &id002
   - 🇺🇦 乌克兰 (Ukraine) 01
   - 🇺🇦 乌克兰 (Ukraine) 02
+  - 🇺🇦 乌克兰 (Ukraine) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -245,6 +261,7 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇺🇦 乌克兰 (Ukraine) 01
   - 🇺🇦 乌克兰 (Ukraine) 02
+  - 🇺🇦 乌克兰 (Ukraine) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -260,6 +277,7 @@ proxy-groups:
   proxies:
   - 🇺🇦 乌克兰 (Ukraine) 01
   - 🇺🇦 乌克兰 (Ukraine) 02
+  - 🇺🇦 乌克兰 (Ukraine) 03
 rule-providers:
   private:
     type: http

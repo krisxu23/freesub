@@ -83,13 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇬 保加利亚 (Bulgaria) 01
-  server: 82.22.99.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇧🇬 保加利亚 (Bulgaria) 02
   server: 82.22.99.6
   port: 11371
   udp: true
@@ -100,6 +93,13 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇧🇬 保加利亚 (Bulgaria) 02
+  server: 82.22.99.9
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇧🇬 保加利亚 (Bulgaria) 03
   server: 195.123.226.21
   port: 443
@@ -112,7 +112,7 @@ proxies:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
     short-id: 77bb0d07bddbc832
   servername: gateway.icloud.com
-  client-fingerprint: firefox
+  client-fingerprint: random
 - name: 🇧🇬 保加利亚 (Bulgaria) 04
   server: 195.123.226.21
   port: 443
@@ -123,8 +123,9 @@ proxies:
   tls: true
   reality-opts:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+    short-id: 77bb0d07bddbc832
   servername: gateway.icloud.com
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇧🇬 保加利亚 (Bulgaria) 05
   server: leviko-bg4799.shopingggg.ir
   port: 443
