@@ -83,7 +83,21 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇲 TM 01
-  server: 212.60.154.15
+  server: 212.60.154.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇹🇲 TM 02
+  server: 212.60.154.9
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇹🇲 TM 03
+  server: 212.60.154.6
   port: 11371
   udp: true
   type: vmess
@@ -93,9 +107,20 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇹🇲 TM 02
+- name: 🇹🇲 TM 04
   server: 212.60.154.17
   port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇹🇲 TM 05
+  server: 212.60.154.15
+  port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -154,6 +179,9 @@ proxy-groups:
   proxies: &id002
   - 🇹🇲 TM 01
   - 🇹🇲 TM 02
+  - 🇹🇲 TM 03
+  - 🇹🇲 TM 04
+  - 🇹🇲 TM 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -253,6 +281,9 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇹🇲 TM 01
   - 🇹🇲 TM 02
+  - 🇹🇲 TM 03
+  - 🇹🇲 TM 04
+  - 🇹🇲 TM 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -268,6 +299,9 @@ proxy-groups:
   proxies:
   - 🇹🇲 TM 01
   - 🇹🇲 TM 02
+  - 🇹🇲 TM 03
+  - 🇹🇲 TM 04
+  - 🇹🇲 TM 05
 rule-providers:
   private:
     type: http

@@ -83,22 +83,22 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇬 埃及 (Egypt) 01
-  server: leviko-eg7467.shopingggg.ir
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇪🇬 埃及 (Egypt) 02
   server: 87.83.235.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇪🇬 埃及 (Egypt) 02
+  server: leviko-eg7467.shopingggg.ir
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇪🇬 埃及 (Egypt) 03
-  server: 87.83.235.6
-  port: 11371
+  server: 87.83.235.8
+  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -108,8 +108,21 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇪🇬 埃及 (Egypt) 04
-  server: 87.83.235.8
-  port: 1270
+  server: 87.83.235.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+- name: 🇪🇬 埃及 (Egypt) 05
+  server: 87.83.235.6
+  port: 11371
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -170,6 +183,7 @@ proxy-groups:
   - 🇪🇬 埃及 (Egypt) 02
   - 🇪🇬 埃及 (Egypt) 03
   - 🇪🇬 埃及 (Egypt) 04
+  - 🇪🇬 埃及 (Egypt) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -271,6 +285,7 @@ proxy-groups:
   - 🇪🇬 埃及 (Egypt) 02
   - 🇪🇬 埃及 (Egypt) 03
   - 🇪🇬 埃及 (Egypt) 04
+  - 🇪🇬 埃及 (Egypt) 05
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,6 +303,7 @@ proxy-groups:
   - 🇪🇬 埃及 (Egypt) 02
   - 🇪🇬 埃及 (Egypt) 03
   - 🇪🇬 埃及 (Egypt) 04
+  - 🇪🇬 埃及 (Egypt) 05
 rule-providers:
   private:
     type: http

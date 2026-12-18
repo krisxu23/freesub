@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇳🇵 尼泊尔 (Nepal) 01
+  server: 147.136.86.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇳🇵 尼泊尔 (Nepal) 02
   server: 147.136.86.6
   port: 11371
   udp: true
@@ -142,6 +153,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇳🇵 尼泊尔 (Nepal) 01
+  - 🇳🇵 尼泊尔 (Nepal) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,6 +252,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇳🇵 尼泊尔 (Nepal) 01
+  - 🇳🇵 尼泊尔 (Nepal) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -254,6 +267,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇳🇵 尼泊尔 (Nepal) 01
+  - 🇳🇵 尼泊尔 (Nepal) 02
 rule-providers:
   private:
     type: http

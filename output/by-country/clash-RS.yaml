@@ -93,6 +93,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇷🇸 塞尔维亚 (Serbia) 02
+  server: 87.86.210.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: chrome
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -142,6 +155,7 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇷🇸 塞尔维亚 (Serbia) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,6 +254,7 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇷🇸 塞尔维亚 (Serbia) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -254,6 +269,7 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇷🇸 塞尔维亚 (Serbia) 01
+  - 🇷🇸 塞尔维亚 (Serbia) 02
 rule-providers:
   private:
     type: http
