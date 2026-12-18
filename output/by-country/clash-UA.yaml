@@ -97,12 +97,16 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇦 乌克兰 (Ukraine) 03
-  server: 178.94.237.9
-  port: 19999
+  server: 178.94.237.15
+  port: 11371
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇺🇦 乌克兰 (Ukraine) 04
   server: 178.94.237.6
   port: 11371
@@ -115,16 +119,12 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇺🇦 乌克兰 (Ukraine) 05
-  server: 178.94.237.15
-  port: 11371
+  server: 194.38.23.137
+  port: 51348
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e
 - name: 🇺🇦 乌克兰 (Ukraine) 06
   server: 178.94.237.7
   port: 52014
@@ -152,12 +152,12 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: chrome
 - name: 🇺🇦 乌克兰 (Ukraine) 08
-  server: 194.38.23.137
-  port: 51348
+  server: 178.94.237.9
+  port: 19999
   udp: true
   type: ss
-  cipher: chacha20-ietf-poly1305
-  password: QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
