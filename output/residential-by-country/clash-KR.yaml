@@ -90,21 +90,6 @@ proxies:
   password: c06066fd-e1d4-4bbc-9b7d-b8933d7476c5
   sni: atlkr1.jueduibupao.top
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 02 (家宽)
-  server: saas.sin.fan
-  port: 443
-  udp: true
-  type: vless
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  tls: true
-  servername: vp18.1145678.xyz
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /img/video/TkZDG0RVE1kPREsSEQ8YEEBHSEpZUwhIFF4WRBIIFUkVRQQQRhNYEFASC0FbR1ZETQ9cXUZAQ1laV0cXFBJEXFBRBl0PDF1XAUpYElFeVhQDWV0SQwEWQlpGWRoNC1wYSw==
-    headers:
-      Host: vp18.1145678.xyz
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -157,7 +142,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -259,7 +243,6 @@ proxy-groups:
   proxies:
   - 家宽节点-自动选择
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -274,7 +257,6 @@ proxy-groups:
   name: 家宽节点-自动选择
   proxies:
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -285,7 +267,6 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -300,7 +281,6 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇰🇷 韩国 (South Korea) 01 (家宽·GPT⁺) ⚠TLS
-  - 🇰🇷 韩国 (South Korea) 02 (家宽)
 rule-providers:
   private:
     type: http

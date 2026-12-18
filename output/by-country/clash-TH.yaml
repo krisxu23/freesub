@@ -84,13 +84,6 @@ hosts:
 proxies:
 - name: 🇹🇭 泰国 (Thailand) 01
   server: 158.173.247.130
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇹🇭 泰国 (Thailand) 02
-  server: 158.173.247.130
   port: 11371
   udp: true
   type: vmess
@@ -100,7 +93,25 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇹🇭 泰国 (Thailand) 02
+  server: 158.173.247.130
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇹🇭 泰国 (Thailand) 03
+  server: 8.213.215.69
+  port: 53612
+  udp: true
+  type: vmess
+  uuid: 7128f6c8-785b-4b6e-ea19-c54334e36341
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /111
+- name: 🇹🇭 泰国 (Thailand) 04
   server: aisplay.ais.co.th
   port: 80
   udp: true
@@ -111,30 +122,19 @@ proxies:
     path: /yay
     headers:
       Host: d37bawnvqx75hf.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 04
-  server: web.ovpplay.com
-  port: 80
-  udp: true
-  type: vless
-  uuid: 4fa6dcd4-6060-491e-b7e4-b63f0f27870c
-  network: ws
-  ws-opts:
-    path: /nopro3
-    headers:
-      Host: d3ciygakk9ewrj.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 05
-  server: aisplay.ais.co.th
+  server: 13.249.74.88
   port: 80
   udp: true
   type: vless
-  uuid: 12a4595e-70f1-4bbe-8ae8-eae3363c4891
+  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
   network: ws
   ws-opts:
-    path: /ggf
+    path: /put
     headers:
-      Host: dz1wsoabehhmc.cloudfront.net
+      Host: ds6fb3q8fg3nh.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 06
-  server: 13.249.74.88
+  server: aisplay.ais.co.th
   port: 80
   udp: true
   type: vless
@@ -149,23 +149,23 @@ proxies:
   port: 80
   udp: true
   type: vless
-  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
-  network: ws
-  ws-opts:
-    path: /put
-    headers:
-      Host: ds6fb3q8fg3nh.cloudfront.net
-- name: 🇹🇭 泰国 (Thailand) 08
-  server: leviko-tr3871.shopingggg.ir
-  port: 80
-  udp: true
-  type: vless
   uuid: 12a4595e-70f1-4bbe-8ae8-eae3363c4891
   network: ws
   ws-opts:
     path: /ggf
     headers:
       Host: dz1wsoabehhmc.cloudfront.net
+- name: 🇹🇭 泰国 (Thailand) 08
+  server: web.ovpplay.com
+  port: 80
+  udp: true
+  type: vless
+  uuid: 4fa6dcd4-6060-491e-b7e4-b63f0f27870c
+  network: ws
+  ws-opts:
+    path: /nopro3
+    headers:
+      Host: d3ciygakk9ewrj.cloudfront.net
 - name: 🇹🇭 泰国 (Thailand) 09
   server: aisplay.ais.co.th
   port: 80
@@ -177,6 +177,17 @@ proxies:
     path: /hag
     headers:
       Host: dqui7e5fwurxg.cloudfront.net
+- name: 🇹🇭 泰国 (Thailand) 10
+  server: leviko-tr3871.shopingggg.ir
+  port: 80
+  udp: true
+  type: vless
+  uuid: 12a4595e-70f1-4bbe-8ae8-eae3363c4891
+  network: ws
+  ws-opts:
+    path: /ggf
+    headers:
+      Host: dz1wsoabehhmc.cloudfront.net
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -234,6 +245,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 07
   - 🇹🇭 泰国 (Thailand) 08
   - 🇹🇭 泰国 (Thailand) 09
+  - 🇹🇭 泰国 (Thailand) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -340,6 +352,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 07
   - 🇹🇭 泰国 (Thailand) 08
   - 🇹🇭 泰国 (Thailand) 09
+  - 🇹🇭 泰国 (Thailand) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -362,6 +375,7 @@ proxy-groups:
   - 🇹🇭 泰国 (Thailand) 07
   - 🇹🇭 泰国 (Thailand) 08
   - 🇹🇭 泰国 (Thailand) 09
+  - 🇹🇭 泰国 (Thailand) 10
 rule-providers:
   private:
     type: http

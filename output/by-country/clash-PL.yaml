@@ -83,49 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇵🇱 波兰 (Poland) 01
-  server: 104.18.29.234
-  port: 2053
-  udp: true
-  type: vless
-  uuid: 1cf2ec68-dd79-42cc-8653-55b3f01d93e6
-  tls: true
-  servername: CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev
-- name: 🇵🇱 波兰 (Poland) 02
   server: 178.95.224.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇵🇱 波兰 (Poland) 03
-  server: 178.95.224.6
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 04
-  server: 178.95.224.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 05
+- name: 🇵🇱 波兰 (Poland) 02
   server: 178.95.224.7
   port: 52014
   udp: true
@@ -137,8 +101,8 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: random
-- name: 🇵🇱 波兰 (Poland) 06
+  client-fingerprint: chrome
+- name: 🇵🇱 波兰 (Poland) 03
   server: 54.37.131.126
   port: 80
   udp: true
@@ -151,20 +115,30 @@ proxies:
     path: /
     headers:
       Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
-- name: 🇵🇱 波兰 (Poland) 07
-  server: 150.251.113.34
+- name: 🇵🇱 波兰 (Poland) 04
+  server: 178.95.224.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇵🇱 波兰 (Poland) 05
+  server: 82.41.162.10
   port: 443
   udp: true
   type: vless
-  uuid: d7d724b5-17ce-4f3c-877d-dfbf0f07afa1
-  flow: xtls-rprx-vision
+  uuid: cd4d6821-8096-4f63-b853-9e587d72dadc
   tls: true
   reality-opts:
-    public-key: 8yMLSTbkpJFfbgTjNzotzz7U8OT6AERrclgKdKrXXW8
-    short-id: 150a627d15154cf2
-  servername: www.cloudflare.com
-  client-fingerprint: ios
-- name: 🇵🇱 波兰 (Poland) 08
+    public-key: NZUxn8OHbUou4yBh1fE0XN1F2n6qjxYRh0P1AvUtDhM
+    short-id: a0b179dd8354b7b2
+  servername: 0dbe20t.pl9.pellwick.top
+  client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 06
   server: 82.24.154.10
   port: 443
   udp: true
@@ -177,17 +151,33 @@ proxies:
     short-id: 4fe1be6dc5eb3a59
   servername: c739cet.pl6.hopnode.icu
   client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 09
-  server: 188.130.139.13
-  port: 8506
+- name: 🇵🇱 波兰 (Poland) 07
+  server: 104.18.20.69
+  port: 443
   udp: true
   type: vless
-  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
-  flow: xtls-rprx-vision
+  uuid: b9ede7a5-5b4b-4aee-ac37-2c307e587e47
   tls: true
-  servername: figuno.karzino-connected.com
+  servername: courses.mftplus.qzz.io
   skip-cert-verify: false
-- name: 🇵🇱 波兰 (Poland) 10
+  client-fingerprint: unsafe
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    headers:
+      Host: courses.mftplus.qzz.io
+- name: 🇵🇱 波兰 (Poland) 08
+  server: 178.95.224.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇵🇱 波兰 (Poland) 09
   server: 79.182.72.87
   port: 443
   udp: true
@@ -199,8 +189,19 @@ proxies:
     short-id: a0b179dd8354b7b2
   servername: 0dbe20t.pl9.pellwick.top
   client-fingerprint: firefox
+- name: 🇵🇱 波兰 (Poland) 10
+  server: 78.17.171.140
+  port: 2053
+  udp: true
+  type: trojan
+  password: t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX
+  sni: ra-p1.victorycloud.ru
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /2fc2ec03a65d451dffa4592d68c43a29?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
 - name: 🇵🇱 波兰 (Poland) 11
-  server: 82.41.162.10
+  server: 0dbe20t.pl9.pellwick.top
   port: 443
   udp: true
   type: vless
@@ -210,7 +211,7 @@ proxies:
     public-key: NZUxn8OHbUou4yBh1fE0XN1F2n6qjxYRh0P1AvUtDhM
     short-id: a0b179dd8354b7b2
   servername: 0dbe20t.pl9.pellwick.top
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇵🇱 波兰 (Poland) 12
   server: 82.118.22.161
   port: 443
@@ -223,81 +224,8 @@ proxies:
     public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
     short-id: fa3ea655619a3e78
   servername: www.cloudflare.com
-  client-fingerprint: safari
+  client-fingerprint: firefox
 - name: 🇵🇱 波兰 (Poland) 13
-  server: entry17.hagrid-connected.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: 5ae2784f-faf8-2139-aadb-fce8f0a94f2a
-  flow: xtls-rprx-vision
-  tls: true
-  servername: entry17.hagrid-connected.com
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 14
-  server: 188.130.139.13
-  port: 8506
-  udp: true
-  type: vless
-  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
-  flow: xtls-rprx-vision
-  tls: true
-  servername: figuno.karzino-connected.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 15
-  server: 188.130.233.23
-  port: 8506
-  udp: true
-  type: vless
-  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
-  flow: xtls-rprx-vision
-  tls: true
-  servername: loravu.karzino-connected.com
-  skip-cert-verify: false
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 16
-  server: c739cet.pl6.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: KacNsEOTNhsYhKkrscOSYyaMTpauvoIgUUx9KKDS-GI
-    short-id: 4fe1be6dc5eb3a59
-  servername: c739cet.pl6.hopnode.icu
-  client-fingerprint: chrome
-- name: 🇵🇱 波兰 (Poland) 17
-  server: 0dbe20t.pl9.pellwick.top
-  port: 443
-  udp: true
-  type: vless
-  uuid: cd4d6821-8096-4f63-b853-9e587d72dadc
-  tls: true
-  reality-opts:
-    public-key: NZUxn8OHbUou4yBh1fE0XN1F2n6qjxYRh0P1AvUtDhM
-    short-id: a0b179dd8354b7b2
-  servername: 0dbe20t.pl9.pellwick.top
-  client-fingerprint: firefox
-- name: 🇵🇱 波兰 (Poland) 18
-  server: 188.132.174.143
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  tls: true
-  reality-opts:
-    public-key: TYZ5XAp6nBsEM8Y0T5uVU47LW3f-lV2X6SPAXDfqX2E
-    short-id: 943707aa6d8f9300
-  servername: dc56f0g.pl6.hopnode.icu
-  client-fingerprint: edge
-  network: grpc
-  grpc-opts:
-    grpc-service-name: f285e2f0f29d
-- name: 🇵🇱 波兰 (Poland) 19
   server: 82.118.22.161
   port: 443
   udp: true
@@ -309,18 +237,69 @@ proxies:
     public-key: xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E
     short-id: fa3ea655619a3e78
   servername: www.cloudflare.com
-  client-fingerprint: random
-- name: 🇵🇱 波兰 (Poland) 20 ⚠TLS
-  server: 146.59.105.122
+  client-fingerprint: chrome
+- name: 🇵🇱 波兰 (Poland) 14
+  server: dc56f0g.pl6.hopnode.icu
   port: 443
   udp: true
-  type: trojan
-  password: zhs000666
-  sni: 666-4sd.pages.dev
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /?ed=2560
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  tls: true
+  reality-opts:
+    public-key: TYZ5XAp6nBsEM8Y0T5uVU47LW3f-lV2X6SPAXDfqX2E
+    short-id: 943707aa6d8f9300
+  servername: dc56f0g.pl6.hopnode.icu
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: f285e2f0f29d
+- name: 🇵🇱 波兰 (Poland) 15
+  server: 188.130.139.13
+  port: 8506
+  udp: true
+  type: vless
+  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
+  flow: xtls-rprx-vision
+  tls: true
+  servername: figuno.karzino-connected.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇵🇱 波兰 (Poland) 16
+  server: 188.130.139.13
+  port: 8506
+  udp: true
+  type: vless
+  uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
+  flow: xtls-rprx-vision
+  tls: true
+  servername: figuno.karzino-connected.com
+  skip-cert-verify: false
+- name: 🇵🇱 波兰 (Poland) 17
+  server: 150.251.113.34
+  port: 443
+  udp: true
+  type: vless
+  uuid: d7d724b5-17ce-4f3c-877d-dfbf0f07afa1
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 8yMLSTbkpJFfbgTjNzotzz7U8OT6AERrclgKdKrXXW8
+    short-id: 150a627d15154cf2
+  servername: www.cloudflare.com
+  client-fingerprint: qq
+- name: 🇵🇱 波兰 (Poland) 18
+  server: 188.132.174.143
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: KacNsEOTNhsYhKkrscOSYyaMTpauvoIgUUx9KKDS-GI
+    short-id: 4fe1be6dc5eb3a59
+  servername: c739cet.pl6.hopnode.icu
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -387,8 +366,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 16
   - 🇵🇱 波兰 (Poland) 17
   - 🇵🇱 波兰 (Poland) 18
-  - 🇵🇱 波兰 (Poland) 19
-  - 🇵🇱 波兰 (Poland) 20 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -504,8 +481,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 16
   - 🇵🇱 波兰 (Poland) 17
   - 🇵🇱 波兰 (Poland) 18
-  - 🇵🇱 波兰 (Poland) 19
-  - 🇵🇱 波兰 (Poland) 20 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -537,8 +512,6 @@ proxy-groups:
   - 🇵🇱 波兰 (Poland) 16
   - 🇵🇱 波兰 (Poland) 17
   - 🇵🇱 波兰 (Poland) 18
-  - 🇵🇱 波兰 (Poland) 19
-  - 🇵🇱 波兰 (Poland) 20 ⚠TLS
 rule-providers:
   private:
     type: http
