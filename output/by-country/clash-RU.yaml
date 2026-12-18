@@ -94,7 +94,7 @@ proxies:
     public-key: 3Z5GjsUKeiLet6VwOQAGtOWJIad-XDEfFXu58HBc6Do
     short-id: a0965d38b04e
   servername: www.netlify.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇷🇺 俄罗斯 (Russia) 02
   server: xinnusvpn.duckdns.org
   port: 8443
@@ -104,6 +104,7 @@ proxies:
   tls: true
   servername: xinnusvpn.duckdns.org
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /wsnl
@@ -119,28 +120,19 @@ proxies:
   skip-cert-verify: false
   client-fingerprint: edge
 - name: 🇷🇺 俄罗斯 (Russia) 04
-  server: 130.49.189.158
-  port: 43558
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: PL4ahSoLNqrJ8mQZ1uKFLG8o8W4TcYDUIW0gldp9Grs=
-- name: 🇷🇺 俄罗斯 (Russia) 05
-  server: 185.86.145.118
-  port: 2053
+  server: 159.194.229.179
+  port: 443
   udp: true
   type: vless
-  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  uuid: 110bbb92-bdb1-4970-8989-7b2c6e5a1762
+  flow: xtls-rprx-vision
   tls: true
-  servername: smallyak.com
-  skip-cert-verify: false
+  reality-opts:
+    public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
+    short-id: '00000000'
+  servername: static.rutube.ru
   client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /api/v2/events
-    headers:
-      Host: smallyak.com
-- name: 🇷🇺 俄罗斯 (Russia) 06
+- name: 🇷🇺 俄罗斯 (Russia) 05
   server: cdn.dobrotogether.fun
   port: 443
   udp: true
@@ -155,6 +147,28 @@ proxies:
     path: /session-ws
     headers:
       Host: cdn.dobrotogether.fun
+- name: 🇷🇺 俄罗斯 (Russia) 06
+  server: 130.49.189.158
+  port: 43558
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: dTCiTFnz/P5Md2FSaBBQGhO5BUxzxfEK15KRrR5d1Ck=
+- name: 🇷🇺 俄罗斯 (Russia) 07
+  server: 185.86.145.118
+  port: 2053
+  udp: true
+  type: vless
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  tls: true
+  servername: smallyak.com
+  skip-cert-verify: false
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /api/v2/events
+    headers:
+      Host: smallyak.com
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -209,6 +223,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
   - 🇷🇺 俄罗斯 (Russia) 06
+  - 🇷🇺 俄罗斯 (Russia) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -312,6 +327,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
   - 🇷🇺 俄罗斯 (Russia) 06
+  - 🇷🇺 俄罗斯 (Russia) 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -331,6 +347,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 04
   - 🇷🇺 俄罗斯 (Russia) 05
   - 🇷🇺 俄罗斯 (Russia) 06
+  - 🇷🇺 俄罗斯 (Russia) 07
 rule-providers:
   private:
     type: http

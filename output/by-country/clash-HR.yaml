@@ -83,28 +83,32 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇷 克罗地亚 (Croatia) 01
-  server: 82.47.142.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇭🇷 克罗地亚 (Croatia) 02
   server: 79.127.144.65
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇭🇷 克罗地亚 (Croatia) 03
-  server: leviko-hr8386.shopingggg.ir
+- name: 🇭🇷 克罗地亚 (Croatia) 02
+  server: 82.47.142.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇭🇷 克罗地亚 (Croatia) 03
+  server: 82.47.142.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇭🇷 克罗地亚 (Croatia) 04
-  server: 82.47.142.16
+  server: 82.47.142.7
   port: 52014
   udp: true
   type: vless
@@ -117,7 +121,14 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
 - name: 🇭🇷 克罗地亚 (Croatia) 05
-  server: 82.47.142.7
+  server: leviko-hr8386.shopingggg.ir
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇭🇷 克罗地亚 (Croatia) 06
+  server: 82.47.142.16
   port: 52014
   udp: true
   type: vless
@@ -129,17 +140,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: chrome
-- name: 🇭🇷 克罗地亚 (Croatia) 06
-  server: 82.47.142.6
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
