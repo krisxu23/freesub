@@ -90,22 +90,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇺 澳大利亚 (Australia) 02
-  server: 87.121.33.113
-  port: 443
+  server: 23.150.248.116
+  port: 19999
   udp: true
-  type: trojan
-  password: UX82473651
-  sni: glad-mallard.otter826.click
-  skip-cert-verify: false
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇺 澳大利亚 (Australia) 03
-  server: inviting-serval.otter826.click
-  port: 443
-  udp: true
-  type: trojan
-  password: UX82473651
-  sni: inviting-serval.otter826.click
-  skip-cert-verify: false
-- name: 🇦🇺 澳大利亚 (Australia) 04
   server: 158.173.18.208
   port: 1270
   udp: true
@@ -116,15 +107,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇦🇺 澳大利亚 (Australia) 05
-  server: liked-doe.otter826.click
-  port: 443
-  udp: true
-  type: trojan
-  password: UX82473651
-  sni: liked-doe.otter826.click
-  skip-cert-verify: false
-- name: 🇦🇺 澳大利亚 (Australia) 06
+- name: 🇦🇺 澳大利亚 (Australia) 04
   server: 159.13.55.48
   port: 20000
   udp: true
@@ -134,7 +117,16 @@ proxies:
   skip-cert-verify: false
   obfs: salamander
   obfs-password: b42d90fa667942aebc734d60
-- name: 🇦🇺 澳大利亚 (Australia) 07 ⚠TLS
+  ports: 20000-30000
+- name: 🇦🇺 澳大利亚 (Australia) 05 ⚠TLS
+  server: 87.121.33.34
+  port: 443
+  udp: true
+  type: trojan
+  password: UX82473651
+  sni: liked-doe.otter826.click
+  skip-cert-verify: true
+- name: 🇦🇺 澳大利亚 (Australia) 06 ⚠TLS
   server: 87.121.33.206
   port: 443
   udp: true
@@ -142,13 +134,21 @@ proxies:
   password: UX82473651
   sni: inviting-serval.otter826.click
   skip-cert-verify: true
-- name: 🇦🇺 澳大利亚 (Australia) 08 ⚠TLS
-  server: 87.121.33.34
+- name: 🇦🇺 澳大利亚 (Australia) 07 ⚠TLS
+  server: liked-doe.otter826.click
   port: 443
   udp: true
   type: trojan
   password: UX82473651
   sni: liked-doe.otter826.click
+  skip-cert-verify: true
+- name: 🇦🇺 澳大利亚 (Australia) 08 ⚠TLS
+  server: 87.121.33.113
+  port: 443
+  udp: true
+  type: trojan
+  password: UX82473651
+  sni: glad-mallard.otter826.click
   skip-cert-verify: true
 - name: 🇦🇺 澳大利亚 (Australia) 09 ⚠TLS
   server: glad-mallard.otter826.click
@@ -159,15 +159,24 @@ proxies:
   sni: glad-mallard.otter826.click
   skip-cert-verify: true
 - name: 🇦🇺 澳大利亚 (Australia) 10 ⚠TLS
-  server: 152.67.115.203
+  server: inviting-serval.otter826.click
   port: 443
   udp: true
+  type: trojan
+  password: UX82473651
+  sni: inviting-serval.otter826.click
+  skip-cert-verify: true
+- name: 🇦🇺 澳大利亚 (Australia) 11 ⚠TLS
+  server: 159.13.55.48
+  port: 20000
+  udp: true
   type: hysteria2
-  password: 633bc3be486b646190661ac2387c150a
-  sni: www.bing.com
+  password: b42d90fa667942aebc734d60
+  sni: hy2-au2.whuiy.xyz
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: 850a3fb1cd33a28f12d837578ae1a2e7
+  obfs-password: b42d90fa667942aebc734d60
+  ports: 20000-30000,20000-20000
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -220,12 +229,13 @@ proxy-groups:
   - 🇦🇺 澳大利亚 (Australia) 02
   - 🇦🇺 澳大利亚 (Australia) 03
   - 🇦🇺 澳大利亚 (Australia) 04
-  - 🇦🇺 澳大利亚 (Australia) 05
-  - 🇦🇺 澳大利亚 (Australia) 06
+  - 🇦🇺 澳大利亚 (Australia) 05 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 06 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 07 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 08 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 09 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 10 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 11 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -327,12 +337,13 @@ proxy-groups:
   - 🇦🇺 澳大利亚 (Australia) 02
   - 🇦🇺 澳大利亚 (Australia) 03
   - 🇦🇺 澳大利亚 (Australia) 04
-  - 🇦🇺 澳大利亚 (Australia) 05
-  - 🇦🇺 澳大利亚 (Australia) 06
+  - 🇦🇺 澳大利亚 (Australia) 05 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 06 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 07 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 08 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 09 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 10 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 11 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -350,12 +361,13 @@ proxy-groups:
   - 🇦🇺 澳大利亚 (Australia) 02
   - 🇦🇺 澳大利亚 (Australia) 03
   - 🇦🇺 澳大利亚 (Australia) 04
-  - 🇦🇺 澳大利亚 (Australia) 05
-  - 🇦🇺 澳大利亚 (Australia) 06
+  - 🇦🇺 澳大利亚 (Australia) 05 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 06 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 07 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 08 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 09 ⚠TLS
   - 🇦🇺 澳大利亚 (Australia) 10 ⚠TLS
+  - 🇦🇺 澳大利亚 (Australia) 11 ⚠TLS
 rule-providers:
   private:
     type: http

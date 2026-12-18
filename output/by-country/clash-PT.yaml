@@ -90,6 +90,20 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇵🇹 葡萄牙 (Portugal) 02
+  server: 185.222.203.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇵🇹 葡萄牙 (Portugal) 03
+  server: 185.222.203.9
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇵🇹 葡萄牙 (Portugal) 04
   server: 185.222.203.8
   port: 1270
   udp: true
@@ -100,14 +114,18 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇵🇹 葡萄牙 (Portugal) 03
-  server: 185.222.203.9
-  port: 19999
+- name: 🇵🇹 葡萄牙 (Portugal) 05
+  server: 185.222.203.15
+  port: 11371
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇵🇹 葡萄牙 (Portugal) 04
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇵🇹 葡萄牙 (Portugal) 06
   server: 185.222.203.6
   port: 11371
   udp: true
@@ -170,6 +188,8 @@ proxy-groups:
   - 🇵🇹 葡萄牙 (Portugal) 02
   - 🇵🇹 葡萄牙 (Portugal) 03
   - 🇵🇹 葡萄牙 (Portugal) 04
+  - 🇵🇹 葡萄牙 (Portugal) 05
+  - 🇵🇹 葡萄牙 (Portugal) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -271,6 +291,8 @@ proxy-groups:
   - 🇵🇹 葡萄牙 (Portugal) 02
   - 🇵🇹 葡萄牙 (Portugal) 03
   - 🇵🇹 葡萄牙 (Portugal) 04
+  - 🇵🇹 葡萄牙 (Portugal) 05
+  - 🇵🇹 葡萄牙 (Portugal) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -288,6 +310,8 @@ proxy-groups:
   - 🇵🇹 葡萄牙 (Portugal) 02
   - 🇵🇹 葡萄牙 (Portugal) 03
   - 🇵🇹 葡萄牙 (Portugal) 04
+  - 🇵🇹 葡萄牙 (Portugal) 05
+  - 🇵🇹 葡萄牙 (Portugal) 06
 rule-providers:
   private:
     type: http
