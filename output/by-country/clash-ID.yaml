@@ -83,20 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇩 印尼 (Indonesia) 01
-  server: kozel.cc.cd
-  port: 443
-  udp: true
-  type: vless
-  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
-  tls: true
-  servername: kozel.cc.cd
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /118.151.222.66=17317
-    headers:
-      Host: kozel.cc.cd
-- name: 🇮🇩 印尼 (Indonesia) 02
   server: 87.229.48.7
   port: 52014
   udp: true
@@ -109,7 +95,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: random
-- name: 🇮🇩 印尼 (Indonesia) 03
+- name: 🇮🇩 印尼 (Indonesia) 02
   server: 87.229.48.6
   port: 11371
   udp: true
@@ -170,7 +156,6 @@ proxy-groups:
   proxies: &id002
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -270,7 +255,6 @@ proxy-groups:
   - 其他节点-自动选择
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -286,7 +270,6 @@ proxy-groups:
   proxies:
   - 🇮🇩 印尼 (Indonesia) 01
   - 🇮🇩 印尼 (Indonesia) 02
-  - 🇮🇩 印尼 (Indonesia) 03
 rule-providers:
   private:
     type: http
