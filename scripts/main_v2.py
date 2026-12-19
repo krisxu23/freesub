@@ -62,10 +62,15 @@ SOURCE_URLS = [
     # ===== krisxu23/ProxyNodeHub 自建发现 (每 6h 自动更新) =====
     "https://raw.githubusercontent.com/krisxu23/ProxyNodeHub/main/output/subscriptions.txt",
 ]
+# ===== 独立机场订阅源 (通过环境变量 FREESUB_AIRPORT_SOURCE_URLS 注入，支持逗号或换行分隔，避免在公开仓库泄露 Secret Gist URL) =====
+AIRPORT_SOURCE_URLS = []
+AIRPORT_RAW_URIS = set()
+AIRPORT_KEYS = set()
 
 OUTPUT_DIR = "output"
 COUNTRY_DIR = os.path.join(OUTPUT_DIR, "by-country")
 RESIDENTIAL_COUNTRY_DIR = os.path.join(OUTPUT_DIR, "residential-by-country")
+AIRPORT_COUNTRY_DIR = os.path.join(OUTPUT_DIR, "airport-by-country")
 
 MIHOMO_VERSION = "v1.19.34"
 WORKDIR = os.path.dirname(os.path.abspath(__file__))          # scripts/
@@ -1025,12 +1030,38 @@ def resolve_date_url(url: str, ref_date: datetime = None) -> list[str]:
     return candidates
 
 
+def _get_airport_source_urls() -> list[str]:
+    env_raw = os.environ.get("FREESUB_AIRPORT_SOURCE_URLS", "")
+    extra = [u.strip() for u in re.split(r"[\s,;]+", env_raw) if u.strip().startswith(("http://", "https://"))]
+    merged, seen = [], set()
+    for u in list(AIRPORT_SOURCE_URLS) + extra:
+        if u not in seen:
+            seen.add(u)
+            merged.append(u)
+    return merged
+
+
+def _mask_source_url(url: str, is_airport: bool = False, idx: int = 0) -> str:
+    if not is_airport:
+        return url
+    return f"airport-secret://{idx}" if idx else "airport-secret://source"
+
+
 def fetch_raw_nodes() -> list:
+    global AIRPORT_RAW_URIS
+    AIRPORT_RAW_URIS = set()
     nodes = set()
     health_records = []
     print("[*] 抓取全部订阅源 ...")
 
-    def _fetch(url):
+    airport_urls = _get_airport_source_urls()
+    airport_url_set = set(airport_urls)
+    fetch_jobs = [(u, False, 0) for u in SOURCE_URLS] + [
+        (u, True, idx) for idx, u in enumerate(airport_urls, start=1)
+    ]
+
+    def _fetch(job):
+        url, is_airport, idx = job
         candidates = resolve_date_url(url)
         last_err = None
         last_status = None
@@ -1042,7 +1073,7 @@ def fetch_raw_nodes() -> list:
                     last_status = r.status_code
                     if r.status_code == 200:
                         got = extract_nodes_from_text(r.text)
-                        return url, cand_url, got, None, last_status, round((time.time() - t0) * 1000)
+                        return url, cand_url, got, None, last_status, round((time.time() - t0) * 1000), is_airport, idx
                     last_err = f"HTTP {r.status_code}"
                     if r.status_code in (404, 410):
                         break
@@ -1050,15 +1081,18 @@ def fetch_raw_nodes() -> list:
                     last_err = str(e)[:70]
                 if attempt < 2:
                     time.sleep(3)
-        return url, candidates[-1], set(), last_err, last_status, round((time.time() - t0) * 1000)
+        return url, candidates[-1], set(), last_err, last_status, round((time.time() - t0) * 1000), is_airport, idx
 
     with ThreadPoolExecutor(MAX_WORKERS_FETCH) as ex:
-        futs = [ex.submit(_fetch, u) for u in SOURCE_URLS]
+        futs = [ex.submit(_fetch, j) for j in fetch_jobs]
         for f in as_completed(futs):
-            url, resolved_url, got, err, status_code, elapsed_ms = f.result()
+            url, resolved_url, got, err, status_code, elapsed_ms, is_airport, idx = f.result()
+            display_url = _mask_source_url(url, is_airport=is_airport, idx=idx)
+            display_resolved = _mask_source_url(resolved_url, is_airport=is_airport, idx=idx)
             health_records.append({
-                "url": url,
-                "resolved_url": resolved_url,
+                "url": display_url,
+                "resolved_url": display_resolved,
+                "source_type": "airport" if is_airport else "public",
                 "ok": err is None,
                 "status_code": status_code,
                 "raw_count": len(got),
@@ -1066,10 +1100,16 @@ def fetch_raw_nodes() -> list:
                 "elapsed_ms": elapsed_ms,
             })
             if err:
-                print(f"[!] 拉取失败 {url} → {err}")
+                print(f"[!] 拉取失败 {display_url} → {err}")
             else:
-                print(f"[+] {url} → {len(got)} 节点")
+                tag = " [机场]" if is_airport else ""
+                print(f"[+] {display_url}{tag} → {len(got)} 节点")
+            if is_airport or url in airport_url_set:
+                AIRPORT_RAW_URIS.update(got)
             nodes.update(got)
+
+    if AIRPORT_RAW_URIS:
+        print(f"[*] 机场源去重原始节点: {len(AIRPORT_RAW_URIS)}")
 
     if FREESUB_ENABLE_VPNGATE:
         t_vg = time.time()
@@ -2566,6 +2606,14 @@ def classify_and_export(test_results: list):
         if not exit_ip:
             country = country or "OTHER"
 
+        ob_for_key = r.get("outbound")
+        node_key = (
+            ((r.get("server") or "").lower(), r.get("port"), r.get("proto"), cred_fingerprint(ob_for_key, r.get("proto", "")))
+            if isinstance(ob_for_key, dict)
+            else None
+        )
+        is_airport = bool(r.get("raw") in AIRPORT_RAW_URIS or (node_key and node_key in AIRPORT_KEYS))
+
         nodes.append({
             "raw": r["raw"],
             "server": r["server"],
@@ -2584,6 +2632,7 @@ def classify_and_export(test_results: list):
             "udp_ok": bool(r.get("udp_ok")),
             "dns_ok": bool(r.get("dns_ok")),
             "is_warp": bool(r.get("is_warp")),
+            "is_airport": is_airport,
             "mitm_risk": r["mitm_risk"],
             "is_stalled": r["is_stalled"],
         })
@@ -2992,16 +3041,20 @@ def probe_residential_ai_unlock(residential_nodes: list):
         _stop_mihomo(proc, home_dir)
 
 
-def make_node_name(item, idx, force_residential=False):
+def make_node_name(item, idx, force_residential=False, force_airport=False):
     cc = item["country"]
     flag = get_country_flag(cc)
     cname = COUNTRY_NAMES.get(cc, cc)
     is_res = item["net_type"] in ("residential", "mobile") and (item["confidence"] >= 60 or force_residential)
-    tag = ""
+    is_air = bool(item.get("is_airport") or force_airport)
+    tags = []
     if is_res:
         base_tag = "家宽" if item["net_type"] == "residential" else "移动家宽"
         ai_tags = item.get("ai_tags") or []
-        tag = f" ({base_tag}·{'+'.join(ai_tags)})" if ai_tags else f" ({base_tag})"
+        tags.append(f"{base_tag}·{'+'.join(ai_tags)}" if ai_tags else base_tag)
+    if is_air:
+        tags.append("机场")
+    tag = f" ({'·'.join(tags)})" if tags else ""
     # Scamalytics 风控分: 高风险节点名内标注 (R分数), 低危不标 (保持简洁)
     fraud = item.get("fraud_score", -1)
     risk_tag = f" R{fraud}" if 0 <= fraud < 75 and fraud >= 40 else (" ⚠R" if fraud >= 75 else "")
@@ -3016,10 +3069,10 @@ def export_all(unique_nodes, residential, non_residential):
 
     skipped = []
 
-    def build_group(nodes_list, force_res=False, include_openvpn=False):
+    def build_group(nodes_list, force_res=False, force_air=False, include_openvpn=False):
         links, proxies = [], []
         for idx, item in enumerate(nodes_list, start=1):
-            name = make_node_name(item, idx, force_res)
+            name = make_node_name(item, idx, force_res, force_air)
             ob = item.get("outbound")
             if not ob:
                 continue
@@ -3051,6 +3104,21 @@ def export_all(unique_nodes, residential, non_residential):
         export_clash_yaml(res_proxies, os.path.join(OUTPUT_DIR, "residential-clash.yaml"))
     else:
         p = os.path.join(OUTPUT_DIR, "residential-clash.yaml")
+        if os.path.exists(p):
+            os.remove(p)
+
+    # 2.2) 机场总订阅 (独立提取，总合计仍保留在上方 v2ray.txt / clash.yaml 中)
+    airport_nodes = [
+        n for n in unique_nodes
+        if n.get("is_airport") and (n.get("outbound") or {}).get("type") != "openvpn"
+    ]
+    air_links, air_proxies = build_group(airport_nodes, force_air=True, include_openvpn=False)
+    with open(os.path.join(OUTPUT_DIR, "airport.txt"), "w", encoding="utf-8") as f:
+        f.write(base64.b64encode("\n".join(air_links).encode()).decode())
+    if air_proxies:
+        export_clash_yaml(air_proxies, os.path.join(OUTPUT_DIR, "airport-clash.yaml"))
+    else:
+        p = os.path.join(OUTPUT_DIR, "airport-clash.yaml")
         if os.path.exists(p):
             os.remove(p)
 
@@ -3137,14 +3205,26 @@ def export_all(unique_nodes, residential, non_residential):
             f.write(base64.b64encode("\n".join(l).encode()).decode())
         export_clash_yaml(p, os.path.join(RESIDENTIAL_COUNTRY_DIR, f"clash-{cc}.yaml"))
 
+    # 5) 按国家 - 机场区 (独立提取，总合计仍保留在上方全量与普通区中)
+    shutil.rmtree(AIRPORT_COUNTRY_DIR, ignore_errors=True)
+    os.makedirs(AIRPORT_COUNTRY_DIR, exist_ok=True)
+    air_by_cc = {}
+    for n in airport_nodes:
+        air_by_cc.setdefault(n["country"], []).append(n)
+    for cc, lst in air_by_cc.items():
+        l, p = build_group(lst, force_air=True, include_openvpn=False)
+        with open(os.path.join(AIRPORT_COUNTRY_DIR, f"{cc}.txt"), "w", encoding="utf-8") as f:
+            f.write(base64.b64encode("\n".join(l).encode()).decode())
+        export_clash_yaml(p, os.path.join(AIRPORT_COUNTRY_DIR, f"clash-{cc}.yaml"))
+
     if skipped:
         uniq_skip = sorted(set(skipped))
         print(f"[!] 导出跳过 {len(skipped)} 个节点 (转换失败已隔离): {len(uniq_skip)} 类原因")
         for s in uniq_skip[:5]:
             print(f"    - {s}")
 
-    print(f"[*] 导出完毕: 全量 {len(all_links)} | 常规家宽 {len(res_links)} | Mihomo家宽落地 {len(landing_proxies)} (前置 {len(front_proxies)})")
-    return len(all_links), len(landing_proxies)
+    print(f"[*] 导出完毕: 全量 {len(all_links)} | 常规家宽 {len(res_links)} | 机场 {len(air_links)} | Mihomo家宽落地 {len(landing_proxies)} (前置 {len(front_proxies)})")
+    return len(all_links), len(landing_proxies), len(air_links)
 
 
 _REGION_DEFS = [
@@ -3614,7 +3694,7 @@ def export_residential_mihomo_yaml(
 # README 生成
 # ═══════════════════════════════════════════N═══════════════════════
 
-def update_readme(total_count, res_count):
+def update_readme(total_count, res_count, airport_count=0):
     repo_name = os.environ.get("GITHUB_REPOSITORY", "hezhanleiok/freesub").strip()
     cache_bust = ""
     # 私有化部署 Worker 脚本里的仓库参数 (默认值兜底)
@@ -3636,8 +3716,12 @@ def update_readme(total_count, res_count):
         except Exception:
             return 0
 
-    res_counts, normal_counts = {}, {}
-    for d, store in ((RESIDENTIAL_COUNTRY_DIR, res_counts), (COUNTRY_DIR, normal_counts)):
+    res_counts, normal_counts, air_counts = {}, {}, {}
+    for d, store in (
+        (RESIDENTIAL_COUNTRY_DIR, res_counts),
+        (COUNTRY_DIR, normal_counts),
+        (AIRPORT_COUNTRY_DIR, air_counts),
+    ):
         if os.path.exists(d):
             for fn in os.listdir(d):
                 if fn.endswith(".txt"):
@@ -3665,7 +3749,12 @@ def update_readme(total_count, res_count):
     def row_for(cc, sub):
         flag = get_country_flag(cc)
         name = COUNTRY_NAMES.get(cc, cc)
-        cnt = res_counts[cc] if sub == "residential-by-country" else normal_counts[cc]
+        if sub == "residential-by-country":
+            cnt = res_counts[cc]
+        elif sub == "airport-by-country":
+            cnt = air_counts[cc]
+        else:
+            cnt = normal_counts[cc]
         v2 = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/{cc}.txt) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/{cc}.txt)"
         cl = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/{sub}/clash-{cc}.yaml) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/{sub}/clash-{cc}.yaml)"
         return f"| {flag} {name} | {cnt} | {v2} | {cl} |"
@@ -3681,6 +3770,12 @@ def update_readme(total_count, res_count):
         key=lambda cc: (POPULAR_RANK.get(cc, 999), -res_counts[cc]),
     )
     res_table = "\n".join(row_for(cc, "residential-by-country") for cc in res_codes) if res_codes else "| 暂无可用节点 | 0 | - | - |"
+
+    air_codes = sorted(
+        air_counts.keys(),
+        key=lambda cc: (POPULAR_RANK.get(cc, 999), -air_counts[cc]),
+    )
+    air_table = "\n".join(row_for(cc, "airport-by-country") for cc in air_codes) if air_codes else "| 暂无可用节点 | 0 | - | - |"
 
     popular_codes = [cc for cc in POPULAR_COUNTRIES if cc in normal_counts]
     ap_codes = sorted([cc for cc in normal_counts if cc in ASIA_PACIFIC], key=lambda x: -normal_counts[x])
@@ -3720,6 +3815,8 @@ def update_readme(total_count, res_count):
 | 🚀 **Mihomo / Clash (YAML 格式)** | `{total_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/clash.yaml) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/clash.yaml) |
 | ⚡ **Base64 通用格式 (V2RayN / 小火箭)** | `{total_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/v2ray.txt) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/v2ray.txt) |
 | 🏠 **Mihomo 链式家宽专线 (含 VPN Gate, 需 >=1.19.34)** | `{res_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/residential-mihomo.yaml) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/residential-mihomo.yaml) |
+| 🛫 **机场订阅专线 · Mihomo / Clash (独立提取)** | `{airport_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/airport-clash.yaml) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/airport-clash.yaml) |
+| 🛫 **机场订阅专线 · Base64 通用 (独立提取)** | `{airport_count}` | [免翻 CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/airport.txt) | [官方 Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/airport.txt) |
 
 ---
 
@@ -3731,6 +3828,16 @@ def update_readme(total_count, res_count):
 | 家宽地区 | 节点数 | Base64 订阅 (V2RayN/小火箭) | Mihomo / Clash 专属订阅 |
 | :--- | :---: | :---: | :---: |
 {res_table}
+
+---
+
+## 🛫 按照机场分类节点订阅 (独立提取专区)
+
+> 来源为独立接入的机场订阅池（通过 Actions Secret `FREESUB_AIRPORT_SOURCE_URLS` 配置，经同样的 `Mihomo {MIHOMO_VERSION}` 真隧道测活与风控过滤）。**这些节点仍同时包含在上方总订阅 (`clash.yaml` / `v2ray.txt`) 中**，此处单独列出方便按需单独复制使用。
+
+| 机场地区 | 节点数 | Base64 订阅 (V2RayN/小火箭) | Mihomo / Clash 专属订阅 |
+| :--- | :---: | :---: | :---: |
+{air_table}
 
 ---
 
@@ -3808,7 +3915,7 @@ export default {{
 """
     with open(os.path.join(BASEDIR, "README.md"), "w", encoding="utf-8") as f:
         f.write(readme)
-    print(f"[+] README.md 更新完毕: 总节点 {total_count}, 家宽 {res_count}")
+    print(f"[+] README.md 更新完毕: 总节点 {total_count}, 家宽 {res_count}, 机场 {airport_count}")
 
 
 # ═══════════════════════════════════════════N═══════════════════════
@@ -3907,7 +4014,7 @@ def verify_output_artifacts(output_dir: str = OUTPUT_DIR) -> list[str]:
                 errs.append(f"dangling dialer-proxy ref in {path}: {p.get('name')} -> {dp}")
 
     _check_clash_file(os.path.join(output_dir, "clash.yaml"))
-    for opt_name in ("residential-clash.yaml", "residential-mihomo.yaml"):
+    for opt_name in ("residential-clash.yaml", "residential-mihomo.yaml", "airport-clash.yaml"):
         opt_path = os.path.join(output_dir, opt_name)
         if os.path.isfile(opt_path):
             _check_clash_file(opt_path)
@@ -3951,6 +4058,10 @@ def main():
             deduped.append(item)
     if dup_count:
         print(f"[*] 测前去重(完整指纹): {len(candidates)} → {len(deduped)} (剔除重复 {dup_count} — 结果将回填)")
+    global AIRPORT_KEYS
+    AIRPORT_KEYS = {k for k, uris in seen_keys.items() if any(u in AIRPORT_RAW_URIS for u in uris)}
+    if AIRPORT_KEYS:
+        print(f"[*] 机场来源标记(去重后): {len(AIRPORT_KEYS)} 个唯一节点 (总合计仍包含全部节点)")
     DEDUP_MAP = seen_keys  # 供测活后回填
     candidates = deduped
 
@@ -4044,13 +4155,13 @@ def main():
     if shrink_hit:
         print(f"[!] 反雪崩保护触发: {shrink_msg}")
         return
-    total, res = export_all(unique_nodes, residential, non_residential)
+    total, res, airport_cnt = export_all(unique_nodes, residential, non_residential)
     verify_errs = verify_output_artifacts(OUTPUT_DIR)
     if verify_errs:
         print(f"[!] 产物一致性门禁告警 ({len(verify_errs)} 项): {verify_errs[:3]}")
     else:
         print("[+] 产物一致性门禁通过 ✅")
-    update_readme(total, res)
+    update_readme(total, res, airport_cnt)
 
 
     # 统计报告与 e2e_test_report.json
@@ -4074,6 +4185,7 @@ def main():
         "liveness_passed": len(test_results),
         "unique_exported": len(unique_nodes),
         "residential_exported": len(residential),
+        "airport_exported": airport_cnt,
         "mitm_dropped": sum(1 for r in test_results if r.get("mitm_risk")),
         "stalled_dropped": sum(1 for r in test_results if r.get("is_stalled")),
         "udp_ok_count": sum(1 for r in test_results if r.get("udp_ok")),

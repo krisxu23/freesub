@@ -34,6 +34,8 @@ jobs:
         env:
           # 便于 ip-api 等识别限速; GitHub runner 出口为美国 Azure
           PYTHONUNBUFFERED: '1'
+          # 独立机场订阅源 (如 Secret Gist Raw URL，避免硬编码泄露)
+          FREESUB_AIRPORT_SOURCE_URLS: ${{ secrets.FREESUB_AIRPORT_SOURCE_URLS }}
 
       - name: Verify Generated Subscription Outputs
         run: |
@@ -73,10 +75,10 @@ jobs:
           REPO="${GITHUB_REPOSITORY}"
           p() { curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${REPO}@main/$1" || true; }
           p README.md
-          for f in v2ray.txt clash.yaml residential.txt residential-clash.yaml residential-mihomo.yaml; do
+          for f in v2ray.txt clash.yaml residential.txt residential-clash.yaml residential-mihomo.yaml airport.txt airport-clash.yaml; do
             p "output/$f"
           done
-          find output/residential-by-country output/by-country -type f 2>/dev/null | while read -r f; do
+          find output/residential-by-country output/airport-by-country output/by-country -type f 2>/dev/null | while read -r f; do
             p "$f"; sleep 0.2
           done
           echo "[+] jsDelivr CDN purge done (after push)"
