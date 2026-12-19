@@ -83,177 +83,92 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇺🇸 美国 (United States) 01 (机场)
-  server: 47.251.25.74
-  port: 443
+  server: 172.111.38.246
+  port: 1270
   udp: true
-  type: vless
-  uuid: 18805ff3-b420-45de-af18-93be14024ae8
-  flow: xtls-rprx-vision
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   tls: true
-  reality-opts:
-    public-key: H56cOJhw0xw76lDEpt7IuJJmVGemK6_CK34KtHwDMX8
-  servername: www.amazon.com
-  client-fingerprint: edge
-- name: 🇺🇸 美国 (United States) 02 (机场)
-  server: 15.204.97.216
-  port: 23576
-  udp: true
-  type: vless
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-  servername: fuck.rkn
-  client-fingerprint: safari
-- name: 🇺🇸 美国 (United States) 03 (机场)
-  server: snasdhj.fanajkshy40.fandjlsadhlkadhlkqwdsadasjhas.com
-  port: 21540
-  udp: true
-  type: hysteria2
-  password: 2baed87b-ea84-4d81-90b8-2d34f1c9dc8c
-  sni: snasdhj.fanajkshy40.fandjlsadhlkadhlkqwdsadasjhas.com
+  servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇺🇸 美国 (United States) 04 (机场)
+- name: 🇺🇸 美国 (United States) 02 (机场)
   server: snasdhj.fanajkshy39.fandjlsadhlkadhlkqwdsadasjhas.com
   port: 21539
   udp: true
   type: hysteria2
-  password: 52c234c8-5af7-4c32-a3a5-e67148634aab
+  password: 7cce7332-f7fc-463c-b8a3-92ff1d11834d
   sni: snasdhj.fanajkshy39.fandjlsadhlkadhlkqwdsadasjhas.com
   skip-cert-verify: false
-- name: 🇳🇱 荷兰 (Netherlands) 05 (机场)
-  server: 82.38.31.189
-  port: 8080
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: 🇳🇱 荷兰 (Netherlands) 06 (机场)
-  server: 82.38.31.208
-  port: 8080
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: 🇮🇹 意大利 (Italy) 07 (机场)
+- name: 🇮🇹 意大利 (Italy) 03 (机场)
   server: 202.50.253.81
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇫🇷 法国 (France) 08 (机场)
-  server: 62.210.91.2
-  port: 23576
+- name: 🇺🇸 美国 (United States) 04 (机场)
+  server: snasdhj.fanajkshy40.fandjlsadhlkadhlkqwdsadasjhas.com
+  port: 21540
   udp: true
-  type: vless
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-  servername: fuck.rkn
-  client-fingerprint: edge
-- name: 🇭🇰 中国香港 (Hong Kong) 09 (机场)
+  type: hysteria2
+  password: 7cce7332-f7fc-463c-b8a3-92ff1d11834d
+  sni: snasdhj.fanajkshy40.fandjlsadhlkadhlkqwdsadasjhas.com
+  skip-cert-verify: false
+- name: 🇭🇰 中国香港 (Hong Kong) 05 (机场)
   server: snasdhj.fanajkshy37.fandjlsadhlkadhlkqwdsadasjhas.com
   port: 21537
   udp: true
   type: hysteria2
-  password: 52c234c8-5af7-4c32-a3a5-e67148634aab
+  password: 2baed87b-ea84-4d81-90b8-2d34f1c9dc8c
   sni: snasdhj.fanajkshy37.fandjlsadhlkadhlkqwdsadasjhas.com
   skip-cert-verify: false
-- name: 🇭🇰 中国香港 (Hong Kong) 10 (机场)
+- name: 🇭🇰 中国香港 (Hong Kong) 06 (机场)
   server: snasdhj.fanajkshy38.fandjlsadhlkadhlkqwdsadasjhas.com
   port: 21538
   udp: true
   type: hysteria2
-  password: 7cce7332-f7fc-463c-b8a3-92ff1d11834d
+  password: 776cb7d7-1e45-4d2d-83d3-727b281fb5fc
   sni: snasdhj.fanajkshy38.fandjlsadhlkadhlkqwdsadasjhas.com
   skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 11 (机场)
+- name: 🇸🇬 新加坡 (Singapore) 07 (机场)
   server: snasdhj.fanajkshy44.fandjlsadhlkadhlkqwdsadasjhas.com
   port: 21544
   udp: true
   type: hysteria2
-  password: 2baed87b-ea84-4d81-90b8-2d34f1c9dc8c
+  password: 776cb7d7-1e45-4d2d-83d3-727b281fb5fc
   sni: snasdhj.fanajkshy44.fandjlsadhlkadhlkqwdsadasjhas.com
   skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 12 (机场)
+- name: 🇸🇬 新加坡 (Singapore) 08 (机场)
   server: snasdhj.fanajkshy42.fandjlsadhlkadhlkqwdsadasjhas.com
   port: 21542
   udp: true
   type: hysteria2
-  password: 7cce7332-f7fc-463c-b8a3-92ff1d11834d
+  password: 776cb7d7-1e45-4d2d-83d3-727b281fb5fc
   sni: snasdhj.fanajkshy42.fandjlsadhlkadhlkqwdsadasjhas.com
   skip-cert-verify: false
-- name: 🇸🇬 新加坡 (Singapore) 13 (机场)
+- name: 🇸🇬 新加坡 (Singapore) 09 (机场)
   server: snasdhj.fanajkshy43.fandjlsadhlkadhlkqwdsadasjhas.com
   port: 21543
   udp: true
   type: hysteria2
-  password: 776cb7d7-1e45-4d2d-83d3-727b281fb5fc
+  password: 7cce7332-f7fc-463c-b8a3-92ff1d11834d
   sni: snasdhj.fanajkshy43.fandjlsadhlkadhlkqwdsadasjhas.com
   skip-cert-verify: false
-- name: 🇯🇵 日本 (Japan) 14 (机场)
-  server: 203.137.165.164
-  port: 57554
-  udp: true
-  type: vless
-  uuid: 9c7501fb-4e23-44d8-9a9e-973807ae4f35
-  tls: true
-  servername: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🇯🇵 日本 (Japan) 15 (机场)
-  server: 203.137.165.164
-  port: 57554
-  udp: true
-  type: vless
-  uuid: 9c7501fb-4e23-44d8-9a9e-973807ae4f35
-  tls: true
-  servername: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /@Marisa_kristi
-    headers:
-      Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
-- name: 🇺🇸 美国 (United States) 16 (机场)
-  server: 172.67.190.164
-  port: 443
-  udp: true
-  type: vmess
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: guanwang.awsno.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: 🌐 其他地区 (Other) 17 (机场)
-  server: 85.90.197.220
+- name: 🌐 其他地区 (Other) 10 (机场)
+  server: uk1.connectsuite.org
   port: 443
   udp: true
   type: vless
-  uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
-  flow: xtls-rprx-vision
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
   tls: true
-  reality-opts:
-    public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-    short-id: 94acb54627612d43
-  servername: www.cloudflare.com
-  client-fingerprint: edge
+  servername: uk1.connectsuite.org
+  skip-cert-verify: false
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -283,8 +198,6 @@ proxy-groups:
   - 直连
   - 香港
   - 香港-自动选择
-  - 日本
-  - 日本-自动选择
   - 美国
   - 美国-自动选择
   - 新加坡
@@ -301,7 +214,6 @@ proxy-groups:
   proxies:
   - 自动选择
   - 香港
-  - 日本
   - 美国
   - 新加坡
   - 其他节点
@@ -316,21 +228,14 @@ proxy-groups:
   proxies: &id002
   - 🇺🇸 美国 (United States) 01 (机场)
   - 🇺🇸 美国 (United States) 02 (机场)
-  - 🇺🇸 美国 (United States) 03 (机场)
+  - 🇮🇹 意大利 (Italy) 03 (机场)
   - 🇺🇸 美国 (United States) 04 (机场)
-  - 🇳🇱 荷兰 (Netherlands) 05 (机场)
-  - 🇳🇱 荷兰 (Netherlands) 06 (机场)
-  - 🇮🇹 意大利 (Italy) 07 (机场)
-  - 🇫🇷 法国 (France) 08 (机场)
-  - 🇭🇰 中国香港 (Hong Kong) 09 (机场)
-  - 🇭🇰 中国香港 (Hong Kong) 10 (机场)
-  - 🇸🇬 新加坡 (Singapore) 11 (机场)
-  - 🇸🇬 新加坡 (Singapore) 12 (机场)
-  - 🇸🇬 新加坡 (Singapore) 13 (机场)
-  - 🇯🇵 日本 (Japan) 14 (机场)
-  - 🇯🇵 日本 (Japan) 15 (机场)
-  - 🇺🇸 美国 (United States) 16 (机场)
-  - 🌐 其他地区 (Other) 17 (机场)
+  - 🇭🇰 中国香港 (Hong Kong) 05 (机场)
+  - 🇭🇰 中国香港 (Hong Kong) 06 (机场)
+  - 🇸🇬 新加坡 (Singapore) 07 (机场)
+  - 🇸🇬 新加坡 (Singapore) 08 (机场)
+  - 🇸🇬 新加坡 (Singapore) 09 (机场)
+  - 🌐 其他地区 (Other) 10 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -356,7 +261,6 @@ proxy-groups:
   - 自动选择
   - 手动选择
   - 香港
-  - 日本
   - 美国
   - 新加坡
   - 其他节点
@@ -389,7 +293,6 @@ proxy-groups:
   - 自动选择
   - 手动选择
   - 香港
-  - 日本
   - 美国
   - 新加坡
   - 其他节点
@@ -416,7 +319,6 @@ proxy-groups:
   - 默认代理
   - 直连
   - 香港
-  - 日本
   - 美国
   - 新加坡
   - 其他节点
@@ -440,8 +342,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/HongKong.svg
   proxies:
   - 香港-自动选择
-  - 🇭🇰 中国香港 (Hong Kong) 09 (机场)
-  - 🇭🇰 中国香港 (Hong Kong) 10 (机场)
+  - 🇭🇰 中国香港 (Hong Kong) 05 (机场)
+  - 🇭🇰 中国香港 (Hong Kong) 06 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -455,34 +357,8 @@ proxy-groups:
   hidden: true
   name: 香港-自动选择
   proxies:
-  - 🇭🇰 中国香港 (Hong Kong) 09 (机场)
-  - 🇭🇰 中国香港 (Hong Kong) 10 (机场)
-- timeout: 5000
-  url: https://www.apple.com/library/test/success.html
-  max-failed-times: 3
-  empty-fallback: REJECT
-  type: select
-  name: 日本
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Japan.svg
-  proxies:
-  - 日本-自动选择
-  - 🇯🇵 日本 (Japan) 14 (机场)
-  - 🇯🇵 日本 (Japan) 15 (机场)
-- timeout: 5000
-  url: https://www.apple.com/library/test/success.html
-  max-failed-times: 3
-  empty-fallback: REJECT
-  type: url-test
-  interval: 600
-  lazy: true
-  tolerance: 50
-  exclude-type: DIRECT
-  icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Auto.svg
-  hidden: true
-  name: 日本-自动选择
-  proxies:
-  - 🇯🇵 日本 (Japan) 14 (机场)
-  - 🇯🇵 日本 (Japan) 15 (机场)
+  - 🇭🇰 中国香港 (Hong Kong) 05 (机场)
+  - 🇭🇰 中国香港 (Hong Kong) 06 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -494,9 +370,7 @@ proxy-groups:
   - 美国-自动选择
   - 🇺🇸 美国 (United States) 01 (机场)
   - 🇺🇸 美国 (United States) 02 (机场)
-  - 🇺🇸 美国 (United States) 03 (机场)
   - 🇺🇸 美国 (United States) 04 (机场)
-  - 🇺🇸 美国 (United States) 16 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -512,9 +386,7 @@ proxy-groups:
   proxies:
   - 🇺🇸 美国 (United States) 01 (机场)
   - 🇺🇸 美国 (United States) 02 (机场)
-  - 🇺🇸 美国 (United States) 03 (机场)
   - 🇺🇸 美国 (United States) 04 (机场)
-  - 🇺🇸 美国 (United States) 16 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -524,9 +396,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Singapore.svg
   proxies:
   - 新加坡-自动选择
-  - 🇸🇬 新加坡 (Singapore) 11 (机场)
-  - 🇸🇬 新加坡 (Singapore) 12 (机场)
-  - 🇸🇬 新加坡 (Singapore) 13 (机场)
+  - 🇸🇬 新加坡 (Singapore) 07 (机场)
+  - 🇸🇬 新加坡 (Singapore) 08 (机场)
+  - 🇸🇬 新加坡 (Singapore) 09 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -540,9 +412,9 @@ proxy-groups:
   hidden: true
   name: 新加坡-自动选择
   proxies:
-  - 🇸🇬 新加坡 (Singapore) 11 (机场)
-  - 🇸🇬 新加坡 (Singapore) 12 (机场)
-  - 🇸🇬 新加坡 (Singapore) 13 (机场)
+  - 🇸🇬 新加坡 (Singapore) 07 (机场)
+  - 🇸🇬 新加坡 (Singapore) 08 (机场)
+  - 🇸🇬 新加坡 (Singapore) 09 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -552,11 +424,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇳🇱 荷兰 (Netherlands) 05 (机场)
-  - 🇳🇱 荷兰 (Netherlands) 06 (机场)
-  - 🇮🇹 意大利 (Italy) 07 (机场)
-  - 🇫🇷 法国 (France) 08 (机场)
-  - 🌐 其他地区 (Other) 17 (机场)
+  - 🇮🇹 意大利 (Italy) 03 (机场)
+  - 🌐 其他地区 (Other) 10 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -570,11 +439,8 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇳🇱 荷兰 (Netherlands) 05 (机场)
-  - 🇳🇱 荷兰 (Netherlands) 06 (机场)
-  - 🇮🇹 意大利 (Italy) 07 (机场)
-  - 🇫🇷 法国 (France) 08 (机场)
-  - 🌐 其他地区 (Other) 17 (机场)
+  - 🇮🇹 意大利 (Italy) 03 (机场)
+  - 🌐 其他地区 (Other) 10 (机场)
 rule-providers:
   private:
     type: http
