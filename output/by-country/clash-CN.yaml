@@ -87,26 +87,12 @@ proxies:
   port: 10086
   udp: true
   type: vmess
-  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
+  uuid: c2739007-0b45-4799-8c8f-63265965d926
   alterId: 0
   cipher: auto
   network: ws
   ws-opts:
     path: /
-- name: 🇨🇳 CN 02
-  server: 188.114.98.198
-  port: 443
-  udp: true
-  type: vless
-  uuid: d394eddd-cbc3-4576-8f75-b40bde92d08e
-  tls: true
-  servername: guduz-tmvr.fggf2026.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /stream/DEVCOP/b40bde92d08e/loc-0?ed=2048
-    headers:
-      Host: guduz-tmvr.fggf2026.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -156,7 +142,6 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -255,7 +240,6 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -270,7 +254,6 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇨🇳 CN 01
-  - 🇨🇳 CN 02
 rule-providers:
   private:
     type: http

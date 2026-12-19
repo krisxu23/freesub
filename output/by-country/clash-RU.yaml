@@ -94,28 +94,15 @@ proxies:
     public-key: 3Z5GjsUKeiLet6VwOQAGtOWJIad-XDEfFXu58HBc6Do
     short-id: a0965d38b04e
   servername: www.netlify.com
-  client-fingerprint: firefox
+  client-fingerprint: chrome
 - name: 🇷🇺 俄罗斯 (Russia) 02
-  server: 187.55.160.223
-  port: 443
-  udp: true
-  type: vless
-  uuid: fe734d4f-dd4a-46d9-bdc8-ab866d5f3936
-  tls: true
-  servername: thistle-reach.cdn.cachefleet.com
-  skip-cert-verify: false
-  client-fingerprint: qq
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 67h2o3erm0t9imsj
-- name: 🇷🇺 俄罗斯 (Russia) 03
   server: 130.49.189.158
   port: 43558
   udp: true
   type: ss
   cipher: chacha20-ietf-poly1305
-  password: dTCiTFnz/P5Md2FSaBBQGhO5BUxzxfEK15KRrR5d1Ck=
-- name: 🇷🇺 俄罗斯 (Russia) 04
+  password: eGKDQxf3TC9eZlex7uLlh834sJ/00ZuBQml3SLT7M+o=
+- name: 🇷🇺 俄罗斯 (Russia) 03
   server: xinnusvpn.duckdns.org
   port: 8443
   udp: true
@@ -128,7 +115,9 @@ proxies:
   network: ws
   ws-opts:
     path: /wsnl
-- name: 🇷🇺 俄罗斯 (Russia) 05
+    headers:
+      Host: xinnusvpn.duckdns.org
+- name: 🇷🇺 俄罗斯 (Russia) 04
   server: 82.24.145.129
   port: 443
   udp: true
@@ -141,7 +130,7 @@ proxies:
     short-id: 44c5c40fa91e2b97
   servername: bcd707t.es21.yarrowly.pics
   client-fingerprint: firefox
-- name: 🇷🇺 俄罗斯 (Russia) 06
+- name: 🇷🇺 俄罗斯 (Russia) 05
   server: 168.113.187.116
   port: 443
   udp: true
@@ -151,8 +140,7 @@ proxies:
   tls: true
   servername: files.vpvi.store
   skip-cert-verify: false
-  client-fingerprint: edge
-- name: 🇷🇺 俄罗斯 (Russia) 07
+- name: 🇷🇺 俄罗斯 (Russia) 06
   server: 159.194.229.179
   port: 443
   udp: true
@@ -164,7 +152,22 @@ proxies:
     public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
     short-id: '00000000'
   servername: static.rutube.ru
-  client-fingerprint: qq
+  client-fingerprint: chrome
+- name: 🇷🇺 俄罗斯 (Russia) 07
+  server: 185.86.145.118
+  port: 2053
+  udp: true
+  type: vless
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  tls: true
+  servername: smallyak.com
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /api/v2/events
+    headers:
+      Host: smallyak.com
 - name: 🇷🇺 俄罗斯 (Russia) 08
   server: 185.86.145.118
   port: 2053
@@ -188,13 +191,27 @@ proxies:
   tls: true
   servername: smallyak.com
   skip-cert-verify: false
-  client-fingerprint: edge
   network: ws
   ws-opts:
     path: /api/v2/events
     headers:
       Host: smallyak.com
 - name: 🇷🇺 俄罗斯 (Russia) 10
+  server: smallyak.com
+  port: 2053
+  udp: true
+  type: vless
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  tls: true
+  servername: smallyak.com
+  skip-cert-verify: false
+  client-fingerprint: edge
+  network: ws
+  ws-opts:
+    path: /api/v2/events
+    headers:
+      Host: smallyak.com
+- name: 🇷🇺 俄罗斯 (Russia) 11
   server: cdn.dobrotogether.fun
   port: 443
   udp: true
@@ -203,27 +220,12 @@ proxies:
   tls: true
   servername: cdn.dobrotogether.fun
   skip-cert-verify: false
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /session-ws
     headers:
       Host: cdn.dobrotogether.fun
-- name: 🇷🇺 俄罗斯 (Russia) 11
-  server: 104.26.14.111
-  port: 2053
-  udp: true
-  type: vless
-  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
-  tls: true
-  servername: smallyak.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api/v2/events
-    headers:
-      Host: smallyak.com
 - name: 🇷🇺 俄罗斯 (Russia) 12
   server: 172.67.67.89
   port: 2053
@@ -241,6 +243,21 @@ proxies:
       Host: smallyak.com
 - name: 🇷🇺 俄罗斯 (Russia) 13
   server: 104.17.145.145
+  port: 2053
+  udp: true
+  type: vless
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  tls: true
+  servername: smallyak.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /api/v2/events
+    headers:
+      Host: smallyak.com
+- name: 🇷🇺 俄罗斯 (Russia) 14
+  server: 104.26.14.111
   port: 2053
   udp: true
   type: vless
@@ -315,6 +332,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 11
   - 🇷🇺 俄罗斯 (Russia) 12
   - 🇷🇺 俄罗斯 (Russia) 13
+  - 🇷🇺 俄罗斯 (Russia) 14
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -425,6 +443,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 11
   - 🇷🇺 俄罗斯 (Russia) 12
   - 🇷🇺 俄罗斯 (Russia) 13
+  - 🇷🇺 俄罗斯 (Russia) 14
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -451,6 +470,7 @@ proxy-groups:
   - 🇷🇺 俄罗斯 (Russia) 11
   - 🇷🇺 俄罗斯 (Russia) 12
   - 🇷🇺 俄罗斯 (Russia) 13
+  - 🇷🇺 俄罗斯 (Russia) 14
 rule-providers:
   private:
     type: http

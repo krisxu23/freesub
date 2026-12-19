@@ -90,13 +90,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇮🇸 冰岛 (Iceland) 02
-  server: 158.173.199.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇮🇸 冰岛 (Iceland) 03
   server: 158.173.199.6
   port: 11371
   udp: true
@@ -107,7 +100,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇮🇸 冰岛 (Iceland) 04
+- name: 🇮🇸 冰岛 (Iceland) 03
   server: 158.173.199.16
   port: 52014
   udp: true
@@ -120,7 +113,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: random
-- name: 🇮🇸 冰岛 (Iceland) 05
+- name: 🇮🇸 冰岛 (Iceland) 04
   server: 158.173.199.7
   port: 52014
   udp: true
@@ -133,7 +126,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: chrome
-- name: 🇮🇸 冰岛 (Iceland) 06
+- name: 🇮🇸 冰岛 (Iceland) 05
   server: 158.173.199.15
   port: 11371
   udp: true
@@ -144,8 +137,22 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇮🇸 冰岛 (Iceland) 06
+  server: 76.9.109.63
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇮🇸 冰岛 (Iceland) 07
   server: 45.133.192.254
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇮🇸 冰岛 (Iceland) 08
+  server: 158.173.199.9
   port: 19999
   udp: true
   type: ss
@@ -206,6 +213,7 @@ proxy-groups:
   - 🇮🇸 冰岛 (Iceland) 05
   - 🇮🇸 冰岛 (Iceland) 06
   - 🇮🇸 冰岛 (Iceland) 07
+  - 🇮🇸 冰岛 (Iceland) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -310,6 +318,7 @@ proxy-groups:
   - 🇮🇸 冰岛 (Iceland) 05
   - 🇮🇸 冰岛 (Iceland) 06
   - 🇮🇸 冰岛 (Iceland) 07
+  - 🇮🇸 冰岛 (Iceland) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -330,6 +339,7 @@ proxy-groups:
   - 🇮🇸 冰岛 (Iceland) 05
   - 🇮🇸 冰岛 (Iceland) 06
   - 🇮🇸 冰岛 (Iceland) 07
+  - 🇮🇸 冰岛 (Iceland) 08
 rule-providers:
   private:
     type: http

@@ -83,14 +83,14 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇦🇪 阿联酋 (UAE) 01
-  server: 151.241.19.36
+  server: 151.241.19.29
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇦🇪 阿联酋 (UAE) 02
-  server: 151.241.19.29
+  server: 151.241.19.36
   port: 19999
   udp: true
   type: ss
@@ -110,33 +110,6 @@ proxies:
   servername: de1.seliora.ru
   client-fingerprint: firefox
 - name: 🇦🇪 阿联酋 (UAE) 04
-  server: 151.245.74.121
-  port: 443
-  udp: true
-  type: vless
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  servername: anytype.io
-  client-fingerprint: chrome
-- name: 🇦🇪 阿联酋 (UAE) 05
-  server: 104.18.29.234
-  port: 2053
-  udp: true
-  type: vless
-  uuid: 1cf2ec68-dd79-42cc-8653-55b3f01d93e6
-  tls: true
-  servername: CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: CHv0KmdVvU212fpi.lY2csGm78H.woRKErS.Dev
-- name: 🇦🇪 阿联酋 (UAE) 06
   server: 18.66.102.11
   port: 443
   udp: true
@@ -151,18 +124,7 @@ proxies:
     path: /
     headers:
       Host: d1qgbph83a8fw2.cloudfront.net
-- name: 🇦🇪 阿联酋 (UAE) 07
-  server: 84.235.244.108
-  port: 22573
-  udp: true
-  type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: uae.unixzone.us
-- name: 🇦🇪 阿联酋 (UAE) 08
+- name: 🇦🇪 阿联酋 (UAE) 05
   server: 95.174.68.188
   port: 14430
   udp: true
@@ -173,8 +135,32 @@ proxies:
     path: /vless
     headers:
       Host: 95.174.68.188
-- name: 🇦🇪 阿联酋 (UAE) 09
+- name: 🇦🇪 阿联酋 (UAE) 06
   server: uae.unixzone.us
+  port: 22573
+  udp: true
+  type: vless
+  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: uae.unixzone.us
+- name: 🇦🇪 阿联酋 (UAE) 07
+  server: 151.245.74.121
+  port: 443
+  udp: true
+  type: vless
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  servername: anytype.io
+  client-fingerprint: chrome
+- name: 🇦🇪 阿联酋 (UAE) 08
+  server: 84.235.244.108
   port: 22573
   udp: true
   type: vless
@@ -240,7 +226,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
-  - 🇦🇪 阿联酋 (UAE) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -346,7 +331,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
-  - 🇦🇪 阿联酋 (UAE) 09
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -368,7 +352,6 @@ proxy-groups:
   - 🇦🇪 阿联酋 (UAE) 06
   - 🇦🇪 阿联酋 (UAE) 07
   - 🇦🇪 阿联酋 (UAE) 08
-  - 🇦🇪 阿联酋 (UAE) 09
 rule-providers:
   private:
     type: http
