@@ -83,6 +83,19 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇫🇷 法国 (France) 01 (机场)
+  server: 145.223.68.58
+  port: 443
+  udp: true
+  type: vless
+  uuid: edb50d20-2d3e-4c1e-8a75-a17168a89aa5
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: qc2DcqT9zPPZr6ePZ7ukxACWrYhRNIBjDIjCK7veyQg
+    short-id: a44ff7d2e80213c2
+  servername: www.cloudflare.com
+  client-fingerprint: safari
+- name: 🇫🇷 法国 (France) 02 (机场)
   server: 161.97.160.224
   port: 443
   udp: true
@@ -95,6 +108,19 @@ proxies:
     short-id: e6
   servername: passport.yandex.ru
   client-fingerprint: qq
+- name: 🇫🇷 法国 (France) 03 (机场)
+  server: 161.97.160.224
+  port: 443
+  udp: true
+  type: vless
+  uuid: b81b4d1b-7f20-48f1-82dc-d24bef898cab
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 33zaT3jHXjtynSQ0Ucw9bK92-XH2zolJmuIeZ1XyZB0
+    short-id: e6
+  servername: passport.yandex.ru
+  client-fingerprint: safari
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -144,6 +170,8 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
   - 🇫🇷 法国 (France) 01 (机场)
+  - 🇫🇷 法国 (France) 02 (机场)
+  - 🇫🇷 法国 (France) 03 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -242,6 +270,8 @@ proxy-groups:
   proxies:
   - 其他节点-自动选择
   - 🇫🇷 法国 (France) 01 (机场)
+  - 🇫🇷 法国 (France) 02 (机场)
+  - 🇫🇷 法国 (France) 03 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -256,6 +286,8 @@ proxy-groups:
   name: 其他节点-自动选择
   proxies:
   - 🇫🇷 法国 (France) 01 (机场)
+  - 🇫🇷 法国 (France) 02 (机场)
+  - 🇫🇷 法国 (France) 03 (机场)
 rule-providers:
   private:
     type: http

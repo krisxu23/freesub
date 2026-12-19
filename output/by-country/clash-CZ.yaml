@@ -90,13 +90,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇨🇿 捷克 (Czech) 02
-  server: 152.233.16.130
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇨🇿 捷克 (Czech) 03
   server: 91.146.124.15
   port: 11371
   udp: true
@@ -107,7 +100,27 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇨🇿 捷克 (Czech) 03
+  server: 91.146.124.16
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: chrome
 - name: 🇨🇿 捷克 (Czech) 04
+  server: 152.233.16.130
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇨🇿 捷克 (Czech) 05
   server: 95.182.87.188
   port: 8443
   udp: true
@@ -120,7 +133,7 @@ proxies:
     short-id: 9c6e9c8b
   servername: learn.microsoft.com
   client-fingerprint: firefox
-- name: 🇨🇿 捷克 (Czech) 05
+- name: 🇨🇿 捷克 (Czech) 06
   server: 91.146.124.8
   port: 1270
   udp: true
@@ -184,6 +197,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
   - 🇨🇿 捷克 (Czech) 05
+  - 🇨🇿 捷克 (Czech) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -286,6 +300,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
   - 🇨🇿 捷克 (Czech) 05
+  - 🇨🇿 捷克 (Czech) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -304,6 +319,7 @@ proxy-groups:
   - 🇨🇿 捷克 (Czech) 03
   - 🇨🇿 捷克 (Czech) 04
   - 🇨🇿 捷克 (Czech) 05
+  - 🇨🇿 捷克 (Czech) 06
 rule-providers:
   private:
     type: http

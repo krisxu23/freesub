@@ -90,19 +90,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇫🇮 芬兰 (Finland) 02
-  server: 45.15.165.61
-  port: 443
-  udp: true
-  type: vless
-  uuid: fab71197-5598-4a76-bbae-2fa987aee399
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
-    short-id: 2d68a3ea032368b8
-  servername: fi.nepulsed.org
-  client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 03
   server: 107.149.35.16
   port: 52014
   udp: true
@@ -115,7 +102,31 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: firefox
+- name: 🇫🇮 芬兰 (Finland) 03
+  server: 107.149.35.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇫🇮 芬兰 (Finland) 04
+  server: 45.15.165.61
+  port: 443
+  udp: true
+  type: vless
+  uuid: fab71197-5598-4a76-bbae-2fa987aee399
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
+    short-id: 2d68a3ea032368b8
+  servername: fi.nepulsed.org
+  client-fingerprint: chrome
+- name: 🇫🇮 芬兰 (Finland) 05
   server: 77.83.247.149
   port: 443
   udp: true
@@ -127,18 +138,7 @@ proxies:
     public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
     short-id: 1b430b2d
   servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇫🇮 芬兰 (Finland) 05
-  server: 107.149.35.15
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  client-fingerprint: random
 - name: 🇫🇮 芬兰 (Finland) 06
   server: leviko-fi3549.shopingggg.ir
   port: 52014
@@ -153,7 +153,7 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: chrome
 - name: 🇫🇮 芬兰 (Finland) 07
-  server: 107.149.35.6
+  server: 107.149.35.15
   port: 11371
   udp: true
   type: vmess
@@ -172,7 +172,7 @@ proxies:
   tls: true
   servername: toys.mrfilter.cv
   skip-cert-verify: false
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /
@@ -192,37 +192,7 @@ proxies:
     path: /
     headers:
       Host: Toys.mrfilter.cv
-- name: 🇫🇮 芬兰 (Finland) 10
-  server: 104.21.84.217
-  port: 443
-  udp: true
-  type: vless
-  uuid: 14288ba3-e8e7-4287-bd29-992eb1c40958
-  tls: true
-  servername: ws.holograms.media
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: ws.holograms.media
-- name: 🇫🇮 芬兰 (Finland) 11
-  server: unpkg.com
-  port: 443
-  udp: true
-  type: vless
-  uuid: 14288ba3-e8e7-4287-bd29-992eb1c40958
-  tls: true
-  servername: ws.holograms.media
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: ws.holograms.media
-- name: 🇫🇮 芬兰 (Finland) 12 ⚠TLS
+- name: 🇫🇮 芬兰 (Finland) 10 ⚠TLS
   server: 95.216.27.15
   port: 8444
   udp: true
@@ -289,9 +259,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 07
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
-  - 🇫🇮 芬兰 (Finland) 10
-  - 🇫🇮 芬兰 (Finland) 11
-  - 🇫🇮 芬兰 (Finland) 12 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 10 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -398,9 +366,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 07
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
-  - 🇫🇮 芬兰 (Finland) 10
-  - 🇫🇮 芬兰 (Finland) 11
-  - 🇫🇮 芬兰 (Finland) 12 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 10 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -423,9 +389,7 @@ proxy-groups:
   - 🇫🇮 芬兰 (Finland) 07
   - 🇫🇮 芬兰 (Finland) 08
   - 🇫🇮 芬兰 (Finland) 09
-  - 🇫🇮 芬兰 (Finland) 10
-  - 🇫🇮 芬兰 (Finland) 11
-  - 🇫🇮 芬兰 (Finland) 12 ⚠TLS
+  - 🇫🇮 芬兰 (Finland) 10 ⚠TLS
 rule-providers:
   private:
     type: http
