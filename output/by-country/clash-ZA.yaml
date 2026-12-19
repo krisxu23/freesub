@@ -87,7 +87,7 @@ proxies:
   port: 443
   udp: true
   type: vless
-  uuid: d2ef6158-cbfc-4821-aac7-c162b536077a
+  uuid: 650aa1bb-d281-4356-94ec-f37e18f3e3a9
   tls: true
   servername: alder-fen.cdn.cachefleet.com
   skip-cert-verify: false
@@ -96,34 +96,33 @@ proxies:
   grpc-opts:
     grpc-service-name: lqf494l6wg00q71y
 - name: 🇿🇦 南非 (South Africa) 02
-  server: 102.209.116.7
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇿🇦 南非 (South Africa) 03
   server: 217.217.207.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇿🇦 南非 (South Africa) 03
+  server: 102.209.116.7
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇿🇦 南非 (South Africa) 04
-  server: 102.133.165.160
-  port: 16233
+  server: 102.209.116.7
+  port: 52014
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: Xsy8Ox4yOV3xLlpxtjzs3X
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
 - name: 🇿🇦 南非 (South Africa) 05
-  server: 102.37.156.224
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: aduB9HGxQHjA2SBMRjkHX6
-- name: 🇿🇦 南非 (South Africa) 06
   server: 217.217.207.7
   port: 52014
   udp: true
@@ -136,20 +135,7 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: random
-- name: 🇿🇦 南非 (South Africa) 07
-  server: 102.209.116.7
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇿🇦 南非 (South Africa) 08
+- name: 🇿🇦 南非 (South Africa) 06
   server: 217.217.207.8
   port: 1270
   udp: true
@@ -160,6 +146,20 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇿🇦 南非 (South Africa) 07
+  server: 102.37.156.224
+  port: 443
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: aduB9HGxQHjA2SBMRjkHX6
+- name: 🇿🇦 南非 (South Africa) 08
+  server: 102.133.165.160
+  port: 16233
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: Xsy8Ox4yOV3xLlpxtjzs3X
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
