@@ -108,17 +108,6 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇱🇺 卢森堡 (Luxembourg) 04
-  server: 158.173.198.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇱🇺 卢森堡 (Luxembourg) 05
   server: 158.173.198.7
   port: 52014
   udp: true
@@ -130,7 +119,18 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: chrome
+- name: 🇱🇺 卢森堡 (Luxembourg) 05
+  server: 158.173.198.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇱🇺 卢森堡 (Luxembourg) 06
   server: 158.173.198.15
   port: 11371
@@ -156,17 +156,6 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: chrome
 - name: 🇱🇺 卢森堡 (Luxembourg) 08
-  server: 158.173.198.6
-  port: 11371
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇱🇺 卢森堡 (Luxembourg) 09
   server: 92.223.88.176
   port: 1270
   udp: true
@@ -177,8 +166,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
+- name: 🇱🇺 卢森堡 (Luxembourg) 09
+  server: 158.173.198.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇱🇺 卢森堡 (Luxembourg) 10
-  server: 172.67.159.162
+  server: 188.114.98.0
   port: 443
   udp: true
   type: vless
@@ -186,6 +186,7 @@ proxies:
   tls: true
   servername: abibas.nl.eu.org
   skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /l33tLhx0SFASG4l9FERJ1g

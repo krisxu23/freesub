@@ -83,20 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇪🇪 爱沙尼亚 (Estonia) 01
-  server: 5.253.176.70
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇪🇪 爱沙尼亚 (Estonia) 02
   server: 158.173.197.9
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇪🇪 爱沙尼亚 (Estonia) 03
+- name: 🇪🇪 爱沙尼亚 (Estonia) 02
   server: 158.173.197.7
   port: 52014
   udp: true
@@ -108,7 +101,14 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: firefox
+- name: 🇪🇪 爱沙尼亚 (Estonia) 03
+  server: 5.253.176.70
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇪🇪 爱沙尼亚 (Estonia) 04
   server: 158.173.197.15
   port: 11371
@@ -145,12 +145,16 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇪🇪 爱沙尼亚 (Estonia) 07
-  server: leviko-ee6055.shopingggg.ir
-  port: 19999
+  server: 196.198.111.206
+  port: 8443
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: chrome
 - name: 🇪🇪 爱沙尼亚 (Estonia) 08
   server: 196.198.111.205
   port: 8443
@@ -161,8 +165,18 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
-  client-fingerprint: chrome
 - name: 🇪🇪 爱沙尼亚 (Estonia) 09
+  server: 196.198.111.198
+  port: 8443
+  udp: true
+  type: vless
+  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+  flow: xtls-rprx-vision-udp443
+  tls: true
+  servername: 6b128932-v4.cervantes.org.uk
+  skip-cert-verify: false
+  client-fingerprint: chrome
+- name: 🇪🇪 爱沙尼亚 (Estonia) 10
   server: 196.198.111.197
   port: 8443
   udp: true
@@ -173,26 +187,6 @@ proxies:
   servername: 6b128932-v4.cervantes.org.uk
   skip-cert-verify: false
   client-fingerprint: chrome
-- name: 🇪🇪 爱沙尼亚 (Estonia) 10
-  server: 196.198.111.206
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
-- name: 🇪🇪 爱沙尼亚 (Estonia) 11
-  server: 196.198.111.198
-  port: 8443
-  udp: true
-  type: vless
-  uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6b128932-v4.cervantes.org.uk
-  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -251,7 +245,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 08
   - 🇪🇪 爱沙尼亚 (Estonia) 09
   - 🇪🇪 爱沙尼亚 (Estonia) 10
-  - 🇪🇪 爱沙尼亚 (Estonia) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -359,7 +352,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 08
   - 🇪🇪 爱沙尼亚 (Estonia) 09
   - 🇪🇪 爱沙尼亚 (Estonia) 10
-  - 🇪🇪 爱沙尼亚 (Estonia) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -383,7 +375,6 @@ proxy-groups:
   - 🇪🇪 爱沙尼亚 (Estonia) 08
   - 🇪🇪 爱沙尼亚 (Estonia) 09
   - 🇪🇪 爱沙尼亚 (Estonia) 10
-  - 🇪🇪 爱沙尼亚 (Estonia) 11
 rule-providers:
   private:
     type: http
