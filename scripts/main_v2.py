@@ -984,6 +984,138 @@ def parse_node_uri(uri: str):
     return None
 
 
+def _clash_yaml_to_uris(text: str) -> set:
+    results = set()
+    if "proxies:" not in text:
+        return results
+    try:
+        doc = yaml.safe_load(text)
+    except Exception:
+        return results
+    proxies = doc.get("proxies") if isinstance(doc, dict) else None
+    if not isinstance(proxies, list):
+        return results
+    for p in proxies:
+        if not isinstance(p, dict):
+            continue
+        t = str(p.get("type") or "").lower()
+        server = str(p.get("server") or "").strip()
+        port = int(p.get("port") or 0) if str(p.get("port") or "").isdigit() else 0
+        if not server or port <= 0:
+            continue
+        name = str(p.get("name") or f"{t}-{server}").strip()
+        sni = str(p.get("sni") or p.get("servername") or "").strip()
+        insecure = bool(p.get("skip-cert-verify"))
+        net = str(p.get("network") or "").lower()
+        ws = p.get("ws-opts") if isinstance(p.get("ws-opts"), dict) else {}
+        grpc = p.get("grpc-opts") if isinstance(p.get("grpc-opts"), dict) else {}
+        alpn = p.get("alpn") if isinstance(p.get("alpn"), list) else []
+        host = f"[{server}]" if ":" in server and not server.startswith("[") else server
+        frag = urllib.parse.quote(name)
+        if t == "ss" and p.get("cipher") and p.get("password"):
+            ui = base64.urlsafe_b64encode(f"{p['cipher']}:{p['password']}".encode()).decode()
+            results.add(f"ss://{ui}@{host}:{port}#{frag}")
+        elif t == "trojan" and p.get("password"):
+            q = {"security": "tls"}
+            if sni:
+                q["sni"] = sni
+            if insecure:
+                q["allowInsecure"] = "1"
+            if alpn:
+                q["alpn"] = ",".join(str(x) for x in alpn)
+            if net == "ws":
+                q["type"] = "ws"
+                if ws.get("path"):
+                    q["path"] = str(ws["path"])
+                if isinstance(ws.get("headers"), dict) and ws["headers"].get("Host"):
+                    q["host"] = str(ws["headers"]["Host"])
+            elif net == "grpc" and grpc.get("grpc-service-name"):
+                q["type"] = "grpc"
+                q["serviceName"] = str(grpc["grpc-service-name"])
+            results.add(f"trojan://{urllib.parse.quote(str(p['password']))}@{host}:{port}?{urllib.parse.urlencode(q)}#{frag}")
+        elif t == "vless" and p.get("uuid"):
+            q = {"security": "tls" if p.get("tls") else "none"}
+            ro = p.get("reality-opts") if isinstance(p.get("reality-opts"), dict) else {}
+            if ro.get("public-key"):
+                q["security"] = "reality"
+                q["pbk"] = str(ro["public-key"])
+                q["sid"] = str(ro.get("short-id") or "")
+            if sni:
+                q["sni"] = sni
+            if p.get("flow"):
+                q["flow"] = str(p["flow"])
+            if p.get("client-fingerprint"):
+                q["fp"] = str(p["client-fingerprint"])
+            if insecure:
+                q["allowInsecure"] = "1"
+            if net == "ws":
+                q["type"] = "ws"
+                if ws.get("path"):
+                    q["path"] = str(ws["path"])
+                if isinstance(ws.get("headers"), dict) and ws["headers"].get("Host"):
+                    q["host"] = str(ws["headers"]["Host"])
+            elif net == "grpc" and grpc.get("grpc-service-name"):
+                q["type"] = "grpc"
+                q["serviceName"] = str(grpc["grpc-service-name"])
+            results.add(f"vless://{p['uuid']}@{host}:{port}?{urllib.parse.urlencode(q)}#{frag}")
+        elif t == "vmess" and p.get("uuid"):
+            obj = {
+                "v": "2",
+                "ps": name,
+                "add": server,
+                "port": str(port),
+                "id": str(p["uuid"]),
+                "aid": str(p.get("alterId") or 0),
+                "scy": str(p.get("cipher") or "auto"),
+                "net": net or "tcp",
+                "type": "none",
+                "tls": "tls" if p.get("tls") else "",
+                "sni": sni,
+            }
+            if net == "ws":
+                obj["path"] = str(ws.get("path") or "")
+                obj["host"] = str((ws.get("headers") or {}).get("Host") or "") if isinstance(ws.get("headers"), dict) else ""
+            elif net == "grpc":
+                obj["path"] = str(grpc.get("grpc-service-name") or "")
+            results.add("vmess://" + base64.b64encode(json.dumps(obj, ensure_ascii=False).encode()).decode())
+        elif t == "hysteria2" and (p.get("password") or p.get("auth")):
+            pw = str(p.get("password") or p.get("auth"))
+            q = {}
+            if sni:
+                q["sni"] = sni
+            if insecure:
+                q["insecure"] = "1"
+            if p.get("obfs"):
+                q["obfs"] = str(p["obfs"])
+            if p.get("obfs-password"):
+                q["obfs-password"] = str(p["obfs-password"])
+            if p.get("ports"):
+                q["mport"] = str(p["ports"])
+            results.add(f"hysteria2://{urllib.parse.quote(pw)}@{host}:{port}?{urllib.parse.urlencode(q)}#{frag}")
+        elif t == "tuic" and p.get("uuid") and p.get("password"):
+            q = {
+                "congestion_control": str(p.get("congestion-controller") or "bbr"),
+                "udp_relay_mode": str(p.get("udp-relay-mode") or "native"),
+            }
+            if sni:
+                q["sni"] = sni
+            if alpn:
+                q["alpn"] = ",".join(str(x) for x in alpn)
+            if insecure:
+                q["allow_insecure"] = "1"
+            results.add(f"tuic://{p['uuid']}:{urllib.parse.quote(str(p['password']))}@{host}:{port}?{urllib.parse.urlencode(q)}#{frag}")
+        elif t == "anytls" and p.get("password"):
+            q = {}
+            if sni:
+                q["sni"] = sni
+            if insecure:
+                q["insecure"] = "1"
+            if p.get("client-fingerprint"):
+                q["fp"] = str(p["client-fingerprint"])
+            results.add(f"anytls://{urllib.parse.quote(str(p['password']))}@{host}:{port}?{urllib.parse.urlencode(q)}#{frag}")
+    return results
+
+
 def extract_nodes_from_text(text: str) -> set:
     results = set()
     if not text:
@@ -1006,6 +1138,8 @@ def extract_nodes_from_text(text: str) -> set:
         clean = m.strip().rstrip(".,;'\"")
         if len(clean) > 12:
             results.add(clean)
+    if not results and "proxies:" in probe:
+        results.update(_clash_yaml_to_uris(probe))
     return results
 
 
