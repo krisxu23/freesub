@@ -4294,11 +4294,13 @@ def main():
         except Exception:
             pass
 
-    tier_live, tier_vpngate, tier_hot, tier_rest = [], [], [], []
+    tier_live, tier_airport, tier_vpngate, tier_hot, tier_rest = [], [], [], [], []
     for it in candidates:
         k = key_by_raw.get(it[0])
         if k in prev_alive_keys:
             tier_live.append(it)
+        elif k in AIRPORT_KEYS or it[0] in AIRPORT_RAW_URIS:
+            tier_airport.append(it)
         elif it[4] == "openvpn":
             tier_vpngate.append(it)
         elif len(DEDUP_MAP.get(k, ())) >= 2:
@@ -4309,9 +4311,9 @@ def main():
     if len(tier_rest) > 1:
         shift = (datetime.now(timezone.utc).hour * 5000) % len(tier_rest)
         tier_rest = tier_rest[shift:] + tier_rest[:shift]
-    priority_raws = {it[0] for it in (tier_live + tier_vpngate + tier_hot)}
-    candidates = tier_live + tier_vpngate + tier_hot + tier_rest
-    print(f"[*] 探测队列编排: 上轮活池 {len(tier_live)} → VPN Gate {len(tier_vpngate)} → 多源热门 {len(tier_hot)} → 轮转增量 {len(tier_rest)}")
+    priority_raws = {it[0] for it in (tier_live + tier_airport + tier_vpngate + tier_hot)}
+    candidates = tier_live + tier_airport + tier_vpngate + tier_hot + tier_rest
+    print(f"[*] 探测队列编排: 上轮活池 {len(tier_live)} → 机场专线 {len(tier_airport)} → VPN Gate {len(tier_vpngate)} → 多源热门 {len(tier_hot)} → 轮转增量 {len(tier_rest)}")
 
     # 3. 端口预检
     candidates = prefilter_candidates(candidates)
