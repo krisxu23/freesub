@@ -3971,17 +3971,31 @@ def update_readme(total_count, res_count, airport_count=0):
         header = "| 地区/国家 | 节点数 | Base64 订阅 (V2RayN/小火箭) | Mihomo / Clash 专属订阅 |\n| :--- | :---: | :---: | :---: |"
         return header + "\n" + "\n".join(row_for(cc, sub) for cc in codes)
 
+    res_total = sum(res_counts.values())
     res_codes = sorted(
         res_counts.keys(),
         key=lambda cc: (POPULAR_RANK.get(cc, 999), -res_counts[cc]),
     )
-    res_table = "\n".join(row_for(cc, "residential-by-country") for cc in res_codes) if res_codes else "| 暂无可用节点 | 0 | - | - |"
+    res_rows = []
+    if res_total > 0:
+        res_v2 = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/residential.txt) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/residential.txt)"
+        res_cl = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/residential-clash.yaml) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/residential-clash.yaml)"
+        res_rows.append(f"| 🌍 **全部家宽合计** | **{res_total}** | {res_v2} | {res_cl} |")
+    res_rows.extend(row_for(cc, "residential-by-country") for cc in res_codes)
+    res_table = "\n".join(res_rows) if res_rows else "| 暂无可用节点 | 0 | - | - |"
 
+    air_total = sum(air_counts.values())
     air_codes = sorted(
         air_counts.keys(),
         key=lambda cc: (POPULAR_RANK.get(cc, 999), -air_counts[cc]),
     )
-    air_table = "\n".join(row_for(cc, "airport-by-country") for cc in air_codes) if air_codes else "| 暂无可用节点 | 0 | - | - |"
+    air_rows = []
+    if air_total > 0:
+        air_v2 = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/airport.txt) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/airport.txt)"
+        air_cl = f"[CDN 直链](https://cdn.jsdelivr.net/gh/{repo_name}@main/output/airport-clash.yaml) · [Raw 直链](https://raw.githubusercontent.com/{repo_name}/main/output/airport-clash.yaml)"
+        air_rows.append(f"| 🌍 **全部机场合计** | **{air_total}** | {air_v2} | {air_cl} |")
+    air_rows.extend(row_for(cc, "airport-by-country") for cc in air_codes)
+    air_table = "\n".join(air_rows) if air_rows else "| 暂无可用节点 | 0 | - | - |"
 
     popular_codes = [cc for cc in POPULAR_COUNTRIES if cc in normal_counts]
     ap_codes = sorted([cc for cc in normal_counts if cc in ASIA_PACIFIC], key=lambda x: -normal_counts[x])
