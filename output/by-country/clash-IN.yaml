@@ -103,7 +103,7 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: firefox
 - name: 🇮🇳 印度 (India) 03
-  server: 155.117.141.8
+  server: 155.117.141.17
   port: 1270
   udp: true
   type: vmess
@@ -125,7 +125,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: chrome
 - name: 🇮🇳 印度 (India) 05
   server: 155.117.141.15
   port: 11371
@@ -138,6 +138,28 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇮🇳 印度 (India) 06
+  server: 155.117.141.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇮🇳 印度 (India) 07
+  server: 155.117.141.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇮🇳 印度 (India) 08
   server: 178.212.35.198
   port: 443
   udp: true
@@ -149,7 +171,7 @@ proxies:
     short-id: 6bdc8320
   servername: www.cloudflare.com
   client-fingerprint: chrome
-- name: 🇮🇳 印度 (India) 07
+- name: 🇮🇳 印度 (India) 09
   server: in.smrtai.top
   port: 443
   udp: true
@@ -160,8 +182,8 @@ proxies:
     public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
     short-id: 6bdc8320
   servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 🇮🇳 印度 (India) 08
+  client-fingerprint: firefox
+- name: 🇮🇳 印度 (India) 10
   server: 13.140.56.100
   port: 14430
   udp: true
@@ -172,7 +194,7 @@ proxies:
     path: /vless
     headers:
       Host: 13.140.56.100
-- name: 🇮🇳 印度 (India) 09
+- name: 🇮🇳 印度 (India) 11
   server: 152.67.8.205
   port: 80
   udp: true
@@ -184,17 +206,7 @@ proxies:
   ws-opts:
     path: /
     headers:
-      Host: in-152.67.8.205-0184
-- name: 🇮🇳 印度 (India) 10 ⚠TLS
-  server: 194.61.31.126
-  port: 8446
-  udp: true
-  type: hysteria2
-  password: capadmf1d2526a:IsKN4g2zs8HJo5yTpNcg3YZ1
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: NJGeudnh1XyVY5AB
+      Host: in-152.67.8.205-0179
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -252,7 +264,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 07
   - 🇮🇳 印度 (India) 08
   - 🇮🇳 印度 (India) 09
-  - 🇮🇳 印度 (India) 10 ⚠TLS
+  - 🇮🇳 印度 (India) 10
+  - 🇮🇳 印度 (India) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -359,7 +372,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 07
   - 🇮🇳 印度 (India) 08
   - 🇮🇳 印度 (India) 09
-  - 🇮🇳 印度 (India) 10 ⚠TLS
+  - 🇮🇳 印度 (India) 10
+  - 🇮🇳 印度 (India) 11
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -382,7 +396,8 @@ proxy-groups:
   - 🇮🇳 印度 (India) 07
   - 🇮🇳 印度 (India) 08
   - 🇮🇳 印度 (India) 09
-  - 🇮🇳 印度 (India) 10 ⚠TLS
+  - 🇮🇳 印度 (India) 10
+  - 🇮🇳 印度 (India) 11
 rule-providers:
   private:
     type: http

@@ -83,41 +83,13 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇹🇯 TJ 01
-  server: 186.241.190.8
-  port: 1270
+  server: 186.241.190.9
+  port: 19999
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇹🇯 TJ 02
-  server: 186.241.190.17
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇹🇯 TJ 03
-  server: 186.241.190.7
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: firefox
-- name: 🇹🇯 TJ 04
   server: 186.241.190.16
   port: 52014
   udp: true
@@ -130,9 +102,33 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: chrome
-- name: 🇹🇯 TJ 05
+- name: 🇹🇯 TJ 03
+  server: 186.241.190.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: chrome
+- name: 🇹🇯 TJ 04
   server: 186.241.190.15
   port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇹🇯 TJ 05
+  server: 186.241.190.17
+  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -144,6 +140,17 @@ proxies:
 - name: 🇹🇯 TJ 06
   server: 186.241.190.6
   port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇹🇯 TJ 07
+  server: 186.241.190.8
+  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -206,6 +213,7 @@ proxy-groups:
   - 🇹🇯 TJ 04
   - 🇹🇯 TJ 05
   - 🇹🇯 TJ 06
+  - 🇹🇯 TJ 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -309,6 +317,7 @@ proxy-groups:
   - 🇹🇯 TJ 04
   - 🇹🇯 TJ 05
   - 🇹🇯 TJ 06
+  - 🇹🇯 TJ 07
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -328,6 +337,7 @@ proxy-groups:
   - 🇹🇯 TJ 04
   - 🇹🇯 TJ 05
   - 🇹🇯 TJ 06
+  - 🇹🇯 TJ 07
 rule-providers:
   private:
     type: http

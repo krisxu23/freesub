@@ -83,6 +83,17 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇭🇺 匈牙利 (Hungary) 01
+  server: 87.229.35.8
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇭🇺 匈牙利 (Hungary) 02
   server: 87.229.35.7
   port: 52014
   udp: true
@@ -95,17 +106,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: chrome
-- name: 🇭🇺 匈牙利 (Hungary) 02
-  server: 212.11.29.35
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
 - name: 🇭🇺 匈牙利 (Hungary) 03
   server: 87.229.35.16
   port: 52014
@@ -119,6 +119,17 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: random
+- name: 🇭🇺 匈牙利 (Hungary) 04
+  server: 212.11.29.35
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -170,6 +181,7 @@ proxy-groups:
   - 🇭🇺 匈牙利 (Hungary) 01
   - 🇭🇺 匈牙利 (Hungary) 02
   - 🇭🇺 匈牙利 (Hungary) 03
+  - 🇭🇺 匈牙利 (Hungary) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -270,6 +282,7 @@ proxy-groups:
   - 🇭🇺 匈牙利 (Hungary) 01
   - 🇭🇺 匈牙利 (Hungary) 02
   - 🇭🇺 匈牙利 (Hungary) 03
+  - 🇭🇺 匈牙利 (Hungary) 04
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -286,6 +299,7 @@ proxy-groups:
   - 🇭🇺 匈牙利 (Hungary) 01
   - 🇭🇺 匈牙利 (Hungary) 02
   - 🇭🇺 匈牙利 (Hungary) 03
+  - 🇭🇺 匈牙利 (Hungary) 04
 rule-providers:
   private:
     type: http

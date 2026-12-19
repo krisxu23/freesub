@@ -94,14 +94,13 @@ proxies:
     public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
     short-id: a3a578ab
   servername: www.apple.com
-  client-fingerprint: random
+  client-fingerprint: firefox
 - name: 🇮🇱 以色列 (Israel) 02
-  server: 79.176.255.9
-  port: 19999
+  server: rr.ourtune.loc.cc
+  port: 16722
   udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  type: vless
+  uuid: 32e8f5c2-f0b9-49ea-ad4c-b6a6f5598587
 - name: 🇮🇱 以色列 (Israel) 03
   server: 79.176.255.18
   port: 19999
@@ -117,16 +116,12 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇮🇱 以色列 (Israel) 05
-  server: 79.176.255.17
-  port: 1270
+  server: 79.176.255.9
+  port: 19999
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇮🇱 以色列 (Israel) 06
   server: 79.176.255.8
   port: 1270
@@ -139,19 +134,28 @@ proxies:
   servername: xmfhlpy.com
   skip-cert-verify: false
 - name: 🇮🇱 以色列 (Israel) 07
-  server: 79.176.255.7
-  port: 52014
+  server: 79.176.255.15
+  port: 11371
   udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   tls: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: chrome
+  servername: xmfhlpy.com
+  skip-cert-verify: false
 - name: 🇮🇱 以色列 (Israel) 08
+  server: 79.176.255.17
+  port: 1270
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇮🇱 以色列 (Israel) 09
   server: 79.176.255.16
   port: 52014
   udp: true
@@ -163,19 +167,28 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: chrome
-- name: 🇮🇱 以色列 (Israel) 09
-  server: 79.176.255.15
-  port: 11371
+  client-fingerprint: random
+- name: 🇮🇱 以色列 (Israel) 10
+  server: leviko-il7994.shopingggg.ir
+  port: 19999
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇮🇱 以色列 (Israel) 11
+  server: 79.176.255.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
   tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-- name: 🇮🇱 以色列 (Israel) 10 ⚠TLS
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+- name: 🇮🇱 以色列 (Israel) 12 ⚠TLS
   server: 129.159.156.109
   port: 50160
   udp: true
@@ -240,7 +253,9 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 07
   - 🇮🇱 以色列 (Israel) 08
   - 🇮🇱 以色列 (Israel) 09
-  - 🇮🇱 以色列 (Israel) 10 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 10
+  - 🇮🇱 以色列 (Israel) 11
+  - 🇮🇱 以色列 (Israel) 12 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -347,7 +362,9 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 07
   - 🇮🇱 以色列 (Israel) 08
   - 🇮🇱 以色列 (Israel) 09
-  - 🇮🇱 以色列 (Israel) 10 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 10
+  - 🇮🇱 以色列 (Israel) 11
+  - 🇮🇱 以色列 (Israel) 12 ⚠TLS
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -370,7 +387,9 @@ proxy-groups:
   - 🇮🇱 以色列 (Israel) 07
   - 🇮🇱 以色列 (Israel) 08
   - 🇮🇱 以色列 (Israel) 09
-  - 🇮🇱 以色列 (Israel) 10 ⚠TLS
+  - 🇮🇱 以色列 (Israel) 10
+  - 🇮🇱 以色列 (Israel) 11
+  - 🇮🇱 以色列 (Israel) 12 ⚠TLS
 rule-providers:
   private:
     type: http

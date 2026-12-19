@@ -82,18 +82,33 @@ hosts:
   +.h2.smtcdns.net:
   - 0.0.0.0
 proxies:
-- name: 🇫🇷 法国 (France) 01 (机场)
-  server: 62.210.91.2
-  port: 23576
+- name: 🇳🇬 尼日利亚 (Nigeria) 01
+  server: 31.57.98.9
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇳🇬 尼日利亚 (Nigeria) 02
+  server: 31.57.98.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇳🇬 尼日利亚 (Nigeria) 03
+  server: 31.57.98.7
+  port: 52014
   udp: true
   type: vless
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-  servername: fuck.rkn
-  client-fingerprint: edge
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -142,7 +157,9 @@ proxy-groups:
   name: 手动选择
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/Static.svg
   proxies: &id002
-  - 🇫🇷 法国 (France) 01 (机场)
+  - 🇳🇬 尼日利亚 (Nigeria) 01
+  - 🇳🇬 尼日利亚 (Nigeria) 02
+  - 🇳🇬 尼日利亚 (Nigeria) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -240,7 +257,9 @@ proxy-groups:
   icon: https://fastly.jsdelivr.net/gh/AIsouler/MyClash@main/Icons/svg/WorldMap.svg
   proxies:
   - 其他节点-自动选择
-  - 🇫🇷 法国 (France) 01 (机场)
+  - 🇳🇬 尼日利亚 (Nigeria) 01
+  - 🇳🇬 尼日利亚 (Nigeria) 02
+  - 🇳🇬 尼日利亚 (Nigeria) 03
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -254,7 +273,9 @@ proxy-groups:
   hidden: true
   name: 其他节点-自动选择
   proxies:
-  - 🇫🇷 法国 (France) 01 (机场)
+  - 🇳🇬 尼日利亚 (Nigeria) 01
+  - 🇳🇬 尼日利亚 (Nigeria) 02
+  - 🇳🇬 尼日利亚 (Nigeria) 03
 rule-providers:
   private:
     type: http

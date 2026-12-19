@@ -83,20 +83,33 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇧🇬 保加利亚 (Bulgaria) 01
-  server: 82.22.99.9
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇧🇬 保加利亚 (Bulgaria) 02
   server: 82.22.99.18
   port: 19999
   udp: true
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇧🇬 保加利亚 (Bulgaria) 02
+  server: 82.22.99.9
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇧🇬 保加利亚 (Bulgaria) 03
+  server: 195.123.226.21
+  port: 443
+  udp: true
+  type: vless
+  uuid: 6589c320-db68-43cd-a273-b46299bab355
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+    short-id: 77bb0d07bddbc832
+  servername: gateway.icloud.com
+  client-fingerprint: chrome
+- name: 🇧🇬 保加利亚 (Bulgaria) 04
   server: 82.22.99.7
   port: 52014
   udp: true
@@ -109,9 +122,9 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: chrome
-- name: 🇧🇬 保加利亚 (Bulgaria) 04
-  server: 82.22.99.15
-  port: 11371
+- name: 🇧🇬 保加利亚 (Bulgaria) 05
+  server: 82.22.99.8
+  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -120,7 +133,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇧🇬 保加利亚 (Bulgaria) 05
+- name: 🇧🇬 保加利亚 (Bulgaria) 06
   server: 82.22.99.6
   port: 11371
   udp: true
@@ -131,19 +144,18 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇧🇬 保加利亚 (Bulgaria) 06
-  server: 195.123.226.21
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6589c320-db68-43cd-a273-b46299bab355
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
-  servername: gateway.icloud.com
-  client-fingerprint: random
 - name: 🇧🇬 保加利亚 (Bulgaria) 07
+  server: 82.22.99.15
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇧🇬 保加利亚 (Bulgaria) 08
   server: 195.123.226.21
   port: 443
   udp: true
@@ -154,7 +166,7 @@ proxies:
   reality-opts:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
   servername: gateway.icloud.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -210,6 +222,7 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
   - 🇧🇬 保加利亚 (Bulgaria) 07
+  - 🇧🇬 保加利亚 (Bulgaria) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -314,6 +327,7 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
   - 🇧🇬 保加利亚 (Bulgaria) 07
+  - 🇧🇬 保加利亚 (Bulgaria) 08
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -334,6 +348,7 @@ proxy-groups:
   - 🇧🇬 保加利亚 (Bulgaria) 05
   - 🇧🇬 保加利亚 (Bulgaria) 06
   - 🇧🇬 保加利亚 (Bulgaria) 07
+  - 🇧🇬 保加利亚 (Bulgaria) 08
 rule-providers:
   private:
     type: http
