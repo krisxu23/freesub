@@ -83,20 +83,22 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇸🇨 塞舌尔 (Seychelles) 01
-  server: 169.40.37.218
-  port: 25330
+  server: 172.67.68.132
+  port: 2083
   udp: true
   type: vless
-  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
-  flow: xtls-rprx-vision
+  uuid: f72a1c13-8f4d-41f8-b481-4b1f753b1f8f
   tls: true
-  reality-opts:
-    public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
-    short-id: d5ecb7f638c7d229
-  servername: 35752dr.es1.hopnode.icu
-  client-fingerprint: random
+  servername: cp48btugnxqvhx0yn.d3kvlcx9b2.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: cp48btugnxqvhx0yn.d3kvlcx9b2.workers.dev
 - name: 🇸🇨 塞舌尔 (Seychelles) 02
-  server: 35752dr.es1.hopnode.icu
+  server: 169.40.37.218
   port: 25330
   udp: true
   type: vless
@@ -109,32 +111,19 @@ proxies:
   servername: 35752dr.es1.hopnode.icu
   client-fingerprint: chrome
 - name: 🇸🇨 塞舌尔 (Seychelles) 03
-  server: 196.242.3.52
-  port: 443
+  server: 35752dr.es1.hopnode.icu
+  port: 25330
   udp: true
   type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: chrome
+    public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
+    short-id: d5ecb7f638c7d229
+  servername: 35752dr.es1.hopnode.icu
+  client-fingerprint: random
 - name: 🇸🇨 塞舌尔 (Seychelles) 04
-  server: da1c91t.es2.hopnode.icu
-  port: 443
-  udp: true
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 05
   server: 199.19.77.70
   port: 443
   udp: true
@@ -147,23 +136,34 @@ proxies:
     short-id: 495b02e4ce9bacd3
   servername: da1c91t.es2.hopnode.icu
   client-fingerprint: chrome
-- name: 🇸🇨 塞舌尔 (Seychelles) 06
-  server: 196.196.149.4
+- name: 🇸🇨 塞舌尔 (Seychelles) 05
+  server: 196.242.3.52
   port: 443
   udp: true
   type: vless
   uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
-    short-id: 5bdc33e6167b1475
-  servername: ec5a2bg.es2.hopnode.icu
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: fbff9296e4c2
-- name: 🇸🇨 塞舌尔 (Seychelles) 07
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
+  client-fingerprint: random
+- name: 🇸🇨 塞舌尔 (Seychelles) 06
   server: 109.66.98.32
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
+  servername: da1c91t.es2.hopnode.icu
+  client-fingerprint: chrome
+- name: 🇸🇨 塞舌尔 (Seychelles) 07
+  server: da1c91t.es2.hopnode.icu
   port: 443
   udp: true
   type: vless
@@ -186,10 +186,39 @@ proxies:
     public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
     short-id: 5bdc33e6167b1475
   servername: ec5a2bg.es2.hopnode.icu
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: fbff9296e4c2
+- name: 🇸🇨 塞舌尔 (Seychelles) 09
+  server: 196.196.149.4
+  port: 443
+  udp: true
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  tls: true
+  reality-opts:
+    public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
+    short-id: 5bdc33e6167b1475
+  servername: ec5a2bg.es2.hopnode.icu
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: fbff9296e4c2
+- name: 🇸🇨 塞舌尔 (Seychelles) 10
+  server: 188.114.98.198
+  port: 443
+  udp: true
+  type: vless
+  uuid: d394eddd-cbc3-4576-8f75-b40bde92d08e
+  tls: true
+  servername: guduz-tmvr.fggf2026.workers.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /stream/DEVCOP/b40bde92d08e/loc-0?ed=2048
+    headers:
+      Host: guduz-tmvr.fggf2026.workers.dev
 - name: 🇨🇳 直连 | 双栈
   type: direct
 - name: 🇨🇳 直连 | IPv4优先
@@ -246,6 +275,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -351,6 +382,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -372,6 +405,8 @@ proxy-groups:
   - 🇸🇨 塞舌尔 (Seychelles) 06
   - 🇸🇨 塞舌尔 (Seychelles) 07
   - 🇸🇨 塞舌尔 (Seychelles) 08
+  - 🇸🇨 塞舌尔 (Seychelles) 09
+  - 🇸🇨 塞舌尔 (Seychelles) 10
 rule-providers:
   private:
     type: http
