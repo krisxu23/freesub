@@ -83,31 +83,46 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇺🇸 美国 (United States) 01 (机场)
-  server: 172.111.38.246
-  port: 1270
+  server: 172.111.38.72
+  port: 19999
   udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: false
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 02 (机场)
-  server: snasdhj.fanajkshy39.fandjlsadhlkadhlkqwdsadasjhas.com
-  port: 21539
+  server: 193.151.160.9
+  port: 19999
   udp: true
-  type: hysteria2
-  password: 7cce7332-f7fc-463c-b8a3-92ff1d11834d
-  sni: snasdhj.fanajkshy39.fandjlsadhlkadhlkqwdsadasjhas.com
-  skip-cert-verify: false
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇺🇸 美国 (United States) 03 (机场)
+  server: 15.204.97.216
+  port: 23576
+  udp: true
+  type: vless
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+  servername: fuck.rkn
+  client-fingerprint: ios
+- name: 🇺🇸 美国 (United States) 04 (机场)
   server: snasdhj.fanajkshy40.fandjlsadhlkadhlkqwdsadasjhas.com
   port: 21540
   udp: true
   type: hysteria2
-  password: 7cce7332-f7fc-463c-b8a3-92ff1d11834d
+  password: 2baed87b-ea84-4d81-90b8-2d34f1c9dc8c
   sni: snasdhj.fanajkshy40.fandjlsadhlkadhlkqwdsadasjhas.com
+  skip-cert-verify: false
+- name: 🇺🇸 美国 (United States) 05 (机场)
+  server: snasdhj.fanajkshy39.fandjlsadhlkadhlkqwdsadasjhas.com
+  port: 21539
+  udp: true
+  type: hysteria2
+  password: 52c234c8-5af7-4c32-a3a5-e67148634aab
+  sni: snasdhj.fanajkshy39.fandjlsadhlkadhlkqwdsadasjhas.com
   skip-cert-verify: false
 - name: 🇨🇳 直连 | 双栈
   type: direct
@@ -160,6 +175,8 @@ proxy-groups:
   - 🇺🇸 美国 (United States) 01 (机场)
   - 🇺🇸 美国 (United States) 02 (机场)
   - 🇺🇸 美国 (United States) 03 (机场)
+  - 🇺🇸 美国 (United States) 04 (机场)
+  - 🇺🇸 美国 (United States) 05 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -260,6 +277,8 @@ proxy-groups:
   - 🇺🇸 美国 (United States) 01 (机场)
   - 🇺🇸 美国 (United States) 02 (机场)
   - 🇺🇸 美国 (United States) 03 (机场)
+  - 🇺🇸 美国 (United States) 04 (机场)
+  - 🇺🇸 美国 (United States) 05 (机场)
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -276,6 +295,8 @@ proxy-groups:
   - 🇺🇸 美国 (United States) 01 (机场)
   - 🇺🇸 美国 (United States) 02 (机场)
   - 🇺🇸 美国 (United States) 03 (机场)
+  - 🇺🇸 美国 (United States) 04 (机场)
+  - 🇺🇸 美国 (United States) 05 (机场)
 rule-providers:
   private:
     type: http
