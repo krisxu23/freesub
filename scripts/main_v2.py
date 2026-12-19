@@ -1194,6 +1194,39 @@ def fetch_raw_nodes() -> list:
         (u, True, idx) for idx, u in enumerate(airport_urls, start=1)
     ]
 
+    def _extract_sub_url_list(text: str) -> list[str]:
+        urls, seen = [], set()
+        for ln in (text or "").splitlines():
+            s = ln.strip()
+            if not s or s.startswith("#"):
+                continue
+            if not s.startswith(("http://", "https://")) or " " in s or "\t" in s:
+                return []
+            if s not in seen:
+                seen.add(s)
+                urls.append(s)
+        return urls
+
+    def _fetch_secondary_airport(sub_url: str, parent_idx: int, sub_idx: int):
+        label = f"airport-secret://{parent_idx}.{sub_idx}"
+        t0 = time.time()
+        last_err, last_status = None, None
+        for attempt in range(2):
+            try:
+                r = http_get(sub_url, timeout=25)
+                last_status = r.status_code
+                if r.status_code == 200:
+                    got = extract_nodes_from_text(r.text)
+                    return label, got, None, last_status, round((time.time() - t0) * 1000)
+                last_err = f"HTTP {r.status_code}"
+                if r.status_code in (404, 410):
+                    break
+            except Exception as e:
+                last_err = str(e)[:70]
+            if attempt < 1:
+                time.sleep(2)
+        return label, set(), last_err, last_status, round((time.time() - t0) * 1000)
+
     def _fetch(job):
         url, is_airport, idx = job
         candidates = resolve_date_url(url)
@@ -1207,7 +1240,8 @@ def fetch_raw_nodes() -> list:
                     last_status = r.status_code
                     if r.status_code == 200:
                         got = extract_nodes_from_text(r.text)
-                        return url, cand_url, got, None, last_status, round((time.time() - t0) * 1000), is_airport, idx
+                        sub_urls = _extract_sub_url_list(r.text) if (is_airport and not got) else []
+                        return url, cand_url, got, None, last_status, round((time.time() - t0) * 1000), is_airport, idx, sub_urls
                     last_err = f"HTTP {r.status_code}"
                     if r.status_code in (404, 410):
                         break
@@ -1215,14 +1249,30 @@ def fetch_raw_nodes() -> list:
                     last_err = str(e)[:70]
                 if attempt < 2:
                     time.sleep(3)
-        return url, candidates[-1], set(), last_err, last_status, round((time.time() - t0) * 1000), is_airport, idx
+        return url, candidates[-1], set(), last_err, last_status, round((time.time() - t0) * 1000), is_airport, idx, []
 
+    secondary_jobs = []
     with ThreadPoolExecutor(MAX_WORKERS_FETCH) as ex:
         futs = [ex.submit(_fetch, j) for j in fetch_jobs]
         for f in as_completed(futs):
-            url, resolved_url, got, err, status_code, elapsed_ms, is_airport, idx = f.result()
+            url, resolved_url, got, err, status_code, elapsed_ms, is_airport, idx, sub_urls = f.result()
             display_url = _mask_source_url(url, is_airport=is_airport, idx=idx)
             display_resolved = _mask_source_url(resolved_url, is_airport=is_airport, idx=idx)
+            if sub_urls:
+                print(f"[*] {display_url} [机场清单] → 展开 {len(sub_urls)} 条二级订阅")
+                for sub_idx, s_url in enumerate(sub_urls, start=1):
+                    secondary_jobs.append((s_url, idx, sub_idx))
+                health_records.append({
+                    "url": display_url,
+                    "resolved_url": display_resolved,
+                    "source_type": "airport_list",
+                    "ok": True,
+                    "status_code": status_code,
+                    "raw_count": len(sub_urls),
+                    "error": None,
+                    "elapsed_ms": elapsed_ms,
+                })
+                continue
             health_records.append({
                 "url": display_url,
                 "resolved_url": display_resolved,
@@ -1241,6 +1291,28 @@ def fetch_raw_nodes() -> list:
             if is_airport or url in airport_url_set:
                 AIRPORT_RAW_URIS.update(got)
             nodes.update(got)
+
+    if secondary_jobs:
+        with ThreadPoolExecutor(MAX_WORKERS_FETCH) as ex:
+            sfuts = [ex.submit(_fetch_secondary_airport, su, pi, si) for su, pi, si in secondary_jobs]
+            for f in as_completed(sfuts):
+                label, got, err, status_code, elapsed_ms = f.result()
+                health_records.append({
+                    "url": label,
+                    "resolved_url": label,
+                    "source_type": "airport",
+                    "ok": err is None,
+                    "status_code": status_code,
+                    "raw_count": len(got),
+                    "error": err,
+                    "elapsed_ms": elapsed_ms,
+                })
+                if err:
+                    print(f"[!] 拉取失败 {label} [机场] → {err}")
+                else:
+                    print(f"[+] {label} [机场] → {len(got)} 节点")
+                AIRPORT_RAW_URIS.update(got)
+                nodes.update(got)
 
     if AIRPORT_RAW_URIS:
         print(f"[*] 机场源去重原始节点: {len(AIRPORT_RAW_URIS)}")
