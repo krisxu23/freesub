@@ -1,27 +1,38 @@
 {
-  "timestamp_utc": "2026-12-19T03:10:43.095654+00:00",
-  "total_sources": 2,
+  "timestamp_utc": "2026-12-19T04:10:39.839118+00:00",
+  "total_sources": 3,
   "ok_sources": 2,
-  "failed_sources": 0,
-  "total_raw_unique": 148457,
+  "failed_sources": 1,
+  "total_raw_unique": 148451,
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/krisxu23/ProxyNodeHub/main/output/subscriptions.txt",
       "resolved_url": "https://raw.githubusercontent.com/krisxu23/ProxyNodeHub/main/output/subscriptions.txt",
+      "source_type": "public",
       "ok": true,
       "status_code": 200,
       "raw_count": 148384,
       "error": null,
-      "elapsed_ms": 2728
+      "elapsed_ms": 2258
     },
     {
       "url": "vpngate://api/iphone",
       "resolved_url": "https://www.vpngate.net/api/iphone/",
       "ok": true,
       "status_code": 200,
-      "raw_count": 73,
+      "raw_count": 67,
       "error": null,
-      "elapsed_ms": 1691
+      "elapsed_ms": 2004
+    },
+    {
+      "url": "airport-secret://1",
+      "resolved_url": "airport-secret://1",
+      "source_type": "airport",
+      "ok": false,
+      "status_code": 404,
+      "raw_count": 0,
+      "error": "HTTP 404",
+      "elapsed_ms": 115
     }
   ]
 }
