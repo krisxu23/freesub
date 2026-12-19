@@ -83,6 +83,37 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇪 爱尔兰 (Ireland) 01
+  server: 151.245.149.18
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇮🇪 爱尔兰 (Ireland) 02
+  server: 151.245.149.16
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+- name: 🇮🇪 爱尔兰 (Ireland) 03
+  server: 151.245.149.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+- name: 🇮🇪 爱尔兰 (Ireland) 04
   server: 149.34.243.244
   port: 1270
   udp: true
@@ -93,7 +124,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: false
-- name: 🇮🇪 爱尔兰 (Ireland) 02
+- name: 🇮🇪 爱尔兰 (Ireland) 05
   server: 151.245.149.7
   port: 52014
   udp: true
@@ -106,15 +137,8 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
   client-fingerprint: chrome
-- name: 🇮🇪 爱尔兰 (Ireland) 03
-  server: 151.245.149.18
-  port: 19999
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇮🇪 爱尔兰 (Ireland) 04
-  server: 151.245.149.6
+- name: 🇮🇪 爱尔兰 (Ireland) 06
+  server: 151.245.149.15
   port: 11371
   udp: true
   type: vmess
@@ -176,6 +200,8 @@ proxy-groups:
   - 🇮🇪 爱尔兰 (Ireland) 02
   - 🇮🇪 爱尔兰 (Ireland) 03
   - 🇮🇪 爱尔兰 (Ireland) 04
+  - 🇮🇪 爱尔兰 (Ireland) 05
+  - 🇮🇪 爱尔兰 (Ireland) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -277,6 +303,8 @@ proxy-groups:
   - 🇮🇪 爱尔兰 (Ireland) 02
   - 🇮🇪 爱尔兰 (Ireland) 03
   - 🇮🇪 爱尔兰 (Ireland) 04
+  - 🇮🇪 爱尔兰 (Ireland) 05
+  - 🇮🇪 爱尔兰 (Ireland) 06
 - timeout: 5000
   url: https://www.apple.com/library/test/success.html
   max-failed-times: 3
@@ -294,6 +322,8 @@ proxy-groups:
   - 🇮🇪 爱尔兰 (Ireland) 02
   - 🇮🇪 爱尔兰 (Ireland) 03
   - 🇮🇪 爱尔兰 (Ireland) 04
+  - 🇮🇪 爱尔兰 (Ireland) 05
+  - 🇮🇪 爱尔兰 (Ireland) 06
 rule-providers:
   private:
     type: http

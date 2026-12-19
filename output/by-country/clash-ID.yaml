@@ -83,20 +83,6 @@ hosts:
   - 0.0.0.0
 proxies:
 - name: 🇮🇩 印尼 (Indonesia) 01
-  server: 104.21.9.150
-  port: 443
-  udp: true
-  type: vless
-  uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
-  tls: true
-  servername: kozel.cc.cd
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /118.151.222.66=17317fp=chrome
-    headers:
-      Host: kozel.cc.cd
-- name: 🇮🇩 印尼 (Indonesia) 02
   server: kozel.cc.cd
   port: 443
   udp: true
@@ -105,10 +91,24 @@ proxies:
   tls: true
   servername: kozel.cc.cd
   skip-cert-verify: false
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /118.151.222.66=17317
+    headers:
+      Host: kozel.cc.cd
+- name: 🇮🇩 印尼 (Indonesia) 02
+  server: 87.229.48.7
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
 - name: 🇮🇩 印尼 (Indonesia) 03
   server: 87.229.48.6
   port: 11371
